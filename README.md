@@ -1,6 +1,6 @@
 # Sabai
 
-Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, attractions, markets, and Chabad houses. Search places and towns, save favorites on this device, plan a trip, check seasons, convert currency, suggest a place when signed in, leave reviews, and switch the interface between English, Hebrew, Spanish, and Russian.
+Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, attractions, markets, and Chabad houses. Search places and towns, save favorites on this device, plan a trip, check seasons, convert currency, suggest a place when signed in, leave reviews, keep a profile, add friends, and switch the interface between English, Hebrew, Spanish, and Russian.
 
 ## Run locally
 
@@ -25,4 +25,4 @@ npm run preview
 
 ## Supabase
 
-The frontend reads and writes `public.reviews`, `public.trips`, and `public.place_suggestions`, and uploads compressed photos to the public `review-photos` storage bucket. Enable Google and email/password auth in the Supabase project, and add the site origin to the Auth redirect allow list. Signed-out trips stay on the device until the traveler signs in.
+The frontend reads and writes `public.reviews`, `public.trips`, `public.place_suggestions`, `public.profiles`, and `public.friendships`. Review photos go to the public `review-photos` bucket, and profile pictures go to the public `avatars` bucket. Enable Google and email/password auth in the Supabase project, and add the site origin to the Auth redirect allow list. Signed-out trips stay on the device until the traveler signs in.
