@@ -5,14 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
-    "build": "vite build && node scripts/migrate.mjs",
+    "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "devDependencies": {
     "vite": "^6.3.5"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.4",
-    "pg": "^8.23.1"
+    "@supabase/supabase-js": "^2.57.4"
   }
 }

@@ -1,6 +1,9 @@
+import { displayName, isSignedIn, authState } from "./auth.js";
+import { supabase } from "./supabase.js";
+
 const MAX_PHOTOS = 4;
-const MAX_EDGE = 1280;
-const JPEG_QUALITY = 0.72;
+const MAX_EDGE = 1200;
+const JPEG_QUALITY = 0.74;
 
 export const reviewState = {
   placeId: null,
@@ -62,7 +65,7 @@ export function roundAverage(value) {
 
 export function formatAverage(value) {
   const rounded = roundAverage(value);
-  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  return Number.isInteger(rounded) ? `${rounded}.0` : rounded.toFixed(1);
 }
 
 function starFill(value, rating) {
@@ -99,7 +102,14 @@ function starsHtml(rating, interactive) {
   </div>`;
 }
 
+function photoList(item) {
+  if (Array.isArray(item.photos)) return item.photos.filter(Boolean);
+  return [];
+}
+
 export function reviewsSection(t, lang) {
+  reviewState.signedIn = isSignedIn();
+  reviewState.viewerName = displayName();
   const rounded = roundAverage(reviewState.average);
   const summary =
     reviewState.count > 0
@@ -132,7 +142,7 @@ export function reviewsSection(t, lang) {
         </div>
         ${draft.message ? `<p class="review-note">${escapeHtml(draft.message)}</p>` : ""}
       </form>`
-    : `<p class="sign-in-review">${t("signInToReview")}</p>`;
+    : `<button type="button" class="sign-in-review" data-action="sign-in-review">${t("signInToReview")}</button>`;
 
   const list = reviewState.loading
     ? `<p class="review-note">${t("loadingReviews")}</p>`
@@ -142,17 +152,17 @@ export function reviewsSection(t, lang) {
           .map(
             (item) => `<article class="review-card">
               <div class="review-top">
-                <strong>${escapeHtml(item.name || t("traveler"))}</strong>
+                <strong>${escapeHtml(item.author_name || t("traveler"))}</strong>
                 ${starsHtml(item.rating, false)}
               </div>
-              <time datetime="${escapeHtml(item.createdAt)}">${escapeHtml(formatReviewDate(item.createdAt, lang))}</time>
-              ${item.body ? `<p dir="auto">${escapeHtml(item.body)}</p>` : ""}
+              <time datetime="${escapeHtml(item.created_at)}">${escapeHtml(formatReviewDate(item.created_at, lang))}</time>
+              ${item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
               ${
-                item.photoIds?.length
-                  ? `<div class="review-photos">${item.photoIds
+                photoList(item).length
+                  ? `<div class="review-photos">${photoList(item)
                       .map(
-                        (id) =>
-                          `<button type="button" class="review-photo" data-action="view-photo" data-photo="${escapeHtml(id)}"><img src="/api/photos?id=${encodeURIComponent(id)}" alt="" /></button>`,
+                        (url) =>
+                          `<button type="button" class="review-photo" data-action="view-photo" data-photo="${escapeHtml(url)}"><img src="${escapeHtml(url)}" alt="" /></button>`,
                       )
                       .join("")}</div>`
                   : ""
@@ -173,16 +183,27 @@ export async function loadReviews(placeId) {
   reviewState.placeId = placeId;
   reviewState.loading = true;
   reviewState.error = "";
+  reviewState.signedIn = isSignedIn();
+  reviewState.viewerName = displayName();
+  if (!supabase) {
+    reviewState.items = [];
+    reviewState.count = 0;
+    reviewState.average = 0;
+    reviewState.loading = false;
+    return;
+  }
   try {
-    const response = await fetch(`/api/reviews?placeId=${encodeURIComponent(placeId)}`, { cache: "no-store" });
-    if (!response.ok) throw new Error("load");
-    const data = await response.json();
+    const { data, error } = await supabase
+      .from("reviews")
+      .select("id, place_id, user_id, author_name, rating, comment, photos, created_at")
+      .eq("place_id", placeId)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
     if (reviewState.placeId !== placeId) return;
-    reviewState.signedIn = Boolean(data.viewer?.signedIn);
-    reviewState.viewerName = data.viewer?.name || "";
-    reviewState.average = Number(data.average || 0);
-    reviewState.count = Number(data.count || 0);
-    reviewState.items = Array.isArray(data.reviews) ? data.reviews : [];
+    const items = Array.isArray(data) ? data : [];
+    reviewState.items = items;
+    reviewState.count = items.length;
+    reviewState.average = items.length ? items.reduce((sum, item) => sum + Number(item.rating || 0), 0) / items.length : 0;
   } catch {
     if (reviewState.placeId !== placeId) return;
     reviewState.error = "load";
@@ -203,18 +224,11 @@ async function compressImage(file) {
   const context = canvas.getContext("2d");
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
+  const webp = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", JPEG_QUALITY));
+  if (webp && webp.size > 0 && webp.type === "image/webp") return webp;
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
   if (!blob) throw new Error("compress");
   return blob;
-}
-
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(blob);
-  });
 }
 
 export async function addPhotos(fileList, t) {
@@ -238,33 +252,43 @@ export function dropPhoto(index) {
 }
 
 export async function submitReview(placeId, t) {
+  if (!isSignedIn() || !authState.user) {
+    draft.message = t("signInToReview");
+    return false;
+  }
   if (!draft.rating) {
     draft.message = t("needRating");
+    return false;
+  }
+  if (!supabase) {
+    draft.message = t("reviewFailed");
     return false;
   }
   draft.submitting = true;
   draft.message = "";
   try {
-    const photos = [];
-    for (const photo of draft.photos) {
-      photos.push({ data: await blobToBase64(photo.blob) });
+    const user = authState.user;
+    const photoUrls = [];
+    const stamp = Date.now();
+    for (const [idx, photo] of draft.photos.entries()) {
+      const path = `${user.id}/${stamp}-${idx}.jpg`;
+      const { error: uploadError } = await supabase.storage.from("review-photos").upload(path, photo.blob, {
+        contentType: photo.blob.type || "image/jpeg",
+        upsert: false,
+      });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("review-photos").getPublicUrl(path);
+      if (data?.publicUrl) photoUrls.push(data.publicUrl);
     }
-    const response = await fetch("/api/reviews", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        placeId,
-        rating: draft.rating,
-        body: draft.text.trim(),
-        photos,
-      }),
+    const { error } = await supabase.from("reviews").insert({
+      place_id: placeId,
+      user_id: user.id,
+      author_name: displayName(user) || t("traveler"),
+      rating: draft.rating,
+      comment: draft.text.trim(),
+      photos: photoUrls,
     });
-    if (response.status === 401) {
-      reviewState.signedIn = false;
-      draft.message = t("signInToReview");
-      return false;
-    }
-    if (!response.ok) throw new Error("save");
+    if (error) throw error;
     resetDraft(placeId);
     await loadReviews(placeId);
     draft.message = t("reviewSaved");

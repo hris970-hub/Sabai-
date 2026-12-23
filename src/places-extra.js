@@ -794,7 +794,7 @@ export const EXTRA_PLACES = [
     photo: "/photos/ohr-menachem.jpg",
     name: { en: "Chabad of Bangkok, Ohr Menachem", he: "בית חב״ד בנגקוק, אור מנחם" },
     area: { en: "Ram Buttri, Bangkok", he: "ראם בוטרי, בנגקוק" },
-    blurb: { en: "The main Chabad house near Khao San. Call before Shabbat.", he: "בית חב״ד המרכזי ליד קאו סן. התקשרו לפני שבת." },
+    blurb: { en: "The main Chabad house near Khao San. Register before Shabbat.", he: "בית חב״ד המרכזי ליד קאו סן. הירשמו לפני שבת." },
     neighborhood: { en: "Ram Buttri Road, behind Khao San.", he: "רחוב ראם בוטרי, מאחורי קאו סן." },
     description: {
       en: "A synagogue, meals, and a place to ask practical questions. Shabbat meals need advance registration. Hours change, so confirm before you go.",
@@ -817,7 +817,7 @@ export const EXTRA_PLACES = [
       en: "Lanna-style massage rooms inside the moat. It is popular, so walk-ins are not reliable. A good stop after a temple day.",
       he: "חדרי עיסוי בסגנון לאנה בתוך החפיר. המקום מבוקש, אז הגעה בלי הזמנה לא אמינה. עצירה טובה אחרי יום מקדשים.",
     },
-    tips: { en: "Book online or by phone the same morning.", he: "הזמינו אונליין או בטלפון באותו בוקר." },
+    tips: { en: "Book ahead the same morning if you can.", he: "הזמינו מראש באותו בוקר אם אפשר." },
   }),
   place({
     id: "warorot-market",
@@ -902,7 +902,7 @@ export const EXTRA_PLACES = [
       en: "A small Chabad house serving travelers in Pai. Register for Shabbat. Confirm the address and hours before you walk over.",
       he: "בית חב״ד קטן שמשרת מטיילים בפאי. הירשמו לשבת. אשרו כתובת ושעות לפני שאתם הולכים.",
     },
-    tips: { en: "Pai is small, but call before Shabbat.", he: "פאי קטנה, אבל התקשרו לפני שבת." },
+    tips: { en: "Pai is small. Register before Shabbat.", he: "פאי קטנה. הירשמו לפני שבת." },
   }),
   place({
     id: "kata-beach",

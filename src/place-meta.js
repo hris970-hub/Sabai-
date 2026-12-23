@@ -1,0 +1,96 @@
+const PRICE = {
+  hotels: { en: "฿฿ · 2,500–6,000 THB / night", he: "฿฿ · 2,500–6,000 ฿ ללילה", es: "฿฿ · 2.500–6.000 THB / noche", ru: "฿฿ · 2 500–6 000 THB / ночь" },
+  restaurants: { en: "฿ · 80–250 THB", he: "฿ · 80–250 ฿", es: "฿ · 80–250 THB", ru: "฿ · 80–250 THB" },
+  bars: { en: "฿฿ · 180–450 THB", he: "฿฿ · 180–450 ฿", es: "฿฿ · 180–450 THB", ru: "฿฿ · 180–450 THB" },
+  clubs: { en: "฿฿ · 300–800 THB", he: "฿฿ · 300–800 ฿", es: "฿฿ · 300–800 THB", ru: "฿฿ · 300–800 THB" },
+  diving: { en: "฿฿฿ · 2,500–4,500 THB / day", he: "฿฿฿ · 2,500–4,500 ฿ ליום", es: "฿฿฿ · 2.500–4.500 THB / día", ru: "฿฿฿ · 2 500–4 500 THB / день" },
+  beaches: { en: "Free · beach chairs ฿ · 50–150 THB", he: "חינם · כיסאות חוף ฿ · 50–150 ฿", es: "Gratis · hamacas ฿ · 50–150 THB", ru: "Бесплатно · шезлонги ฿ · 50–150 THB" },
+  spas: { en: "฿฿ · 400–1,200 THB", he: "฿฿ · 400–1,200 ฿", es: "฿฿ · 400–1.200 THB", ru: "฿฿ · 400–1 200 THB" },
+  markets: { en: "฿ · 40–200 THB", he: "฿ · 40–200 ฿", es: "฿ · 40–200 THB", ru: "฿ · 40–200 THB" },
+  chabad: { en: "Meals by registration", he: "ארוחות בהרשמה", es: "Comidas con registro", ru: "Трапезы по записи" },
+};
+
+const HOURS = {
+  hotels: { en: "Check-in from 14:00 · reception 24h", he: "כניסה מ־14:00 · קבלה 24 שעות", es: "Entrada desde las 14:00 · recepción 24 h", ru: "Заезд с 14:00 · стойка 24 часа" },
+  restaurants: { en: "Typically 11:00–22:00", he: "בדרך כלל 11:00–22:00", es: "Suele abrir 11:00–22:00", ru: "Обычно 11:00–22:00" },
+  bars: { en: "Typically 17:00–01:00", he: "בדרך כלל 17:00–01:00", es: "Suele abrir 17:00–01:00", ru: "Обычно 17:00–01:00" },
+  clubs: { en: "Typically 22:00–late", he: "בדרך כלל 22:00 עד מאוחר", es: "Suele abrir 22:00 hasta tarde", ru: "Обычно с 22:00 допоздна" },
+  diving: { en: "Boats usually 07:30–16:00", he: "הסירות בדרך כלל 07:30–16:00", es: "Barcas normalmente 07:30–16:00", ru: "Лодки обычно 07:30–16:00" },
+  beaches: { en: "Open daylight hours", he: "פתוח בשעות האור", es: "Abierto de día", ru: "Открыт в светлое время" },
+  spas: { en: "Typically 10:00–21:00", he: "בדרך כלל 10:00–21:00", es: "Suele abrir 10:00–21:00", ru: "Обычно 10:00–21:00" },
+  markets: { en: "See local market hours", he: "ראו שעות שוק מקומיות", es: "Consulta el horario local", ru: "Смотрите местные часы рынка" },
+  chabad: { en: "Hours change · confirm before Shabbat", he: "השעות משתנות · אשרו לפני שבת", es: "El horario cambia · confirma antes de Shabat", ru: "Часы меняются · уточните до Шаббата" },
+};
+
+const OVERRIDE = {
+  "jay-fai": {
+    price: { en: "฿฿฿ · 1,000–2,000 THB", he: "฿฿฿ · 1,000–2,000 ฿", es: "฿฿฿ · 1.000–2.000 THB", ru: "฿฿฿ · 1 000–2 000 THB" },
+    hours: { en: "Wed–Mon 14:00–20:00 · closed Tue", he: "ד׳–ב׳ 14:00–20:00 · סגור בג׳", es: "Mié–lun 14:00–20:00 · cierra mar", ru: "Ср–пн 14:00–20:00 · вт выходной" },
+  },
+  thipsamai: {
+    price: { en: "฿ · 80–180 THB", he: "฿ · 80–180 ฿", es: "฿ · 80–180 THB", ru: "฿ · 80–180 THB" },
+    hours: { en: "Typically 17:00–00:00", he: "בדרך כלל 17:00–00:00", es: "Suele abrir 17:00–00:00", ru: "Обычно 17:00–00:00" },
+  },
+  "khao-soi-khun-yai": {
+    price: { en: "฿ · 60–120 THB", he: "฿ · 60–120 ฿", es: "฿ · 60–120 THB", ru: "฿ · 60–120 THB" },
+    hours: { en: "Morning until the pot is gone", he: "בוקר עד שהסיר נגמר", es: "Por la mañana hasta que se acaba", ru: "Утром, пока не закончится кастрюля" },
+  },
+  "capella-bangkok": {
+    price: { en: "฿฿฿ · 15,000+ THB / night", he: "฿฿฿ · 15,000+ ฿ ללילה", es: "฿฿฿ · 15.000+ THB / noche", ru: "฿฿฿ · 15 000+ THB / ночь" },
+  },
+  "the-siam": {
+    price: { en: "฿฿฿ · 12,000+ THB / night", he: "฿฿฿ · 12,000+ ฿ ללילה", es: "฿฿฿ · 12.000+ THB / noche", ru: "฿฿฿ · 12 000+ THB / ночь" },
+  },
+  "four-seasons-samui": {
+    price: { en: "฿฿฿ · 18,000+ THB / night", he: "฿฿฿ · 18,000+ ฿ ללילה", es: "฿฿฿ · 18.000+ THB / noche", ru: "฿฿฿ · 18 000+ THB / ночь" },
+  },
+  rayavadee: {
+    price: { en: "฿฿฿ · 16,000+ THB / night", he: "฿฿฿ · 16,000+ ฿ ללילה", es: "฿฿฿ · 16.000+ THB / noche", ru: "฿฿฿ · 16 000+ THB / ночь" },
+  },
+  "dining-on-the-rocks": {
+    price: { en: "฿฿฿ · 1,500+ THB", he: "฿฿฿ · 1,500+ ฿", es: "฿฿฿ · 1.500+ THB", ru: "฿฿฿ · 1 500+ THB" },
+    hours: { en: "Dinner from 18:00 · book sunset", he: "ארוחת ערב מ־18:00 · הזמינו שקיעה", es: "Cena desde 18:00 · reserva el atardecer", ru: "Ужин с 18:00 · бронируйте закат" },
+  },
+  "bamboo-bar": {
+    price: { en: "฿฿฿ · 450–900 THB", he: "฿฿฿ · 450–900 ฿", es: "฿฿฿ · 450–900 THB", ru: "฿฿฿ · 450–900 THB" },
+  },
+  "teens-of-thailand": {
+    price: { en: "฿฿ · 350–550 THB", he: "฿฿ · 350–550 ฿", es: "฿฿ · 350–550 THB", ru: "฿฿ · 350–550 THB" },
+    hours: { en: "Typically 19:00–01:00", he: "בדרך כלל 19:00–01:00", es: "Suele abrir 19:00–01:00", ru: "Обычно 19:00–01:00" },
+  },
+  "err-bangkok": {
+    price: { en: "฿฿฿ · 1,500+ THB", he: "฿฿฿ · 1,500+ ฿", es: "฿฿฿ · 1.500+ THB", ru: "฿฿฿ · 1 500+ THB" },
+  },
+  "chatuchak-market": {
+    hours: { en: "Sat–Sun 09:00–18:00", he: "שבת–ראשון 09:00–18:00", es: "Sáb–dom 09:00–18:00", ru: "Сб–вс 09:00–18:00" },
+  },
+  "warorot-market": {
+    hours: { en: "Typically 06:00–17:00", he: "בדרך כלל 06:00–17:00", es: "Suele abrir 06:00–17:00", ru: "Обычно 06:00–17:00" },
+  },
+  "pai-walking-street": {
+    hours: { en: "Evenings from about 17:00", he: "בערבים בערך מ־17:00", es: "Por la tarde desde las 17:00", ru: "Вечером примерно с 17:00" },
+  },
+};
+
+function pick(map, lang) {
+  if (!map) return "";
+  return map[lang] || map.en || "";
+}
+
+export function placePrice(place, lang) {
+  return pick(OVERRIDE[place.id]?.price, lang) || pick(PRICE[place.category], lang);
+}
+
+export function placeHours(place, lang) {
+  return pick(OVERRIDE[place.id]?.hours, lang) || pick(HOURS[place.category], lang);
+}
+
+export function mapsUrl(place) {
+  const lat = place.lat;
+  const lng = place.lng ?? place.lon;
+  if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+  }
+  const query = `${place.name.en} ${place.area.en} Thailand`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
