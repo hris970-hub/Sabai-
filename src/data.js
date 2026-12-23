@@ -327,7 +327,7 @@ const PLACES_BASE = [
     photo: "/photos/huen-phen.jpg",
     name: { en: "Huen Phen", he: "Huen Phen" },
     area: { en: "Old City, Chiang Mai", he: "העיר העתיקה, צ'יאנג מאי" },
-    blurb: { en: "Northern dishes in an old house. The evening room is the fuller one.", he: "מנות צפוניות בבית ישן. חדר הערב הוא המלא יותר." },
+    blurb: { en: "Northern dishes in an old house. The evening room is the fuller one.", he: "מנות צפוניות בבית עץ ישן. בערב יש יותר מנות והמקום מלא יותר." },
     neighborhood: { en: "Ratchamanka Road, Old City.", he: "רחוב ראצ'אמאנקא, העיר העתיקה." },
     description: {
       en: "Lanna cooking in a wooden house. Daytime is simpler. Evening brings more dishes and a slower pace.",
@@ -601,7 +601,7 @@ const PLACES_BASE = [
     photo: "/photos/chabad-chiang-mai.jpg",
     name: { en: "Chabad House Chiang Mai", he: "בית חב״ד צ'יאנג מאי" },
     area: { en: "Chang Klan Road, Chiang Mai", he: "רחוב צ'אנג קלאן, צ'יאנג מאי" },
-    blurb: { en: "The kosher restaurant by the Night Bazaar. One kitchen, not a strip.", he: "המסעדה הכשרה ליד שוק הלילה. מטבח אחד, לא רצועה." },
+    blurb: { en: "The kosher restaurant by the Night Bazaar. One kitchen, not a strip.", he: "המסעדה הכשרה ליד שוק הלילה. מטבח כשר אחד, בלי רחוב של מסעדות." },
     neighborhood: { en: "Chang Klan Road, near the Night Bazaar.", he: "רחוב צ'אנג קלאן, ליד שוק הלילה." },
     description: {
       en: "Chabad of Chiang Mai runs a kosher restaurant on Chang Klan Road. It is the reliable kosher meal in the city. Friday service ends early.",

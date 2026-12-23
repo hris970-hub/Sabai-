@@ -74,6 +74,52 @@ const OVERRIDE = {
   },
 };
 
+const BEACH_PRICE = {
+  en: "Free · sunbeds about 100–200 THB",
+  he: "חינם · מיטות שיזוף בערך 100–200 ฿",
+  es: "Gratis · hamacas unos 100–200 THB",
+  ru: "Бесплатно · шезлонги около 100–200 THB",
+};
+const BEACH_HOURS = {
+  en: "Open 24 hours · swim in daylight",
+  he: "פתוח 24 שעות · רחצה בשעות האור",
+  es: "Abierto 24 horas · baño de día",
+  ru: "Открыт круглосуточно · купание днём",
+};
+const PUBLIC_BEACHES = [
+  "kata-beach",
+  "sai-kaew-beach",
+  "klong-chao-beach",
+  "long-beach-phi-phi",
+  "long-beach-lanta",
+  "nang-thong-beach",
+  "pattaya-beach-lipe",
+  "railay-west",
+  "chaweng-beach",
+  "bottle-beach",
+  "sairee-beach",
+  "hua-hin-beach",
+  "jomtien-beach",
+  "white-sand-chang",
+];
+for (const id of PUBLIC_BEACHES) {
+  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), price: BEACH_PRICE, hours: BEACH_HOURS };
+}
+OVERRIDE["maya-bay"] = {
+  price: {
+    en: "฿ · park fee about 400 THB",
+    he: "฿ · דמי פארק בערך 400 ฿",
+    es: "฿ · tasa del parque unos 400 THB",
+    ru: "฿ · сбор парка около 400 THB",
+  },
+  hours: {
+    en: "Typically 07:00–16:00 · check park notices",
+    he: "בדרך כלל 07:00–16:00 · בדקו הודעות פארק",
+    es: "Suele abrir 07:00–16:00 · consulta avisos del parque",
+    ru: "Обычно 07:00–16:00 · смотрите объявления парка",
+  },
+};
+
 function pick(map, lang) {
   if (!map) return "";
   return map[lang] || map.en || "";

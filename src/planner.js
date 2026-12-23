@@ -2,6 +2,13 @@ export const TRIP_LENGTHS = [5, 7, 10, 14, 21];
 export const TRIP_STYLES = ["couples", "family", "backpacker", "mix"];
 export const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
+export const MONTH_NAMES = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  he: ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
+  es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+  ru: ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+};
+
 export const REGIONS = {
   andaman: ["phuket", "krabi", "koh-phi-phi", "koh-lanta", "koh-lipe", "khao-lak", "khao-sok"],
   gulf: ["koh-samui", "koh-phangan", "koh-tao"],
@@ -54,9 +61,14 @@ export function monthGuide(month) {
   }));
 }
 
+export function monthName(month, lang = "en") {
+  const names = MONTH_NAMES[lang] || MONTH_NAMES.en;
+  return names[month - 1] || String(month);
+}
+
 const TRANSIT = {
-  "bangkok|chiang-mai": { mode: "flight", hours: "1h 20m", cost: "1,200–2,800 THB" },
-  "bangkok|pai": { mode: "van", hours: "12–14h via Chiang Mai", cost: "800–1,400 THB" },
+  "bangkok|chiang-mai": { mode: "flight", hours: "1h 15m", cost: "1,200–2,800 THB" },
+  "bangkok|pai": { mode: "flight", hours: "via Chiang Mai · flight 1h 15m + van 3h", cost: "1,400–3,000 THB" },
   "bangkok|phuket": { mode: "flight", hours: "1h 25m", cost: "1,400–3,200 THB" },
   "bangkok|krabi": { mode: "flight", hours: "1h 25m", cost: "1,400–3,000 THB" },
   "bangkok|koh-samui": { mode: "flight", hours: "1h 15m", cost: "2,200–4,500 THB" },
@@ -97,19 +109,130 @@ for (const [key, value] of Object.entries(TRANSIT)) {
   TRANSIT_INDEX[pairKey(a, b)] = value;
 }
 
+export const AIRPORTS = {
+  bangkok: { codes: ["BKK", "DMK"], name: { en: "Suvarnabhumi / Don Mueang", he: "סוברנבהומי / דון מואנג", es: "Suvarnabhumi / Don Mueang", ru: "Суварнабхуми / Донмыанг" } },
+  "chiang-mai": { codes: ["CNX"], name: { en: "Chiang Mai International", he: "נמל התעופה צ'יאנג מאי", es: "Aeropuerto de Chiang Mai", ru: "Аэропорт Чиангмай" } },
+  "chiang-rai": { codes: ["CEI"], name: { en: "Mae Fah Luang", he: "מה פה לואנג", es: "Mae Fah Luang", ru: "Ме Фа Луанг" } },
+  sukhothai: { codes: ["THS"], name: { en: "Sukhothai Airport", he: "נמל התעופה סוכותאי", es: "Aeropuerto de Sukhothai", ru: "Аэропорт Сукхотай" } },
+  phuket: { codes: ["HKT"], name: { en: "Phuket International", he: "נמל התעופה פוקט", es: "Aeropuerto de Phuket", ru: "Аэропорт Пхукет" } },
+  krabi: { codes: ["KBV"], name: { en: "Krabi International", he: "נמל התעופה קראבי", es: "Aeropuerto de Krabi", ru: "Аэропорт Краби" } },
+  "koh-samui": { codes: ["USM"], name: { en: "Samui Airport", he: "נמל התעופה סמוי", es: "Aeropuerto de Samui", ru: "Аэропорт Самуи" } },
+  "udon-thani": { codes: ["UTH"], name: { en: "Udon Thani International", he: "נמל התעופה אודון תאני", es: "Aeropuerto de Udon Thani", ru: "Аэропорт Удонтхани" } },
+  "khon-kaen": { codes: ["KKC"], name: { en: "Khon Kaen Airport", he: "נמל התעופה קון קן", es: "Aeropuerto de Khon Kaen", ru: "Аэропорт Кхонкэн" } },
+  "ubon-ratchathani": { codes: ["UBP"], name: { en: "Ubon Ratchathani Airport", he: "נמל התעופה אובון", es: "Aeropuerto de Ubon", ru: "Аэропорт Убон" } },
+  "hua-hin": { codes: ["HHQ"], name: { en: "Hua Hin Airport", he: "נמל התעופה הואה הין", es: "Aeropuerto de Hua Hin", ru: "Аэропорт Хуахин" } },
+  pattaya: { codes: ["UTP"], name: { en: "U-Tapao", he: "או-טפאו", es: "U-Tapao", ru: "Утапао" } },
+};
+
+const GATEWAYS = {
+  pai: { airportId: "chiang-mai", onwardMode: "van", onwardHours: "3–4h" },
+  "koh-phangan": { airportId: "koh-samui", altCodes: ["URT"], onwardMode: "ferry", onwardHours: "30–50m" },
+  "koh-tao": { airportId: "koh-samui", onwardMode: "ferry", onwardHours: "1.5–2.5h" },
+  "koh-phi-phi": { airportId: "phuket", altAirportId: "krabi", onwardMode: "ferry", onwardHours: "1.5–2h" },
+  "koh-lanta": { airportId: "krabi", onwardMode: "van", onwardHours: "2–3h" },
+  "koh-lipe": { airportId: "phuket", onwardMode: "ferry", onwardHours: "4–6h" },
+  "khao-lak": { airportId: "phuket", onwardMode: "van", onwardHours: "1.5–2h" },
+  "khao-sok": { airportId: "phuket", altCodes: ["URT"], onwardMode: "van", onwardHours: "2–3h" },
+  ayutthaya: { airportId: "bangkok", onwardMode: "train", onwardHours: "1.5–2h" },
+  kanchanaburi: { airportId: "bangkok", onwardMode: "van", onwardHours: "2.5–3.5h" },
+  "khao-yai": { airportId: "bangkok", onwardMode: "van", onwardHours: "2.5–3.5h" },
+  "chiang-khan": { airportId: "udon-thani", altCodes: ["LOE"], onwardMode: "van", onwardHours: "3.5–4.5h" },
+  "koh-chang": { airportId: "bangkok", altCodes: ["TDX"], onwardMode: "van", onwardHours: "van + ferry 6–7h" },
+  "koh-samet": { airportId: "bangkok", onwardMode: "van", onwardHours: "van + ferry 3.5–4.5h" },
+  "koh-kood": { airportId: "bangkok", altCodes: ["TDX"], onwardMode: "van", onwardHours: "van + ferry 6–8h" },
+};
+
+const FLIGHT_TIMES = {
+  "bangkok|chiang-mai": "1h 15m",
+  "bangkok|chiang-rai": "1h 25m",
+  "bangkok|sukhothai": "1h 10m",
+  "bangkok|phuket": "1h 25m",
+  "bangkok|krabi": "1h 25m",
+  "bangkok|koh-samui": "1h 15m",
+  "bangkok|udon-thani": "1h 10m",
+  "bangkok|khon-kaen": "1h 05m",
+  "bangkok|ubon-ratchathani": "1h 10m",
+  "bangkok|hua-hin": "45m",
+  "chiang-mai|phuket": "2h 05m",
+  "chiang-mai|krabi": "2h 10m",
+  "chiang-mai|koh-samui": "2h 00m",
+  "chiang-mai|udon-thani": "1h 15m",
+  "phuket|koh-samui": "1h 10m",
+  "phuket|krabi": "40m",
+  "krabi|koh-samui": "1h 05m",
+};
+
+function airportFor(destinationId) {
+  if (AIRPORTS[destinationId]) {
+    return { destinationId, ...AIRPORTS[destinationId], via: false };
+  }
+  const gate = GATEWAYS[destinationId];
+  if (!gate) return null;
+  const airport = AIRPORTS[gate.airportId];
+  if (!airport) return null;
+  return {
+    destinationId: gate.airportId,
+    ...airport,
+    via: true,
+    onwardMode: gate.onwardMode,
+    onwardHours: gate.onwardHours,
+    altCodes: gate.altCodes || [],
+    altAirportId: gate.altAirportId || "",
+  };
+}
+
+function flightDuration(fromId, toId) {
+  return FLIGHT_TIMES[pairKey(fromId, toId)] || FLIGHT_TIMES[`${fromId}|${toId}`] || FLIGHT_TIMES[`${toId}|${fromId}`] || "1–2h";
+}
+
+function enrichTransit(leg) {
+  if (!leg) return null;
+  const fromAir = airportFor(leg.from);
+  const toAir = airportFor(leg.to);
+  const airports = [];
+  if (fromAir) airports.push(fromAir);
+  if (toAir && toAir.destinationId !== fromAir?.destinationId) airports.push(toAir);
+  const flightFrom = fromAir?.destinationId;
+  const flightTo = toAir?.destinationId;
+  const flightHours =
+    leg.mode === "flight" || fromAir?.via || toAir?.via
+      ? flightFrom && flightTo && flightFrom !== flightTo
+        ? flightDuration(flightFrom, flightTo)
+        : ""
+      : "";
+  return {
+    ...leg,
+    airports,
+    flightHours,
+    fromAirport: fromAir,
+    toAirport: toAir,
+  };
+}
+
+export function airportLabel(airport, lang = "en") {
+  if (!airport) return "";
+  const codes = [...(airport.codes || []), ...(airport.altCodes || [])].join("/");
+  const name = airport.name?.[lang] || airport.name?.en || "";
+  return codes ? `${codes} · ${name}` : name;
+}
+
 export function transitBetween(fromId, toId) {
   if (!fromId || !toId || fromId === toId) return null;
   const known = TRANSIT_INDEX[pairKey(fromId, toId)];
-  if (known) return { from: fromId, to: toId, ...known };
-  const fromRegion = regionForDestination(fromId);
-  const toRegion = regionForDestination(toId);
-  if (fromRegion === toRegion && (fromRegion === "andaman" || fromRegion === "gulf" || fromRegion === "east")) {
-    return { from: fromId, to: toId, mode: "ferry", hours: "1.5–4h", cost: "300–900 THB" };
+  let leg;
+  if (known) leg = { from: fromId, to: toId, ...known };
+  else {
+    const fromRegion = regionForDestination(fromId);
+    const toRegion = regionForDestination(toId);
+    if (fromRegion === toRegion && (fromRegion === "andaman" || fromRegion === "gulf" || fromRegion === "east")) {
+      leg = { from: fromId, to: toId, mode: "ferry", hours: "1.5–4h", cost: "300–900 THB" };
+    } else if (fromRegion === toRegion) {
+      leg = { from: fromId, to: toId, mode: "van", hours: "2–5h", cost: "150–450 THB" };
+    } else {
+      leg = { from: fromId, to: toId, mode: "flight", hours: "1–2h plus transfers", cost: "1,200–3,500 THB" };
+    }
   }
-  if (fromRegion === toRegion) {
-    return { from: fromId, to: toId, mode: "van", hours: "2–5h", cost: "150–450 THB" };
-  }
-  return { from: fromId, to: toId, mode: "flight", hours: "1–2h plus transfers", cost: "1,200–3,500 THB" };
+  return enrichTransit(leg);
 }
 
 export function destinationTransit(destinationId) {
@@ -121,7 +244,62 @@ export function destinationTransit(destinationId) {
     .slice(0, 4);
 }
 
+const HOURS_I18N = {
+  he: [
+    [/via Chiang Mai/gi, "דרך צ'יאנג מאי"],
+    [/flight 1h 15m \+ van 3h/gi, "טיסה שעה ורבע + ואן 3 שע׳"],
+    [/plus transfers/gi, "כולל מעברים"],
+    [/flight \+ ferry/gi, "טיסה ומעבורת"],
+    [/ferry \+ van/gi, "מעבורת וואן"],
+    [/van \+ ferry/gi, "ואן ומעבורת"],
+    [/762 curves/gi, "762 עיקולים"],
+    [/(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)h/g, "$1–$2 שע׳"],
+    [/(\d+(?:\.\d+)?)h\b/g, "$1 שע׳"],
+    [/(\d+)–(\d+)m\b/g, "$1–$2 דק׳"],
+    [/(\d+)m\b/g, "$1 דק׳"],
+  ],
+  es: [
+    [/via Chiang Mai/gi, "vía Chiang Mai"],
+    [/plus transfers/gi, "más traslados"],
+    [/flight \+ ferry/gi, "vuelo + ferry"],
+    [/ferry \+ van/gi, "ferry + van"],
+    [/van \+ ferry/gi, "van + ferry"],
+    [/762 curves/gi, "762 curvas"],
+  ],
+  ru: [
+    [/via Chiang Mai/gi, "через Чиангмай"],
+    [/plus transfers/gi, "плюс трансферы"],
+    [/flight \+ ferry/gi, "перелёт + паром"],
+    [/ferry \+ van/gi, "паром + ван"],
+    [/van \+ ferry/gi, "ван + паром"],
+    [/762 curves/gi, "762 поворота"],
+    [/(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)h/g, "$1–$2 ч"],
+    [/(\d+(?:\.\d+)?)h\b/g, "$1 ч"],
+    [/(\d+)–(\d+)m\b/g, "$1–$2 мин"],
+    [/(\d+)m\b/g, "$1 мин"],
+  ],
+};
+
+export function localizeTransitHours(hours, lang = "en") {
+  let text = String(hours || "");
+  if (lang === "he" && text === "1h 15m") return "שעה ורבע";
+  if (lang === "he" && text === "1h 25m") return "שעה ו־25 דק׳";
+  if (lang === "he" && text === "1h 10m") return "שעה ו־10 דק׳";
+  if (lang === "he" && text === "1h 20m") return "שעה ו־20 דק׳";
+  for (const [pattern, replacement] of HOURS_I18N[lang] || []) {
+    text = text.replace(pattern, replacement);
+  }
+  return text;
+}
+
+export function localizeTransitCost(cost, lang = "en") {
+  const text = String(cost || "");
+  if (lang === "he") return text.replaceAll("THB", "฿");
+  return text;
+}
+
 const KOSHER_DESTS = new Set(["bangkok", "chiang-mai", "pai", "phuket", "koh-samui", "koh-phangan", "krabi"]);
+const ACTIVITY_CATEGORIES = new Set(["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving", "bars"]);
 
 function scoreDestination(id, month, style, kosher) {
   const region = regionForDestination(id);
@@ -133,6 +311,36 @@ function scoreDestination(id, month, style, kosher) {
   if (kosher && KOSHER_DESTS.has(id)) score += 5;
   if (id === "bangkok") score += 2;
   return score;
+}
+
+function insertHubs(route) {
+  const next = [...route];
+  if (next.includes("pai") && !next.includes("chiang-mai")) {
+    const paiAt = next.indexOf("pai");
+    next.splice(paiAt, 0, "chiang-mai");
+  }
+  if (next.includes("koh-phangan") && next.includes("bangkok") && !next.includes("koh-samui")) {
+    const at = next.indexOf("koh-phangan");
+    next.splice(at, 0, "koh-samui");
+  }
+  return next;
+}
+
+function orderRoute(route) {
+  if (route.length < 3) return route;
+  const start = route.includes("bangkok") ? "bangkok" : route[0];
+  const remaining = route.filter((id) => id !== start);
+  const ordered = [start];
+  while (remaining.length) {
+    const from = ordered[ordered.length - 1];
+    remaining.sort((a, b) => {
+      const regionScore = (id) => (regionForDestination(id) === regionForDestination(from) ? 0 : 1);
+      const hubScore = (id) => (from === "bangkok" && id === "chiang-mai" ? -1 : 0) + (from === "chiang-mai" && id === "pai" ? -1 : 0);
+      return regionScore(a) - regionScore(b) || hubScore(a) - hubScore(b);
+    });
+    ordered.push(remaining.shift());
+  }
+  return ordered;
 }
 
 function pickRoute(days, month, style, kosher) {
@@ -155,24 +363,64 @@ function pickRoute(days, month, style, kosher) {
     if (route.length >= stops) break;
   }
   if (route.length < 2) route.push(ranked.find((id) => id !== route[0]) || "chiang-mai");
-  return route;
+  return orderRoute(insertHubs(route)).slice(0, Math.max(stops, 2) + 1);
 }
 
-function placesForDay(places, destination, style, kosher, used) {
-  const local = places.filter((place) => place.destination === destination && !used.has(place.id));
+function venueKey(place) {
+  return String(place.id || "")
+    .replace(/^chabad-house-/, "chabad-")
+    .replace(/^chabad-/, "chabad-");
+}
+
+export function stayForDestination(places, destination) {
+  return (places || []).find((place) => place.destination === destination && place.category === "hotels") || null;
+}
+
+function activityPool(places, destination) {
+  return (places || []).filter(
+    (place) => place.destination === destination && place.category !== "hotels" && ACTIVITY_CATEGORIES.has(place.category),
+  );
+}
+
+function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
+  const local = activityPool(places, destination);
   const pick = [];
-  const take = (predicate) => {
-    const found = local.find((place) => predicate(place) && !pick.includes(place));
-    if (found) pick.push(found);
+  const takenVenues = new Set();
+  const canTake = (place, allowTripReuse) => {
+    if (!place || pick.includes(place)) return false;
+    if (takenVenues.has(venueKey(place))) return false;
+    if (usedYesterday.has(place.id) || usedYesterday.has(venueKey(place))) return false;
+    if (!allowTripReuse && (usedTrip.has(place.id) || usedTrip.has(venueKey(place)))) return false;
+    return true;
+  };
+  const take = (predicate, allowTripReuse = false) => {
+    const found = local.find((place) => predicate(place) && canTake(place, allowTripReuse));
+    if (found) {
+      pick.push(found);
+      takenVenues.add(venueKey(found));
+    }
   };
   if (kosher) take((place) => place.kosher || place.category === "chabad");
   take((place) => place.category === "attractions");
   if (style === "family") take((place) => place.category === "attractions" || place.category === "markets");
   if (style === "backpacker") take((place) => place.category === "markets" || place.category === "restaurants");
-  if (style === "couples") take((place) => place.category === "restaurants" || place.category === "hotels");
-  take((place) => place.category === "hotels");
+  if (style === "couples") take((place) => place.category === "restaurants" || place.category === "spas");
   take((place) => place.category === "restaurants");
   take((place) => place.category === "markets");
+  take((place) => place.category === "attractions" || place.category === "restaurants" || place.category === "markets");
+  if (pick.length < 2) {
+    for (const place of local) {
+      if (pick.length >= 3) break;
+      if (canTake(place, true)) {
+        pick.push(place);
+        takenVenues.add(venueKey(place));
+      }
+    }
+  }
+  if (!pick.length && local.length) {
+    const fallback = local.find((place) => !usedYesterday.has(place.id)) || local[0];
+    pick.push(fallback);
+  }
   return pick.slice(0, 3);
 }
 
@@ -187,19 +435,41 @@ export function generateItinerary({ days, style, month, kosher, places }) {
     remaining -= stay;
   });
   if (remaining !== 0) nights[nights.length - 1].days += remaining;
+  if (nights[nights.length - 1].days < 1) nights[nights.length - 1].days = 1;
+  let allocated = nights.reduce((sum, stop) => sum + stop.days, 0);
+  while (allocated > days && nights.length) {
+    const last = nights[nights.length - 1];
+    if (last.days > 1) last.days -= 1;
+    else nights.pop();
+    allocated = nights.reduce((sum, stop) => sum + stop.days, 0);
+  }
+  while (allocated < days && nights.length) {
+    nights[nights.length - 1].days += 1;
+    allocated += 1;
+  }
 
-  const used = new Set();
+  const usedTrip = new Set();
+  let usedYesterday = new Set();
   const itinerary = [];
   let dayNumber = 1;
   nights.forEach((stop, stopIndex) => {
+    const stay = stayForDestination(places, stop.destination);
     for (let i = 0; i < stop.days; i += 1) {
-      const dayPlaces = placesForDay(places, stop.destination, style, kosher, used);
-      dayPlaces.forEach((place) => used.add(place.id));
+      const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday);
+      const nextYesterday = new Set();
+      dayPlaces.forEach((place) => {
+        usedTrip.add(place.id);
+        usedTrip.add(venueKey(place));
+        nextYesterday.add(place.id);
+        nextYesterday.add(venueKey(place));
+      });
+      usedYesterday = nextYesterday;
       const nextStop = i === stop.days - 1 ? nights[stopIndex + 1] : null;
       itinerary.push({
         day: dayNumber,
         destination: stop.destination,
         notes: "",
+        stayId: i === 0 ? stay?.id || "" : "",
         placeIds: dayPlaces.map((place) => place.id),
         transit: nextStop ? transitBetween(stop.destination, nextStop.destination) : null,
       });
@@ -213,14 +483,28 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   };
 }
 
-export function itineraryText(trip, { destName, placeName, t }) {
+export function itineraryText(trip, { destName, placeName, t, lang = "en" }) {
   const lines = [trip.title || t("tripPlanner"), ""];
+  let lastStay = "";
   for (const day of trip.days || []) {
     lines.push(`${t("day")} ${day.day} · ${destName(day.destination)}`);
+    const stayId = day.stayId || "";
+    if (stayId && stayId !== lastStay) {
+      lines.push(`${t("whereToStay")}: ${placeName(stayId)}`);
+      lastStay = stayId;
+    }
     if (day.notes) lines.push(day.notes);
     for (const id of day.placeIds || []) lines.push(`- ${placeName(id)}`);
     if (day.transit) {
-      lines.push(`${t("transit")}: ${destName(day.transit.from)} → ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${day.transit.hours} · ${day.transit.cost}`);
+      const arrow = lang === "he" ? "←" : "→";
+      const airports = (day.transit.airports || [])
+        .map((airport) => airportLabel(airport, lang))
+        .filter(Boolean)
+        .join(" · ");
+      const flight = day.transit.flightHours ? ` · ${t("flight")} ${localizeTransitHours(day.transit.flightHours, lang)}` : "";
+      lines.push(
+        `${t("transit")}: ${destName(day.transit.from)} ${arrow} ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${localizeTransitHours(day.transit.hours, lang)}${flight} · ${localizeTransitCost(day.transit.cost, lang)}${airports ? ` · ${airports}` : ""}`,
+      );
     }
     lines.push("");
   }
