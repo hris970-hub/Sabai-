@@ -165,7 +165,7 @@ const PLACES_BASE = [
       en: "An old villa with a garden and a small pool. The soi is calmer than the main road. Vegetarian breakfast is part of the house.",
       he: "וילה ישנה עם גן ובריכה קטנה. הסוי רגוע יותר מהכביש הראשי. ארוחת בוקר צמחונית היא חלק מהבית.",
     },
-    tips: { en: "Soi 1 is walkable to Ploenchit BTS.", he: "מסוי 1 אפשר ללכת ברגל ל־BTS פלונצ'יט." },
+    tips: { en: "Soi 1 is walkable to Ploenchit BTS.", he: "מסוי 1 (Soi 1) אפשר ללכת ברגל ל־BTS פלונצ'יט." },
   },
   {
     id: "four-seasons-samui",
@@ -551,7 +551,7 @@ const PLACES_BASE = [
     photo: "/photos/maggie-choos.jpg",
     name: { en: "Chabad House, Khao San", he: "בית חב״ד, קאו סן" },
     area: { en: "Phra Sumen Road, Bangkok", he: "רחוב פרה סומן, בנגקוק" },
-    blurb: { en: "The Chabad meat kitchen by Khao San. Call before Friday.", he: "מטבח הבשר של חב״ד ליד קאו סן. התקשרו לפני שישי." },
+    blurb: { en: "The Chabad meat kitchen by Khao San. Confirm Friday hours before you go.", he: "מטבח הבשר של חב״ד ליד קאו סן. אשרו את שעות שישי לפני שיוצאים." },
     neighborhood: { en: "Khao San and Phra Sumen, old town.", he: "קאו סן ופרה סומן, העיר העתיקה." },
     description: {
       en: "A kosher meat restaurant at the Chabad House near Khao San. There is also a dairy cafe in the same orbit. Hours shorten on Friday, and Shabbat meals need a booking.",
@@ -605,7 +605,7 @@ const PLACES_BASE = [
       en: "Chabad of Chiang Mai runs a kosher restaurant on Chang Klan Road. It is the reliable kosher meal in the city. Friday service ends early.",
       he: "חב״ד צ'יאנג מאי מפעיל מסעדה כשרה ברחוב צ'אנג קלאן. זו הארוחה הכשרה האמינה בעיר. בשישי השירות נגמר מוקדם.",
     },
-    tips: { en: "Call if you need a Shabbat meal.", he: "התקשרו אם אתם צריכים ארוחת שבת." },
+    tips: { en: "Register ahead if you need a Shabbat meal.", he: "הירשמו מראש אם אתם צריכים ארוחת שבת." },
   },
   {
     id: "chabad-pai",
@@ -618,8 +618,8 @@ const PLACES_BASE = [
     blurb: { en: "The only kosher kitchen in Pai. Get in touch before you go.", he: "המטבח הכשר היחיד בפאי. צרו קשר לפני שיוצאים." },
     neighborhood: { en: "Wiang Tai, just outside central Pai.", he: "ויאנג טאי, מעט מחוץ למרכז פאי." },
     description: {
-      en: "Pai has one Chabad House restaurant. It is small-town kosher food, and the address is easiest to confirm by phone.",
-      he: "בפאי יש מסעדה אחת של בית חב״ד. זה אוכל כשר של עיירה קטנה, ואת הכתובת הכי קל לאשר בטלפון.",
+      en: "Pai has one Chabad House restaurant. It is small-town kosher food, so confirm the address and hours before you walk over.",
+      he: "בפאי יש מסעדה אחת של בית חב״ד. זה אוכל כשר של עיירה קטנה, אז אשרו כתובת ושעות לפני שאתם הולכים.",
     },
     tips: { en: "Message ahead. Pai is not a walk-in kosher scene.", he: "כתבו מראש. פאי אינה סצנה כשרה של כניסה חופשית." },
   },
@@ -714,8 +714,8 @@ const PLACES_BASE = [
     blurb: { en: "The Chabad kitchen and grocery in Haad Rin.", he: "המטבח והמכולת של חב״ד בהאד רין." },
     neighborhood: { en: "Haad Rin, south Koh Phangan.", he: "האד רין, דרום קופנגן." },
     description: {
-      en: "Koh Phangan's kosher stop is the Chabad Israeli House in Haad Rin: meat meals and a small grocery. Call before you cross from Samui.",
-      he: "העצירה הכשרה בקופנגן היא הבית הישראלי של חב״ד בהאד רין: ארוחות בשר ומכולת קטנה. התקשרו לפני שחוצים מסמוי.",
+      en: "Koh Phangan's kosher stop is the Chabad Israeli House in Haad Rin: meat meals and a small grocery. Confirm it is open before you cross from Samui.",
+      he: "העצירה הכשרה בקופנגן היא הבית הישראלי של חב״ד בהאד רין: ארוחות בשר ומכולת קטנה. ודאו שהוא פתוח לפני שחוצים מסמוי.",
     },
     tips: { en: "Haad Rin is busy around the full moon. The kitchen is still the kosher option.", he: "האד רין עמוסה סביב הירח המלא. המטבח עדיין האפשרות הכשרה." },
   },
@@ -733,7 +733,7 @@ const PLACES_BASE = [
       en: "Hillel House in Ao Nang is the kosher listing for Krabi. Supervision should be confirmed directly. Meals are often by registration, and it closes on Shabbat.",
       he: "בית הלל באו נאנג הוא הרישום הכשר של קראבי. כדאי לאשר את ההשגחה ישירות. הארוחות לרוב בהרשמה, והמקום סגור בשבת.",
     },
-    tips: { en: "Write on WhatsApp the day before.", he: "כתבו בוואטסאפ יום קודם." },
+    tips: { en: "Write a day ahead and confirm the kitchen is open.", he: "כתבו יום קודם וודאו שהמטבח פתוח." },
   },
   {
     id: "sanctuary-phangan",

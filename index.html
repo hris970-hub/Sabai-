@@ -2,9 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FDE569" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Sabai" />
     <meta name="description" content="Sabai — a curated Thailand guide. Thailand, lightly." />
     <meta property="og:title" content="Sabai" />
@@ -17,9 +18,53 @@
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: #FDE569;
+      }
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        background: #FDE569;
+        color: #111;
+        transition: opacity 420ms ease;
+      }
+      #splash.fade { opacity: 0; pointer-events: none; }
+      #splash .mark {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+        font-size: 92px;
+        line-height: 0.85;
+        letter-spacing: -0.04em;
+      }
+      #splash .word {
+        margin-top: 8px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 42px;
+        line-height: 1;
+      }
+      #splash .line {
+        margin: 10px 0 0;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 16px;
+      }
+      #splash .stack { text-align: center; }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div class="stack">
+        <div class="mark">S</div>
+        <div class="word">Sabai</div>
+        <p class="line" id="splash-tagline">Thailand, lightly.</p>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

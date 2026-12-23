@@ -1,6 +1,6 @@
 # Sabai
 
-Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, beaches, spas, markets, and Chabad houses. Search places and towns, save favorites on this device, and switch the interface between English, Hebrew, Spanish, and Russian.
+Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, beaches, spas, markets, and Chabad houses. Search places and towns, save favorites on this device, leave reviews when signed in, and switch the interface between English, Hebrew, Spanish, and Russian.
 
 ## Run locally
 
@@ -8,10 +8,11 @@ Requires Node.js 18 or newer.
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-The dev server starts at [http://127.0.0.1:4173](http://127.0.0.1:4173). Reviews and photos use a local PGlite database in `.pglite` unless `DATABASE_URL` is set.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env`. The dev server starts at [http://127.0.0.1:4173](http://127.0.0.1:4173). The app still opens without those values; account and review writes stay unavailable until they are set.
 
 ## Production build
 
@@ -20,4 +21,8 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes the static app to `dist/` and applies SQL migrations when `DATABASE_URL` is available.
+`npm run build` writes a static Vite SPA to `dist/`. Deploy that folder on Vercel with the same `VITE_SUPABASE_*` environment variables. `vercel.json` rewrites client routes to `index.html` and sets long-lived cache headers for hashed assets, photos, and fonts.
+
+## Supabase
+
+The frontend reads and writes `public.reviews` and uploads compressed photos to the public `review-photos` storage bucket. Enable Google and email/password auth in the Supabase project, and add the site origin to the Auth redirect allow list.

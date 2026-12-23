@@ -651,7 +651,7 @@ export const PLACE_I18N = {
     "es": {
       "name": "Casa Jabad, Khao San",
       "area": "Phra Sumen Road, Bangkok",
-      "blurb": "La cocina de carne de Jabad junto a Khao San. Llama antes del viernes.",
+      "blurb": "La cocina de carne de Jabad junto a Khao San. Confirma el horario del viernes antes de ir.",
       "neighborhood": "Khao San y Phra Sumen, casco antiguo.",
       "description": "Un restaurante kosher de carne en la casa Jabad cerca de Khao San. También hay un café lácteo en el mismo entorno. El viernes el horario se acorta, y las comidas de Shabat necesitan reserva.",
       "tips": "Cierra en Shabat. Escribe antes si llegas el viernes."
@@ -659,7 +659,7 @@ export const PLACE_I18N = {
     "ru": {
       "name": "Дом Хабад, Каосан",
       "area": "Phra Sumen Road, Бангкок",
-      "blurb": "Мясная кухня Хабада у Каосан. Позвоните до пятницы.",
+      "blurb": "Мясная кухня Хабада у Каосан. Уточните пятничные часы до визита.",
       "neighborhood": "Каосан и Пхра Сумен, старый город.",
       "description": "Кошерный мясной ресторан в доме Хабад рядом с Каосан. Рядом есть и молочное кафе. В пятницу часы короче, а трапезы на Шаббат нужно бронировать.",
       "tips": "В Шаббат закрыто. Напишите заранее, если приезжаете в пятницу."
@@ -708,7 +708,7 @@ export const PLACE_I18N = {
       "blurb": "El restaurante kosher junto al Night Bazaar. Una cocina, no una franja.",
       "neighborhood": "Chang Klan Road, cerca del Night Bazaar.",
       "description": "Jabad de Chiang Mai tiene un restaurante kosher en Chang Klan Road. Es la comida kosher fiable de la ciudad. El viernes el servicio termina pronto.",
-      "tips": "Llama si necesitas una comida de Shabat."
+      "tips": "Regístrate antes si necesitas una comida de Shabat."
     },
     "ru": {
       "name": "Дом Хабад Чиангмай",
@@ -716,7 +716,7 @@ export const PLACE_I18N = {
       "blurb": "Кошерный ресторан у ночного базара. Одна кухня, не целая улица.",
       "neighborhood": "Chang Klan Road, у ночного базара.",
       "description": "Хабад Чиангмая держит кошерный ресторан на Chang Klan Road. Это надёжная кошерная еда в городе. В пятницу обслуживание заканчивается рано.",
-      "tips": "Позвоните, если нужна трапеза на Шаббат."
+      "tips": "Запишитесь заранее, если нужна трапеза на Шаббат."
     }
   },
   "chabad-pai": {
@@ -725,7 +725,7 @@ export const PLACE_I18N = {
       "area": "Wiang Tai, Pai",
       "blurb": "La única cocina kosher de Pai. Contacta antes de ir.",
       "neighborhood": "Wiang Tai, justo fuera del centro de Pai.",
-      "description": "Pai tiene un restaurante de la casa Jabad. Es comida kosher de pueblo pequeño, y la dirección se confirma mejor por teléfono.",
+      "description": "Pai tiene un restaurante de la casa Jabad. Es comida kosher de pueblo pequeño, así que confirma la dirección y el horario antes de ir.",
       "tips": "Escribe antes. Pai no es una escena kosher para llegar sin aviso."
     },
     "ru": {
@@ -733,7 +733,7 @@ export const PLACE_I18N = {
       "area": "Вианг Тай, Пай",
       "blurb": "Единственная кошерная кухня в Пае. Свяжитесь до визита.",
       "neighborhood": "Вианг Тай, сразу за центром Пая.",
-      "description": "В Пае один ресторан дома Хабад. Это кошерная еда маленького города, и адрес проще уточнить по телефону.",
+      "description": "В Пае один ресторан дома Хабад. Это кошерная еда маленького города, поэтому уточните адрес и часы до визита.",
       "tips": "Напишите заранее. Пай — не место, куда заходят без предупреждения за кошерной едой."
     }
   },
@@ -833,7 +833,7 @@ export const PLACE_I18N = {
       "area": "Haad Rin, Koh Phangan",
       "blurb": "La cocina y tienda de Jabad en Haad Rin.",
       "neighborhood": "Haad Rin, sur de Koh Phangan.",
-      "description": "La parada kosher de Koh Phangan es la casa israelí de Jabad en Haad Rin: comidas de carne y una tienda pequeña. Llama antes de cruzar desde Samui.",
+      "description": "La parada kosher de Koh Phangan es la casa israelí de Jabad en Haad Rin: comidas de carne y una tienda pequeña. Confirma que está abierta antes de cruzar desde Samui.",
       "tips": "Haad Rin se llena cerca de la luna llena. La cocina sigue siendo la opción kosher."
     },
     "ru": {
@@ -841,7 +841,7 @@ export const PLACE_I18N = {
       "area": "Хад Рин, Ко Панган",
       "blurb": "Кухня и лавка Хабада в Хад Рине.",
       "neighborhood": "Хад Рин, юг Ко Пангана.",
-      "description": "Кошерная остановка Ко Пангана — израильский дом Хабад в Хад Рине: мясные блюда и небольшая лавка. Позвоните, прежде чем ехать с Самуи.",
+      "description": "Кошерная остановка Ко Пангана — израильский дом Хабад в Хад Рине: мясные блюда и небольшая лавка. Уточните, что открыто, прежде чем ехать с Самуи.",
       "tips": "Около полнолуния в Хад Рине людно. Кухня всё равно остаётся кошерным вариантом."
     }
   },
@@ -852,7 +852,7 @@ export const PLACE_I18N = {
       "blurb": "Una cocina kosher en Ao Nang. Confirma que está abierta antes de ir.",
       "neighborhood": "Ao Nang, Krabi.",
       "description": "Hillel House en Ao Nang es la ficha kosher de Krabi. La supervisión conviene confirmarla directamente. Las comidas suelen ser con registro, y cierra en Shabat.",
-      "tips": "Escribe por WhatsApp el día anterior."
+      "tips": "Escribe un día antes y confirma que la cocina está abierta."
     },
     "ru": {
       "name": "Hillel House",
@@ -860,7 +860,7 @@ export const PLACE_I18N = {
       "blurb": "Кошерная кухня в Ао Нанге. Уточните, что открыто, прежде чем ехать.",
       "neighborhood": "Ао Нанг, Краби.",
       "description": "Hillel House в Ао Нанге — кошерная точка Краби. Надзор лучше подтвердить напрямую. Еда часто по записи, в Шаббат закрыто.",
-      "tips": "Напишите в WhatsApp накануне."
+      "tips": "Напишите накануне и уточните, что кухня открыта."
     }
   },
   "sanctuary-phangan": {
@@ -2217,7 +2217,7 @@ export const PLACE_I18N = {
     "es": {
       "name": "Jabad de Bangkok, Ohr Menachem",
       "area": "Ram Buttri, Bangkok",
-      "blurb": "La casa Jabad principal cerca de Khao San. Llama antes de Shabat.",
+      "blurb": "La casa Jabad principal cerca de Khao San. Regístrate antes de Shabat.",
       "neighborhood": "Ram Buttri Road, detrás de Khao San.",
       "description": "Una sinagoga, comidas y un sitio para preguntar cosas prácticas. Las comidas de Shabat necesitan registro previo. El horario cambia, así que confirma antes de ir.",
       "tips": "Regístrate para las comidas de Shabat antes del viernes."
@@ -2225,7 +2225,7 @@ export const PLACE_I18N = {
     "ru": {
       "name": "Хабад Бангкока, Ор Менахем",
       "area": "Рам Буттри, Бангкок",
-      "blurb": "Главный дом Хабад рядом с Каосан. Позвоните до Шаббата.",
+      "blurb": "Главный дом Хабад рядом с Каосан. Запишитесь до Шаббата.",
       "neighborhood": "Ram Buttri Road, за Каосан.",
       "description": "Синагога, трапезы и место, где можно спросить о практическом. Трапезы на Шаббат нужно регистрировать заранее. Часы меняются, уточните до визита.",
       "tips": "Запишитесь на трапезы Шаббата до пятницы."
@@ -2238,7 +2238,7 @@ export const PLACE_I18N = {
       "blurb": "Un spa conocido de la ciudad vieja. Reserva el turno de la noche.",
       "neighborhood": "Ciudad vieja, Chiang Mai.",
       "description": "Salas de masaje de estilo lanna dentro del foso. Es popular, así que llegar sin cita no es fiable. Una buena parada después de un día de templos.",
-      "tips": "Reserva en línea o por teléfono esa misma mañana."
+      "tips": "Reserva esa misma mañana si puedes."
     },
     "ru": {
       "name": "Fah Lanna Spa",
@@ -2246,7 +2246,7 @@ export const PLACE_I18N = {
       "blurb": "Известное спа старого города. Бронируйте вечерний слот.",
       "neighborhood": "Старый город, Чиангмай.",
       "description": "Массажные комнаты в ланнском стиле внутри рва. Место популярное, без записи ненадёжно. Хорошая остановка после дня храмов.",
-      "tips": "Бронируйте онлайн или по телефону тем же утром."
+      "tips": "Бронируйте тем же утром, если получится."
     }
   },
   "warorot-market": {
@@ -2328,7 +2328,7 @@ export const PLACE_I18N = {
       "blurb": "La casa Jabad de Pai. Las comidas de Shabat necesitan reserva.",
       "neighborhood": "Wiang Tai, Pai.",
       "description": "Una casa Jabad pequeña que atiende a viajeros en Pai. Regístrate para Shabat. Confirma la dirección y el horario antes de ir andando.",
-      "tips": "Pai es pequeño, pero llama antes de Shabat."
+      "tips": "Pai es pequeño. Regístrate antes de Shabat."
     },
     "ru": {
       "name": "Дом Хабад Пай",
@@ -2336,7 +2336,7 @@ export const PLACE_I18N = {
       "blurb": "Дом Хабад в Пае. Трапезы на Шаббат нужно бронировать.",
       "neighborhood": "Вианг Тай, Пай.",
       "description": "Небольшой дом Хабад для путешественников в Пае. Запишитесь на Шаббат. Уточните адрес и часы, прежде чем идти.",
-      "tips": "Пай маленький, но до Шаббата лучше позвонить."
+      "tips": "Пай маленький. Запишитесь до Шаббата."
     }
   },
   "kata-beach": {
