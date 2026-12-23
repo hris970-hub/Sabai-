@@ -8,9 +8,33 @@ import {
   loadReviews,
   resetDraft,
   reviewState,
+  reviewStarsHtml,
   reviewsSection,
   submitReview,
 } from "./reviews.js";
+import {
+  acceptedFriendIds,
+  friendRecommendations,
+  friendsState,
+  inviteUrl,
+  loadFriendsGraph,
+  refreshPendingCount,
+  removeFriendship,
+  resetFriendsState,
+  resolveInvite,
+  respondToRequest,
+  runFriendSearch,
+  sendFriendRequest,
+} from "./friends.js";
+import {
+  avatarSrc,
+  ensureProfile,
+  hydrateOwnProfile,
+  pickAvatar,
+  profileState,
+  resetProfileState,
+  saveOwnProfile,
+} from "./profiles.js";
 import {
   authState,
   displayName,
@@ -44,6 +68,7 @@ import {
 const FAV_KEY = "sabai-favorites";
 const LANG_KEY = "sabai-lang";
 const AUTH_RETURN_KEY = "sabai-auth-return";
+const AUTH_SHEET_KEY = "sabai-auth-sheet";
 const SPLASH_MS = 1500;
 
 const PIN_NUDGE = {
@@ -84,6 +109,7 @@ let historyReady = false;
 let applyingHistory = false;
 let viewAnim = 0;
 const splashStarted = Date.now();
+let friendSearchTimer = 0;
 
 const savedLang = localStorage.getItem(LANG_KEY);
 
@@ -128,6 +154,8 @@ const state = {
   suggestNote: "",
   suggestMaps: "",
   suggestBusy: false,
+  friendQuery: "",
+  inviteHandle: "",
 };
 
 const app = document.querySelector("#app");
@@ -160,6 +188,10 @@ function saveFxRates() {
 
 function t(key) {
   return STRINGS[state.lang][key] || STRINGS.en[key] || key;
+}
+
+function tf(key, vars = {}) {
+  return t(key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
 }
 
 function destName(id) {
@@ -211,6 +243,7 @@ function icon(name) {
     heartOn: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6 8 12l6 6"/></svg>',
     locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/></svg>',
+    friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="2.6"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18c.8-2.6 2.6-4 4.5-4s3.7 1.4 4.5 4"/><path d="M13.2 18c.5-1.8 1.8-3 3.3-3 1.4 0 2.6.9 3.2 2.4"/></svg>',
   };
   return icons[name] || "";
 }
@@ -328,6 +361,11 @@ function pickerSheet() {
       <h2>${t("whatAreYouAfter")}</h2>
     </div>
     <div class="sheet-body">
+      ${accountPill()}
+      <button class="pick-row" data-action="profile">${icon("user")}<span>${t("myProfile")}</span></button>
+      <button class="pick-row" data-action="friends">${icon("friends")}<span>${t("friends")}</span>${
+        friendsState.pendingCount ? `<span class="badge">${friendsState.pendingCount}</span>` : ""
+      }</button>
       ${visibleCategories()
         .map((cat) => {
           const count = categoryCount(cat);
@@ -586,6 +624,7 @@ function detailSheet() {
       <p>${placeText(place, "neighborhood")}</p>
       <p class="label">${t("tips")}</p>
       <p>${placeText(place, "tips")}</p>
+      <div id="friend-recommend">${friendRecommendBadge()}</div>
       ${reviewsSection(t, state.lang)}
     </div>
     ${
@@ -651,6 +690,302 @@ function destinationsSheet() {
   </section>`;
 }
 
+function avatarHtml(profile, size = "", own = false) {
+  const src = own ? avatarSrc(profile) : profile?.avatar_url || "";
+  const name = profile?.display_name || t("traveler");
+  const letter = escapeHtml((name.trim()[0] || "S").toUpperCase());
+  if (src) return `<img class="avatar ${size}" src="${escapeAttr(src)}" alt="" />`;
+  return `<span class="avatar-fallback ${size}">${letter}</span>`;
+}
+
+function accountPill() {
+  const profile = profileState.profile;
+  const signedIn = isSignedIn();
+  const name = signedIn ? profile?.display_name || displayName() || t("traveler") : t("myProfile");
+  const sub = signedIn
+    ? profile?.username
+      ? `@${profile.username}`
+      : t("editProfile")
+    : t("signIn");
+  return `<button type="button" class="account-pill" data-action="profile">
+    ${avatarHtml(signedIn ? profile || { display_name: name, avatar_url: "" } : { display_name: "S" }, "", signedIn)}
+    <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(sub)}</small></span>
+  </button>`;
+}
+
+function signInCta(messageKey) {
+  return `<p class="empty">${t(messageKey)}</p>
+    <button type="button" class="google-btn" data-action="google" ${state.authBusy ? "disabled" : ""}>${t("continueGoogle")}</button>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" role="tab" data-auth-tab="signin" class="${state.authTab === "signin" ? "active" : ""}">${t("signIn")}</button>
+      <button type="button" role="tab" data-auth-tab="signup" class="${state.authTab === "signup" ? "active" : ""}">${t("createAccount")}</button>
+    </div>
+    <form class="auth-form" data-auth-form>
+      ${
+        state.authTab === "signup"
+          ? `<label>${t("displayName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
+          : ""
+      }
+      <label>${t("email")}<input id="auth-email" name="email" type="email" autocomplete="email" value="${escapeAttr(state.authEmail)}" /></label>
+      <label>${t("password")}<input id="auth-password" name="password" type="password" autocomplete="${state.authTab === "signup" ? "new-password" : "current-password"}" value="${escapeAttr(state.authPassword)}" /></label>
+      ${state.authError ? `<p class="auth-error">${escapeHtml(state.authError)}</p>` : ""}
+      ${state.authNote ? `<p class="auth-note">${escapeHtml(state.authNote)}</p>` : ""}
+      ${!supabaseConfigured ? `<p class="auth-note">${t("authUnavailable")}</p>` : ""}
+      <button type="submit" class="auth-submit" ${state.authBusy ? "disabled" : ""}>${
+        state.authBusy ? (state.authTab === "signup" ? t("creatingAccount") : t("signingIn")) : state.authTab === "signup" ? t("createAccount") : t("signIn")
+      }</button>
+    </form>`;
+}
+
+function friendRecommendBadge() {
+  const recs = friendRecommendations(reviewState.items, 4);
+  if (!recs.length) return "";
+  const first = recs[0].name || t("traveler");
+  const label = recs.length > 1 ? tf("recommendedByMany", { name: first }) : tf("recommendedBy", { name: first });
+  return `<p class="friend-badge">${escapeHtml(label)}</p>`;
+}
+
+function profileSheet() {
+  const signedIn = isSignedIn();
+  const profile = profileState.profile;
+  const draft = profileState.draft;
+  const statusLen = String(draft.status_text || "").length;
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("myProfile")}</h2>
+    </div>
+    <div class="sheet-body">
+      ${
+        !signedIn
+          ? signInCta("signInForProfile")
+          : profileState.loading
+            ? `<p class="empty">${t("loadingProfile")}</p>`
+            : profileState.error
+              ? `<p class="empty">${t("profileLoadError")}</p>`
+              : `<div class="profile-hero">
+                  ${avatarHtml({ ...profile, avatar_url: avatarSrc(profile) }, "avatar-lg", true)}
+                  <div>
+                    <h3>${escapeHtml(profile?.display_name || displayName() || t("traveler"))}</h3>
+                    <p>${profile?.username ? `@${escapeHtml(profile.username)}` : ""}</p>
+                    ${profile?.status_text ? `<p dir="auto">${escapeHtml(profile.status_text)}</p>` : ""}
+                    ${
+                      profile?.share_location && profile.current_location
+                        ? `<p><span class="loc-pill">${escapeHtml(destName(profile.current_location))}</span></p>`
+                        : ""
+                    }
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat-pill">${friendsState.accepted.length}<span>${t("friendsCount")}</span></div>
+                  <div class="stat-pill">${profileState.reviewCount}<span>${t("reviewsCount")}</span></div>
+                </div>
+                <p class="label">${t("editProfile")}</p>
+                <form class="profile-form" data-profile-form>
+                  <div class="photo-edit">
+                    ${avatarHtml({ ...profile, avatar_url: avatarSrc(profile) }, "avatar-lg", true)}
+                    <label class="photo-btn">${t("changePhoto")}<input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+                  </div>
+                  <label>${t("displayName")}<input id="profile-name" maxlength="60" value="${escapeAttr(draft.display_name)}" /></label>
+                  <label>${t("username")}<input id="profile-username" maxlength="24" value="${escapeAttr(draft.username)}" /><span class="hint">${t("usernameHint")}</span></label>
+                  <label>${t("shortStatus")}<textarea id="profile-status" maxlength="100" dir="auto" placeholder="${escapeAttr(t("statusPlaceholder"))}">${escapeHtml(draft.status_text)}</textarea></label>
+                  <p class="char-count" id="status-count">${statusLen}/100</p>
+                  <div class="kosher-row">
+                    <span>${t("shareLocation")}</span>
+                    <button type="button" class="switch ${draft.share_location ? "on" : ""}" data-action="share-location" role="switch" aria-checked="${draft.share_location}" aria-label="${t("shareLocation")}"><span class="knob"></span></button>
+                  </div>
+                  <p class="hint">${t("shareLocationHint")}</p>
+                  <label>${t("currentLocation")}
+                    <select id="profile-location">
+                      <option value="">${t("chooseDestination")}</option>
+                      ${DESTINATIONS.map((dest) => `<option value="${dest.id}" ${draft.current_location === dest.id ? "selected" : ""}>${destName(dest.id)}</option>`).join("")}
+                    </select>
+                  </label>
+                  ${profileState.note ? `<p class="auth-note">${escapeHtml(profileState.note)}</p>` : ""}
+                  <button type="submit" class="auth-submit" ${profileState.saving ? "disabled" : ""}>${t("saveProfile")}</button>
+                </form>`
+      }
+    </div>
+  </section>`;
+}
+
+function personLine(person, fallback = "") {
+  const name = person?.display_name || fallback || t("traveler");
+  const handle = person?.username ? `@${person.username}` : "";
+  return `<div class="friend-row">
+    ${avatarHtml(person || { display_name: name })}
+    <div class="grow"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(handle)}</small></div>
+  </div>`;
+}
+
+function friendsSheet() {
+  const signedIn = isSignedIn();
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("friends")}</h2>
+    </div>
+    <div class="sheet-body">
+      ${
+        !signedIn
+          ? signInCta("signInForFriends")
+          : friendsState.loading
+            ? `<p class="empty">${t("loadingFriends")}</p>`
+            : `${friendsState.error ? `<p class="empty">${t("friendsLoadError")}</p>` : ""}
+              <p class="label">${t("whereFriendsAre")}</p>
+              ${
+                friendsState.locations.length
+                  ? `<div class="location-strip">${friendsState.locations
+                      .map(
+                        (person) => `<button type="button" class="location-chip" data-friend-dest="${escapeAttr(person.current_location)}">
+                          ${avatarHtml(person)}
+                          <strong>${escapeHtml(person.display_name || t("traveler"))}</strong>
+                          <span class="loc-pill">${escapeHtml(destName(person.current_location))}</span>
+                          ${person.status_text ? `<small dir="auto">${escapeHtml(person.status_text)}</small>` : ""}
+                        </button>`,
+                      )
+                      .join("")}</div>`
+                  : `<p class="empty">${t("noFriendLocations")}</p>`
+              }
+              <p class="label">${t("addFriends")}</p>
+              <div class="friend-search">
+                <label>${t("searchFriends")}<input id="friend-search" value="${escapeAttr(friendsState.query)}" placeholder="${escapeAttr(t("searchFriendsPlaceholder"))}" /></label>
+              </div>
+              <div class="place-actions">
+                <button type="button" class="action-btn" data-action="copy-invite">${t("copyInvite")}</button>
+                <button type="button" class="action-btn primary" data-action="share-invite">${t("shareInvite")}</button>
+              </div>
+              ${
+                friendsState.query.trim().length >= 2
+                  ? friendsState.results.length
+                    ? friendsState.results
+                        .map((person) => {
+                          const rel = friendsState.friendships.find(
+                            (row) => row.requester_id === person.id || row.addressee_id === person.id,
+                          );
+                          const action =
+                            rel?.status === "accepted"
+                              ? `<span class="hint">${t("alreadyFriends")}</span>`
+                              : rel?.status === "pending"
+                                ? `<span class="hint">${t("requestPending")}</span>`
+                                : `<button type="button" class="mini-btn primary" data-add-friend="${person.id}">${t("addFriend")}</button>`;
+                          return `<article class="friend-card">${personLine(person)}${action}</article>`;
+                        })
+                        .join("")
+                    : `<p class="empty">${t("noFriendResults")}</p>`
+                  : ""
+              }
+              <p class="label">${t("incomingRequests")}</p>
+              ${
+                friendsState.incoming.length
+                  ? friendsState.incoming
+                      .map((row) => {
+                        const person = friendsState.people[row.friendId];
+                        return `<article class="friend-card">${personLine(person)}<div class="friend-actions">
+                          <button type="button" class="mini-btn primary" data-accept="${row.id}">${t("accept")}</button>
+                          <button type="button" class="mini-btn" data-decline="${row.id}">${t("decline")}</button>
+                        </div></article>`;
+                      })
+                      .join("")
+                  : `<p class="empty">${t("noIncoming")}</p>`
+              }
+              <p class="label">${t("sentRequests")}</p>
+              ${
+                friendsState.outgoing.length
+                  ? friendsState.outgoing
+                      .map((row) => {
+                        const person = friendsState.people[row.friendId];
+                        return `<article class="friend-card">${personLine(person)}<div class="friend-actions">
+                          <button type="button" class="mini-btn" data-cancel-request="${row.id}">${t("cancelRequest")}</button>
+                        </div></article>`;
+                      })
+                      .join("")
+                  : `<p class="empty">${t("noSent")}</p>`
+              }
+              <p class="label">${t("currentFriends")}</p>
+              ${
+                friendsState.accepted.length
+                  ? friendsState.accepted
+                      .map((row) => {
+                        const person = friendsState.people[row.friendId];
+                        return `<article class="friend-card">${personLine(person)}<div class="friend-actions">
+                          <button type="button" class="mini-btn danger" data-remove-friend="${row.id}">${t("removeFriend")}</button>
+                        </div></article>`;
+                      })
+                      .join("")
+                  : `<p class="empty">${t("noFriends")}</p>`
+              }
+              <p class="label">${t("friendsFeed")}</p>
+              ${
+                friendsState.feed.length
+                  ? friendsState.feed
+                      .map((item) => {
+                        const person = friendsState.people[item.user_id];
+                        const place = PLACES.find((entry) => entry.id === item.place_id);
+                        const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
+                        return `<button type="button" class="feed-card" data-place="${escapeAttr(item.place_id)}">
+                          <div class="feed-top">
+                            ${avatarHtml(person || { display_name: item.author_name })}
+                            <div class="grow">
+                              <strong>${escapeHtml(person?.display_name || item.author_name || t("traveler"))}</strong>
+                              ${reviewStarsHtml(item.rating)}
+                            </div>
+                          </div>
+                          <p>${escapeHtml(place ? placeText(place, "name") : item.place_id)}${place ? ` · ${escapeHtml(destName(place.destination))}` : ""}</p>
+                          ${item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
+                          ${
+                            photos.length
+                              ? `<div class="review-photos">${photos
+                                  .map((url) => `<img src="${escapeAttr(url)}" alt="" />`)
+                                  .join("")}</div>`
+                              : ""
+                          }
+                          <time>${escapeHtml(new Date(item.created_at).toLocaleDateString())}</time>
+                        </button>`;
+                      })
+                      .join("")
+                  : `<p class="empty">${t("noFriendsFeed")}</p>`
+              }`
+      }
+    </div>
+  </section>`;
+}
+
+function inviteSheet() {
+  const profile = friendsState.inviteProfile;
+  const status = friendsState.inviteStatus;
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("inviteTitle")}</h2>
+    </div>
+    <div class="sheet-body">
+      ${
+        status === "missing" || status === "unavailable"
+          ? `<p class="empty">${t("inviteMissing")}</p>`
+          : `<article class="invite-card">
+              ${personLine(profile, friendsState.inviteHandle)}
+              <h3>${escapeHtml(profile?.display_name || friendsState.inviteHandle || t("traveler"))}</h3>
+              <p>${escapeHtml(tf("inviteBody", { name: profile?.display_name || friendsState.inviteHandle || t("traveler") }))}</p>
+              ${
+                status === "self"
+                  ? `<p class="empty">${t("cannotAddSelf")}</p>`
+                  : status === "already"
+                    ? `<p class="empty">${t("alreadyFriends")}</p>`
+                    : status === "pending"
+                      ? `<p class="empty">${t("requestPending")}</p>`
+                      : status === "signin" || !isSignedIn()
+                        ? signInCta("inviteSignIn")
+                        : `<button type="button" class="auth-submit" data-action="accept-invite" ${friendsState.inviteBusy ? "disabled" : ""}>${
+                            status === "incoming" ? t("accept") : t("sendFriendRequest")
+                          }</button>`
+              }
+            </article>`
+      }
+    </div>
+  </section>`;
+}
+
 function accountSheet() {
   const signedIn = isSignedIn();
   const user = authState.user;
@@ -666,6 +1001,7 @@ function accountSheet() {
               <p class="account-kicker">${t("signedInAs")}</p>
               <h3>${escapeHtml(displayName(user) || t("traveler"))}</h3>
               <p class="account-email">${escapeHtml(user?.email || "")}</p>
+              <button type="button" class="auth-submit" data-action="profile">${t("myProfile")}</button>
               <button type="button" class="auth-submit" data-action="sign-out">${t("signOut")}</button>
             </div>`
           : `<button type="button" class="google-btn" data-action="google" ${state.authBusy ? "disabled" : ""}>${t("continueGoogle")}</button>
@@ -720,6 +1056,9 @@ function sheetHtml() {
   if (state.sheet === "seasons") return seasonsSheet();
   if (state.sheet === "tools") return toolsSheet();
   if (state.sheet === "suggest") return suggestSheet();
+  if (state.sheet === "profile") return profileSheet();
+  if (state.sheet === "friends") return friendsSheet();
+  if (state.sheet === "invite") return inviteSheet();
   return "";
 }
 
@@ -777,8 +1116,17 @@ async function hydrateReviews(placeId) {
   if (!root) return;
   const body = document.querySelector(".sheet-body.detail");
   const scrollTop = body ? body.scrollTop : 0;
+  if (isSignedIn() && !acceptedFriendIds().length) {
+    try {
+      await loadFriendsGraph();
+    } catch {
+      /* keep the place sheet even if friends cannot load */
+    }
+  }
   await loadReviews(placeId);
   if (state.sheet !== "detail" || state.placeId !== placeId) return;
+  const badge = document.querySelector("#friend-recommend");
+  if (badge) badge.innerHTML = friendRecommendBadge();
   const current = document.querySelector("#reviews-root");
   if (current) current.outerHTML = reviewsSection(t, state.lang);
   const nextBody = document.querySelector(".sheet-body.detail");
@@ -1351,6 +1699,7 @@ function snapshot() {
     returnSheet: state.returnSheet || null,
     authFromPlace: state.authFromPlace || null,
     query: state.query || "",
+    inviteHandle: state.inviteHandle || "",
   };
 }
 
@@ -1359,6 +1708,7 @@ function urlForState() {
   if (state.sheet === "detail" && state.placeId) params.set("place", state.placeId);
   if (state.destination) params.set("dest", state.destination);
   if ((state.sheet === "category" || state.sheet === "detail") && state.category) params.set("cat", state.category);
+  if (state.sheet === "invite" && state.inviteHandle) params.set("addFriend", state.inviteHandle);
   const query = params.toString();
   return query ? `/?${query}` : "/";
 }
@@ -1386,6 +1736,7 @@ function applySnapshot(snap) {
   state.returnSheet = snap.returnSheet || null;
   state.authFromPlace = snap.authFromPlace || null;
   state.query = snap.query || "";
+  state.inviteHandle = snap.inviteHandle || "";
   state.lightbox = null;
 }
 
@@ -1609,10 +1960,88 @@ async function submitAuth() {
   }
 }
 
+async function syncSocial() {
+  if (!isSignedIn()) {
+    resetProfileState();
+    resetFriendsState();
+    return;
+  }
+  try {
+    await ensureProfile();
+    await hydrateOwnProfile();
+    await loadFriendsGraph();
+    await refreshPendingCount();
+  } catch {
+    /* signed-in UI still works if social tables are empty */
+  }
+}
+
+async function openProfile() {
+  state.returnSheet = state.sheet === "picker" ? "picker" : state.returnSheet;
+  if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "profile");
+  openSheet("profile");
+  if (!isSignedIn()) return;
+  profileState.loading = true;
+  render();
+  await hydrateOwnProfile();
+  try {
+    await loadFriendsGraph();
+  } catch {
+    /* friend counts can stay at zero */
+  }
+  profileState.friendCount = friendsState.accepted.length;
+  if (state.sheet === "profile") render();
+}
+
+async function openFriends() {
+  state.returnSheet = state.sheet === "picker" ? "picker" : state.returnSheet;
+  if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "friends");
+  openSheet("friends");
+  if (!isSignedIn()) return;
+  friendsState.loading = true;
+  render();
+  await loadFriendsGraph();
+  if (state.sheet === "friends") render();
+}
+
+async function openInvite(handle) {
+  state.inviteHandle = String(handle || "").trim();
+  if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "invite");
+  openSheet("invite", { inviteHandle: state.inviteHandle });
+  friendsState.inviteBusy = true;
+  render();
+  await resolveInvite(state.inviteHandle);
+  friendsState.inviteBusy = false;
+  if (state.sheet === "invite") render();
+}
+
+async function shareInviteLink() {
+  const url = inviteUrl(profileState.profile);
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Sabai", text: t("inviteTitle"), url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    showToast(t("inviteCopied"));
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t("inviteCopied"));
+    } catch {
+      showToast(t("inviteShareFailed"));
+    }
+  }
+}
+
 function afterSignedIn() {
   const placeId = state.authFromPlace || sessionStorage.getItem(AUTH_RETURN_KEY);
+  const returnSheet = sessionStorage.getItem(AUTH_SHEET_KEY);
   sessionStorage.removeItem(AUTH_RETURN_KEY);
+  sessionStorage.removeItem(AUTH_SHEET_KEY);
   state.authFromPlace = null;
+  syncSocial().catch(() => {});
   if (placeId && PLACES.some((place) => place.id === placeId)) {
     state.sheet = "detail";
     state.placeId = placeId;
@@ -1620,6 +2049,16 @@ function afterSignedIn() {
     reviewState.loading = true;
     render();
     replaceHistory();
+    return;
+  }
+  if (state.inviteHandle) {
+    openInvite(state.inviteHandle);
+    return;
+  }
+  if (returnSheet === "profile" || returnSheet === "friends" || returnSheet === "invite") {
+    if (returnSheet === "profile") openProfile();
+    else if (returnSheet === "friends") openFriends();
+    else openInvite(state.inviteHandle);
     return;
   }
   state.sheet = "account";
@@ -1762,6 +2201,69 @@ function onClick(event) {
     render();
     return;
   }
+  const addFriend = event.target.closest("[data-add-friend]");
+  if (addFriend) {
+    sendFriendRequest(addFriend.getAttribute("data-add-friend"))
+      .then((result) => {
+        showToast(result === "accepted" ? t("friendAdded") : t("friendRequestSent"));
+        render();
+      })
+      .catch((error) => {
+        const code = error?.message;
+        showToast(code === "already" ? t("alreadyFriends") : code === "pending" ? t("requestPending") : t("friendRequestFailed"));
+      });
+    return;
+  }
+  const acceptReq = event.target.closest("[data-accept]");
+  if (acceptReq) {
+    respondToRequest(acceptReq.getAttribute("data-accept"), "accepted")
+      .then(() => {
+        showToast(t("friendAdded"));
+        render();
+      })
+      .catch(() => showToast(t("friendRequestFailed")));
+    return;
+  }
+  const declineReq = event.target.closest("[data-decline]");
+  if (declineReq) {
+    respondToRequest(declineReq.getAttribute("data-decline"), "declined")
+      .then(() => {
+        showToast(t("requestDeclined"));
+        render();
+      })
+      .catch(() => showToast(t("friendRequestFailed")));
+    return;
+  }
+  const cancelReq = event.target.closest("[data-cancel-request]");
+  if (cancelReq) {
+    removeFriendship(cancelReq.getAttribute("data-cancel-request"))
+      .then(() => {
+        showToast(t("requestCancelled"));
+        render();
+      })
+      .catch(() => showToast(t("friendRequestFailed")));
+    return;
+  }
+  const removeFriend = event.target.closest("[data-remove-friend]");
+  if (removeFriend) {
+    removeFriendship(removeFriend.getAttribute("data-remove-friend"))
+      .then(() => {
+        showToast(t("friendRemoved"));
+        render();
+      })
+      .catch(() => showToast(t("friendRequestFailed")));
+    return;
+  }
+  const friendDest = event.target.closest("[data-friend-dest]");
+  if (friendDest) {
+    const destId = friendDest.getAttribute("data-friend-dest");
+    if (DESTINATIONS.some((dest) => dest.id === destId)) {
+      state.sheet = null;
+      selectDestination(destId);
+    }
+    return;
+  }
+
   const loadTrip = event.target.closest("[data-load-trip]");
   if (loadTrip) {
     const found = state.savedTrips.find((item) => item.id === loadTrip.getAttribute("data-load-trip"));
@@ -1788,6 +2290,41 @@ function onClick(event) {
     state.authError = "";
     state.authNote = "";
     openSheet("account");
+  } else if (action === "profile") {
+    openProfile();
+  } else if (action === "friends") {
+    openFriends();
+  } else if (action === "share-location") {
+    profileState.draft.share_location = !profileState.draft.share_location;
+    render();
+  } else if (action === "copy-invite") {
+    navigator.clipboard.writeText(inviteUrl(profileState.profile)).then(
+      () => showToast(t("inviteCopied")),
+      () => showToast(t("inviteShareFailed")),
+    );
+  } else if (action === "share-invite") {
+    shareInviteLink();
+  } else if (action === "accept-invite") {
+    const target = friendsState.inviteProfile;
+    if (!target) return;
+    friendsState.inviteBusy = true;
+    render();
+    const work =
+      friendsState.inviteStatus === "incoming"
+        ? respondToRequest(friendsState.friendships.find((row) => row.requester_id === target.id)?.id, "accepted")
+        : sendFriendRequest(target.id);
+    Promise.resolve(work)
+      .then(() => resolveInvite(state.inviteHandle))
+      .then(() => {
+        friendsState.inviteBusy = false;
+        showToast(friendsState.inviteStatus === "already" ? t("friendAdded") : t("friendRequestSent"));
+        render();
+      })
+      .catch(() => {
+        friendsState.inviteBusy = false;
+        showToast(t("friendRequestFailed"));
+        render();
+      });
   } else if (action === "sign-in-review") {
     state.authFromPlace = state.placeId;
     state.authError = "";
@@ -1841,6 +2378,9 @@ function onClick(event) {
       return;
     }
     if (state.authFromPlace) sessionStorage.setItem(AUTH_RETURN_KEY, state.authFromPlace);
+    if (state.sheet === "profile" || state.sheet === "friends" || state.sheet === "invite") {
+      sessionStorage.setItem(AUTH_SHEET_KEY, state.sheet);
+    }
     state.authBusy = true;
     render();
     signInWithGoogle().then(({ error }) => {
@@ -1852,6 +2392,8 @@ function onClick(event) {
     });
   } else if (action === "sign-out") {
     signOut().then(() => {
+      resetProfileState();
+      resetFriendsState();
       state.sheet = "account";
       render();
     });
@@ -1983,6 +2525,21 @@ async function onChange(event) {
     state.suggestCat = event.target.value;
     return;
   }
+  if (event.target.id === "profile-location") {
+    profileState.draft.current_location = event.target.value;
+    return;
+  }
+  if (event.target.id === "avatar-input") {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    pickAvatar(file)
+      .then(() => render())
+      .catch(() => {
+        profileState.note = t("photoTypeError");
+        render();
+      });
+    return;
+  }
   if (event.target.id !== "review-photos") return;
   try {
     await addPhotos(event.target.files || [], t);
@@ -2007,6 +2564,23 @@ async function onSubmit(event) {
   if (event.target.matches("[data-suggest-form]")) {
     event.preventDefault();
     await sendSuggestion();
+    return;
+  }
+  if (event.target.matches("[data-profile-form]")) {
+    event.preventDefault();
+    const name = document.querySelector("#profile-name");
+    const username = document.querySelector("#profile-username");
+    const status = document.querySelector("#profile-status");
+    const location = document.querySelector("#profile-location");
+    if (name) profileState.draft.display_name = name.value;
+    if (username) profileState.draft.username = username.value;
+    if (status) profileState.draft.status_text = status.value.slice(0, 100);
+    if (location) profileState.draft.current_location = location.value;
+    profileState.saving = true;
+    render();
+    const ok = await saveOwnProfile(t);
+    if (ok) showToast(t("profileSaved"));
+    else render();
     return;
   }
   if (!event.target.matches("[data-review-form]")) return;
@@ -2071,6 +2645,38 @@ function onInput(event) {
     state.suggestMaps = event.target.value;
     return;
   }
+  if (event.target.id === "profile-name") {
+    profileState.draft.display_name = event.target.value;
+    return;
+  }
+  if (event.target.id === "profile-username") {
+    profileState.draft.username = event.target.value;
+    return;
+  }
+  if (event.target.id === "profile-status") {
+    profileState.draft.status_text = event.target.value.slice(0, 100);
+    const count = document.querySelector("#status-count");
+    if (count) count.textContent = `${profileState.draft.status_text.length}/100`;
+    return;
+  }
+  if (event.target.id === "friend-search") {
+    friendsState.query = event.target.value;
+    window.clearTimeout(friendSearchTimer);
+    friendSearchTimer = window.setTimeout(async () => {
+      if (state.sheet !== "friends") return;
+      await runFriendSearch();
+      if (state.sheet !== "friends") return;
+      const active = document.activeElement?.id === "friend-search";
+      const pos = active ? document.activeElement.selectionStart : 0;
+      render();
+      const input = document.querySelector("#friend-search");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(pos, pos);
+      }
+    }, 220);
+    return;
+  }
   if (event.target.id !== "search-input") return;
   state.query = event.target.value;
   const body = document.querySelector(".sheet-body");
@@ -2093,6 +2699,7 @@ function readLaunchParams() {
     place: params.get("place"),
     dest: params.get("dest"),
     cat: params.get("cat"),
+    addFriend: params.get("addFriend"),
   };
 }
 
@@ -2115,6 +2722,14 @@ function applyLaunchParams() {
   } else if (launch.cat && CATEGORIES.includes(launch.cat)) {
     state.sheet = "category";
     history.pushState(snapshot(), "", urlForState());
+  }
+  if (launch.addFriend) {
+    state.inviteHandle = launch.addFriend;
+    state.sheet = "invite";
+    history.pushState(snapshot(), "", urlForState());
+    resolveInvite(launch.addFriend).then(() => {
+      if (state.sheet === "invite") render();
+    });
   }
 }
 
@@ -2157,6 +2772,7 @@ async function boot() {
     } catch {
       /* keep local trips if the remote list is unavailable */
     }
+    await syncSocial();
   }
   const returnPlace = sessionStorage.getItem(AUTH_RETURN_KEY);
   if (returnPlace && isSignedIn()) {
@@ -2165,7 +2781,7 @@ async function boot() {
   }
   render();
   applyLaunchParams();
-  if (state.authFromPlace && isSignedIn()) afterSignedIn();
+  if (isSignedIn() && (state.authFromPlace || sessionStorage.getItem(AUTH_SHEET_KEY) || state.inviteHandle)) afterSignedIn();
   else render();
   historyReady = true;
   app.addEventListener("click", onClick);
@@ -2183,8 +2799,15 @@ async function boot() {
     applyingHistory = false;
   });
   onAuthChange(() => {
-    if (state.sheet === "account" && isSignedIn()) afterSignedIn();
-    else if (state.sheet === "detail" || state.sheet === "account") render();
+    if (isSignedIn()) syncSocial().then(() => {
+      if (state.sheet === "account" || state.sheet === "profile" || state.sheet === "friends" || state.sheet === "invite") afterSignedIn();
+      else render();
+    });
+    else {
+      resetProfileState();
+      resetFriendsState();
+      if (state.sheet === "detail" || state.sheet === "account" || state.sheet === "profile" || state.sheet === "friends" || state.sheet === "invite") render();
+    }
   });
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});

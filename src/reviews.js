@@ -90,6 +90,10 @@ function starGlyph(fill) {
   return `<svg class="star-glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="${shape}" d="${STAR_PATH}"/></svg>`;
 }
 
+export function reviewStarsHtml(rating) {
+  return starsHtml(rating, false);
+}
+
 function starsHtml(rating, interactive) {
   return `<div class="stars ${interactive ? "pick" : ""}" dir="ltr" role="${interactive ? "radiogroup" : "img"}" aria-label="${rating}">
     ${[1, 2, 3, 4, 5]
