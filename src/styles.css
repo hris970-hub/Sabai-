@@ -131,12 +131,14 @@ button { cursor: pointer; }
   inset: 0;
   background: #b5d0c6;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 .phone.map .map-stage {
   touch-action: none;
   cursor: grab;
 }
 .phone.map .map-stage:active { cursor: grabbing; }
+.phone.map .map-stage.gesturing { cursor: grabbing; }
 .phone.landing .map-stage { background: #e4d27a; }
 .phone.landing .map-stage img {
   position: absolute;
@@ -154,6 +156,7 @@ button { cursor: pointer; }
   top: 0;
   transform-origin: 0 0;
   will-change: transform;
+  backface-visibility: hidden;
 }
 .map-world img {
   display: block;
@@ -328,11 +331,13 @@ html[dir="rtl"] .lang-pop { right: auto; left: 0; }
   text-align: start;
   padding: 12px 14px 10px;
   border-radius: 18px;
-  background: rgba(255, 246, 214, 0.78);
+  background: rgba(255, 246, 214, 0.94);
   box-shadow: 0 10px 24px rgba(70, 52, 16, 0.12);
-  backdrop-filter: blur(8px);
   color: #2a2a2a;
   cursor: pointer;
+}
+.phone.map .map-stage.gesturing .region-bubble {
+  background: rgba(255, 246, 214, 0.96);
 }
 html[dir="rtl"] .region-bubble {
   left: auto;
@@ -372,7 +377,12 @@ html[dir="rtl"] .region-bubble {
   font-weight: 700;
   font-size: 12px;
 }
-.pins { position: absolute; inset: 0; z-index: 3; }
+.pins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  touch-action: none;
+}
 .pin {
   position: absolute;
   transform: translate(-50%, -120%);
@@ -383,8 +393,9 @@ html[dir="rtl"] .region-bubble {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 6px 14px rgba(40, 40, 20, 0.16);
+  box-shadow: 0 4px 10px rgba(40, 40, 20, 0.14);
   white-space: nowrap;
+  touch-action: none;
 }
 .pin.active { background: #fff; outline: 2px solid var(--blue); }
 .pin.place-pin {

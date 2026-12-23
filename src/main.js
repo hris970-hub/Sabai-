@@ -202,7 +202,7 @@ function heartButton(id) {
 
 function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
-    <img src="${place.photo}" alt="" loading="lazy" />
+    <img src="${place.photo}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
@@ -323,7 +323,7 @@ function detailSheet() {
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
     </div>
     <div class="sheet-body detail">
-      <img class="detail-photo" src="${place.photo}" alt="" />
+      <img class="detail-photo" src="${place.photo}" alt="" decoding="async" />
       <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
         <h3>${placeText(place, "name")}</h3>
         ${heartButton(place.id)}
@@ -481,7 +481,7 @@ function render() {
   app.innerHTML = `<div class="phone map">
     <div class="map-stage">
       <div class="map-world" id="map-world">
-        <img id="map-image" src="/maps/thailand-relief.jpg" alt="" draggable="false" />
+        <img id="map-image" src="/maps/thailand-relief.jpg" alt="" draggable="false" decoding="async" fetchpriority="high" />
         <svg id="region-layer" class="region-layer" viewBox="0 0 1170 2340" aria-hidden="true"></svg>
       </div>
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
@@ -534,7 +534,17 @@ async function hydrateReviews(placeId) {
   if (nextBody) nextBody.scrollTop = scrollTop;
 }
 
-function mapMetrics() {
+let metricsCache = null;
+let liveRaf = 0;
+let livePinBand = -1;
+let wheelSettle = 0;
+
+function invalidateMetrics() {
+  metricsCache = null;
+}
+
+function mapMetrics(force = false) {
+  if (!force && metricsCache) return metricsCache;
   const stage = document.querySelector(".phone.map .map-stage");
   const img = document.querySelector("#map-image");
   if (!stage || !img) return null;
@@ -542,7 +552,8 @@ function mapMetrics() {
   const nw = img.naturalWidth || 1170;
   const nh = img.naturalHeight || 2340;
   const base = Math.max(box.width / nw, box.height / nh);
-  return { stage, img, box, worldW: nw * base, worldH: nh * base };
+  metricsCache = { stage, img, box, worldW: nw * base, worldH: nh * base };
+  return metricsCache;
 }
 
 function clampView(metrics) {
@@ -555,28 +566,92 @@ function clampView(metrics) {
   view.y = Math.min(maxY, Math.max(-maxY, view.y));
 }
 
+function pinBand(scale = view.scale) {
+  if (scale >= PLACE_ZOOM) return 3;
+  if (scale >= 1.78) return 2;
+  if (scale >= SECONDARY_ZOOM) return 1;
+  return 0;
+}
+
+function viewOffset(metrics) {
+  return {
+    left: (metrics.box.width - metrics.worldW * view.scale) / 2 + view.x,
+    top: (metrics.box.height - metrics.worldH * view.scale) / 2 + view.y,
+  };
+}
+
+function syncWorldSize(metrics) {
+  const world = document.querySelector("#map-world");
+  if (!world) return;
+  world.style.width = `${metrics.worldW}px`;
+  world.style.height = `${metrics.worldH}px`;
+}
+
+function setWorldTransform(left, top) {
+  const world = document.querySelector("#map-world");
+  if (!world) return;
+  world.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${view.scale})`;
+}
+
 function layoutPins() {
+  invalidateMetrics();
   const img = document.querySelector("#map-image");
   if (!img || state.screen !== "map") return;
-  const apply = () => applyView();
+  const apply = () => {
+    if (img.decode) img.decode().catch(() => {});
+    applyView("full");
+  };
   if (img.complete && img.naturalWidth) apply();
   else img.addEventListener("load", apply, { once: true });
 }
 
-function applyView() {
+function positionPinsLive(metrics, left, top) {
+  const layer = document.querySelector("#pins");
+  if (!layer) return;
+  const nudgeFade = Math.max(0, Math.min(1, (1.5 - view.scale) / 0.5));
+  for (const el of layer.querySelectorAll(".pin")) {
+    const nx = Number(el.dataset.nx);
+    const ny = Number(el.dataset.ny);
+    const ndx = Number(el.dataset.ndx || 0) * nudgeFade;
+    const ndy = Number(el.dataset.ndy || 0) * nudgeFade;
+    el.style.left = `${left + nx * metrics.worldW * view.scale + ndx}px`;
+    el.style.top = `${top + ny * metrics.worldH * view.scale + ndy}px`;
+  }
+}
+
+function applyView(mode = "full") {
   const metrics = mapMetrics();
   if (!metrics || state.screen !== "map") return;
   clampView(metrics);
-  const left = (metrics.box.width - metrics.worldW * view.scale) / 2 + view.x;
-  const top = (metrics.box.height - metrics.worldH * view.scale) / 2 + view.y;
-  const world = document.querySelector("#map-world");
-  if (world) {
-    world.style.width = `${metrics.worldW}px`;
-    world.style.height = `${metrics.worldH}px`;
-    world.style.transform = `translate(${left}px, ${top}px) scale(${view.scale})`;
+  const { left, top } = viewOffset(metrics);
+  if (mode === "full") syncWorldSize(metrics);
+  setWorldTransform(left, top);
+  if (mode === "live") {
+    if (pinBand() !== livePinBand) {
+      paintRegion();
+      layoutLabels(metrics, left, top);
+      livePinBand = pinBand();
+      return;
+    }
+    positionPinsLive(metrics, left, top);
+    return;
   }
   paintRegion();
   layoutLabels(metrics, left, top);
+  livePinBand = pinBand();
+}
+
+function requestLiveView() {
+  if (liveRaf) return;
+  liveRaf = requestAnimationFrame(() => {
+    liveRaf = 0;
+    applyView("live");
+  });
+}
+
+function setGesturing(on) {
+  const stage = document.querySelector(".phone.map .map-stage");
+  if (stage) stage.classList.toggle("gesturing", on);
 }
 
 function overlaps(a, b) {
@@ -601,7 +676,7 @@ function layoutLabels(metrics, left, top) {
     const y = top + pin.y * metrics.worldH * view.scale + nudge.dy * nudgeFade;
     const active = state.destination === dest.id ? "active" : "";
     html.push(
-      `<button class="pin ${active}" data-dest="${dest.id}" style="left:${x}px;top:${y}px">${dest[state.lang]}</button>`
+      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" data-ndx="${nudge.dx}" data-ndy="${nudge.dy}" style="left:${x}px;top:${y}px">${dest[state.lang]}</button>`
     );
   }
   if (view.scale >= PLACE_ZOOM) {
@@ -620,7 +695,7 @@ function layoutLabels(metrics, left, top) {
       const y = top + pin.y * metrics.worldH * view.scale;
       if (x < -40 || y < -20 || x > metrics.box.width + 40 || y > metrics.box.height + 20) continue;
       html.push(
-        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" style="left:${x}px;top:${y}px"><span></span>${placeText(place, "name")}</button>`
+        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${x}px;top:${y}px"><span></span>${placeText(place, "name")}</button>`
       );
     }
   }
@@ -731,7 +806,7 @@ function paintRegion() {
     <path d="${path}" fill="rgba(126, 184, 255, 0.42)" stroke="#cfe6ff" stroke-width="4" filter="url(#region-glow)" />`;
 }
 
-function zoomAt(clientX, clientY, nextScale) {
+function zoomAt(clientX, clientY, nextScale, mode = "full") {
   const metrics = mapMetrics();
   if (!metrics) return;
   const px = clientX - metrics.box.left;
@@ -745,20 +820,42 @@ function zoomAt(clientX, clientY, nextScale) {
   const nextTop = py - wy * view.scale;
   view.x = nextLeft - (metrics.box.width - metrics.worldW * view.scale) / 2;
   view.y = nextTop - (metrics.box.height - metrics.worldH * view.scale) / 2;
-  applyView();
+  if (mode === "live") requestLiveView();
+  else applyView("full");
 }
 
 function zoomBy(factor) {
   const metrics = mapMetrics();
   if (!metrics) return;
-  zoomAt(metrics.box.left + metrics.box.width / 2, metrics.box.top + metrics.box.height / 2, view.scale * factor);
+  const target = zoomTarget(
+    metrics.box.left + metrics.box.width / 2,
+    metrics.box.top + metrics.box.height / 2,
+    view.scale * factor
+  );
+  animateView(target, 240);
 }
 
 function resetView() {
-  view.scale = 1;
-  view.x = 0;
-  view.y = 0;
-  applyView();
+  animateView({ scale: 1, x: 0, y: 0 }, 280);
+}
+
+function zoomTarget(clientX, clientY, nextScale) {
+  const metrics = mapMetrics();
+  if (!metrics) return null;
+  const px = clientX - metrics.box.left;
+  const py = clientY - metrics.box.top;
+  const left = (metrics.box.width - metrics.worldW * view.scale) / 2 + view.x;
+  const top = (metrics.box.height - metrics.worldH * view.scale) / 2 + view.y;
+  const wx = (px - left) / view.scale;
+  const wy = (py - top) / view.scale;
+  const scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextScale));
+  const nextLeft = px - wx * scale;
+  const nextTop = py - wy * scale;
+  return {
+    scale,
+    x: nextLeft - (metrics.box.width - metrics.worldW * scale) / 2,
+    y: nextTop - (metrics.box.height - metrics.worldH * scale) / 2,
+  };
 }
 
 function viewForPin(pin, scale) {
@@ -775,15 +872,20 @@ function animateView(target, duration = 520) {
   const start = { ...view };
   const started = performance.now();
   const token = ++viewAnim;
+  setGesturing(true);
   const step = (now) => {
-    if (token !== viewAnim) return;
+    if (token !== viewAnim) {
+      setGesturing(false);
+      return;
+    }
     const t = Math.min(1, (now - started) / duration);
     const ease = 1 - (1 - t) ** 3;
     view.scale = start.scale + (target.scale - start.scale) * ease;
     view.x = start.x + (target.x - start.x) * ease;
     view.y = start.y + (target.y - start.y) * ease;
-    applyView();
+    applyView(t < 1 ? "live" : "full");
     if (t < 1) requestAnimationFrame(step);
+    else setGesturing(false);
   };
   requestAnimationFrame(step);
 }
@@ -802,24 +904,61 @@ function bindMapGestures() {
   let drag = null;
   let pinch = null;
   let lastTap = 0;
+  const TAP_SLOP = 7;
+
+  const capture = (pointerId) => {
+    try {
+      stage.setPointerCapture(pointerId);
+    } catch {
+      /* capture can fail if the pointer already ended */
+    }
+  };
+
+  const beginPinch = () => {
+    const pts = [...pointers.values()];
+    if (pts.length < 2) return;
+    pinch = {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+      scale: view.scale,
+      cx: (pts[0].x + pts[1].x) / 2,
+      cy: (pts[0].y + pts[1].y) / 2,
+    };
+    drag = null;
+    setGesturing(true);
+  };
+
+  const finishGesture = () => {
+    if (liveRaf) {
+      cancelAnimationFrame(liveRaf);
+      liveRaf = 0;
+    }
+    setGesturing(false);
+    applyView("full");
+  };
 
   stage.addEventListener("pointerdown", (event) => {
     if (state.sheet) return;
-    if (event.target.closest(".zoom-controls, .region-bubble, .pin, button")) return;
-    stage.setPointerCapture(event.pointerId);
+    if (event.target.closest(".zoom-controls, .region-bubble")) return;
+    viewAnim += 1;
+    mapMetrics(true);
+    const pin = event.target.closest(".pin");
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    capture(event.pointerId);
     if (pointers.size === 1) {
-      drag = { x: event.clientX, y: event.clientY, vx: view.x, vy: view.y, moved: false };
+      drag = {
+        x: event.clientX,
+        y: event.clientY,
+        vx: view.x,
+        vy: view.y,
+        moved: false,
+        startedOnControl: Boolean(pin),
+        pinPlace: pin?.getAttribute("data-place") || "",
+        pinDest: pin?.getAttribute("data-dest") || "",
+        pointerId: event.pointerId,
+      };
       pinch = null;
     } else if (pointers.size === 2) {
-      const pts = [...pointers.values()];
-      pinch = {
-        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
-        scale: view.scale,
-        cx: (pts[0].x + pts[1].x) / 2,
-        cy: (pts[0].y + pts[1].y) / 2,
-      };
-      drag = null;
+      beginPinch();
     }
   });
 
@@ -831,55 +970,111 @@ function bindMapGestures() {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const cx = (pts[0].x + pts[1].x) / 2;
       const cy = (pts[0].y + pts[1].y) / 2;
-      zoomAt(cx, cy, pinch.scale * (dist / Math.max(pinch.dist, 1)));
+      zoomAt(cx, cy, pinch.scale * (dist / Math.max(pinch.dist, 1)), "live");
       view.x += cx - pinch.cx;
       view.y += cy - pinch.cy;
       pinch.cx = cx;
       pinch.cy = cy;
-      applyView();
+      requestLiveView();
       return;
     }
     if (!drag) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
-    if (Math.hypot(dx, dy) > 8) drag.moved = true;
+    if (!drag.moved && Math.hypot(dx, dy) > TAP_SLOP) {
+      drag.moved = true;
+      setGesturing(true);
+    }
     if (!drag.moved) return;
     view.x = drag.vx + dx;
     view.y = drag.vy + dy;
-    applyView();
+    requestLiveView();
   });
 
   const endPointer = (event) => {
     if (!pointers.has(event.pointerId)) return;
     pointers.delete(event.pointerId);
     if (pointers.size < 2) pinch = null;
-    if (!drag || pointers.size > 0) return;
-    if (drag.moved) {
+    if (pointers.size === 1 && !drag) {
+      const remaining = [...pointers.entries()][0];
+      drag = {
+        x: remaining[1].x,
+        y: remaining[1].y,
+        vx: view.x,
+        vy: view.y,
+        moved: true,
+        startedOnControl: false,
+        pointerId: remaining[0],
+      };
+      setGesturing(true);
+      return;
+    }
+    if (pointers.size > 0) return;
+    const wasDrag = Boolean(drag?.moved);
+    const startedOnControl = Boolean(drag?.startedOnControl);
+    if (wasDrag) {
       suppressClick = true;
       window.setTimeout(() => {
         suppressClick = false;
       }, 320);
+      finishGesture();
+    } else if (startedOnControl) {
+      suppressClick = true;
+      window.setTimeout(() => {
+        suppressClick = false;
+      }, 320);
+      setGesturing(false);
+      if (drag.pinPlace) openPlace(drag.pinPlace, "map");
+      else if (drag.pinDest) selectDestination(drag.pinDest);
     } else if (!event.target.closest(".pin, button")) {
       const now = Date.now();
       if (now - lastTap < 280) {
-        zoomAt(event.clientX, event.clientY, Math.min(MAX_ZOOM, view.scale * 1.75));
+        const target = zoomTarget(event.clientX, event.clientY, Math.min(MAX_ZOOM, view.scale * 1.75));
+        animateView(target, 240);
         lastTap = 0;
       } else {
         lastTap = now;
+        setGesturing(false);
       }
+    } else {
+      setGesturing(false);
     }
     drag = null;
+    pinch = null;
   };
+
+  const cancelPointer = (event) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size === 0) {
+      drag = null;
+      pinch = null;
+      finishGesture();
+    } else if (pointers.size < 2) {
+      pinch = null;
+    }
+  };
+
   stage.addEventListener("pointerup", endPointer);
-  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("pointercancel", cancelPointer);
+  stage.addEventListener("lostpointercapture", (event) => {
+    if (pointers.has(event.pointerId) && event.buttons === 0) endPointer(event);
+  });
 
   stage.addEventListener(
     "wheel",
     (event) => {
       if (state.sheet) return;
       event.preventDefault();
+      viewAnim += 1;
+      mapMetrics(true);
+      setGesturing(true);
       const factor = Math.exp(-event.deltaY * 0.0015);
-      zoomAt(event.clientX, event.clientY, view.scale * factor);
+      zoomAt(event.clientX, event.clientY, view.scale * factor, "live");
+      window.clearTimeout(wheelSettle);
+      wheelSettle = window.setTimeout(() => {
+        setGesturing(false);
+        applyView("full");
+      }, 90);
     },
     { passive: false }
   );
@@ -1500,7 +1695,10 @@ async function boot() {
   app.addEventListener("input", onInput);
   app.addEventListener("change", onChange);
   app.addEventListener("submit", onSubmit);
-  window.addEventListener("resize", layoutPins);
+  window.addEventListener("resize", () => {
+    invalidateMetrics();
+    layoutPins();
+  });
   window.addEventListener("popstate", (event) => {
     applyingHistory = true;
     applySnapshot(event.state?.sabai ? event.state : null);

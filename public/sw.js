@@ -1,4 +1,4 @@
-const CACHE = "sabai-shell-v2";
+const CACHE = "sabai-shell-v3";
 const PRECACHE = [
   "/",
   "/index.html",
