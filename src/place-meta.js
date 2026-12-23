@@ -8,6 +8,7 @@ const PRICE = {
   spas: { en: "฿฿ · 400–1,200 THB", he: "฿฿ · 400–1,200 ฿", es: "฿฿ · 400–1.200 THB", ru: "฿฿ · 400–1 200 THB" },
   markets: { en: "฿ · 40–200 THB", he: "฿ · 40–200 ฿", es: "฿ · 40–200 THB", ru: "฿ · 40–200 THB" },
   chabad: { en: "Meals by registration", he: "ארוחות בהרשמה", es: "Comidas con registro", ru: "Трапезы по записи" },
+  attractions: { en: "฿ · 50–400 THB · parks often 200–400 THB", he: "฿ · 50–400 ฿ · פארקים לרוב 200–400 ฿", es: "฿ · 50–400 THB · parques suele 200–400 THB", ru: "฿ · 50–400 THB · парки обычно 200–400 THB" },
 };
 
 const HOURS = {
@@ -20,6 +21,7 @@ const HOURS = {
   spas: { en: "Typically 10:00–21:00", he: "בדרך כלל 10:00–21:00", es: "Suele abrir 10:00–21:00", ru: "Обычно 10:00–21:00" },
   markets: { en: "See local market hours", he: "ראו שעות שוק מקומיות", es: "Consulta el horario local", ru: "Смотрите местные часы рынка" },
   chabad: { en: "Hours change · confirm before Shabbat", he: "השעות משתנות · אשרו לפני שבת", es: "El horario cambia · confirma antes de Shabat", ru: "Часы меняются · уточните до Шаббата" },
+  attractions: { en: "Typically 08:00–17:00", he: "בדרך כלל 08:00–17:00", es: "Suele abrir 08:00–17:00", ru: "Обычно 08:00–17:00" },
 };
 
 const OVERRIDE = {

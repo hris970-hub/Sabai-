@@ -294,7 +294,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "sai-kaew-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-samet",
     lat: 12.5688,
     lon: 101.4562,
@@ -362,7 +362,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "klong-chao-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-kood",
     lat: 11.6492,
     lon: 102.5364,
@@ -430,7 +430,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "long-beach-phi-phi",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-phi-phi",
     lat: 7.7368,
     lon: 98.7712,
@@ -498,7 +498,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "long-beach-lanta",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-lanta",
     lat: 7.6168,
     lon: 99.0364,
@@ -583,7 +583,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "nang-thong-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "khao-lak",
     lat: 8.6412,
     lon: 98.2478,
@@ -702,7 +702,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "pattaya-beach-lipe",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-lipe",
     lat: 6.4846,
     lon: 99.3012,
@@ -906,7 +906,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "kata-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "phuket",
     lat: 7.8204,
     lon: 98.2982,
@@ -991,7 +991,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "railay-west",
-    category: "beaches",
+    category: "attractions",
     destination: "krabi",
     lat: 8.0118,
     lon: 98.8364,
@@ -1059,7 +1059,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "chaweng-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-samui",
     lat: 9.5312,
     lon: 100.0614,
@@ -1127,7 +1127,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "bottle-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-phangan",
     lat: 9.7864,
     lon: 100.0126,
@@ -1195,7 +1195,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "sairee-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-tao",
     lat: 10.0964,
     lon: 99.8272,
@@ -1246,7 +1246,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "hua-hin-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "hua-hin",
     lat: 12.5584,
     lon: 99.9572,
@@ -1314,7 +1314,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "jomtien-beach",
-    category: "beaches",
+    category: "attractions",
     destination: "pattaya",
     lat: 12.8886,
     lon: 100.8742,
@@ -1365,7 +1365,7 @@ export const EXTRA_PLACES = [
   }),
   place({
     id: "white-sand-chang",
-    category: "beaches",
+    category: "attractions",
     destination: "koh-chang",
     lat: 12.1086,
     lon: 102.2748,

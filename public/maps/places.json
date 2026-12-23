@@ -638,5 +638,141 @@
   "chang-spa": {
     "x": 0.58212,
     "y": 0.54712
+  },
+  "wat-arun": {
+    "x": 0.39535,
+    "y": 0.45816
+  },
+  "wat-phra-kaew": {
+    "x": 0.39575,
+    "y": 0.45774
+  },
+  "doi-suthep": {
+    "x": 0.23294,
+    "y": 0.18487
+  },
+  "elephant-nature-park": {
+    "x": 0.22639,
+    "y": 0.16235
+  },
+  "wat-rong-khun": {
+    "x": 0.32014,
+    "y": 0.1289
+  },
+  "erawan-falls": {
+    "x": 0.25599,
+    "y": 0.42478
+  },
+  "maya-bay": {
+    "x": 0.21681,
+    "y": 0.77815
+  },
+  "khao-sok-park": {
+    "x": 0.19222,
+    "y": 0.71342
+  },
+  "ayutthaya-park": {
+    "x": 0.40258,
+    "y": 0.42541
+  },
+  "sukhothai-park": {
+    "x": 0.31392,
+    "y": 0.28223
+  },
+  "khao-yai-park": {
+    "x": 0.48692,
+    "y": 0.421
+  },
+  "haew-suwat": {
+    "x": 0.48986,
+    "y": 0.42133
+  },
+  "granmonte": {
+    "x": 0.4899,
+    "y": 0.41515
+  },
+  "kirimaya-khao-yai": {
+    "x": 0.49493,
+    "y": 0.41345
+  },
+  "khao-yai-kitchen": {
+    "x": 0.48687,
+    "y": 0.41625
+  },
+  "red-lotus-sea": {
+    "x": 0.65019,
+    "y": 0.25673
+  },
+  "wat-pa-phu-kon": {
+    "x": 0.59518,
+    "y": 0.23697
+  },
+  "ud-town-market": {
+    "x": 0.6352,
+    "y": 0.26106
+  },
+  "centara-udon": {
+    "x": 0.6335,
+    "y": 0.26071
+  },
+  "udon-kitchen": {
+    "x": 0.63332,
+    "y": 0.26061
+  },
+  "wat-nong-wang": {
+    "x": 0.6388,
+    "y": 0.31314
+  },
+  "ton-tann-market": {
+    "x": 0.6373,
+    "y": 0.31386
+  },
+  "bueng-kaen-nakhon": {
+    "x": 0.63887,
+    "y": 0.31405
+  },
+  "pullman-khon-kaen": {
+    "x": 0.6379,
+    "y": 0.31384
+  },
+  "khon-kaen-kitchen": {
+    "x": 0.63848,
+    "y": 0.31392
+  },
+  "sam-phan-bok": {
+    "x": 0.90916,
+    "y": 0.34774
+  },
+  "pha-taem": {
+    "x": 0.91539,
+    "y": 0.36952
+  },
+  "wat-sirindhorn": {
+    "x": 0.90443,
+    "y": 0.3803
+  },
+  "tohsang-ubon": {
+    "x": 0.91384,
+    "y": 0.37385
+  },
+  "ubon-kitchen": {
+    "x": 0.84795,
+    "y": 0.37782
+  },
+  "chiang-khan-walking": {
+    "x": 0.51688,
+    "y": 0.23462
+  },
+  "phu-thok-chiang-khan": {
+    "x": 0.50482,
+    "y": 0.2221
+  },
+  "chiang-khan-riverside": {
+    "x": 0.51659,
+    "y": 0.23455
+  },
+  "chiang-khan-kitchen": {
+    "x": 0.51707,
+    "y": 0.23464
   }
 }
