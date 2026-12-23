@@ -1,5 +1,7 @@
 import { EXTRA_PLACES } from "./places-extra.js";
 import { PLACE_I18N } from "./place-i18n.js";
+import { V4_PLACES } from "./places-v4.js";
+import { PLACE_I18N_V4 } from "./place-i18n-v4.js";
 
 const PLACES_BASE = [
   {
@@ -1173,12 +1175,14 @@ const PLACES_BASE = [
     tips: { en: "Arrange a ride back if you are staying on another beach.", he: "סדרו נסיעה חזרה אם אתם ישנים בחוף אחר." },
   },
   ...EXTRA_PLACES,
+  ...V4_PLACES,
 ];
 
 const PLACE_FIELDS = ["name", "area", "blurb", "neighborhood", "description", "tips"];
+const ALL_I18N = { ...PLACE_I18N, ...PLACE_I18N_V4 };
 
 export const PLACES = PLACES_BASE.map((place) => {
-  const extra = PLACE_I18N[place.id];
+  const extra = ALL_I18N[place.id];
   if (!extra) return place;
   const next = { ...place };
   for (const field of PLACE_FIELDS) {

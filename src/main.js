@@ -25,6 +25,21 @@ import {
 } from "./auth.js";
 import { mapsUrl, placeHours, placePrice } from "./place-meta.js";
 import { searchCatalog } from "./search.js";
+import {
+  TRIP_LENGTHS,
+  TRIP_STYLES,
+  destinationTransit,
+  generateItinerary,
+  itineraryText,
+  monthGuide,
+} from "./planner.js";
+import {
+  loadLocalTrips,
+  loadRemoteTrips,
+  saveRemoteTrip,
+  submitPlaceSuggestion,
+  upsertLocalTrip,
+} from "./trips.js";
 
 const FAV_KEY = "sabai-favorites";
 const LANG_KEY = "sabai-lang";
@@ -43,6 +58,11 @@ const PIN_NUDGE = {
   phuket: { dx: -22, dy: 12 },
   krabi: { dx: 30, dy: -8 },
   "koh-phangan": { dx: -6, dy: 2 },
+  "ubon-ratchathani": { dx: -86, dy: 10 },
+  "udon-thani": { dx: -18, dy: -6 },
+  "khon-kaen": { dx: -16, dy: 8 },
+  "chiang-khan": { dx: 42, dy: 34 },
+  "khao-yai": { dx: 8, dy: 6 },
 };
 
 const PRIMARY = new Set(["pai", "chiang-mai", "bangkok", "koh-samui", "phuket", "krabi"]);
@@ -51,7 +71,10 @@ const MAX_ZOOM = 5.2;
 const SECONDARY_ZOOM = 1.42;
 const PLACE_ZOOM = 2.15;
 const TOWN_ZOOM = 2.35;
-const CATEGORIES = ["hotels", "restaurants", "bars", "clubs", "diving", "beaches", "spas", "markets", "chabad"];
+const CATEGORIES = ["hotels", "restaurants", "bars", "clubs", "diving", "attractions", "markets", "chabad"];
+const EASTERN = new Set(["khao-yai", "udon-thani", "khon-kaen", "ubon-ratchathani", "chiang-khan"]);
+const FX_DEFAULTS = { ILS: 0.103, USD: 0.028, EUR: 0.026 };
+const FX_KEY = "sabai-fx-rates";
 const LANGS = ["en", "he", "es", "ru"];
 const THAILAND_BOUNDS = { minLat: 5.5, maxLat: 20.6, minLng: 97.2, maxLng: 105.7 };
 
@@ -88,6 +111,23 @@ const state = {
   authError: "",
   authNote: "",
   authFromPlace: null,
+  tripDays: 7,
+  tripStyle: "mix",
+  tripMonth: new Date().getMonth() + 1,
+  tripKosher: false,
+  trip: null,
+  savedTrips: loadLocalTrips(),
+  seasonMonth: new Date().getMonth() + 1,
+  fxAmount: "1000",
+  fxFrom: "THB",
+  fxTo: "ILS",
+  fxRates: loadFxRates(),
+  suggestName: "",
+  suggestDest: "bangkok",
+  suggestCat: "attractions",
+  suggestNote: "",
+  suggestMaps: "",
+  suggestBusy: false,
 };
 
 const app = document.querySelector("#app");
@@ -103,6 +143,19 @@ function loadFavorites() {
 
 function saveFavorites() {
   localStorage.setItem(FAV_KEY, JSON.stringify(state.favorites));
+}
+
+function loadFxRates() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FX_KEY) || "null");
+    return { ...FX_DEFAULTS, ...(raw && typeof raw === "object" ? raw : {}) };
+  } catch {
+    return { ...FX_DEFAULTS };
+  }
+}
+
+function saveFxRates() {
+  localStorage.setItem(FX_KEY, JSON.stringify(state.fxRates));
 }
 
 function t(key) {
@@ -147,8 +200,11 @@ function icon(name) {
     bars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10l-4 7v6h3M10 17h4"/><path d="M8 20h8"/></svg>',
     clubs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>',
     diving: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/><path d="M3 15c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/></svg>',
-    beaches: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v3"/><path d="M12 7c-4 0-7 2.2-8 5 3-1.2 5.2-1.2 8 0 2.8-1.2 5-1.2 8 0-1-2.8-4-5-8-5z"/><path d="M12 12v8"/><path d="M5 20h14"/></svg>',
-    spas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>',
+    attractions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16"/><path d="M7 19V10l5-5 5 5v9"/><path d="M10 19v-5h4v5"/></svg>',
+    trip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+    season: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>',
+    tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
+    suggest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>',
     markets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.2 10.2A1.5 1.5 0 0 1 17.3 20.5H6.7a1.5 1.5 0 0 1-1.5-1.3L4 9z"/><path d="M8 9V7.5A4 4 0 0 1 16 7.5V9"/></svg>',
     chabad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
@@ -279,6 +335,196 @@ function pickerSheet() {
         })
         .join("")}
       <button class="pick-row" data-action="favorites">${icon("heart")}<span>${t("favorites")}</span><small>${state.favorites.length}</small></button>
+      <button class="pick-row" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
+      <button class="pick-row" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
+      <button class="pick-row" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
+      <button class="pick-row" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
+      ${state.destination ? transitBlock(state.destination) : ""}
+    </div>
+  </section>`;
+}
+
+function transitBlock(destinationId) {
+  const legs = destinationTransit(destinationId);
+  if (!legs.length) return "";
+  return `<p class="label">${t("transit")}</p>
+    ${legs
+      .map(
+        (leg) => `<article class="transit-card">
+          <strong>${destName(leg.from)} → ${destName(leg.to)}</strong>
+          <p>${t(leg.mode)} · ${leg.hours} · ${leg.cost}</p>
+        </article>`
+      )
+      .join("")}`;
+}
+
+function monthChips(selected, attr) {
+  return `<div class="chip-row">${Array.from({ length: 12 }, (_, index) => {
+    const month = index + 1;
+    return `<button type="button" class="chip ${selected === month ? "on" : ""}" data-${attr}="${month}">${month}</button>`;
+  }).join("")}</div>`;
+}
+
+function plannerSheet() {
+  const trip = state.trip;
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("tripPlanner")}</h2>
+      <p class="sub">${t("seasonGuide")}</p>
+    </div>
+    <div class="sheet-body">
+      <p class="label">${t("tripLength")}</p>
+      <div class="chip-row">${TRIP_LENGTHS.map((days) => `<button type="button" class="chip ${state.tripDays === days ? "on" : ""}" data-trip-days="${days}">${days} ${t("daysLabel")}</button>`).join("")}</div>
+      <p class="label">${t("travelStyle")}</p>
+      <div class="chip-row">${TRIP_STYLES.map((style) => `<button type="button" class="chip ${state.tripStyle === style ? "on" : ""}" data-trip-style="${style}">${t(style)}</button>`).join("")}</div>
+      <p class="label">${t("travelMonth")}</p>
+      ${monthChips(state.tripMonth, "trip-month")}
+      <div class="kosher-row">
+        <span>${t("kosherTrip")}</span>
+        <button class="switch ${state.tripKosher ? "on" : ""}" data-action="trip-kosher" role="switch" aria-checked="${state.tripKosher}" aria-label="${t("kosherTrip")}"><span class="knob"></span></button>
+      </div>
+      <button type="button" class="auth-submit" data-action="generate-trip">${t("generateTrip")}</button>
+      ${
+        trip
+          ? `${trip.days
+              .map((day) => {
+                const unused = PLACES.filter((place) => place.destination === day.destination && !day.placeIds.includes(place.id)).slice(0, 8);
+                return `<article class="day-card">
+                  <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
+                  <label class="note-label">${t("dayNotes")}<textarea data-day-notes="${day.day}" rows="2">${escapeHtml(day.notes || "")}</textarea></label>
+                  ${(day.placeIds || [])
+                    .map((id) => {
+                      const place = PLACES.find((item) => item.id === id);
+                      if (!place) return "";
+                      return `<div class="trip-place"><button type="button" data-place="${place.id}">${placeText(place, "name")}</button><button type="button" class="text-btn" data-remove-place="${day.day}:${place.id}">${t("removePlace")}</button></div>`;
+                    })
+                    .join("")}
+                  ${
+                    unused.length
+                      ? `<label class="note-label">${t("addPlace")}<select data-add-place="${day.day}"><option value="">${t("addPlace")}</option>${unused
+                          .map((place) => `<option value="${place.id}">${placeText(place, "name")}</option>`)
+                          .join("")}</select></label>`
+                      : ""
+                  }
+                  ${
+                    day.transit
+                      ? `<article class="transit-card"><strong>${t("transit")}</strong><p>${destName(day.transit.from)} → ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${day.transit.hours} · ${day.transit.cost}</p></article>`
+                      : ""
+                  }
+                </article>`;
+              })
+              .join("")}
+            <div class="place-actions">
+              <button type="button" class="action-btn primary" data-action="save-trip">${t("saveTrip")}</button>
+              <button type="button" class="action-btn" data-action="share-trip">${t("shareTrip")}</button>
+            </div>
+            ${!isSignedIn() ? `<p class="auth-note">${t("localTripNote")}</p><button type="button" class="sign-in-review" data-action="account">${t("signInToSync")}</button>` : ""}`
+          : `<p class="empty">${t("emptyTrip")}</p>`
+      }
+      ${
+        state.savedTrips.length
+          ? `<p class="label">${t("savedTrips")}</p>${state.savedTrips
+              .map((item) => `<button class="dest-item" data-load-trip="${item.id}">${escapeHtml(item.title || t("tripPlanner"))}<small>${(item.days || item.days_json || []).length} ${t("daysLabel")}</small></button>`)
+              .join("")}`
+          : ""
+      }
+    </div>
+  </section>`;
+}
+
+function seasonsSheet() {
+  const guide = monthGuide(state.seasonMonth);
+  const labels = { andaman: t("andaman"), gulf: t("gulf"), north: t("north"), isan: t("isan"), central: t("central"), east: t("eastCoast") };
+  const statusLabel = { peak: t("sunnyPeak"), shoulder: t("shoulder"), rainy: t("rainyMonsoon") };
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("seasonGuide")}</h2>
+      <p class="sub">${t("travelMonth")}</p>
+    </div>
+    <div class="sheet-body">
+      ${monthChips(state.seasonMonth, "season-month")}
+      ${guide
+        .map(
+          (row) => `<article class="season-card ${row.status}">
+            <div class="season-top"><strong>${labels[row.region]}</strong><span>${statusLabel[row.status]}</span></div>
+            <p>${row.destinations.map((id) => destName(id)).join(" · ")}</p>
+          </article>`
+        )
+        .join("")}
+    </div>
+  </section>`;
+}
+
+function convertFx() {
+  const amount = Number(state.fxAmount);
+  if (!Number.isFinite(amount)) return "";
+  const toThb = (value, currency) => (currency === "THB" ? value : value / (state.fxRates[currency] || 1));
+  const fromThb = (value, currency) => (currency === "THB" ? value : value * (state.fxRates[currency] || 1));
+  return fromThb(toThb(amount, state.fxFrom), state.fxTo).toFixed(2);
+}
+
+function toolsSheet() {
+  const result = convertFx();
+  const currencies = ["THB", "ILS", "USD", "EUR"];
+  const numbers = [
+    ["touristPolice", "1155"],
+    ["police", "191"],
+    ["medical", "1669"],
+    ["fire", "199"],
+    ["embassy", "+66 2 204 9200"],
+  ];
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("travelTools")}</h2>
+    </div>
+    <div class="sheet-body">
+      <p class="label">${t("currency")}</p>
+      <div class="fx-row">
+        <input id="fx-amount" inputmode="decimal" value="${escapeAttr(state.fxAmount)}" aria-label="${t("amount")}" />
+        <select id="fx-from">${currencies.map((code) => `<option ${state.fxFrom === code ? "selected" : ""}>${code}</option>`).join("")}</select>
+        <span>→</span>
+        <select id="fx-to">${currencies.map((code) => `<option ${state.fxTo === code ? "selected" : ""}>${code}</option>`).join("")}</select>
+      </div>
+      <p class="fx-result">${result} ${state.fxTo}</p>
+      <div class="fx-rates">
+        ${["ILS", "USD", "EUR"]
+          .map(
+            (code) => `<label>${t("rate")} THB→${code}<input data-fx-rate="${code}" inputmode="decimal" value="${escapeAttr(String(state.fxRates[code]))}" /></label>`
+          )
+          .join("")}
+      </div>
+      <p class="label">${t("emergency")}</p>
+      ${numbers
+        .map(
+          ([key, number]) => `<a class="emergency-row" href="tel:${number.replaceAll(" ", "")}"><span>${t(key)}</span><strong>${number}</strong></a>`
+        )
+        .join("")}
+    </div>
+  </section>`;
+}
+
+function suggestSheet() {
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("suggestPlace")}</h2>
+    </div>
+    <div class="sheet-body">
+      ${
+        !isSignedIn()
+          ? `<p class="empty">${t("signInToSuggest")}</p><button type="button" class="auth-submit" data-action="account">${t("signIn")}</button>`
+          : `<form class="auth-form" data-suggest-form>
+              <label>${t("placeName")}<input id="suggest-name" value="${escapeAttr(state.suggestName)}" /></label>
+              <label>${t("destination")}<select id="suggest-dest">${DESTINATIONS.map((dest) => `<option value="${dest.id}" ${state.suggestDest === dest.id ? "selected" : ""}>${dest[state.lang]}</option>`).join("")}</select></label>
+              <label>${t("category")}<select id="suggest-cat">${CATEGORIES.map((cat) => `<option value="${cat}" ${state.suggestCat === cat ? "selected" : ""}>${t(cat)}</option>`).join("")}</select></label>
+              <label>${t("whyGreat")}<textarea id="suggest-note" rows="3">${escapeHtml(state.suggestNote)}</textarea></label>
+              <label>${t("mapsUrl")}<input id="suggest-maps" value="${escapeAttr(state.suggestMaps)}" /></label>
+              <button type="submit" class="auth-submit" ${state.suggestBusy ? "disabled" : ""}>${t("submitSuggestion")}</button>
+            </form>`
+      }
     </div>
   </section>`;
 }
@@ -470,6 +716,10 @@ function sheetHtml() {
   if (state.sheet === "search") return searchSheet();
   if (state.sheet === "account") return accountSheet();
   if (state.sheet === "destinations") return destinationsSheet();
+  if (state.sheet === "planner") return plannerSheet();
+  if (state.sheet === "seasons") return seasonsSheet();
+  if (state.sheet === "tools") return toolsSheet();
+  if (state.sheet === "suggest") return suggestSheet();
   return "";
 }
 
@@ -486,6 +736,7 @@ function render() {
       </div>
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
       ${state.sheet ? "" : zoomControls()}
+      ${state.sheet ? "" : `<button type="button" class="season-pill" data-action="seasons">${t("seasonGuide")}</button>`}
       ${
         state.destination && !state.sheet
           ? `<div class="region-bubble" data-action="browse-region" role="button" tabindex="0">
@@ -664,9 +915,12 @@ function layoutLabels(metrics, left, top) {
   const nudgeFade = Math.max(0, Math.min(1, (1.5 - view.scale) / 0.5));
   const towns = DESTINATIONS.filter((dest) => {
     if (!dest.pin || !state.rawPins?.[dest.id]) return false;
-    if (PRIMARY.has(dest.id) || dest.tier === 1) return true;
+    if (PRIMARY.has(dest.id) || dest.tier === 1 || EASTERN.has(dest.id)) return true;
     if (dest.tier === 3) return view.scale >= 1.78;
     return view.scale >= SECONDARY_ZOOM;
+  }).sort((a, b) => {
+    const rank = (dest) => (PRIMARY.has(dest.id) ? 0 : EASTERN.has(dest.id) ? 1 : 2);
+    return rank(a) - rank(b);
   });
   const html = [];
   for (const dest of towns) {
@@ -702,7 +956,7 @@ function layoutLabels(metrics, left, top) {
   layer.innerHTML = html.join("");
 
   const stage = metrics.box;
-  const obstacles = [...document.querySelectorAll(".region-bubble, .zoom-controls, .topbar .icon-btn, .topbar .lang-btn, .topbar .lang-pop")]
+  const obstacles = [...document.querySelectorAll(".region-bubble, .zoom-controls, .season-pill, .topbar .icon-btn, .topbar .lang-btn, .topbar .lang-pop")]
     .map((node) => {
       const rect = node.getBoundingClientRect();
       return {
@@ -770,6 +1024,12 @@ function layoutLabels(metrics, left, top) {
           [0, 140],
           [44, 140],
           [80, 96],
+          [-56, 24],
+          [-72, 48],
+          [88, 48],
+          [-40, 72],
+          [24, 120],
+          [-64, 120],
         ];
     let placed = false;
     for (const [dx, dy] of tries) {
@@ -1470,6 +1730,53 @@ function onClick(event) {
     return;
   }
 
+  const tripDays = event.target.closest("[data-trip-days]");
+  if (tripDays) {
+    state.tripDays = Number(tripDays.getAttribute("data-trip-days"));
+    render();
+    return;
+  }
+  const tripStyle = event.target.closest("[data-trip-style]");
+  if (tripStyle) {
+    state.tripStyle = tripStyle.getAttribute("data-trip-style");
+    render();
+    return;
+  }
+  const tripMonth = event.target.closest("[data-trip-month]");
+  if (tripMonth) {
+    state.tripMonth = Number(tripMonth.getAttribute("data-trip-month"));
+    render();
+    return;
+  }
+  const seasonMonth = event.target.closest("[data-season-month]");
+  if (seasonMonth) {
+    state.seasonMonth = Number(seasonMonth.getAttribute("data-season-month"));
+    render();
+    return;
+  }
+  const removePlace = event.target.closest("[data-remove-place]");
+  if (removePlace) {
+    const [day, placeId] = removePlace.getAttribute("data-remove-place").split(":");
+    const target = state.trip?.days?.find((item) => item.day === Number(day));
+    if (target) target.placeIds = target.placeIds.filter((id) => id !== placeId);
+    render();
+    return;
+  }
+  const loadTrip = event.target.closest("[data-load-trip]");
+  if (loadTrip) {
+    const found = state.savedTrips.find((item) => item.id === loadTrip.getAttribute("data-load-trip"));
+    if (found) {
+      state.trip = {
+        id: found.id,
+        title: found.title,
+        days: found.days || found.days_json || [],
+        meta: found.meta || found.meta_json || {},
+      };
+      render();
+    }
+    return;
+  }
+
   const action = event.target.closest("[data-action]")?.getAttribute("data-action");
   if (!action) return;
 
@@ -1550,10 +1857,132 @@ function onClick(event) {
     });
   } else if (action === "back") {
     goBack();
+  } else if (action === "planner") {
+    openSheet("planner");
+  } else if (action === "seasons") {
+    openSheet("seasons");
+  } else if (action === "tools") {
+    openSheet("tools");
+  } else if (action === "suggest") {
+    openSheet("suggest");
+  } else if (action === "trip-kosher") {
+    state.tripKosher = !state.tripKosher;
+    render();
+  } else if (action === "generate-trip") {
+    const generated = generateItinerary({
+      days: state.tripDays,
+      style: state.tripStyle,
+      month: state.tripMonth,
+      kosher: state.tripKosher,
+      places: PLACES,
+    });
+    generated.id = crypto.randomUUID();
+    generated.title = `${state.tripDays} ${t("daysLabel")} · ${t(state.tripStyle)}`;
+    state.trip = generated;
+    render();
+  } else if (action === "save-trip") {
+    saveCurrentTrip();
+  } else if (action === "share-trip") {
+    shareCurrentTrip();
+  }
+}
+
+async function saveCurrentTrip() {
+  if (!state.trip) return;
+  const local = upsertLocalTrip(state.trip);
+  state.savedTrips = loadLocalTrips();
+  if (!isSignedIn()) {
+    showToast(t("tripSaved"));
+    return;
+  }
+  try {
+    await saveRemoteTrip(local);
+    showToast(t("tripSaved"));
+  } catch {
+    showToast(t("tripSaveFailed"));
+  }
+}
+
+async function sendSuggestion() {
+  if (!isSignedIn()) {
+    showToast(t("signInToSuggest"));
+    return;
+  }
+  const placeName = state.suggestName.trim();
+  if (!placeName) return;
+  state.suggestBusy = true;
+  render();
+  try {
+    await submitPlaceSuggestion({
+      author_name: displayName() || t("traveler"),
+      place_name: placeName,
+      destination: state.suggestDest,
+      category: state.suggestCat,
+      note: state.suggestNote.trim(),
+      maps_url: state.suggestMaps.trim(),
+    });
+    state.suggestBusy = false;
+    state.suggestName = "";
+    state.suggestNote = "";
+    state.suggestMaps = "";
+    showToast(t("suggestionSaved"));
+  } catch {
+    state.suggestBusy = false;
+    showToast(t("suggestionFailed"));
+  }
+}
+
+async function shareCurrentTrip() {
+  if (!state.trip) return;
+  const text = itineraryText(state.trip, {
+    destName,
+    placeName: (id) => {
+      const place = PLACES.find((item) => item.id === id);
+      return place ? placeText(place, "name") : id;
+    },
+    t,
+  });
+  const url = `${window.location.origin}/?trip=${encodeURIComponent(state.trip.id)}`;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: state.trip.title, text, url });
+      return;
+    }
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    showToast(t("linkCopied"));
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    showToast(t("shareFailed"));
   }
 }
 
 async function onChange(event) {
+  if (event.target.id === "fx-from") {
+    state.fxFrom = event.target.value;
+    render();
+    return;
+  }
+  if (event.target.id === "fx-to") {
+    state.fxTo = event.target.value;
+    render();
+    return;
+  }
+  if (event.target.matches("[data-add-place]")) {
+    const day = Number(event.target.getAttribute("data-add-place"));
+    const placeId = event.target.value;
+    const target = state.trip?.days?.find((item) => item.day === day);
+    if (target && placeId && !target.placeIds.includes(placeId)) target.placeIds.push(placeId);
+    render();
+    return;
+  }
+  if (event.target.id === "suggest-dest") {
+    state.suggestDest = event.target.value;
+    return;
+  }
+  if (event.target.id === "suggest-cat") {
+    state.suggestCat = event.target.value;
+    return;
+  }
   if (event.target.id !== "review-photos") return;
   try {
     await addPhotos(event.target.files || [], t);
@@ -1573,6 +2002,11 @@ async function onSubmit(event) {
     if (email) state.authEmail = email.value;
     if (password) state.authPassword = password.value;
     await submitAuth();
+    return;
+  }
+  if (event.target.matches("[data-suggest-form]")) {
+    event.preventDefault();
+    await sendSuggestion();
     return;
   }
   if (!event.target.matches("[data-review-form]")) return;
@@ -1600,6 +2034,41 @@ function onInput(event) {
   }
   if (event.target.id === "auth-name") {
     state.authName = event.target.value;
+    return;
+  }
+  if (event.target.id === "fx-amount") {
+    state.fxAmount = event.target.value;
+    const result = document.querySelector(".fx-result");
+    if (result) result.textContent = `${convertFx()} ${state.fxTo}`;
+    return;
+  }
+  if (event.target.matches("[data-fx-rate]")) {
+    const code = event.target.getAttribute("data-fx-rate");
+    const value = Number(event.target.value);
+    if (Number.isFinite(value) && value > 0) {
+      state.fxRates[code] = value;
+      saveFxRates();
+    }
+    const result = document.querySelector(".fx-result");
+    if (result) result.textContent = `${convertFx()} ${state.fxTo}`;
+    return;
+  }
+  if (event.target.matches("[data-day-notes]")) {
+    const day = Number(event.target.getAttribute("data-day-notes"));
+    const target = state.trip?.days?.find((item) => item.day === day);
+    if (target) target.notes = event.target.value;
+    return;
+  }
+  if (event.target.id === "suggest-name") {
+    state.suggestName = event.target.value;
+    return;
+  }
+  if (event.target.id === "suggest-note") {
+    state.suggestNote = event.target.value;
+    return;
+  }
+  if (event.target.id === "suggest-maps") {
+    state.suggestMaps = event.target.value;
     return;
   }
   if (event.target.id !== "search-input") return;
@@ -1681,6 +2150,14 @@ async function boot() {
     state.placePins = {};
   }
   await initAuth();
+  if (isSignedIn()) {
+    try {
+      const remote = await loadRemoteTrips();
+      if (remote.length) state.savedTrips = remote;
+    } catch {
+      /* keep local trips if the remote list is unavailable */
+    }
+  }
   const returnPlace = sessionStorage.getItem(AUTH_RETURN_KEY);
   if (returnPlace && isSignedIn()) {
     sessionStorage.removeItem(AUTH_RETURN_KEY);
@@ -1711,6 +2188,9 @@ async function boot() {
   });
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => layoutPins()).catch(() => {});
   }
   await hideSplash();
 }
