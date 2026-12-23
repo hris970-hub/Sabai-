@@ -52,18 +52,28 @@ import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
   TRIP_STYLES,
+  airportLabel,
   destinationTransit,
   generateItinerary,
+  transitBetween,
   itineraryText,
+  localizeTransitCost,
+  localizeTransitHours,
   monthGuide,
+  monthName,
 } from "./planner.js";
 import {
+  decodeTripPayload,
+  fetchSharedTrip,
+  isTripUuid,
   loadLocalTrips,
   loadRemoteTrips,
   saveRemoteTrip,
+  shareTokenForTrip,
   submitPlaceSuggestion,
   upsertLocalTrip,
 } from "./trips.js";
+import { cachedWeather, loadWeather, monthlyClimate, weatherCondition } from "./weather.js";
 
 const FAV_KEY = "sabai-favorites";
 const LANG_KEY = "sabai-lang";
@@ -156,6 +166,13 @@ const state = {
   suggestBusy: false,
   friendQuery: "",
   inviteHandle: "",
+  fxUpdated: "",
+  fxLive: false,
+  sharedTrip: null,
+  sharedTripError: "",
+  openNotes: {},
+  weather: {},
+  weatherLoading: {},
 };
 
 const app = document.querySelector("#app");
@@ -176,14 +193,49 @@ function saveFavorites() {
 function loadFxRates() {
   try {
     const raw = JSON.parse(localStorage.getItem(FX_KEY) || "null");
+    if (raw && typeof raw === "object" && raw.rates) {
+      return { ...FX_DEFAULTS, ...raw.rates };
+    }
     return { ...FX_DEFAULTS, ...(raw && typeof raw === "object" ? raw : {}) };
   } catch {
     return { ...FX_DEFAULTS };
   }
 }
 
+function loadFxMeta() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FX_KEY) || "null");
+    return { updated: raw?.updated || "", live: Boolean(raw?.live) };
+  } catch {
+    return { updated: "", live: false };
+  }
+}
+
 function saveFxRates() {
-  localStorage.setItem(FX_KEY, JSON.stringify(state.fxRates));
+  localStorage.setItem(
+    FX_KEY,
+    JSON.stringify({ rates: state.fxRates, updated: state.fxUpdated, live: state.fxLive }),
+  );
+}
+
+async function refreshFxRates() {
+  const meta = loadFxMeta();
+  state.fxUpdated = meta.updated;
+  state.fxLive = meta.live;
+  try {
+    const response = await fetch("https://open.er-api.com/v6/latest/THB");
+    if (!response.ok) throw new Error("fx");
+    const data = await response.json();
+    const rates = data?.rates || {};
+    ["ILS", "USD", "EUR"].forEach((code) => {
+      if (Number.isFinite(rates[code])) state.fxRates[code] = Number(rates[code]);
+    });
+    state.fxUpdated = data.time_last_update_utc || new Date().toISOString();
+    state.fxLive = true;
+    saveFxRates();
+  } catch {
+    state.fxLive = false;
+  }
 }
 
 function t(key) {
@@ -353,6 +405,100 @@ function zoomControls() {
   </div>`;
 }
 
+function destRecord(id) {
+  return DESTINATIONS.find((dest) => dest.id === id) || null;
+}
+
+function ltr(value) {
+  return `<span dir="ltr">${escapeHtml(String(value ?? ""))}</span>`;
+}
+
+function transitArrow() {
+  return state.lang === "he" ? "←" : "→";
+}
+
+function transitAirportsHtml(leg) {
+  const airports = leg.airports || [];
+  if (!airports.length) return "";
+  return `<p class="transit-airports">${airports
+    .map((airport) => `<bdi>${escapeHtml(airportLabel(airport, state.lang))}</bdi>`)
+    .join(" · ")}</p>`;
+}
+
+function transitLineHtml(leg) {
+  const hours = localizeTransitHours(leg.hours, state.lang);
+  const cost = localizeTransitCost(leg.cost, state.lang);
+  const flight = leg.flightHours
+    ? ` · ${escapeHtml(t("flightTime"))} ${ltr(localizeTransitHours(leg.flightHours, state.lang))}`
+    : "";
+  return `<p class="transit-line">
+    <bdi>${escapeHtml(destName(leg.from))}</bdi>
+    <span class="transit-arrow" dir="ltr">${transitArrow()}</span>
+    <bdi>${escapeHtml(destName(leg.to))}</bdi>
+    · <bdi>${escapeHtml(t(leg.mode))}</bdi>
+    · ${ltr(hours)}${flight}
+    · ${ltr(cost)}
+  </p>${transitAirportsHtml(leg)}`;
+}
+
+function weatherFor(destinationId) {
+  return state.weather[destinationId] || cachedWeather(destRecord(destinationId)?.lat, destRecord(destinationId)?.lng);
+}
+
+function weatherBlock(destinationId, { compact = false } = {}) {
+  const dest = destRecord(destinationId);
+  if (!dest) return "";
+  const data = weatherFor(destinationId);
+  if (!data?.current) {
+    return `<article class="weather-card"><p class="label">${t("liveNow")}</p><p class="hint">${
+      state.weatherLoading[destinationId] ? t("liveNow") : t("weatherUnavailable")
+    }</p></article>`;
+  }
+  const current = weatherCondition(data.current.weather_code, state.lang);
+  const days = (data.daily?.time || []).slice(0, 7);
+  return `<article class="weather-card">
+    <div class="weather-now">
+      <span class="weather-pill">${current.icon} ${ltr(`${Math.round(data.current.temperature_2m)}°C`)} · ${escapeHtml(current.label)}</span>
+      <small>${t("liveNow")}</small>
+    </div>
+    ${
+      compact
+        ? ""
+        : `<p class="label">${t("forecast7")}</p>
+          <div class="forecast-row">${days
+            .map((date, index) => {
+              const cond = weatherCondition(data.daily.weather_code[index], state.lang);
+              const high = Math.round(data.daily.temperature_2m_max[index]);
+              const low = Math.round(data.daily.temperature_2m_min[index]);
+              const rain = data.daily.precipitation_probability_max?.[index];
+              const label = new Date(`${date}T12:00:00`).toLocaleDateString(state.lang === "he" ? "he-IL" : state.lang, {
+                weekday: "short",
+              });
+              return `<div class="forecast-day"><small>${escapeHtml(label)}</small><span>${cond.icon}</span><bdi dir="ltr">${high}°/${low}°</bdi>${
+                Number.isFinite(rain) ? `<small>${escapeHtml(tf("rainChance", { n: rain }))}</small>` : ""
+              }</div>`;
+            })
+            .join("")}</div>`
+    }
+  </article>`;
+}
+
+async function ensureWeather(destinationId) {
+  const dest = destRecord(destinationId);
+  if (!dest || state.weatherLoading[destinationId]) return;
+  if (state.weather[destinationId]) return;
+  state.weatherLoading[destinationId] = true;
+  const data = await loadWeather(dest.lat, dest.lng);
+  state.weatherLoading[destinationId] = false;
+  if (data) state.weather[destinationId] = data;
+  if (
+    (state.sheet === "seasons" || state.sheet === "picker" || (!state.sheet && state.destination === destinationId)) &&
+    (state.destination === destinationId || state.sheet === "seasons")
+  ) {
+    render();
+  }
+}
+
 function pickerSheet() {
   const sub = state.destination ? destName(state.destination) : t("allThailand");
   return `<section class="sheet picker">
@@ -362,21 +508,30 @@ function pickerSheet() {
     </div>
     <div class="sheet-body">
       ${accountPill()}
-      <button class="pick-row" data-action="profile">${icon("user")}<span>${t("myProfile")}</span></button>
-      <button class="pick-row" data-action="friends">${icon("friends")}<span>${t("friends")}</span>${
-        friendsState.pendingCount ? `<span class="badge">${friendsState.pendingCount}</span>` : ""
-      }</button>
-      ${visibleCategories()
-        .map((cat) => {
-          const count = categoryCount(cat);
-          return `<button class="pick-row" data-cat="${cat}">${icon(cat)}<span>${t(cat)}</span><small>${count}</small></button>`;
-        })
-        .join("")}
-      <button class="pick-row" data-action="favorites">${icon("heart")}<span>${t("favorites")}</span><small>${state.favorites.length}</small></button>
-      <button class="pick-row" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
-      <button class="pick-row" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
-      <button class="pick-row" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
-      <button class="pick-row" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
+      ${state.destination ? weatherBlock(state.destination) : ""}
+      <p class="label">${t("explore")}</p>
+      <div class="menu-grid">
+        ${visibleCategories()
+          .map((cat) => {
+            const count = categoryCount(cat);
+            return `<button class="pick-tile" data-cat="${cat}">${icon(cat)}<span>${t(cat)}</span><small>${count}</small></button>`;
+          })
+          .join("")}
+        <button class="pick-tile" data-action="favorites">${icon("heart")}<span>${t("favorites")}</span><small>${state.favorites.length}</small></button>
+      </div>
+      <p class="label">${t("planTools")}</p>
+      <div class="menu-grid">
+        <button class="pick-tile" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
+        <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
+        <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
+      </div>
+      <p class="label">${t("community")}</p>
+      <div class="menu-grid">
+        <button class="pick-tile" data-action="friends">${icon("friends")}<span>${t("friends")}</span>${
+          friendsState.pendingCount ? `<span class="badge">${friendsState.pendingCount}</span>` : ""
+        }</button>
+        <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
+      </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
   </section>`;
@@ -389,8 +544,8 @@ function transitBlock(destinationId) {
     ${legs
       .map(
         (leg) => `<article class="transit-card">
-          <strong>${destName(leg.from)} → ${destName(leg.to)}</strong>
-          <p>${t(leg.mode)} · ${leg.hours} · ${leg.cost}</p>
+          <strong><bdi>${escapeHtml(destName(leg.from))}</bdi> <span dir="ltr">${transitArrow()}</span> <bdi>${escapeHtml(destName(leg.to))}</bdi></strong>
+          ${transitLineHtml(leg)}
         </article>`
       )
       .join("")}`;
@@ -399,8 +554,70 @@ function transitBlock(destinationId) {
 function monthChips(selected, attr) {
   return `<div class="chip-row">${Array.from({ length: 12 }, (_, index) => {
     const month = index + 1;
-    return `<button type="button" class="chip ${selected === month ? "on" : ""}" data-${attr}="${month}">${month}</button>`;
+    return `<button type="button" class="chip ${selected === month ? "on" : ""}" data-${attr}="${month}">${escapeHtml(monthName(month, state.lang))}</button>`;
   }).join("")}</div>`;
+}
+
+function stayCard(day, previousDestination) {
+  if (!day.stayId || day.destination === previousDestination) return "";
+  const stay = PLACES.find((place) => place.id === day.stayId);
+  if (!stay) return "";
+  return `<article class="stay-card">
+    <p class="label">${t("whereToStay")}</p>
+    <button type="button" data-place="${stay.id}">${placeText(stay, "name")}</button>
+    <small>${escapeHtml(destName(day.destination))}</small>
+  </article>`;
+}
+
+function dayNotesBlock(day, readOnly) {
+  const open = Boolean(day.notes) || Boolean(state.openNotes[day.day]);
+  if (readOnly) return day.notes ? `<p class="day-note">${escapeHtml(day.notes)}</p>` : "";
+  if (!open) {
+    return `<button type="button" class="text-btn add-note" data-open-note="${day.day}">${t("addNote")}</button>`;
+  }
+  return `<label class="note-label">${t("dayNotes")}<textarea data-day-notes="${day.day}" rows="2">${escapeHtml(day.notes || "")}</textarea></label>`;
+}
+
+function tripDaysHtml(trip, { readOnly = false } = {}) {
+  let previousDestination = "";
+  return (trip.days || [])
+    .map((day) => {
+      const unused = PLACES.filter(
+        (place) => place.destination === day.destination && place.category !== "hotels" && !day.placeIds.includes(place.id),
+      ).slice(0, 8);
+      const html = `${stayCard(day, previousDestination)}<article class="day-card">
+        <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
+        ${dayNotesBlock(day, readOnly)}
+        ${(day.placeIds || [])
+          .map((id) => {
+            const place = PLACES.find((item) => item.id === id);
+            if (!place) return "";
+            return `<div class="trip-place" data-trip-place="${day.day}:${place.id}"><button type="button" data-place="${place.id}">${placeText(place, "name")}</button>${
+              readOnly
+                ? ""
+                : `<button type="button" class="remove-place" data-remove-place="${day.day}:${place.id}" aria-label="${escapeAttr(t("removePlace"))}">×</button>`
+            }</div>`;
+          })
+          .join("")}
+        ${
+          !readOnly && unused.length
+            ? `<label class="note-label">${t("addPlace")}<select data-add-place="${day.day}"><option value="">${t("addPlace")}</option>${unused
+                .map((place) => `<option value="${place.id}">${placeText(place, "name")}</option>`)
+                .join("")}</select></label>`
+            : ""
+        }
+        ${
+          day.transit
+            ? `<article class="transit-card"><strong>${t("transit")}</strong>${transitLineHtml(
+                day.transit.airports ? day.transit : transitBetween(day.transit.from, day.transit.to) || day.transit,
+              )}</article>`
+            : ""
+        }
+      </article>`;
+      previousDestination = day.destination;
+      return html;
+    })
+    .join("");
 }
 
 function plannerSheet() {
@@ -409,9 +626,8 @@ function plannerSheet() {
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
       <h2>${t("tripPlanner")}</h2>
-      <p class="sub">${t("seasonGuide")}</p>
     </div>
-    <div class="sheet-body">
+    <div class="sheet-body" id="planner-body">
       <p class="label">${t("tripLength")}</p>
       <div class="chip-row">${TRIP_LENGTHS.map((days) => `<button type="button" class="chip ${state.tripDays === days ? "on" : ""}" data-trip-days="${days}">${days} ${t("daysLabel")}</button>`).join("")}</div>
       <p class="label">${t("travelStyle")}</p>
@@ -425,39 +641,12 @@ function plannerSheet() {
       <button type="button" class="auth-submit" data-action="generate-trip">${t("generateTrip")}</button>
       ${
         trip
-          ? `${trip.days
-              .map((day) => {
-                const unused = PLACES.filter((place) => place.destination === day.destination && !day.placeIds.includes(place.id)).slice(0, 8);
-                return `<article class="day-card">
-                  <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
-                  <label class="note-label">${t("dayNotes")}<textarea data-day-notes="${day.day}" rows="2">${escapeHtml(day.notes || "")}</textarea></label>
-                  ${(day.placeIds || [])
-                    .map((id) => {
-                      const place = PLACES.find((item) => item.id === id);
-                      if (!place) return "";
-                      return `<div class="trip-place"><button type="button" data-place="${place.id}">${placeText(place, "name")}</button><button type="button" class="text-btn" data-remove-place="${day.day}:${place.id}">${t("removePlace")}</button></div>`;
-                    })
-                    .join("")}
-                  ${
-                    unused.length
-                      ? `<label class="note-label">${t("addPlace")}<select data-add-place="${day.day}"><option value="">${t("addPlace")}</option>${unused
-                          .map((place) => `<option value="${place.id}">${placeText(place, "name")}</option>`)
-                          .join("")}</select></label>`
-                      : ""
-                  }
-                  ${
-                    day.transit
-                      ? `<article class="transit-card"><strong>${t("transit")}</strong><p>${destName(day.transit.from)} → ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${day.transit.hours} · ${day.transit.cost}</p></article>`
-                      : ""
-                  }
-                </article>`;
-              })
-              .join("")}
+          ? `<div id="trip-result">${tripDaysHtml(trip)}
             <div class="place-actions">
               <button type="button" class="action-btn primary" data-action="save-trip">${t("saveTrip")}</button>
               <button type="button" class="action-btn" data-action="share-trip">${t("shareTrip")}</button>
             </div>
-            ${!isSignedIn() ? `<p class="auth-note">${t("localTripNote")}</p><button type="button" class="sign-in-review" data-action="account">${t("signInToSync")}</button>` : ""}`
+            ${!isSignedIn() ? `<p class="auth-note">${t("localTripNote")}</p><button type="button" class="sign-in-review" data-action="account">${t("signInToSync")}</button>` : ""}</div>`
           : `<p class="empty">${t("emptyTrip")}</p>`
       }
       ${
@@ -471,25 +660,52 @@ function plannerSheet() {
   </section>`;
 }
 
+function sharedTripSheet() {
+  const trip = state.sharedTrip;
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("sharedTrip")}</h2>
+      <p class="sub">${t("readOnlyTrip")}</p>
+    </div>
+    <div class="sheet-body">
+      ${
+        state.sharedTripError
+          ? `<p class="empty">${escapeHtml(state.sharedTripError)}</p>
+             <button type="button" class="auth-submit" data-action="close">${t("backToMap")}</button>`
+          : trip
+            ? `<h3 class="shared-title">${escapeHtml(trip.title || t("tripPlanner"))}</h3>
+               ${tripDaysHtml(trip, { readOnly: true })}
+               <button type="button" class="auth-submit" data-action="save-copy">${t("saveCopy")}</button>`
+            : `<p class="empty">${t("sharedTrip")}</p>`
+      }
+    </div>
+  </section>`;
+}
+
 function seasonsSheet() {
   const guide = monthGuide(state.seasonMonth);
   const labels = { andaman: t("andaman"), gulf: t("gulf"), north: t("north"), isan: t("isan"), central: t("central"), east: t("eastCoast") };
   const statusLabel = { peak: t("sunnyPeak"), shoulder: t("shoulder"), rainy: t("rainyMonsoon") };
+  const liveDest = state.destination || "bangkok";
   return `<section class="sheet tall">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
       <h2>${t("seasonGuide")}</h2>
-      <p class="sub">${t("travelMonth")}</p>
+      <p class="sub">${destName(liveDest)}</p>
     </div>
     <div class="sheet-body">
+      ${weatherBlock(liveDest)}
       ${monthChips(state.seasonMonth, "season-month")}
       ${guide
-        .map(
-          (row) => `<article class="season-card ${row.status}">
+        .map((row) => {
+          const climate = monthlyClimate(row.region, state.seasonMonth);
+          return `<article class="season-card ${row.status}">
             <div class="season-top"><strong>${labels[row.region]}</strong><span>${statusLabel[row.status]}</span></div>
+            <p>${t("typicalWeather")}: ${ltr(`${climate.low}–${climate.high}°C`)}</p>
             <p>${row.destinations.map((id) => destName(id)).join(" · ")}</p>
-          </article>`
-        )
+          </article>`;
+        })
         .join("")}
     </div>
   </section>`;
@@ -527,6 +743,11 @@ function toolsSheet() {
         <select id="fx-to">${currencies.map((code) => `<option ${state.fxTo === code ? "selected" : ""}>${code}</option>`).join("")}</select>
       </div>
       <p class="fx-result">${result} ${state.fxTo}</p>
+      <p class="hint">${
+        state.fxUpdated
+          ? escapeHtml(tf("rateUpdated", { date: new Date(state.fxUpdated).toLocaleDateString(state.lang === "he" ? "he-IL" : state.lang) }))
+          : t("rateOffline")
+      }${state.fxLive ? "" : ` · ${t("rateOffline")}`}</p>
       <div class="fx-rates">
         ${["ILS", "USD", "EUR"]
           .map(
@@ -553,7 +774,7 @@ function suggestSheet() {
     <div class="sheet-body">
       ${
         !isSignedIn()
-          ? `<p class="empty">${t("signInToSuggest")}</p><button type="button" class="auth-submit" data-action="account">${t("signIn")}</button>`
+          ? `${valuePreview("suggest")}<p class="empty">${t("signInToSuggest")}</p><button type="button" class="auth-submit" data-action="account">${t("signIn")}</button>`
           : `<form class="auth-form" data-suggest-form>
               <label>${t("placeName")}<input id="suggest-name" value="${escapeAttr(state.suggestName)}" /></label>
               <label>${t("destination")}<select id="suggest-dest">${DESTINATIONS.map((dest) => `<option value="${dest.id}" ${state.suggestDest === dest.id ? "selected" : ""}>${dest[state.lang]}</option>`).join("")}</select></label>
@@ -713,8 +934,18 @@ function accountPill() {
   </button>`;
 }
 
-function signInCta(messageKey) {
-  return `<p class="empty">${t(messageKey)}</p>
+function valuePreview(kind) {
+  const keys = {
+    profile: ["previewProfile1", "previewProfile2", "previewProfile3"],
+    friends: ["previewFriends1", "previewFriends2", "previewFriends3"],
+    suggest: ["previewSuggest1", "previewSuggest2", "previewSuggest3"],
+  }[kind] || [];
+  if (!keys.length) return "";
+  return `<ul class="value-preview">${keys.map((key) => `<li>${t(key)}</li>`).join("")}</ul>`;
+}
+
+function signInCta(messageKey, previewKind = "") {
+  return `${previewKind ? valuePreview(previewKind) : ""}<p class="empty">${t(messageKey)}</p>
     <button type="button" class="google-btn" data-action="google" ${state.authBusy ? "disabled" : ""}>${t("continueGoogle")}</button>
     <div class="auth-tabs" role="tablist">
       <button type="button" role="tab" data-auth-tab="signin" class="${state.authTab === "signin" ? "active" : ""}">${t("signIn")}</button>
@@ -758,7 +989,7 @@ function profileSheet() {
     <div class="sheet-body">
       ${
         !signedIn
-          ? signInCta("signInForProfile")
+          ? signInCta("signInForProfile", "profile")
           : profileState.loading
             ? `<p class="empty">${t("loadingProfile")}</p>`
             : profileState.error
@@ -828,7 +1059,7 @@ function friendsSheet() {
     <div class="sheet-body">
       ${
         !signedIn
-          ? signInCta("signInForFriends")
+          ? signInCta("signInForFriends", "friends")
           : friendsState.loading
             ? `<p class="empty">${t("loadingFriends")}</p>`
             : `${friendsState.error ? `<p class="empty">${t("friendsLoadError")}</p>` : ""}
@@ -962,7 +1193,11 @@ function inviteSheet() {
     <div class="sheet-body">
       ${
         status === "missing" || status === "unavailable"
-          ? `<p class="empty">${t("inviteMissing")}</p>`
+          ? `<p class="empty">${t("inviteMissing")}</p>
+             <div class="place-actions">
+               <button type="button" class="action-btn primary" data-action="friends">${t("searchFriendsCta")}</button>
+               <button type="button" class="action-btn" data-action="close">${t("backToMap")}</button>
+             </div>`
           : `<article class="invite-card">
               ${personLine(profile, friendsState.inviteHandle)}
               <h3>${escapeHtml(profile?.display_name || friendsState.inviteHandle || t("traveler"))}</h3>
@@ -1053,6 +1288,7 @@ function sheetHtml() {
   if (state.sheet === "account") return accountSheet();
   if (state.sheet === "destinations") return destinationsSheet();
   if (state.sheet === "planner") return plannerSheet();
+  if (state.sheet === "shared-trip") return sharedTripSheet();
   if (state.sheet === "seasons") return seasonsSheet();
   if (state.sheet === "tools") return toolsSheet();
   if (state.sheet === "suggest") return suggestSheet();
@@ -1078,10 +1314,14 @@ function render() {
       ${state.sheet ? "" : `<button type="button" class="season-pill" data-action="seasons">${t("seasonGuide")}</button>`}
       ${
         state.destination && !state.sheet
-          ? `<div class="region-bubble" data-action="browse-region" role="button" tabindex="0">
+          ? `<div class="region-bubble">
               <h2>${destName(state.destination)}</h2>
               <p>${destTagline(state.destination)}</p>
-              <button class="clear-link" data-action="clear-region">${t("clear")}</button>
+              ${weatherBlock(state.destination, { compact: true })}
+              <div class="bubble-actions">
+                <button type="button" class="explore-btn" data-action="browse-region">${t("explorePlaces")}</button>
+                <button class="clear-link" data-action="clear-region">${t("clear")}</button>
+              </div>
             </div>`
           : ""
       }
@@ -1101,6 +1341,9 @@ function render() {
   if (detailBody) detailBody.scrollTop = detailScroll;
   layoutPins();
   bindMapGestures();
+  if (state.destination) ensureWeather(state.destination);
+  if (state.sheet === "seasons") ensureWeather(state.destination || "bangkok");
+  if (state.sheet === "picker" && state.destination) ensureWeather(state.destination);
   if (
     state.sheet === "detail" &&
     state.placeId &&
@@ -1263,6 +1506,7 @@ function layoutLabels(metrics, left, top) {
   const nudgeFade = Math.max(0, Math.min(1, (1.5 - view.scale) / 0.5));
   const towns = DESTINATIONS.filter((dest) => {
     if (!dest.pin || !state.rawPins?.[dest.id]) return false;
+    if (state.destination && dest.id !== state.destination) return false;
     if (PRIMARY.has(dest.id) || dest.tier === 1 || EASTERN.has(dest.id)) return true;
     if (dest.tier === 3) return view.scale >= 1.78;
     return view.scale >= SECONDARY_ZOOM;
@@ -1291,6 +1535,7 @@ function layoutLabels(metrics, left, top) {
       if (state.kosherOnly && state.category === "restaurants" && place.category === "restaurants" && !place.kosher) {
         continue;
       }
+      if (state.destination && place.destination !== state.destination) continue;
       const pin = state.placePins[place.id];
       if (!pin) continue;
       const x = left + pin.x * metrics.worldW * view.scale;
@@ -1546,7 +1791,7 @@ function bindMapGestures() {
 
   stage.addEventListener("pointerdown", (event) => {
     if (state.sheet) return;
-    if (event.target.closest(".zoom-controls, .region-bubble")) return;
+    if (event.target.closest(".zoom-controls, .region-bubble, .season-pill")) return;
     viewAnim += 1;
     mapMetrics(true);
     const pin = event.target.closest(".pin");
@@ -2193,12 +2438,25 @@ function onClick(event) {
     render();
     return;
   }
+  const openNote = event.target.closest("[data-open-note]");
+  if (openNote) {
+    state.openNotes[openNote.getAttribute("data-open-note")] = true;
+    render();
+    return;
+  }
   const removePlace = event.target.closest("[data-remove-place]");
   if (removePlace) {
     const [day, placeId] = removePlace.getAttribute("data-remove-place").split(":");
-    const target = state.trip?.days?.find((item) => item.day === Number(day));
-    if (target) target.placeIds = target.placeIds.filter((id) => id !== placeId);
-    render();
+    const row = removePlace.closest(".trip-place");
+    const finish = () => {
+      const target = state.trip?.days?.find((item) => item.day === Number(day));
+      if (target) target.placeIds = target.placeIds.filter((id) => id !== placeId);
+      render();
+    };
+    if (row) {
+      row.classList.add("leaving");
+      window.setTimeout(finish, 240);
+    } else finish();
     return;
   }
   const addFriend = event.target.closest("[data-add-friend]");
@@ -2268,13 +2526,22 @@ function onClick(event) {
   if (loadTrip) {
     const found = state.savedTrips.find((item) => item.id === loadTrip.getAttribute("data-load-trip"));
     if (found) {
+      const meta = found.meta || found.meta_json || {};
       state.trip = {
         id: found.id,
         title: found.title,
         days: found.days || found.days_json || [],
-        meta: found.meta || found.meta_json || {},
+        meta,
       };
+      if (meta.days) state.tripDays = meta.days;
+      if (meta.style) state.tripStyle = meta.style;
+      if (meta.month) state.tripMonth = meta.month;
+      if (typeof meta.kosher === "boolean") state.tripKosher = meta.kosher;
+      state.sheet = "planner";
       render();
+      window.requestAnimationFrame(() => {
+        document.querySelector("#trip-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
     return;
   }
@@ -2421,7 +2688,13 @@ function onClick(event) {
     generated.id = crypto.randomUUID();
     generated.title = `${state.tripDays} ${t("daysLabel")} · ${t(state.tripStyle)}`;
     state.trip = generated;
+    state.openNotes = {};
     render();
+    window.requestAnimationFrame(() => {
+      document.querySelector("#trip-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  } else if (action === "save-copy") {
+    saveSharedCopy();
   } else if (action === "save-trip") {
     saveCurrentTrip();
   } else if (action === "share-trip") {
@@ -2474,8 +2747,21 @@ async function sendSuggestion() {
   }
 }
 
+function tripShareUrl(trip) {
+  const preferUuid = isSignedIn() && isTripUuid(trip.id);
+  const token = shareTokenForTrip(trip, { preferUuid });
+  return `${window.location.origin}/?trip=${encodeURIComponent(token)}`;
+}
+
 async function shareCurrentTrip() {
   if (!state.trip) return;
+  if (isSignedIn()) {
+    try {
+      await saveRemoteTrip(state.trip);
+    } catch {
+      /* encoded links still work if the remote save fails */
+    }
+  }
   const text = itineraryText(state.trip, {
     destName,
     placeName: (id) => {
@@ -2483,19 +2769,63 @@ async function shareCurrentTrip() {
       return place ? placeText(place, "name") : id;
     },
     t,
+    lang: state.lang,
   });
-  const url = `${window.location.origin}/?trip=${encodeURIComponent(state.trip.id)}`;
+  const url = tripShareUrl(state.trip);
   try {
     if (navigator.share) {
-      await navigator.share({ title: state.trip.title, text, url });
+      await navigator.share({ title: state.trip.title || t("tripPlanner"), text, url });
       return;
     }
     await navigator.clipboard.writeText(`${text}\n${url}`);
-    showToast(t("linkCopied"));
+    showToast(t("tripCopied"));
   } catch (error) {
     if (error?.name === "AbortError") return;
-    showToast(t("shareFailed"));
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t("tripCopied"));
+    } catch {
+      showToast(t("tripShareFailed"));
+    }
   }
+}
+
+function saveSharedCopy() {
+  if (!state.sharedTrip) return;
+  const copy = {
+    ...state.sharedTrip,
+    id: crypto.randomUUID(),
+    title: state.sharedTrip.title || t("tripPlanner"),
+    days: (state.sharedTrip.days || []).map((day) => ({ ...day, placeIds: [...(day.placeIds || [])] })),
+  };
+  state.trip = copy;
+  upsertLocalTrip(copy);
+  state.savedTrips = loadLocalTrips();
+  if (isSignedIn()) saveRemoteTrip(copy).catch(() => {});
+  state.sheet = "planner";
+  showToast(t("copySaved"));
+}
+
+async function openSharedTrip(token) {
+  state.sheet = "shared-trip";
+  state.sharedTrip = null;
+  state.sharedTripError = "";
+  render();
+  try {
+    let trip = null;
+    if (isTripUuid(token)) trip = await fetchSharedTrip(token);
+    if (!trip) trip = decodeTripPayload(token);
+    if (!trip) {
+      state.sharedTripError = t("sharedTripMissing");
+    } else {
+      state.sharedTrip = trip;
+    }
+  } catch {
+    const decoded = decodeTripPayload(token);
+    if (decoded) state.sharedTrip = decoded;
+    else state.sharedTripError = t("sharedTripMissing");
+  }
+  if (state.sheet === "shared-trip") render();
 }
 
 async function onChange(event) {
@@ -2695,11 +3025,13 @@ function onInput(event) {
 
 function readLaunchParams() {
   const params = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
   return {
     place: params.get("place"),
     dest: params.get("dest"),
     cat: params.get("cat"),
     addFriend: params.get("addFriend"),
+    trip: params.get("trip") || hash.get("trip"),
   };
 }
 
@@ -2730,6 +3062,9 @@ function applyLaunchParams() {
     resolveInvite(launch.addFriend).then(() => {
       if (state.sheet === "invite") render();
     });
+  }
+  if (launch.trip) {
+    openSharedTrip(launch.trip);
   }
 }
 
@@ -2764,6 +3099,7 @@ async function boot() {
   } catch {
     state.placePins = {};
   }
+  await refreshFxRates();
   await initAuth();
   if (isSignedIn()) {
     try {
