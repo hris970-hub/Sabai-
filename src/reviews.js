@@ -1,0 +1,278 @@
+const MAX_PHOTOS = 4;
+const MAX_EDGE = 1280;
+const JPEG_QUALITY = 0.72;
+
+export const reviewState = {
+  placeId: null,
+  loading: false,
+  error: "",
+  signedIn: false,
+  viewerName: "",
+  average: 0,
+  count: 0,
+  items: [],
+};
+
+export const draft = {
+  placeId: null,
+  rating: 0,
+  text: "",
+  photos: [],
+  submitting: false,
+  message: "",
+};
+
+export function resetDraft(placeId) {
+  for (const photo of draft.photos) URL.revokeObjectURL(photo.url);
+  draft.placeId = placeId;
+  draft.rating = 0;
+  draft.text = "";
+  draft.photos = [];
+  draft.submitting = false;
+  draft.message = "";
+}
+
+export function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function localeFor(lang) {
+  if (lang === "he") return "he-IL";
+  if (lang === "es") return "es-ES";
+  if (lang === "ru") return "ru-RU";
+  return "en-GB";
+}
+
+export function formatReviewDate(iso, lang) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(localeFor(lang), {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
+export function roundAverage(value) {
+  return Math.round(Number(value || 0) * 2) / 2;
+}
+
+export function formatAverage(value) {
+  const rounded = roundAverage(value);
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+function starFill(value, rating) {
+  if (rating >= value) return "on";
+  if (rating >= value - 0.5) return "half";
+  return "";
+}
+
+const STAR_PATH = "M12 2.4 14.7 8l6.2.9-4.5 4.4 1.1 6.2L12 16.6 6.5 19.5l1.1-6.2L3.1 8.9 9.3 8 12 2.4z";
+let starClip = 0;
+
+function starGlyph(fill) {
+  if (fill === "half") {
+    const clip = `star-half-${++starClip}`;
+    return `<svg class="star-glyph" viewBox="0 0 24 24" aria-hidden="true">
+      <defs><clipPath id="${clip}"><rect x="0" y="0" width="12" height="24"/></clipPath></defs>
+      <path class="star-outline" d="${STAR_PATH}"/>
+      <path class="star-fill" d="${STAR_PATH}" clip-path="url(#${clip})"/>
+    </svg>`;
+  }
+  const shape = fill === "on" ? "star-fill" : "star-outline";
+  return `<svg class="star-glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="${shape}" d="${STAR_PATH}"/></svg>`;
+}
+
+function starsHtml(rating, interactive) {
+  return `<div class="stars ${interactive ? "pick" : ""}" dir="ltr" role="${interactive ? "radiogroup" : "img"}" aria-label="${rating}">
+    ${[1, 2, 3, 4, 5]
+      .map((value) => {
+        const fill = interactive ? (value <= rating ? "on" : "") : starFill(value, rating);
+        if (!interactive) return `<span class="star ${fill}">${starGlyph(fill)}</span>`;
+        return `<button type="button" class="star ${fill}" data-action="rate" data-rating="${value}" aria-label="${value}">${starGlyph(fill)}</button>`;
+      })
+      .join("")}
+  </div>`;
+}
+
+export function reviewsSection(t, lang) {
+  const rounded = roundAverage(reviewState.average);
+  const summary =
+    reviewState.count > 0
+      ? `<div class="review-summary"><span class="avg">${formatAverage(reviewState.average)}</span><div class="review-score">${starsHtml(rounded, false)}<span>${reviewState.count} ${reviewState.count === 1 ? t("reviewOne") : t("reviewMany")}</span></div></div>`
+      : `<p class="review-summary muted">${t("noReviews")}</p>`;
+
+  const composer = reviewState.signedIn
+    ? `<form class="review-form" data-review-form>
+        <p class="review-as">${t("reviewingAs")} ${escapeHtml(reviewState.viewerName || t("traveler"))}</p>
+        <p class="label">${t("yourRating")}</p>
+        ${starsHtml(draft.rating, true)}
+        <label class="label" for="review-text">${t("yourReview")}</label>
+        <textarea id="review-text" dir="auto" maxlength="800" placeholder="${escapeHtml(t("reviewPlaceholder"))}">${escapeHtml(draft.text)}</textarea>
+        <div class="photo-picks">
+          ${draft.photos
+            .map(
+              (photo, index) => `<span class="photo-pick">
+                <img src="${photo.url}" alt="" />
+                <button type="button" data-action="drop-photo" data-index="${index}" aria-label="${escapeHtml(t("removePhoto"))}">×</button>
+              </span>`,
+            )
+            .join("")}
+        </div>
+        <div class="review-actions">
+          <label class="photo-btn">
+            ${t("addPhotos")}
+            <input id="review-photos" type="file" accept="image/*" multiple />
+          </label>
+          <button type="submit" class="submit-review" ${draft.submitting ? "disabled" : ""}>${draft.submitting ? t("posting") : t("submitReview")}</button>
+        </div>
+        ${draft.message ? `<p class="review-note">${escapeHtml(draft.message)}</p>` : ""}
+      </form>`
+    : `<p class="sign-in-review">${t("signInToReview")}</p>`;
+
+  const list = reviewState.loading
+    ? `<p class="review-note">${t("loadingReviews")}</p>`
+    : reviewState.error
+      ? `<p class="review-note">${t("reviewsLoadError")}</p>`
+      : reviewState.items
+          .map(
+            (item) => `<article class="review-card">
+              <div class="review-top">
+                <strong>${escapeHtml(item.name || t("traveler"))}</strong>
+                ${starsHtml(item.rating, false)}
+              </div>
+              <time datetime="${escapeHtml(item.createdAt)}">${escapeHtml(formatReviewDate(item.createdAt, lang))}</time>
+              ${item.body ? `<p dir="auto">${escapeHtml(item.body)}</p>` : ""}
+              ${
+                item.photoIds?.length
+                  ? `<div class="review-photos">${item.photoIds
+                      .map(
+                        (id) =>
+                          `<button type="button" class="review-photo" data-action="view-photo" data-photo="${escapeHtml(id)}"><img src="/api/photos?id=${encodeURIComponent(id)}" alt="" /></button>`,
+                      )
+                      .join("")}</div>`
+                  : ""
+              }
+            </article>`,
+          )
+          .join("");
+
+  return `<section class="reviews" id="reviews-root">
+    <p class="label">${t("reviews")}</p>
+    ${summary}
+    ${composer}
+    <div class="review-list">${list}</div>
+  </section>`;
+}
+
+export async function loadReviews(placeId) {
+  reviewState.placeId = placeId;
+  reviewState.loading = true;
+  reviewState.error = "";
+  try {
+    const response = await fetch(`/api/reviews?placeId=${encodeURIComponent(placeId)}`, { cache: "no-store" });
+    if (!response.ok) throw new Error("load");
+    const data = await response.json();
+    if (reviewState.placeId !== placeId) return;
+    reviewState.signedIn = Boolean(data.viewer?.signedIn);
+    reviewState.viewerName = data.viewer?.name || "";
+    reviewState.average = Number(data.average || 0);
+    reviewState.count = Number(data.count || 0);
+    reviewState.items = Array.isArray(data.reviews) ? data.reviews : [];
+  } catch {
+    if (reviewState.placeId !== placeId) return;
+    reviewState.error = "load";
+    reviewState.items = [];
+    reviewState.count = 0;
+    reviewState.average = 0;
+  } finally {
+    if (reviewState.placeId === placeId) reviewState.loading = false;
+  }
+}
+
+async function compressImage(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+  if (!blob) throw new Error("compress");
+  return blob;
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+export async function addPhotos(fileList, t) {
+  const files = [...fileList].filter((file) => file.type.startsWith("image/"));
+  const room = MAX_PHOTOS - draft.photos.length;
+  if (room <= 0) {
+    draft.message = t("photoLimit");
+    return;
+  }
+  for (const file of files.slice(0, room)) {
+    const blob = await compressImage(file);
+    draft.photos.push({ url: URL.createObjectURL(blob), blob });
+  }
+  if (files.length > room) draft.message = t("photoLimit");
+  else draft.message = "";
+}
+
+export function dropPhoto(index) {
+  const [removed] = draft.photos.splice(index, 1);
+  if (removed) URL.revokeObjectURL(removed.url);
+}
+
+export async function submitReview(placeId, t) {
+  if (!draft.rating) {
+    draft.message = t("needRating");
+    return false;
+  }
+  draft.submitting = true;
+  draft.message = "";
+  try {
+    const photos = [];
+    for (const photo of draft.photos) {
+      photos.push({ data: await blobToBase64(photo.blob) });
+    }
+    const response = await fetch("/api/reviews", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        placeId,
+        rating: draft.rating,
+        body: draft.text.trim(),
+        photos,
+      }),
+    });
+    if (response.status === 401) {
+      reviewState.signedIn = false;
+      draft.message = t("signInToReview");
+      return false;
+    }
+    if (!response.ok) throw new Error("save");
+    resetDraft(placeId);
+    await loadReviews(placeId);
+    draft.message = t("reviewSaved");
+    return true;
+  } catch {
+    draft.message = t("reviewFailed");
+    return false;
+  } finally {
+    draft.submitting = false;
+  }
+}
