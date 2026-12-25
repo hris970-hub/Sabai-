@@ -181,6 +181,125 @@ export function placeHours(place, lang) {
   return pick(OVERRIDE[place.id]?.hours, lang) || pick(HOURS[place.category], lang);
 }
 
+// "Probably open now" status, computed from the English hours text (the
+// canonical wording) against the current time in Thailand, whatever the
+// reader's own timezone is. Hours are approximate — mostly per category —
+// so the UI hedges ("probably") and shows a disclaimer. Truly vague hours
+// (generic markets, Chabad, "until the pot is gone") return null and the UI
+// shows no status at all rather than guessing.
+
+const DAY_INDEX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+
+function thailandNow(now) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Bangkok",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (type) => parts.find((part) => part.type === type)?.value || "";
+  const hour = Number(get("hour")) % 24;
+  const minute = Number(get("minute"));
+  return {
+    day: DAY_INDEX[get("weekday").slice(0, 3).toLowerCase()],
+    minutes: hour * 60 + minute,
+    time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
+  };
+}
+
+function parseHoursText(text) {
+  const lower = text.toLowerCase();
+  if (/see local|hours change|confirm before|until the pot|morning until/.test(lower)) return null;
+  if (/24 hours|reception 24h|open 24/.test(lower)) return { alwaysOpen: true };
+
+  // Day restrictions: "Wed–Mon ... · closed Tue", "Sat–Sun 09:00–18:00".
+  let allowedDays = null;
+  const range = lower.match(/\b(sun|mon|tue|wed|thu|fri|sat)\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)\b/);
+  if (range) {
+    allowedDays = new Set();
+    let day = DAY_INDEX[range[1]];
+    for (let i = 0; i < 7; i += 1) {
+      allowedDays.add(day);
+      if (day === DAY_INDEX[range[2]]) break;
+      day = (day + 1) % 7;
+    }
+  }
+  const closed = lower.match(/closed\s+(sun|mon|tue|wed|thu|fri|sat)\b/);
+  if (closed) {
+    allowedDays = allowedDays || new Set([0, 1, 2, 3, 4, 5, 6]);
+    allowedDays.delete(DAY_INDEX[closed[1]]);
+  }
+
+  const toMinutes = (hour, minute) => Number(hour) * 60 + Number(minute);
+  let open = null;
+  let close = null;
+  const times = lower.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+  const late = lower.match(/(\d{1,2}):(\d{2})\s*[–-]\s*late/);
+  const from = lower.match(/(?:from|about)\s*(\d{1,2}):(\d{2})/);
+  if (times) {
+    open = toMinutes(times[1], times[2]);
+    close = toMinutes(times[3], times[4]);
+  } else if (late) {
+    open = toMinutes(late[1], late[2]);
+    close = 2 * 60; // "22:00–late" — assume 02:00
+  } else if (/daylight/.test(lower)) {
+    open = 6 * 60;
+    close = 18 * 60 + 30;
+  } else if (from) {
+    open = toMinutes(from[1], from[2]);
+    close = 23 * 60; // dinner / evenings, no stated close
+  } else {
+    return null;
+  }
+  if (close <= open) close += 24 * 60; // overnight, incl. "–00:00"
+  return { open, close, allowedDays };
+}
+
+function formatMinutes(minutes) {
+  const wrapped = ((minutes % (24 * 60)) + 24 * 60) % (24 * 60);
+  return `${String(Math.floor(wrapped / 60)).padStart(2, "0")}:${String(wrapped % 60).padStart(2, "0")}`;
+}
+
+// Returns null when the hours are too vague to judge, otherwise
+// { state: "open" | "closing-soon" | "closed", closesAt, opensAt,
+//   opensInDays, opensWeekday, thailandTime }.
+export function placeOpenStatus(place, now = new Date()) {
+  const text = pick(OVERRIDE[place.id]?.hours, "en") || pick(HOURS[place.category], "en");
+  const parsed = parseHoursText(text);
+  if (!parsed) return null;
+  const thai = thailandNow(now);
+  const base = { thailandTime: thai.time, closesAt: null, opensAt: null, opensInDays: null, opensWeekday: null };
+  if (parsed.alwaysOpen) return { ...base, state: "open" };
+
+  const { open, close, allowedDays } = parsed;
+  const dayAllowed = (day) => !allowedDays || allowedDays.has(((day % 7) + 7) % 7);
+  // A session that started yesterday can still be running after midnight.
+  for (const offset of [-1, 0]) {
+    if (!dayAllowed(thai.day + offset)) continue;
+    const nowAbs = thai.minutes - offset * 24 * 60;
+    if (nowAbs >= open && nowAbs < close) {
+      const closesAt = formatMinutes(close);
+      return close - nowAbs <= 60
+        ? { ...base, state: "closing-soon", closesAt }
+        : { ...base, state: "open", closesAt };
+    }
+  }
+  for (let offset = 0; offset <= 7; offset += 1) {
+    if (!dayAllowed(thai.day + offset)) continue;
+    if (offset * 24 * 60 + open > thai.minutes) {
+      return {
+        ...base,
+        state: "closed",
+        opensAt: formatMinutes(open),
+        opensInDays: offset,
+        opensWeekday: (thai.day + offset) % 7,
+      };
+    }
+  }
+  return { ...base, state: "closed" };
+}
+
 export function mapsUrl(place) {
   const lat = place.lat;
   const lng = place.lng ?? place.lon;
