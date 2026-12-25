@@ -2,7 +2,7 @@
   "name": "Pin & Fly",
   "short_name": "Pin & Fly",
   "display": "standalone",
-  "background_color": "#acccbf",
+  "background_color": "#FDE569",
   "theme_color": "#acccbf",
   "start_url": "/",
   "icons": [

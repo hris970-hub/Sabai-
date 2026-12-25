@@ -476,3 +476,33 @@ lower priority), Pattaya Beach (Wong Amat/Jomtien/Koh Larn cover
 beaches better), Terminal 21 (verified reserve). Existing checks:
 Horizon open daily 16:00–01:00, Mum Aroi open (branch confusion
 warned), Koh Larn ferry now 40 THB, Thepprasit fullest Fri–Sun.
+
+### Isan + small destinations (92 new; 400 → 492) — checked 25 Dec 2026
+
+Buriram 4→13, Ubon Ratchathani 5→15, Khao Yai 5→13, Sukhothai 5→14,
+Khao Lak 4→13, Khao Sok 4→13, Udon Thani 5→14, Khon Kaen 5→14,
+Nakhon Phanom 4→14, Chiang Khan 4→14. Verified-open Dec 2026 via
+official sites, Dec 2026 guides and live listings; full per-place
+evidence in the round research. No verified kosher/Israeli place in
+these destinations; no kosher tags invented. Seasonal notes in-app:
+Similan Islands open 15 Oct–15 May only (Ko Tachai closed since 2016);
+Khao Sok/Khao Lak waterfalls rain-dependent; Buriram Walking Street
+Sat–Sun; Khon Kaen National Museum under renovation Sep 2026,
+completion unverified — app warns to check. Prices are typical ranges,
+hotel/lake packages operator-dependent. Photos: credited Wikimedia,
+14 exact, 78 labeled area, visually checked on contact sheets;
+weak/misleading candidates (insects, ISS Earth views, football teams,
+school buildings) rejected and replaced.
+Rejected: Palio Khao Yai (closed since Covid), Primo Piazza
+(unreliable 2026), Yellow Submarine Coffee Tank (no current
+verification), Dream Café Sukhothai (old listings only), Cambodia
+border temples (closed, 2025 fighting), Samuay & Sons Udon
+(temporarily closed), Fairy Plaza Khon Kaen (unverifiable), Monkey
+Dive Hostel Khaolak (contradictory closure), Nam Talu Cave (seasonal
+flash-flood closure), Phu Kradueng (separate Loei destination).
+Flags resolved: heka-bangkok listed temporarily closed Dec 2026
+(Bangkok Venues/Instagram) — hedged in-app, not replaced, no proof of
+permanent closure; barracuda-tao corrected to Barracuda Rooftop,
+south Sairee (10.088227, 99.827514) with Chalok Baan Kao beach branch
+noted, pin fixed; granmonte coordinates corrected to 14.568174,
+101.277657 (was ~13 km off), pin recomputed.

@@ -25,7 +25,7 @@ npm run preview
 
 ## Place photos
 
-Most place photos are local files in `public/photos/`. The 305 credited replacement photos load directly from Wikimedia Commons instead: each entry in `src/photo-credits.json` records the photographer, license, source page, and a `remoteUrl`, and the app prefers that URL over the local file (the older local files for those places are unused). To bundle them locally, run `python3 scripts/fetch_credited_photos.py --force`, commit the downloaded JPGs, and drop `remoteUrl` from the credits file. `python3 scripts/audit_photos.py` checks for missing, duplicate, or undersized photos.
+Most place photos are local files in `public/photos/`. The 492 credited replacement photos load directly from Wikimedia Commons instead: each entry in `src/photo-credits.json` records the photographer, license, source page, and a `remoteUrl`, and the app prefers that URL over the local file (the older local files for those places are unused). To bundle them locally, run `python3 scripts/fetch_credited_photos.py --force`, commit the downloaded JPGs, and drop `remoteUrl` from the credits file. `python3 scripts/audit_photos.py` checks for missing, duplicate, or undersized photos.
 
 ## Supabase
 

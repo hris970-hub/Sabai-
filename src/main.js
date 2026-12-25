@@ -4131,6 +4131,7 @@ async function hideSplash() {
   if (tagline) tagline.textContent = t("tagline");
   const wait = Math.max(0, SPLASH_MS - (Date.now() - splashStarted));
   await new Promise((resolve) => window.setTimeout(resolve, wait));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#acccbf");
   if (!splash) return;
   splash.classList.add("fade");
   await new Promise((resolve) => window.setTimeout(resolve, 420));
