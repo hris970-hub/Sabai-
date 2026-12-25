@@ -210,3 +210,56 @@ prices/noise — reserve), Blue Water (verified, first alternate). Not
 assessed: Summer Luxury, Koh Tao Cabana, Coral Grand, Aow Leuk, Mango
 Viewpoint, Coconut Monkey, Cafe Culture, High Bar, Maya Beach Club, Leo
 Bar, Master Divers.
+
+## North + central expansion (2026-12-25)
+
+49 new places, verified open Dec 2026. Prices typical, not live quotes.
+Photos: 23 exact, 26 labeled area (Wikimedia Commons, credits in
+src/photo-credits.json, visually checked on contact sheets; 5 weak area
+photos replaced after inspection).
+
+### Pai (10 new; 9 -> 19)
+Reverie Siam (Expedia Dec 2026), Rose of Pai (Expedia 23 Dec 2026),
+Common Grounds (Hostelworld Dec 2026), Pai Canyon (checked 9 Dec 2026),
+White Buddha (checked Sep 2026), Bamboo Bridge (updated Dec 2026),
+Om Garden / Charlie & Lek (Tripadvisor reviews 2026), Earth Tone
+(checked Nov 2026), Spirit Bar (updated Oct 2026).
+Not added: Edible Jazz (now operates as Jazz Up — re-verify under new
+name), Pam Bok Waterfall + Yun Lai (verified reserves), Tha Pai Hot
+Springs (possible duplicate of pai-hotspring-spa).
+
+### Chiang Rai (13 new; 5 -> 18)
+Le Meridien (official festive event 24 Dec 2026), Nak Nakara + Mercy
+Hostel (Nov 2026 prices), Blue Temple (TAT, free 07:00–20:00),
+Baan Dam (updated 11 Dec 2026), Wat Huay Pla Kang (lift fee reports
+conflict — app hedges), Singha Park (TAT), Golden Triangle, Doi Tung,
+Choui Fong (updated 25 Dec 2026), Clock Tower light show, Barrab
+(Tripadvisor Oct 2026), Melt in Your Mouth (Dec 2026).
+Not added: Reggae Bar + Akha Cottage (no 2025–26 verification),
+Siam Corner (weak verification). Reserves: Khun Korn Waterfall
+(seasonal closure), Hilltribe Museum.
+
+### Kanchanaburi (13 new; 5 -> 18)
+FloatHouse (official, checked Nov 2026), Felix + Good Times
+(Nov 2026), Hintok River Camp (rates to Oct 2027), Bridge over the
+River Kwai, Thailand–Burma Railway Centre, Hellfire Pass (official
+DVA; reopened 8 Oct 2026 after floods), Wat Tham Sua, Sai Yok Noi
+(reopened 10 Oct 2026), Mallika City, Giant Rain Tree, ElephantsWorld
+(no riding/shows; hands-on feeding/bathing caveat in copy),
+On's Thai Issan (Travellers' Choice 2026).
+Not added: Mangosteen Cafe (permanently closed), No Name Bar /
+Sugar Member / VN Guesthouse (no recent verification), Bell's
+Pizzeria (weak verification), Lawa Cave (closed for repair Oct 2026,
+reopening unverified), elephant riding camps (ethics).
+
+### Ayutthaya (13 new; 5 -> 18)
+Classic Kameo (official 2026 fact sheet), Baan Tye Wang (Agoda
+Nov 2026), Stockhome Hostel (2026 stays), Wat Mahathat, Wat
+Chaiwatthanaram, Wat Phanan Choeng (TAT 2025), Wat Yai Chai Mongkhon
+(fee reports conflict — hedged), Bang Pa-In, island boat tour
+(Nov 2026 prices), Roti Sai Mai Mae Pom (Michelin-checked Oct 2026),
+Lung Lek (checked Jun 2026), Malakor (reviews Nov 2026),
+Summer House (visit Nov 2026).
+Not added: Ayutthaya Historical Study Centre (closed to public since
+2019). Reserves: Kantary, Zleepinezz, Chao Sam Phraya Museum,
+Japanese/Portuguese Villages (fee/hours conflicts).
