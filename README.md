@@ -1,6 +1,6 @@
 # Sabai
 
-Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, attractions, markets, and Chabad houses. Search places and towns, save favorites on this device, plan a trip, check seasons, convert currency, suggest a place when signed in, leave reviews, keep a profile, add friends, and switch the interface between English, Hebrew, Spanish, and Russian.
+Sabai is a mobile-first curated travel guide to Thailand. Open the map, pick a town, and browse hotels, restaurants, bars, clubs, diving, attractions, markets, and Chabad houses. Search places and towns, save favorites on this device, plan a trip, check seasons, convert currency, suggest a place when signed in, leave reviews, keep a profile, add friends, and switch the interface between English and Hebrew, with prices shown in dollars or shekels.
 
 ## Run locally
 

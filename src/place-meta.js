@@ -125,8 +125,56 @@ function pick(map, lang) {
   return map[lang] || map.en || "";
 }
 
-export function placePrice(place, lang) {
-  return pick(OVERRIDE[place.id]?.price, lang) || pick(PRICE[place.category], lang);
+// Prices are stored as THB text ("฿฿ · 2,500–6,000 THB / night") but shown in
+// the reader's currency: dollars in English, shekels in Hebrew. Rates are
+// THB-based (1 THB = rate USD/ILS), matching state.fxRates in main.js; the
+// fallbacks mirror FX_DEFAULTS there for when live rates are unavailable.
+const FX_FALLBACK = { USD: 0.028, ILS: 0.103 };
+
+export function displayCurrency(lang) {
+  return lang === "he" ? { code: "ILS", symbol: "₪" } : { code: "USD", symbol: "$" };
+}
+
+function formatConverted(thb, rate, symbol) {
+  const value = thb * rate;
+  let text;
+  if (value < 1) text = value.toFixed(2);
+  else if (value < 10) text = value.toFixed(1).replace(/\.0$/, "");
+  else if (value < 100) text = String(Math.round(value));
+  else if (value < 1000) text = String(Math.round(value / 5) * 5);
+  else text = String(Math.round(value / 10) * 10);
+  const [whole, fraction] = text.split(".");
+  const grouped = Number(whole).toLocaleString("en-US");
+  return symbol + (fraction ? `${grouped}.${fraction}` : grouped);
+}
+
+// Convert every THB amount in a display string ("80–250 THB", "15,000+ THB",
+// "400 ฿") to the language's currency, and price-level marks (฿/฿฿/฿฿฿) to
+// the matching symbol ($/$$/$$$ or ₪/₪₪/₪₪₪). Text without THB amounts is
+// returned unchanged.
+export function convertPriceText(text, lang, rates) {
+  const { code, symbol } = displayCurrency(lang);
+  const rate = Number(rates?.[code]) > 0 ? Number(rates[code]) : FX_FALLBACK[code];
+  const amount = (raw) => formatConverted(Number(raw.replaceAll(",", "")), rate, symbol);
+  return String(text || "")
+    .replace(
+      /\bTHB\s*(\d[\d,]*(?:\.\d+)?)(\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(\+)?/g,
+      (_, first, range, second, plus) =>
+        amount(first) + (range ? `–${amount(second)}` : "") + (plus || ""),
+    )
+    .replace(
+      /(\d[\d,]*(?:\.\d+)?)(\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(\+)?\s*(?:THB|฿)/g,
+      (_, first, range, second, plus) =>
+        amount(first) + (range ? `–${amount(second)}` : "") + (plus || ""),
+    )
+    .replace(/฿+/g, (run) => symbol.repeat(run.length))
+    .replace(/\bTHB\b/g, code);
+}
+
+// Pass rates === null for the raw internal THB text (planner price parsing).
+export function placePrice(place, lang, rates) {
+  const raw = pick(OVERRIDE[place.id]?.price, lang) || pick(PRICE[place.category], lang);
+  return rates === null ? raw : convertPriceText(raw, lang, rates);
 }
 
 export function placeHours(place, lang) {
