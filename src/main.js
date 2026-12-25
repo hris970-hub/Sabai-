@@ -47,7 +47,7 @@ import {
   signUpWithPassword,
   supabaseConfigured,
 } from "./auth.js";
-import { mapsUrl, placeHours, placePrice } from "./place-meta.js";
+import { convertPriceText, mapsUrl, placeHours, placePrice } from "./place-meta.js";
 import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
@@ -104,7 +104,7 @@ const EASTERN = new Set([
 ]);
 const FX_DEFAULTS = { ILS: 0.103, USD: 0.028, EUR: 0.026 };
 const FX_KEY = "sabai-fx-rates";
-const LANGS = ["en", "he", "es", "ru"];
+const LANGS = ["en", "he"];
 const THAILAND_BOUNDS = { minLat: 5.5, maxLat: 20.6, minLng: 97.2, maxLng: 105.7 };
 
 const view = { scale: 1, x: 0, y: 0 };
@@ -114,8 +114,11 @@ let applyingHistory = false;
 let viewAnim = 0;
 const splashStarted = Date.now();
 let friendSearchTimer = 0;
+let appBooted = false;
 
 const savedLang = localStorage.getItem(LANG_KEY);
+// Spanish/Russian were removed; migrate a stored choice to English.
+if (savedLang && !LANGS.includes(savedLang)) localStorage.setItem(LANG_KEY, "en");
 
 const state = {
   lang: LANGS.includes(savedLang) ? savedLang : "en",
@@ -230,13 +233,14 @@ async function refreshFxRates() {
     state.fxUpdated = data.time_last_update_utc || new Date().toISOString();
     state.fxLive = true;
     saveFxRates();
+    if (appBooted) render(); // prices are shown converted; refresh them
   } catch {
     state.fxLive = false;
   }
 }
 
 function t(key) {
-  return STRINGS[state.lang][key] || STRINGS.en[key] || key;
+  return STRINGS[state.lang]?.[key] || STRINGS.en[key] || key;
 }
 
 function tf(key, vars = {}) {
@@ -246,7 +250,7 @@ function tf(key, vars = {}) {
 function destName(id) {
   const dest = DESTINATIONS.find((d) => d.id === id);
   if (!dest) return t("allThailand");
-  return dest[state.lang];
+  return dest[state.lang] || dest.en;
 }
 
 function destTagline(id) {
@@ -257,6 +261,12 @@ function destTagline(id) {
 
 function placeText(place, field, lang = state.lang) {
   return place[field]?.[lang] || place[field]?.en || "";
+}
+
+// Free text (blurb/description/tips) with any embedded THB amounts converted
+// to the display currency, like the price line.
+function placeDisplayText(place, field) {
+  return convertPriceText(placeText(place, field), state.lang, state.fxRates);
 }
 
 function isFav(id) {
@@ -327,7 +337,7 @@ function searchHits(query) {
     query,
     places: PLACES,
     destinations: DESTINATIONS,
-    categoryLabel: (category, lang) => STRINGS[lang][category] || STRINGS.en[category] || category,
+    categoryLabel: (category, lang) => STRINGS[lang]?.[category] || STRINGS.en[category] || category,
     destName: (id) => destName(id),
     placeText,
   });
@@ -344,7 +354,7 @@ function placeCard(place) {
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
-      <p class="blurb">${placeText(place, "blurb")}</p>
+      <p class="blurb">${placeDisplayText(place, "blurb")}</p>
       ${place.kosher ? `<p class="kosher-tag">${t("kosher")}</p>` : ""}
     </div>
     ${heartButton(place.id)}
@@ -355,8 +365,6 @@ function langControl() {
   const options = [
     ["en", "EN", "English"],
     ["he", "HE", "עברית"],
-    ["es", "ES", "Español"],
-    ["ru", "RU", "Русский"],
   ];
   return `<div class="lang-wrap">
     <button class="lang-btn" data-action="lang" aria-expanded="${state.langOpen}" aria-label="${state.lang.toUpperCase()}">${state.lang.toUpperCase()}</button>
@@ -424,7 +432,7 @@ function transitAirportsHtml(leg) {
 
 function transitLineHtml(leg) {
   const hours = localizeTransitHours(leg.hours, state.lang);
-  const cost = localizeTransitCost(leg.cost, state.lang);
+  const cost = localizeTransitCost(leg.cost, state.lang, state.fxRates);
   const flight = leg.flightHours
     ? ` · ${escapeHtml(t("flightTime"))} ${ltr(localizeTransitHours(leg.flightHours, state.lang))}`
     : "";
@@ -774,7 +782,7 @@ function suggestSheet() {
           ? `${valuePreview("suggest")}<p class="empty">${t("signInToSuggest")}</p><button type="button" class="auth-submit" data-action="account">${t("signIn")}</button>`
           : `<form class="auth-form" data-suggest-form>
               <label>${t("placeName")}<input id="suggest-name" value="${escapeAttr(state.suggestName)}" /></label>
-              <label>${t("destination")}<select id="suggest-dest">${DESTINATIONS.map((dest) => `<option value="${dest.id}" ${state.suggestDest === dest.id ? "selected" : ""}>${dest[state.lang]}</option>`).join("")}</select></label>
+              <label>${t("destination")}<select id="suggest-dest">${DESTINATIONS.map((dest) => `<option value="${dest.id}" ${state.suggestDest === dest.id ? "selected" : ""}>${destName(dest.id)}</option>`).join("")}</select></label>
               <label>${t("category")}<select id="suggest-cat">${CATEGORIES.map((cat) => `<option value="${cat}" ${state.suggestCat === cat ? "selected" : ""}>${t(cat)}</option>`).join("")}</select></label>
               <label>${t("whyGreat")}<textarea id="suggest-note" rows="3">${escapeHtml(state.suggestNote)}</textarea></label>
               <label>${t("mapsUrl")}<input id="suggest-maps" value="${escapeAttr(state.suggestMaps)}" /></label>
@@ -818,7 +826,7 @@ function categorySheet() {
 function detailSheet() {
   const place = PLACES.find((p) => p.id === state.placeId);
   if (!place) return "";
-  const price = placePrice(place, state.lang);
+  const price = placePrice(place, state.lang, state.fxRates);
   const hours = placeHours(place, state.lang);
   return `<section class="sheet">
     <div class="sheet-head">
@@ -837,11 +845,11 @@ function detailSheet() {
       </div>
       ${price ? `<p class="meta-line"><span>${t("price")}</span>${price}</p>` : ""}
       ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${hours}</p>` : ""}
-      <p>${placeText(place, "description")}</p>
+      <p>${placeDisplayText(place, "description")}</p>
       <p class="label">${t("neighborhood")}</p>
-      <p>${placeText(place, "neighborhood")}</p>
+      <p>${placeDisplayText(place, "neighborhood")}</p>
       <p class="label">${t("tips")}</p>
-      <p>${placeText(place, "tips")}</p>
+      <p>${placeDisplayText(place, "tips")}</p>
       <div id="friend-recommend">${friendRecommendBadge()}</div>
       ${reviewsSection(t, state.lang)}
     </div>
@@ -887,7 +895,7 @@ function searchSheet() {
                .join("")}</div>`
           : `${hits.towns.length ? `<p class="label">${t("towns")}</p>` : ""}
              ${hits.towns
-               .map((d) => `<button class="dest-item" data-dest="${d.id}">${d[state.lang]}</button>`)
+               .map((d) => `<button class="dest-item" data-dest="${d.id}">${destName(d.id)}</button>`)
                .join("")}
              ${hits.places.length ? `<p class="label">${t("places")}</p>` : ""}
              ${hits.places.map(placeCard).join("")}
@@ -906,7 +914,7 @@ function destinationsSheet() {
     </div>
     <div class="sheet-body">
       <button class="dest-item" data-dest="all">${t("allThailand")}<small>${PLACES.length}</small></button>
-      ${DESTINATIONS.map((d) => `<button class="dest-item" data-dest="${d.id}">${d[state.lang]}<small>${destinationCount(d.id)}</small></button>`).join("")}
+      ${DESTINATIONS.map((d) => `<button class="dest-item" data-dest="${d.id}">${destName(d.id)}<small>${destinationCount(d.id)}</small></button>`).join("")}
     </div>
   </section>`;
 }
@@ -1637,7 +1645,7 @@ function layoutLabels(metrics, left, top) {
     const point = pinScreenPoint(pin, metrics, left, top);
     const active = state.destination === dest.id ? "active" : "";
     html.push(
-      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px">${dest[state.lang]}</button>`
+      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px">${destName(dest.id)}</button>`
     );
   }
   if (view.scale >= PLACE_ZOOM) {
@@ -2236,7 +2244,7 @@ function locateNearMe() {
       state.destination = nearest.id;
       state.sheet = null;
       focusTown(nearest.id);
-      showToast(`${t("nearestTown")}: ${nearest[state.lang]}`);
+      showToast(`${t("nearestTown")}: ${destName(nearest.id)}`);
       replaceHistory();
     },
     (error) => {
@@ -2465,7 +2473,7 @@ function playHeart(id) {
 
 function onClick(event) {
   const langChoice = event.target.closest("[data-lang]");
-  if (langChoice) {
+  if (langChoice && LANGS.includes(langChoice.getAttribute("data-lang"))) {
     state.lang = langChoice.getAttribute("data-lang");
     state.langOpen = false;
     localStorage.setItem(LANG_KEY, state.lang);
@@ -2916,6 +2924,7 @@ async function shareCurrentTrip() {
     },
     t,
     lang: state.lang,
+    fxRates: state.fxRates,
   });
   const url = tripShareUrl(state.trip);
   try {
@@ -3165,7 +3174,7 @@ function onInput(event) {
     return;
   }
   body.innerHTML = `${hits.towns.length ? `<p class="label">${t("towns")}</p>` : ""}
-    ${hits.towns.map((d) => `<button class="dest-item" data-dest="${d.id}">${d[state.lang]}</button>`).join("")}
+    ${hits.towns.map((d) => `<button class="dest-item" data-dest="${d.id}">${destName(d.id)}</button>`).join("")}
     ${hits.places.length ? `<p class="label">${t("places")}</p>` : ""}
     ${hits.places.map(placeCard).join("")}
     ${!hits.towns.length && !hits.places.length ? `<p class="empty">${t("noResults")}</p>` : ""}`;
@@ -3264,6 +3273,7 @@ async function boot() {
     state.authFromPlace = returnPlace;
   }
   render();
+  appBooted = true;
   applyLaunchParams();
   if (isSignedIn() && (state.authFromPlace || sessionStorage.getItem(AUTH_SHEET_KEY) || state.inviteHandle)) afterSignedIn();
   else render();

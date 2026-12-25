@@ -1,4 +1,4 @@
-import { placePrice } from "./place-meta.js";
+import { convertPriceText, placePrice } from "./place-meta.js";
 
 export const TRIP_LENGTHS = [5, 7, 10, 14, 21];
 export const TRIP_STYLES = ["couples", "family", "backpacker", "mix"];
@@ -294,10 +294,8 @@ export function localizeTransitHours(hours, lang = "en") {
   return text;
 }
 
-export function localizeTransitCost(cost, lang = "en") {
-  const text = String(cost || "");
-  if (lang === "he") return text.replaceAll("THB", "฿");
-  return text;
+export function localizeTransitCost(cost, lang = "en", rates) {
+  return convertPriceText(String(cost || ""), lang, rates);
 }
 
 const KOSHER_DESTS = new Set(["bangkok", "chiang-mai", "pai", "phuket", "koh-samui", "koh-phangan", "krabi"]);
@@ -378,7 +376,7 @@ function venueKey(place) {
 // Rough price level from the display price ("฿", "฿฿", "฿฿฿" plus the
 // first number), so travel style can steer picks without new data fields.
 function priceLevel(place) {
-  const text = placePrice(place, "en") || "";
+  const text = placePrice(place, "en", null) || ""; // raw THB: internal parsing only
   const tier = (text.match(/฿/g) || []).length || 2;
   const amount = Number((text.replaceAll(",", "").match(/\d+/) || [0])[0]) || 0;
   return tier * 100000 + amount;
@@ -515,7 +513,7 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   };
 }
 
-export function itineraryText(trip, { destName, placeName, t, lang = "en" }) {
+export function itineraryText(trip, { destName, placeName, t, lang = "en", fxRates }) {
   const lines = [trip.title || t("tripPlanner"), ""];
   let lastStay = "";
   for (const day of trip.days || []) {
@@ -535,7 +533,7 @@ export function itineraryText(trip, { destName, placeName, t, lang = "en" }) {
         .join(" · ");
       const flight = day.transit.flightHours ? ` · ${t("flight")} ${localizeTransitHours(day.transit.flightHours, lang)}` : "";
       lines.push(
-        `${t("transit")}: ${destName(day.transit.from)} ${arrow} ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${localizeTransitHours(day.transit.hours, lang)}${flight} · ${localizeTransitCost(day.transit.cost, lang)}${airports ? ` · ${airports}` : ""}`,
+        `${t("transit")}: ${destName(day.transit.from)} ${arrow} ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${localizeTransitHours(day.transit.hours, lang)}${flight} · ${localizeTransitCost(day.transit.cost, lang, fxRates)}${airports ? ` · ${airports}` : ""}`,
       );
     }
     lines.push("");
