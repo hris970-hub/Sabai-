@@ -459,6 +459,7 @@ function icon(name) {
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
     suggest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="m9 11.8 2.1 2.1L15.4 9.6"/></svg>',
     markets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.2 10.2A1.5 1.5 0 0 1 17.3 20.5H6.7a1.5 1.5 0 0 1-1.5-1.3L4 9z"/><path d="M8 9V7.5A4 4 0 0 1 16 7.5V9"/></svg>',
     chabad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
@@ -893,7 +894,7 @@ function pickerSheet() {
         }</button>
         <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
         <button class="pick-tile" data-action="photo-credits">${icon("camera")}<span>${t("photoCredits")}</span></button>
-        <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("camera")}<span>${t("privacyPolicy")}</span></a>
+        <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("shield")}<span>${t("privacyPolicy")}</span></a>
       </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
