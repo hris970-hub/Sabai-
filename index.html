@@ -44,17 +44,54 @@
         height: auto;
         margin: 0 auto;
         transform-origin: 50% 100%;
-        animation: pin-drop 520ms cubic-bezier(0.28, 0.84, 0.42, 1) both;
+        animation: pin-settle 450ms ease both;
       }
-      @keyframes pin-drop {
-        0% { transform: translateY(-46px) scale(0.96); opacity: 0; }
-        55% { transform: translateY(0) scale(1); opacity: 1; }
-        72% { transform: translateY(-9px) scale(1.01); }
-        88% { transform: translateY(0) scale(0.995); }
-        100% { transform: translateY(0) scale(1); opacity: 1; }
+      @keyframes pin-settle {
+        from { transform: scale(0.96); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      #splash .flight {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(96vw, 600px);
+        height: auto;
+        transform: translate(-50%, -78%);
+        overflow: visible;
+        pointer-events: none;
+      }
+      #splash .flight .trail {
+        fill: none;
+        stroke: #111;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-dasharray: 0.01 3.6;
+        opacity: 0.55;
+      }
+      #splash .flight .trail-reveal {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 14;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: trail-draw 1400ms cubic-bezier(0.42, 0, 0.58, 1) forwards;
+      }
+      @keyframes trail-draw {
+        to { stroke-dashoffset: 0; }
+      }
+      #splash .flight .plane {
+        opacity: 0;
+        animation: plane-fade 1400ms ease forwards;
+      }
+      @keyframes plane-fade {
+        0% { opacity: 0; }
+        8% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
         #splash .mark svg { animation: none; }
+        #splash .flight { display: none; }
       }
       #splash .word {
         margin-top: 8px;
@@ -72,6 +109,23 @@
   </head>
   <body>
     <div id="splash" aria-hidden="true">
+      <svg class="flight" viewBox="0 0 560 280" aria-hidden="true">
+        <defs>
+          <path id="flight-path" d="M-40 215 C 130 55, 400 35, 600 125" fill="none" />
+          <mask id="trail-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="680" height="280">
+            <path class="trail-reveal" d="M-40 215 C 130 55, 400 35, 600 125" pathLength="100" />
+          </mask>
+        </defs>
+        <path class="trail" d="M-40 215 C 130 55, 400 35, 600 125" pathLength="100" mask="url(#trail-mask)" />
+        <g class="plane">
+          <g transform="rotate(90) scale(1.5) translate(-12 -12)">
+            <path fill="#111" d="M21.5 15.5v-2l-8.5-5V3.5a1.5 1.5 0 0 0-3 0v5l-8.5 5v2l8.5-2.5v5L7.5 20v1.5l4-1 4 1V20L13 18v-5l8.5 2.5z" />
+          </g>
+          <animateMotion dur="1.4s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.42 0 0.58 1">
+            <mpath href="#flight-path" />
+          </animateMotion>
+        </g>
+      </svg>
       <div class="stack">
         <div class="mark"><svg viewBox="70 70 375 395" role="img" aria-label="Pin &amp; Fly"><g fill="#000"><path fill-rule="evenodd" d="M210 82a128 128 0 1 0 0 256 128 128 0 0 0 0-256Zm0 58a70 70 0 1 1 0 140 70 70 0 0 1 0-140Z"/><path d="M118 295h124L208 452Z"/><path d="M262 185h170l-30 67H330v46h58l-26 60h-32v40l-68 54Z"/></g></svg></div>
         <div class="word">Pin &amp; Fly</div>

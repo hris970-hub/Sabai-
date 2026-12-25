@@ -72,7 +72,13 @@ import {
   placeHoursVerified,
   placeOpenStatus,
   placePrice,
+  placePriceLevel,
 } from "./place-meta.js";
+import {
+  ATTRACTION_SUBCATEGORIES,
+  ATTRACTION_SUBCAT,
+  hotelStars,
+} from "./place-filters.js";
 import PHOTO_CREDITS from "./photo-credits.json";
 import { searchCatalog } from "./search.js";
 import {
@@ -179,6 +185,10 @@ const state = {
   placeId: null,
   query: "",
   kosherOnly: false,
+  attractionSub: "all",
+  hotelStarsFilter: "all",
+  hotelPriceFilter: "all",
+  restaurantPriceFilter: "all",
   favorites: loadFavorites(),
   pins: {},
   regions: {},
@@ -449,6 +459,7 @@ function icon(name) {
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
     suggest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="m9 11.8 2.1 2.1L15.4 9.6"/></svg>',
     markets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.2 10.2A1.5 1.5 0 0 1 17.3 20.5H6.7a1.5 1.5 0 0 1-1.5-1.3L4 9z"/><path d="M8 9V7.5A4 4 0 0 1 16 7.5V9"/></svg>',
     chabad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
@@ -479,13 +490,153 @@ function destinationCount(id) {
   return PLACES.filter((place) => place.destination === id).length;
 }
 
-function filteredPlaces() {
+// Places in the current category + destination, before the list filters
+// (subcategory / stars / price). Chip counts come from this base so they
+// always describe the list the user is looking at.
+function categoryBasePlaces() {
   return PLACES.filter((place) => {
     if (place.category !== state.category) return false;
     if (state.destination && place.destination !== state.destination) return false;
     if (state.category === "restaurants" && state.kosherOnly && !place.kosher) return false;
     return true;
   });
+}
+
+function matchesListFilters(place) {
+  if (state.category === "attractions" && state.attractionSub !== "all") {
+    return ATTRACTION_SUBCAT[place.id] === state.attractionSub;
+  }
+  if (state.category === "hotels") {
+    if (state.hotelStarsFilter !== "all") {
+      const stars = hotelStars(place);
+      if (state.hotelStarsFilter === "unrated") {
+        if (stars) return false;
+      } else if (state.hotelStarsFilter === "2") {
+        if (!stars || stars > 2) return false;
+      } else if (stars !== Number(state.hotelStarsFilter)) return false;
+    }
+    if (state.hotelPriceFilter !== "all" && placePriceLevel(place) !== Number(state.hotelPriceFilter)) {
+      return false;
+    }
+  }
+  if (
+    state.category === "restaurants" &&
+    state.restaurantPriceFilter !== "all" &&
+    placePriceLevel(place) !== Number(state.restaurantPriceFilter)
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function filteredPlaces() {
+  return categoryBasePlaces().filter(matchesListFilters);
+}
+
+const SUBCAT_LABEL_KEYS = {
+  beaches: "subBeaches",
+  nature: "subNature",
+  temples: "subTemples",
+  culture: "subCulture",
+  animals: "subAnimals",
+  adventure: "subAdventure",
+  viewpoints: "subViewpoints",
+  museums: "subMuseums",
+};
+
+// One horizontally scrolling row of filter chips with counts. Chips with
+// no matches in the current view are hidden (except "All"), so a single
+// destination shows only filters that actually narrow its list.
+function filterChipRow({ label, options, active, action }) {
+  const visible = options.filter((option) => option.value === "all" || option.count > 0);
+  if (visible.length < 2) return "";
+  return `<div class="filter-row">
+    ${label ? `<span class="filter-label">${label}</span>` : ""}
+    <div class="filter-chips" role="group" aria-label="${escapeAttr(label || t("filterAll"))}">
+      ${visible
+        .map(
+          (option) =>
+            `<button type="button" class="chip filter-chip ${active === option.value ? "on" : ""}" data-action="${action}" data-filter="${option.value}" aria-pressed="${active === option.value}">${option.label} <small>${option.count}</small></button>`,
+        )
+        .join("")}
+    </div>
+  </div>`;
+}
+
+function priceFilterOptions(base) {
+  return [
+    { value: "all", label: t("filterAll"), count: base.length },
+    { value: "1", label: t("priceCheap"), count: base.filter((p) => placePriceLevel(p) === 1).length },
+    { value: "2", label: t("priceMid"), count: base.filter((p) => placePriceLevel(p) === 2).length },
+    { value: "3", label: t("priceExpensive"), count: base.filter((p) => placePriceLevel(p) === 3).length },
+  ];
+}
+
+function categoryFiltersHtml() {
+  const base = categoryBasePlaces();
+  if (state.category === "attractions") {
+    return filterChipRow({
+      label: "",
+      action: "filter-attraction-sub",
+      active: state.attractionSub,
+      options: [
+        { value: "all", label: t("filterAll"), count: base.length },
+        ...ATTRACTION_SUBCATEGORIES.map((sub) => ({
+          value: sub,
+          label: t(SUBCAT_LABEL_KEYS[sub]),
+          count: base.filter((p) => ATTRACTION_SUBCAT[p.id] === sub).length,
+        })),
+      ],
+    });
+  }
+  if (state.category === "hotels") {
+    const starCount = (value) =>
+      base.filter((p) => {
+        const stars = hotelStars(p);
+        if (value === "unrated") return !stars;
+        if (value === "2") return stars !== null && stars <= 2;
+        return stars === Number(value);
+      }).length;
+    return (
+      filterChipRow({
+        label: t("hotelLevel"),
+        action: "filter-hotel-stars",
+        active: state.hotelStarsFilter,
+        options: [
+          { value: "all", label: t("filterAll"), count: base.length },
+          { value: "5", label: t("stars5"), count: starCount("5") },
+          { value: "4", label: t("stars4"), count: starCount("4") },
+          { value: "3", label: t("stars3"), count: starCount("3") },
+          { value: "2", label: t("stars2"), count: starCount("2") },
+          { value: "unrated", label: t("starsUnrated"), count: starCount("unrated") },
+        ],
+      }) +
+      filterChipRow({
+        label: t("priceLevel"),
+        action: "filter-hotel-price",
+        active: state.hotelPriceFilter,
+        options: priceFilterOptions(base),
+      })
+    );
+  }
+  if (state.category === "restaurants") {
+    return filterChipRow({
+      label: t("priceLevel"),
+      action: "filter-restaurant-price",
+      active: state.restaurantPriceFilter,
+      options: priceFilterOptions(base),
+    });
+  }
+  return "";
+}
+
+// Gold star class for hotels with a verified rating; unrated/boutique
+// hotels show nothing rather than a guessed class.
+function hotelStarsHtml(place, className = "hotel-stars") {
+  if (place.category !== "hotels") return "";
+  const stars = hotelStars(place);
+  if (!stars) return "";
+  return `<p class="${className}" role="img" aria-label="${escapeAttr(tf("starHotel", { count: stars }))}"><span aria-hidden="true">${"★".repeat(stars)}</span></p>`;
 }
 
 function searchHits(query) {
@@ -548,6 +699,7 @@ function placeCard(place) {
     <img class="card-photo" src="${escapeAttr(photoSrc(place, 240))}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
+      ${hotelStarsHtml(place)}
       <p class="area">${placeText(place, "area")}</p>
       ${openStatusChip(place)}
       <p class="blurb">${placeDisplayText(place, "blurb")}</p>
@@ -742,7 +894,7 @@ function pickerSheet() {
         }</button>
         <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
         <button class="pick-tile" data-action="photo-credits">${icon("camera")}<span>${t("photoCredits")}</span></button>
-        <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("camera")}<span>${t("privacyPolicy")}</span></a>
+        <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("shield")}<span>${t("privacyPolicy")}</span></a>
       </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
@@ -1113,7 +1265,10 @@ function categorySheet() {
   const title = t(state.category);
   const sub = state.destination ? destName(state.destination) : t("allThailand");
   const places = filteredPlaces();
-  const empty = state.category === "restaurants" && state.kosherOnly ? t("kosherEmpty") : t("noResults");
+  const empty =
+    state.category === "restaurants" && state.kosherOnly && !categoryBasePlaces().length
+      ? t("kosherEmpty")
+      : t("noFilterResults");
   return `<section class="sheet">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -1132,6 +1287,7 @@ function categorySheet() {
             </div>`
           : ""
       }
+      ${categoryFiltersHtml()}
     </div>
     <div class="sheet-body">
       ${places.length ? places.map(placeCard).join("") : `<p class="empty">${empty}</p>`}
@@ -1198,6 +1354,7 @@ function detailSheet() {
         ${heartButton(place.id)}
       </div>
       <p class="area">${placeText(place, "area")}</p>
+      ${hotelStarsHtml(place, "hotel-stars detail-stars")}
       <div class="place-actions">
         <a class="action-btn primary" href="${mapsUrl(place)}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
         <button type="button" class="action-btn" data-action="share">${t("share")}</button>
@@ -2856,6 +3013,10 @@ function openCategory(category, destination = state.destination) {
   state.screen = "map";
   state.sheet = "category";
   state.category = category;
+  state.attractionSub = "all";
+  state.hotelStarsFilter = "all";
+  state.hotelPriceFilter = "all";
+  state.restaurantPriceFilter = "all";
   state.destination = destination;
   state.placeId = null;
   render();
@@ -3601,6 +3762,13 @@ function onClick(event) {
     openSheet("destinations");
   } else if (action === "kosher") {
     state.kosherOnly = !state.kosherOnly;
+    render();
+  } else if (action.startsWith("filter-")) {
+    const value = event.target.closest("[data-filter]")?.getAttribute("data-filter") || "all";
+    if (action === "filter-attraction-sub") state.attractionSub = value;
+    else if (action === "filter-hotel-stars") state.hotelStarsFilter = value;
+    else if (action === "filter-hotel-price") state.hotelPriceFilter = value;
+    else if (action === "filter-restaurant-price") state.restaurantPriceFilter = value;
     render();
   } else if (action === "clear-region") {
     clearDestinationSelection();

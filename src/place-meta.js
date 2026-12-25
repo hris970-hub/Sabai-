@@ -874,6 +874,18 @@ export function placePrice(place, lang, rates) {
   return rates === null ? raw : convertPriceText(raw, lang, rates);
 }
 
+// Price band for list filters: 1 (cheap) / 2 (mid) / 3 (expensive), taken
+// from the place's own recorded price level (฿ / ฿฿ / ฿฿฿). Places without
+// a recorded price of their own return null (unclassified) — the generic
+// per-category price is an approximation, not this place's band, so it is
+// never used to classify.
+export function placePriceLevel(place) {
+  const raw = pick(OVERRIDE[place.id]?.price, "en");
+  const match = raw.match(/^(฿+)/);
+  if (!match) return null;
+  return Math.min(match[1].length, 3);
+}
+
 export function placeHours(place, lang) {
   return pick(OVERRIDE[place.id]?.hours, lang) || pick(HOURS[place.category], lang);
 }
