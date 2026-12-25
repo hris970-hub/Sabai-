@@ -1,4 +1,12 @@
 {
+  "amsterdam-bar": {
+    "author": "kaaist",
+    "kind": "area",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Bottle_Beach%2C_Koh_Phangan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_to_Bottle_Beach%2C_Koh_Phangan.jpg",
+    "title": "View_to_Bottle_Beach,_Koh_Phangan.jpg"
+  },
   "anantara-hua-hin": {
     "author": "Ahoerstemeier",
     "kind": "area",
@@ -6,6 +14,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_hotels.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_hotels.jpg",
     "title": "Hua Hin hotels.jpg"
+  },
+  "anantara-rasananda": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thong_Nai_Pan_beach_Ko_Phangan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thong_Nai_Pan_beach_Ko_Phangan.jpg",
+    "title": "Thong_Nai_Pan_beach_Ko_Phangan.jpg"
   },
   "ayutthaya-night-market": {
     "author": "Per Meistrup",
@@ -78,6 +94,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan%2C_Bottle_Beach_%286217794395%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
     "title": "Koh Phangan, Bottle Beach (6217794395).jpg"
+  },
+  "bubbas-coffee-phangan": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mae_Haad_Beach_and_Ko_Ma.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae_Haad_Beach_and_Ko_Ma.jpg",
+    "title": "Mae_Haad_Beach_and_Ko_Ma.jpg"
   },
   "bueng-kaen-nakhon": {
     "author": "PattayaPatrol",
@@ -247,6 +271,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%80%91%E1%80%99%E1%80%84%E1%80%BA%E1%80%B8%E1%80%80%E1%80%BC%E1%80%B1%E1%80%AC%E1%80%BA.jpg",
     "title": "ထမင်းကြော်.jpg"
   },
+  "cocohut-phangan": {
+    "author": "Manfred Werner - Tsui",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan_Haad_Rin_street03-2004.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Haad_Rin_street03-2004.jpg",
+    "title": "Koh_Phangan_Haad_Rin_street03-2004.jpg"
+  },
   "dewa-koh-chang": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -279,6 +311,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bang_Wua,_Bang_Pakong_District,_Chachoengsao,_Thailand_-_panoramio_(3).jpg",
     "title": "Bang Wua, Bang Pakong District, Chachoengsao, Thailand - panoramio (3).jpg"
   },
+  "explorar-phangan": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan%2C_Haad_Rin_%286217984977%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan%2C_Haad_Rin_%286217984977%29.jpg",
+    "title": "Koh_Phangan,_Haad_Rin_(6217984977).jpg"
+  },
   "fah-lanna-spa": {
     "author": "Chi King",
     "kind": "area",
@@ -287,6 +327,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui_(THAILAND-LANDSCAPE)_(4568298226).jpg",
     "title": "Koh Samui (THAILAND-LANDSCAPE) (4568298226).jpg"
   },
+  "fishermans-phangan": {
+    "author": "Davide Dioporto",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Work_on_boat_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Work_on_boat_-_panoramio.jpg",
+    "title": "Work_on_boat_-_panoramio.jpg"
+  },
   "granmonte": {
     "author": "Phong  Phat G",
     "kind": "area",
@@ -294,6 +342,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_Hill_Vineyard_-_panoramio_%281%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Hill_Vineyard_-_panoramio_(1).jpg",
     "title": "Hua Hin Hill Vineyard - panoramio (1).jpg"
+  },
+  "haad-rin-full-moon": {
+    "author": "Per Meistrup",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Full-Moon-Party-2016_DSC03482w.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Full-Moon-Party-2016_DSC03482w.jpg",
+    "title": "Full-Moon-Party-2016_DSC03482w.jpg"
+  },
+  "haad-yao-beach": {
+    "author": "Renek78",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Haad_Yao%2C_Ko_Phangan_in_2023_1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haad_Yao%2C_Ko_Phangan_in_2023_1.jpg",
+    "title": "Haad_Yao,_Ko_Phangan_in_2023_1.jpg"
+  },
+  "half-moon-festival": {
+    "author": "Per Meistrup",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Full-Moon-Party-buckets_DSC03000w.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Full-Moon-Party-buckets_DSC03000w.jpg",
+    "title": "Full-Moon-Party-buckets_DSC03000w.jpg"
   },
   "heka-bangkok": {
     "author": "Don Ramey Logan",
@@ -503,6 +575,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_longtails.jpg",
     "title": "Koh Tao Mae Haad longtails.jpg"
   },
+  "mamas-schnitzel": {
+    "author": "Manfred Werner",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan_Faehre1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Faehre1.jpg",
+    "title": "Koh_Phangan_Faehre1.jpg"
+  },
   "marine-disco": {
     "author": "Wpcpey",
     "kind": "area",
@@ -510,6 +590,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street_Night_view_2018.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_Street_Night_view_2018.jpg",
     "title": "Walking Street Night view 2018.jpg"
+  },
+  "milky-bay-resort": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg",
+    "title": "Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg"
   },
   "mum-aroi": {
     "author": "Weldon Kennedy from London, UK",
@@ -542,6 +630,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samui%2C_Island%2C_Beach%2C_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Island,_Beach,_Thailand.jpg",
     "title": "Koh Samui, Island, Beach, Thailand.jpg"
+  },
+  "niras-home-bakery": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Pha_Ngan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Pha_Ngan.jpg",
+    "title": "Ko_Pha_Ngan.jpg"
   },
   "north-gate-jazz": {
     "author": "Hartmann Linge",
@@ -590,6 +686,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010_Thailand_Koh_Phi_Phi_%26_Lanta_scuba_diving3.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Thailand_Koh_Phi_Phi_%26_Lanta_scuba_diving3.jpg",
     "title": "2010 Thailand Koh Phi Phi & Lanta scuba diving3.jpg"
+  },
+  "phaeng-waterfall": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Steep_road_palm_plantations_Koh_Phangan_Surat_Thani_sunrise.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steep_road_palm_plantations_Koh_Phangan_Surat_Thani_sunrise.jpg",
+    "title": "Steep_road_palm_plantations_Koh_Phangan_Surat_Thani_sunrise.jpg"
   },
   "phu-thok-chiang-khan": {
     "author": "Christophe95",
@@ -695,6 +799,30 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
     "title": "Spa massage parlor in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg"
   },
+  "seaflower-bungalows": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Salad_Beach_2.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_Beach_2.jpg",
+    "title": "Salad_Beach_2.jpg"
+  },
+  "shiralea-phangan": {
+    "author": "Renek78",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Haad_Yao%2C_Ko_Phangan_in_2023_2.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haad_Yao%2C_Ko_Phangan_in_2023_2.jpg",
+    "title": "Haad_Yao,_Ko_Phangan_in_2023_2.jpg"
+  },
+  "shish-kebab-srithanu": {
+    "author": "Hagai Agmon-Snir",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/KoPhaNganMar2025_06.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KoPhaNganMar2025_06.jpg",
+    "title": "KoPhaNganMar2025_06.jpg"
+  },
   "sitra-samui": {
     "author": "Contaminadas",
     "kind": "area",
@@ -726,6 +854,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo_Chao_Phraya%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_02.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Chao_Phraya,_Bangkok,_Tailandia,_2013-08-22,_DD_02.jpg",
     "title": "Río Chao Phraya, Bangkok, Tailandia, 2013-08-22, DD 02.jpg"
+  },
+  "thong-nai-pan": {
+    "author": "Mark Forster",
+    "kind": "exact",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/SunriseAtThongNaiPan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SunriseAtThongNaiPan.jpg",
+    "title": "SunriseAtThongNaiPan.jpg"
   },
   "tohsang-ubon": {
     "author": "Oatz",
@@ -798,6 +934,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DSCN3564.JPG?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSCN3564.JPG",
     "title": "DSCN3564.JPG"
+  },
+  "zen-beach": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hin_Kong_Beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hin_Kong_Beach.jpg",
+    "title": "Hin_Kong_Beach.jpg"
   },
   "zoe-in-yellow": {
     "author": "Vyacheslav Argenberg",

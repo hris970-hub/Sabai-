@@ -137,3 +137,17 @@ pages conflict (18 Phra Athit Rd "new location" vs 18 Phra Sumen Rd; the
 house moved from 96 Ram Buttri in 2022) — the app says "near Khao San"
 rather than picking one. Hebrew house pages load much content as
 images/widgets, so a live-browser check may recover footer addresses/hours.
+## Koh Phangan expansion (2026-12-25)
+
+Only one new place had official hours; the rest keep category-approximate or
+hedged text. Full verification sources: `docs/places-sources.md`.
+
+| Place id | Hours shown in app | Source (official) | Notes |
+|---|---|---|---|
+| bubbas-coffee-phangan | Daily 07:00–17:00 | http://www.bubbascoffee.com/ | All 3 branches (Ban Tai, Haad Yao, Thong Sala) |
+
+Hedged on purpose (sources conflict, nothing invented): Phaeng Waterfall park
+hours (official directory 08:00–17:00 vs park listings ~08:30–16:30),
+Amsterdam Bar entry fee/hours (reports span free-with-drink to 400 THB),
+Half Moon Festival dates (2027 calendar unpublished; editions move), Full Moon
+Party start time (evening–sunrise; gate fee ฿200 is organiser-side).
