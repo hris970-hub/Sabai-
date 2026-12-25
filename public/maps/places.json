@@ -132,8 +132,8 @@
     "y": 0.52143
   },
   "barracuda-tao": {
-    "x": 0.32807,
-    "y": 0.65191
+    "x": 0.32666,
+    "y": 0.65198
   },
   "chow-lay-chang": {
     "x": 0.58144,
@@ -668,8 +668,8 @@
     "y": 0.42133
   },
   "granmonte": {
-    "x": 0.4899,
-    "y": 0.41515
+    "x": 0.477,
+    "y": 0.41413
   },
   "kirimaya-khao-yai": {
     "x": 0.49493,
@@ -1598,5 +1598,373 @@
   "lan-pho-market": {
     "x": 0.43847,
     "y": 0.4993
+  },
+  "prasat-muang-tam": {
+    "x": 0.6537,
+    "y": 0.418
+  },
+  "khao-kradong-forest-park": {
+    "x": 0.66656,
+    "y": 0.39451
+  },
+  "chang-international-circuit": {
+    "x": 0.66449,
+    "y": 0.39328
+  },
+  "buriram-walking-street": {
+    "x": 0.66615,
+    "y": 0.39129
+  },
+  "amari-buriram-united": {
+    "x": 0.66527,
+    "y": 0.39271
+  },
+  "klim-hotel-buriram": {
+    "x": 0.66625,
+    "y": 0.39135
+  },
+  "hop-inn-buriram": {
+    "x": 0.66635,
+    "y": 0.39172
+  },
+  "kai-yang-sida": {
+    "x": 0.66604,
+    "y": 0.39194
+  },
+  "tawandang-buriram": {
+    "x": 0.66594,
+    "y": 0.39129
+  },
+  "wat-phra-that-nong-bua": {
+    "x": 0.84841,
+    "y": 0.37733
+  },
+  "wat-thung-si-mueang": {
+    "x": 0.84789,
+    "y": 0.37867
+  },
+  "ubon-national-museum": {
+    "x": 0.84768,
+    "y": 0.37878
+  },
+  "thung-si-mueang-park": {
+    "x": 0.84768,
+    "y": 0.37872
+  },
+  "huk-mun-market": {
+    "x": 0.84758,
+    "y": 0.37915
+  },
+  "sunee-grand-ubon": {
+    "x": 0.84851,
+    "y": 0.3777
+  },
+  "the-bliss-ubon": {
+    "x": 0.84924,
+    "y": 0.37765
+  },
+  "laithong-hotel-ubon": {
+    "x": 0.84924,
+    "y": 0.37842
+  },
+  "indochine-ubon": {
+    "x": 0.84822,
+    "y": 0.37831
+  },
+  "peppers-ubon": {
+    "x": 0.85021,
+    "y": 0.37783
+  },
+  "pb-valley-khao-yai": {
+    "x": 0.47258,
+    "y": 0.41376
+  },
+  "khao-yai-art-museum": {
+    "x": 0.49315,
+    "y": 0.41493
+  },
+  "chocolate-factory-khao-yai": {
+    "x": 0.4899,
+    "y": 0.41532
+  },
+  "midwinter-khao-yai": {
+    "x": 0.48834,
+    "y": 0.41205
+  },
+  "ribs-mannn-khao-yai": {
+    "x": 0.49088,
+    "y": 0.41058
+  },
+  "thames-valley-khao-yai": {
+    "x": 0.4928,
+    "y": 0.41569
+  },
+  "hotel-labaris-khao-yai": {
+    "x": 0.49197,
+    "y": 0.41575
+  },
+  "khao-yai-garden-lodge": {
+    "x": 0.4901,
+    "y": 0.41307
+  },
+  "wat-si-chum": {
+    "x": 0.31271,
+    "y": 0.28167
+  },
+  "si-satchanalai-park": {
+    "x": 0.32277,
+    "y": 0.25968
+  },
+  "ramkhamhaeng-museum": {
+    "x": 0.31427,
+    "y": 0.28232
+  },
+  "wat-saphan-hin": {
+    "x": 0.31136,
+    "y": 0.28243
+  },
+  "sriwilai-sukhothai": {
+    "x": 0.31594,
+    "y": 0.28221
+  },
+  "sukhothai-treasure-resort": {
+    "x": 0.3181,
+    "y": 0.28253
+  },
+  "sila-resort-sukhothai": {
+    "x": 0.32575,
+    "y": 0.28208
+  },
+  "poo-restaurant-sukhothai": {
+    "x": 0.32538,
+    "y": 0.28263
+  },
+  "ban-na-ton-chan-homestay": {
+    "x": 0.32588,
+    "y": 0.25375
+  },
+  "the-sands-khao-lak": {
+    "x": 0.16305,
+    "y": 0.7276
+  },
+  "la-flora-khao-lak": {
+    "x": 0.16265,
+    "y": 0.72689
+  },
+  "theppahrak-hostel-khaolak": {
+    "x": 0.16331,
+    "y": 0.72642
+  },
+  "white-sand-beach-khao-lak": {
+    "x": 0.16207,
+    "y": 0.72364
+  },
+  "ton-chong-fa-waterfall": {
+    "x": 0.16696,
+    "y": 0.72724
+  },
+  "sai-rung-waterfall": {
+    "x": 0.16609,
+    "y": 0.7228
+  },
+  "police-boat-813": {
+    "x": 0.1636,
+    "y": 0.7267
+  },
+  "similan-islands": {
+    "x": 0.09994,
+    "y": 0.72744
+  },
+  "spinach-restaurant-khao-lak": {
+    "x": 0.16352,
+    "y": 0.72799
+  },
+  "cheow-lan-lake": {
+    "x": 0.22013,
+    "y": 0.7113
+  },
+  "panvaree-the-greenery": {
+    "x": 0.20147,
+    "y": 0.71288
+  },
+  "praiwan-raft-house": {
+    "x": 0.19732,
+    "y": 0.7134
+  },
+  "chillax-khaosok-hostel": {
+    "x": 0.19234,
+    "y": 0.71382
+  },
+  "rock-and-treehouse-resort": {
+    "x": 0.1911,
+    "y": 0.71419
+  },
+  "elephant-hills-khao-sok": {
+    "x": 0.19213,
+    "y": 0.71498
+  },
+  "pawns-restaurant-khao-sok": {
+    "x": 0.19213,
+    "y": 0.71377
+  },
+  "coco-khao-sok-restaurant": {
+    "x": 0.19203,
+    "y": 0.71372
+  },
+  "sok-river-canoe": {
+    "x": 0.19162,
+    "y": 0.71367
+  },
+  "ban-chiang-museum": {
+    "x": 0.68025,
+    "y": 0.26104
+  },
+  "phu-phra-bat": {
+    "x": 0.58932,
+    "y": 0.24303
+  },
+  "kham-chanot": {
+    "x": 0.68253,
+    "y": 0.24396
+  },
+  "nong-prajak-park": {
+    "x": 0.63349,
+    "y": 0.26039
+  },
+  "vt-nam-nueng-udon": {
+    "x": 0.63245,
+    "y": 0.26061
+  },
+  "precha-market-udon": {
+    "x": 0.63432,
+    "y": 0.26109
+  },
+  "prajaktra-design-hotel": {
+    "x": 0.63266,
+    "y": 0.26049
+  },
+  "brown-house-udon": {
+    "x": 0.63712,
+    "y": 0.2612
+  },
+  "hop-inn-udon": {
+    "x": 0.63297,
+    "y": 0.26164
+  },
+  "khon-kaen-national-museum": {
+    "x": 0.63836,
+    "y": 0.3128
+  },
+  "phu-wiang-dinosaur-museum": {
+    "x": 0.57947,
+    "y": 0.30047
+  },
+  "ubolratana-dam": {
+    "x": 0.61617,
+    "y": 0.29527
+  },
+  "columbo-craft-village": {
+    "x": 0.63712,
+    "y": 0.31167
+  },
+  "kaen-restaurant-khon-kaen": {
+    "x": 0.63857,
+    "y": 0.31378
+  },
+  "baan-heng-khon-kaen": {
+    "x": 0.63857,
+    "y": 0.31383
+  },
+  "ruen-rom-night-market": {
+    "x": 0.63846,
+    "y": 0.31421
+  },
+  "ad-lib-khon-kaen": {
+    "x": 0.63712,
+    "y": 0.31388
+  },
+  "hop-inn-khon-kaen": {
+    "x": 0.63639,
+    "y": 0.31378
+  },
+  "phaya-si-sattanakharat": {
+    "x": 0.84032,
+    "y": 0.26093
+  },
+  "ho-chi-minh-house-np": {
+    "x": 0.83576,
+    "y": 0.26104
+  },
+  "saint-anna-nong-saeng": {
+    "x": 0.84063,
+    "y": 0.26022
+  },
+  "governor-residence-museum-np": {
+    "x": 0.84043,
+    "y": 0.26055
+  },
+  "nakhon-phanom-walking-street": {
+    "x": 0.84022,
+    "y": 0.26082
+  },
+  "indochina-market-np": {
+    "x": 0.84012,
+    "y": 0.26098
+  },
+  "mae-numphorn-np": {
+    "x": 0.8396,
+    "y": 0.26158
+  },
+  "fortune-river-view-np": {
+    "x": 0.8397,
+    "y": 0.26153
+  },
+  "blu-hotel-np": {
+    "x": 0.84001,
+    "y": 0.26115
+  },
+  "the-river-hotel-np": {
+    "x": 0.84167,
+    "y": 0.25854
+  },
+  "chiang-khan-skywalk": {
+    "x": 0.50679,
+    "y": 0.23116
+  },
+  "kaeng-khut-khu": {
+    "x": 0.52038,
+    "y": 0.23394
+  },
+  "wat-si-khun-mueang": {
+    "x": 0.51664,
+    "y": 0.23448
+  },
+  "ban-na-pa-nat-tai-dam": {
+    "x": 0.52214,
+    "y": 0.23781
+  },
+  "chiang-khan-morning-alms": {
+    "x": 0.51685,
+    "y": 0.23448
+  },
+  "heuan-luang-prabang": {
+    "x": 0.51675,
+    "y": 0.23448
+  },
+  "luk-phochana-chiang-khan": {
+    "x": 0.51706,
+    "y": 0.23443
+  },
+  "with-a-view-chiang-khan": {
+    "x": 0.51654,
+    "y": 0.23448
+  },
+  "old-chiangkhan-boutique": {
+    "x": 0.51644,
+    "y": 0.23443
+  },
+  "chiangkhan-cozy-hotel": {
+    "x": 0.51695,
+    "y": 0.23454
   }
 }

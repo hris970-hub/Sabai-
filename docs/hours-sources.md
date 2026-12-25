@@ -226,3 +226,11 @@ Flags from batch 2 research: heka-bangkok may be temporarily closed
 (status check needed); barracuda-tao app entry says Mae Haad but real
 branches are Sairee/Chalok; granmonte pin looks off (~12 km) and hours
 conflict.
+
+Isan round hours: phu-wiang-dinosaur-museum Tue–Sun 09:30–16:30
+closed Mon (Dept. of Mineral Resources official notice, Sep 2025,
+checked 23 Dec 2026, hoursVerified). Hedged, not verified:
+wat-si-chum 07:30–17:30 and wat-saphan-hin 08:00–16:30 (Fine Arts
+Dept quoted second-hand, Oct 2026); phu-phra-bat 08:30–16:30 (official
+Thai/English pages disagree by 30 min). Barracuda Rooftop daily
+16:00–23:00 per official site, stated in tip text only.

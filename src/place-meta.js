@@ -479,6 +479,287 @@ const OVERRIDE = {
     hours: H("Daily 12:00–03:00", "כל יום 12:00–03:00"),
     hoursVerified: true,
   },
+  "prasat-muang-tam": {
+    price: { en: "฿ · 120 THB", he: "฿ · 120 ฿", es: "฿ · 120 THB", ru: "฿ · 120 THB" },
+  },
+  "khao-kradong-forest-park": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "chang-international-circuit": {
+    price: { en: "Grounds free · race tickets ticketed", he: "המתחם חינם · מרוצים בכרטיס", es: "Grounds free · race tickets ticketed", ru: "Grounds free · race tickets ticketed" },
+  },
+  "buriram-walking-street": {
+    price: { en: "Free entry · dinner 100–200 THB", he: "כניסה חינם · ארוחה 100–200 ฿", es: "Free entry · dinner 100–200 THB", ru: "Free entry · dinner 100–200 THB" },
+  },
+  "amari-buriram-united": {
+    price: { en: "฿฿฿ · premium for Buriram", he: "฿฿฿ · יקר לבוריראם", es: "฿฿฿ · premium for Buriram", ru: "฿฿฿ · premium for Buriram" },
+  },
+  "klim-hotel-buriram": {
+    price: { en: "฿฿ · 850+ THB / night", he: "฿฿ · 850+ ฿ ללילה", es: "฿฿ · 850+ THB / night", ru: "฿฿ · 850+ THB / night" },
+  },
+  "hop-inn-buriram": {
+    price: { en: "฿ · 600–900 THB / night", he: "฿ · 600–900 ฿ ללילה", es: "฿ · 600–900 THB / night", ru: "฿ · 600–900 THB / night" },
+  },
+  "kai-yang-sida": {
+    price: { en: "฿ · 100–300 THB", he: "฿ · 100–300 ฿", es: "฿ · 100–300 THB", ru: "฿ · 100–300 THB" },
+  },
+  "tawandang-buriram": {
+    price: { en: "฿฿ · mid-range", he: "฿฿ · מחיר בינוני", es: "฿฿ · mid-range", ru: "฿฿ · mid-range" },
+  },
+  "wat-phra-that-nong-bua": {
+    price: { en: "Free · donations", he: "חינם · תרומות", es: "Free · donations", ru: "Free · donations" },
+  },
+  "wat-thung-si-mueang": {
+    price: { en: "Free · donations", he: "חינם · תרומות", es: "Free · donations", ru: "Free · donations" },
+  },
+  "ubon-national-museum": {
+    price: { en: "฿ · 100–120 THB", he: "฿ · 100–120 ฿", es: "฿ · 100–120 THB", ru: "฿ · 100–120 THB" },
+  },
+  "thung-si-mueang-park": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "huk-mun-market": {
+    price: { en: "Free entry · local food prices", he: "כניסה חינם · מחירי אוכל מקומיים", es: "Free entry · local food prices", ru: "Free entry · local food prices" },
+  },
+  "sunee-grand-ubon": {
+    price: { en: "฿฿ · 900+ THB / night", he: "฿฿ · 900+ ฿ ללילה", es: "฿฿ · 900+ THB / night", ru: "฿฿ · 900+ THB / night" },
+  },
+  "the-bliss-ubon": {
+    price: { en: "฿ · 900+ THB / night", he: "฿ · 900+ ฿ ללילה", es: "฿ · 900+ THB / night", ru: "฿ · 900+ THB / night" },
+  },
+  "laithong-hotel-ubon": {
+    price: { en: "฿ · 700–1,200 THB / night", he: "฿ · 700–1,200 ฿ ללילה", es: "฿ · 700–1,200 THB / night", ru: "฿ · 700–1,200 THB / night" },
+  },
+  "indochine-ubon": {
+    price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" },
+  },
+  "peppers-ubon": {
+    price: { en: "฿฿ · mid-range", he: "฿฿ · מחיר בינוני", es: "฿฿ · mid-range", ru: "฿฿ · mid-range" },
+  },
+  "pb-valley-khao-yai": {
+    price: { en: "฿ · tour 380 THB", he: "฿ · סיור 380 ฿", es: "฿ · tour 380 THB", ru: "฿ · tour 380 THB" },
+  },
+  "khao-yai-art-museum": {
+    price: { en: "Free–50 THB", he: "חינם–50 ฿", es: "Free–50 THB", ru: "Free–50 THB" },
+  },
+  "chocolate-factory-khao-yai": {
+    price: { en: "Free entry · pay for food", he: "כניסה חינם · משלמים על אוכל", es: "Free entry · pay for food", ru: "Free entry · pay for food" },
+  },
+  "midwinter-khao-yai": {
+    price: { en: "฿฿฿ · 500–1,000 THB", he: "฿฿฿ · 500–1,000 ฿", es: "฿฿฿ · 500–1,000 THB", ru: "฿฿฿ · 500–1,000 THB" },
+  },
+  "ribs-mannn-khao-yai": {
+    price: { en: "฿฿ · 400–800 THB", he: "฿฿ · 400–800 ฿", es: "฿฿ · 400–800 THB", ru: "฿฿ · 400–800 THB" },
+  },
+  "thames-valley-khao-yai": {
+    price: { en: "฿฿฿ · 3,500+ THB / night", he: "฿฿฿ · 3,500+ ฿ ללילה", es: "฿฿฿ · 3,500+ THB / night", ru: "฿฿฿ · 3,500+ THB / night" },
+  },
+  "hotel-labaris-khao-yai": {
+    price: { en: "฿฿฿ · 4,500+ THB / night", he: "฿฿฿ · 4,500+ ฿ ללילה", es: "฿฿฿ · 4,500+ THB / night", ru: "฿฿฿ · 4,500+ THB / night" },
+  },
+  "khao-yai-garden-lodge": {
+    price: { en: "฿ · 1,000+ THB / night", he: "฿ · 1,000+ ฿ ללילה", es: "฿ · 1,000+ THB / night", ru: "฿ · 1,000+ THB / night" },
+  },
+  "wat-si-chum": {
+    price: { en: "฿ · 100–120 THB zone ticket", he: "฿ · כרטיס אזור 100–120 ฿", es: "฿ · 100–120 THB zone ticket", ru: "฿ · 100–120 THB zone ticket" },
+    hours: H("Daily 07:30–17:30", "כל יום 07:30–17:30"),
+  },
+  "si-satchanalai-park": {
+    price: { en: "฿ · 100–200 THB", he: "฿ · 100–200 ฿", es: "฿ · 100–200 THB", ru: "฿ · 100–200 THB" },
+  },
+  "ramkhamhaeng-museum": {
+    price: { en: "฿ · 150 THB", he: "฿ · 150 ฿", es: "฿ · 150 THB", ru: "฿ · 150 THB" },
+  },
+  "wat-saphan-hin": {
+    price: { en: "฿ · 100–120 THB zone ticket", he: "฿ · כרטיס אזור 100–120 ฿", es: "฿ · 100–120 THB zone ticket", ru: "฿ · 100–120 THB zone ticket" },
+    hours: H("Daily 08:00–16:30", "כל יום 08:00–16:30"),
+  },
+  "sriwilai-sukhothai": {
+    price: { en: "฿฿฿ · 4,100–4,700 THB / night", he: "฿฿฿ · 4,100–4,700 ฿ ללילה", es: "฿฿฿ · 4,100–4,700 THB / night", ru: "฿฿฿ · 4,100–4,700 THB / night" },
+  },
+  "sukhothai-treasure-resort": {
+    price: { en: "฿฿ · 2,500+ THB / night", he: "฿฿ · 2,500+ ฿ ללילה", es: "฿฿ · 2,500+ THB / night", ru: "฿฿ · 2,500+ THB / night" },
+  },
+  "sila-resort-sukhothai": {
+    price: { en: "฿ · budget", he: "฿ · תקציבי", es: "฿ · budget", ru: "฿ · budget" },
+  },
+  "poo-restaurant-sukhothai": {
+    price: { en: "฿ · cheap eats", he: "฿ · אוכל זול", es: "฿ · cheap eats", ru: "฿ · cheap eats" },
+  },
+  "ban-na-ton-chan-homestay": {
+    price: { en: "฿ · 800 THB / person incl. meals", he: "฿ · 800 ฿ לאדם כולל ארוחות", es: "฿ · 800 THB / person incl. meals", ru: "฿ · 800 THB / person incl. meals" },
+  },
+  "the-sands-khao-lak": {
+    price: { en: "฿฿ · 2,800–3,500 THB / night", he: "฿฿ · 2,800–3,500 ฿ ללילה", es: "฿฿ · 2,800–3,500 THB / night", ru: "฿฿ · 2,800–3,500 THB / night" },
+  },
+  "la-flora-khao-lak": {
+    price: { en: "฿฿฿ · 4,200+ THB / night", he: "฿฿฿ · 4,200+ ฿ ללילה", es: "฿฿฿ · 4,200+ THB / night", ru: "฿฿฿ · 4,200+ THB / night" },
+  },
+  "theppahrak-hostel-khaolak": {
+    price: { en: "฿ · 350–450 THB / dorm bed", he: "฿ · 350–450 ฿ למיטת דורם", es: "฿ · 350–450 THB / dorm bed", ru: "฿ · 350–450 THB / dorm bed" },
+  },
+  "white-sand-beach-khao-lak": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "ton-chong-fa-waterfall": {
+    price: { en: "฿ · 100 THB park entry", he: "฿ · כניסת פארק 100 ฿", es: "฿ · 100 THB park entry", ru: "฿ · 100 THB park entry" },
+  },
+  "sai-rung-waterfall": {
+    price: { en: "Free · parking ~20 THB", he: "חינם · חניה כ־20 ฿", es: "Free · parking ~20 THB", ru: "Free · parking ~20 THB" },
+  },
+  "police-boat-813": {
+    price: { en: "Free · donations", he: "חינם · תרומות", es: "Free · donations", ru: "Free · donations" },
+  },
+  "similan-islands": {
+    price: { en: "฿฿฿ · day trip 2,800–3,400 THB", he: "฿฿฿ · טיול יום 2,800–3,400 ฿", es: "฿฿฿ · day trip 2,800–3,400 THB", ru: "฿฿฿ · day trip 2,800–3,400 THB" },
+  },
+  "spinach-restaurant-khao-lak": {
+    price: { en: "฿ · 300–400 THB / person", he: "฿ · 300–400 ฿ לאדם", es: "฿ · 300–400 THB / person", ru: "฿ · 300–400 THB / person" },
+  },
+  "cheow-lan-lake": {
+    price: { en: "฿฿ · park 300 THB + boat", he: "฿฿ · פארק 300 ฿ + סירה", es: "฿฿ · park 300 THB + boat", ru: "฿฿ · park 300 THB + boat" },
+  },
+  "panvaree-the-greenery": {
+    price: { en: "฿฿฿ · package ~7,500 THB / person", he: "฿฿฿ · חבילה כ־7,500 ฿ לאדם", es: "฿฿฿ · package ~7,500 THB / person", ru: "฿฿฿ · package ~7,500 THB / person" },
+  },
+  "praiwan-raft-house": {
+    price: { en: "฿฿ · package 5,000–6,600 THB / person", he: "฿฿ · חבילה 5,000–6,600 ฿ לאדם", es: "฿฿ · package 5,000–6,600 THB / person", ru: "฿฿ · package 5,000–6,600 THB / person" },
+  },
+  "chillax-khaosok-hostel": {
+    price: { en: "฿ · dorm ~400 THB", he: "฿ · דורם כ־400 ฿", es: "฿ · dorm ~400 THB", ru: "฿ · dorm ~400 THB" },
+  },
+  "rock-and-treehouse-resort": {
+    price: { en: "฿฿ · 2,300–2,800 THB / night", he: "฿฿ · 2,300–2,800 ฿ ללילה", es: "฿฿ · 2,300–2,800 THB / night", ru: "฿฿ · 2,300–2,800 THB / night" },
+  },
+  "elephant-hills-khao-sok": {
+    price: { en: "฿฿฿ · packages from ~13,875 THB", he: "฿฿฿ · חבילות מכ־13,875 ฿", es: "฿฿฿ · packages from ~13,875 THB", ru: "฿฿฿ · packages from ~13,875 THB" },
+  },
+  "pawns-restaurant-khao-sok": {
+    price: { en: "฿ · 80–200 THB / dish", he: "฿ · 80–200 ฿ למנה", es: "฿ · 80–200 THB / dish", ru: "฿ · 80–200 THB / dish" },
+  },
+  "coco-khao-sok-restaurant": {
+    price: { en: "฿ · 40–220 THB", he: "฿ · 40–220 ฿", es: "฿ · 40–220 THB", ru: "฿ · 40–220 THB" },
+  },
+  "sok-river-canoe": {
+    price: { en: "฿฿ · 800–1,100 THB / person", he: "฿฿ · 800–1,100 ฿ לאדם", es: "฿฿ · 800–1,100 THB / person", ru: "฿฿ · 800–1,100 THB / person" },
+  },
+  "ban-chiang-museum": {
+    price: { en: "฿ · ~200 THB", he: "฿ · כ־200 ฿", es: "฿ · ~200 THB", ru: "฿ · ~200 THB" },
+  },
+  "phu-phra-bat": {
+    price: { en: "฿ · 120 THB", he: "฿ · 120 ฿", es: "฿ · 120 THB", ru: "฿ · 120 THB" },
+    hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30"),
+  },
+  "kham-chanot": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "nong-prajak-park": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "vt-nam-nueng-udon": {
+    price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" },
+  },
+  "precha-market-udon": {
+    price: { en: "฿ · ~200 THB for two", he: "฿ · כ־200 ฿ לשניים", es: "฿ · ~200 THB for two", ru: "฿ · ~200 THB for two" },
+  },
+  "prajaktra-design-hotel": {
+    price: { en: "฿฿ · 1,100+ THB / night", he: "฿฿ · 1,100+ ฿ ללילה", es: "฿฿ · 1,100+ THB / night", ru: "฿฿ · 1,100+ THB / night" },
+  },
+  "brown-house-udon": {
+    price: { en: "฿฿ · 1,300+ THB / night", he: "฿฿ · 1,300+ ฿ ללילה", es: "฿฿ · 1,300+ THB / night", ru: "฿฿ · 1,300+ THB / night" },
+  },
+  "hop-inn-udon": {
+    price: { en: "฿ · 500–900 THB / night", he: "฿ · 500–900 ฿ ללילה", es: "฿ · 500–900 THB / night", ru: "฿ · 500–900 THB / night" },
+  },
+  "khon-kaen-national-museum": {
+    price: { en: "฿ · 100–200 THB", he: "฿ · 100–200 ฿", es: "฿ · 100–200 THB", ru: "฿ · 100–200 THB" },
+  },
+  "phu-wiang-dinosaur-museum": {
+    price: { en: "฿ · 60 THB", he: "฿ · 60 ฿", es: "฿ · 60 THB", ru: "฿ · 60 THB" },
+    hours: H("Tue–Sun 09:30–16:30 · closed Mon", "ג׳–א׳ 09:30–16:30 · סגור בב׳"),
+    hoursVerified: true,
+  },
+  "ubolratana-dam": {
+    price: { en: "Free viewpoint · food by order", he: "תצפית חינם · אוכל לפי הזמנה", es: "Free viewpoint · food by order", ru: "Free viewpoint · food by order" },
+  },
+  "columbo-craft-village": {
+    price: { en: "Free entry · workshops paid", he: "כניסה חינם · סדנאות בתשלום", es: "Free entry · workshops paid", ru: "Free entry · workshops paid" },
+  },
+  "kaen-restaurant-khon-kaen": {
+    price: { en: "฿฿ · 700–1,000 THB", he: "฿฿ · 700–1,000 ฿", es: "฿฿ · 700–1,000 THB", ru: "฿฿ · 700–1,000 THB" },
+  },
+  "baan-heng-khon-kaen": {
+    price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" },
+  },
+  "ruen-rom-night-market": {
+    price: { en: "฿ · cheap dishes", he: "฿ · מנות זולות", es: "฿ · cheap dishes", ru: "฿ · cheap dishes" },
+  },
+  "ad-lib-khon-kaen": {
+    price: { en: "฿฿฿ · 2,200–2,600 THB / night", he: "฿฿฿ · 2,200–2,600 ฿ ללילה", es: "฿฿฿ · 2,200–2,600 THB / night", ru: "฿฿฿ · 2,200–2,600 THB / night" },
+  },
+  "hop-inn-khon-kaen": {
+    price: { en: "฿ · 650–900 THB / night", he: "฿ · 650–900 ฿ ללילה", es: "฿ · 650–900 THB / night", ru: "฿ · 650–900 THB / night" },
+  },
+  "phaya-si-sattanakharat": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "ho-chi-minh-house-np": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "saint-anna-nong-saeng": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "governor-residence-museum-np": {
+    price: { en: "฿ · 50 THB", he: "฿ · 50 ฿", es: "฿ · 50 THB", ru: "฿ · 50 THB" },
+  },
+  "nakhon-phanom-walking-street": {
+    price: { en: "฿ · dishes 40–100 THB", he: "฿ · מנות 40–100 ฿", es: "฿ · dishes 40–100 THB", ru: "฿ · dishes 40–100 THB" },
+  },
+  "indochina-market-np": {
+    price: { en: "฿ · by purchase", he: "฿ · לפי קנייה", es: "฿ · by purchase", ru: "฿ · by purchase" },
+  },
+  "mae-numphorn-np": {
+    price: { en: "฿ · 150–350 THB", he: "฿ · 150–350 ฿", es: "฿ · 150–350 THB", ru: "฿ · 150–350 THB" },
+  },
+  "fortune-river-view-np": {
+    price: { en: "฿฿ · 1,500+ THB / night", he: "฿฿ · 1,500+ ฿ ללילה", es: "฿฿ · 1,500+ THB / night", ru: "฿฿ · 1,500+ THB / night" },
+  },
+  "blu-hotel-np": {
+    price: { en: "฿ · 700+ THB / night", he: "฿ · 700+ ฿ ללילה", es: "฿ · 700+ THB / night", ru: "฿ · 700+ THB / night" },
+  },
+  "the-river-hotel-np": {
+    price: { en: "฿ · 900+ THB / night", he: "฿ · 900+ ฿ ללילה", es: "฿ · 900+ THB / night", ru: "฿ · 900+ THB / night" },
+  },
+  "chiang-khan-skywalk": {
+    price: { en: "฿ · 40–60 THB", he: "฿ · 40–60 ฿", es: "฿ · 40–60 THB", ru: "฿ · 40–60 THB" },
+  },
+  "kaeng-khut-khu": {
+    price: { en: "Free entry · boat paid at pier", he: "כניסה חינם · סירה בתשלום במזח", es: "Free entry · boat paid at pier", ru: "Free entry · boat paid at pier" },
+  },
+  "wat-si-khun-mueang": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "ban-na-pa-nat-tai-dam": {
+    price: { en: "฿ · by visit / purchase", he: "฿ · לפי ביקור וקנייה", es: "฿ · by visit / purchase", ru: "฿ · by visit / purchase" },
+  },
+  "chiang-khan-morning-alms": {
+    price: { en: "Free to watch · rice set small fee", he: "צפייה חינם · סט אורז בתשלום קטן", es: "Free to watch · rice set small fee", ru: "Free to watch · rice set small fee" },
+  },
+  "heuan-luang-prabang": {
+    price: { en: "฿฿ · 200–500 THB", he: "฿฿ · 200–500 ฿", es: "฿฿ · 200–500 THB", ru: "฿฿ · 200–500 THB" },
+  },
+  "luk-phochana-chiang-khan": {
+    price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" },
+  },
+  "with-a-view-chiang-khan": {
+    price: { en: "฿฿ · 1,200+ THB / night", he: "฿฿ · 1,200+ ฿ ללילה", es: "฿฿ · 1,200+ THB / night", ru: "฿฿ · 1,200+ THB / night" },
+  },
+  "old-chiangkhan-boutique": {
+    price: { en: "฿฿ · 1,600+ THB / night", he: "฿฿ · 1,600+ ฿ ללילה", es: "฿฿ · 1,600+ THB / night", ru: "฿฿ · 1,600+ THB / night" },
+  },
+  "chiangkhan-cozy-hotel": {
+    price: { en: "฿ · ~1,300 THB / night", he: "฿ · כ־1,300 ฿ ללילה", es: "฿ · ~1,300 THB / night", ru: "฿ · ~1,300 THB / night" },
+  },
 };
 
 const BEACH_PRICE = {
