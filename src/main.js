@@ -2003,12 +2003,34 @@ function positionPinsLive(metrics, left, top) {
     const lift = el.classList.contains("place-pin") ? 1.3 : 1.2;
     const offscreen =
       point.x < 0 || point.x > metrics.box.width || point.y < 0 || point.y > metrics.box.height;
-    // Try above the point first, then below/left/right, before hiding.
+    // Island clusters sit almost on top of each other at whole-Thailand
+    // zoom (Samui/Phangan/Tao share nearly one longitude; Phuket/Krabi/
+    // Phi Phi/Lanta are a few pixels apart), so the generic candidates
+    // all collide and the later label is hidden. These destinations get
+    // a preferred side first: Phangan east over the sea, Tao and Phuket
+    // west, Samui below its pin, Krabi east and down, Phi Phi west
+    // and down, Lanta east and down. The generic candidates remain as fallbacks.
+    const preferred = {
+      "koh-phangan": [point.x + w / 2 + 26, point.y + 10],
+      "koh-tao": [point.x - w / 2 - 26, point.y],
+      "koh-samui": [point.x, point.y + 6 + lift * h],
+      phuket: [point.x - w / 2 - 18, point.y],
+      krabi: [point.x + w / 2 + 18, point.y + 18],
+      "koh-phi-phi": [point.x - w / 2 - 18, point.y + 36],
+      "koh-lanta": [point.x + w / 2 + 18, point.y + 36],
+    }[el.dataset.dest];
+    // Try the preferred side (if any), then above the point, then
+    // below/left/right, before hiding.
     const candidates = [
+      ...(preferred ? [preferred] : []),
       [point.x, point.y],
       [point.x, point.y + 6 + lift * h],
       [point.x - w / 2 - 8, point.y + (lift - 0.5) * h],
       [point.x + w / 2 + 8, point.y + (lift - 0.5) * h],
+      [point.x - w / 2 - 18, point.y],
+      [point.x + w / 2 + 18, point.y],
+      [point.x + w / 2 + 44, point.y + 36],
+      [point.x - w / 2 - 44, point.y + 36],
     ];
     let x = point.x;
     let y = point.y;
