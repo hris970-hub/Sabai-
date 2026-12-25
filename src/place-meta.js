@@ -24,14 +24,21 @@ const HOURS = {
   attractions: { en: "Typically 08:00–17:00", he: "בדרך כלל 08:00–17:00", es: "Suele abrir 08:00–17:00", ru: "Обычно 08:00–17:00" },
 };
 
+// Hours helper for the verified-hours batch (2026-12-25): EN + HE are the
+// live languages; es/ru mirror EN. Sources: docs/hours-sources.md.
+const H = (en, he) => ({ en, he, es: en, ru: en });
+
 const OVERRIDE = {
   "jay-fai": {
     price: { en: "฿฿฿ · 1,000–2,000 THB", he: "฿฿฿ · 1,000–2,000 ฿", es: "฿฿฿ · 1.000–2.000 THB", ru: "฿฿฿ · 1 000–2 000 THB" },
-    hours: { en: "Wed–Mon 14:00–20:00 · closed Tue", he: "ד׳–ב׳ 14:00–20:00 · סגור בג׳", es: "Mié–lun 14:00–20:00 · cierra mar", ru: "Ср–пн 14:00–20:00 · вт выходной" },
+    // Old listed hours could not be verified on an official source and
+    // appear outdated; stay vague rather than show wrong hours.
+    hours: H("Hours change · check before you go", "השעות משתנות · בדקו לפני שמגיעים"),
   },
   thipsamai: {
     price: { en: "฿ · 80–180 THB", he: "฿ · 80–180 ฿", es: "฿ · 80–180 THB", ru: "฿ · 80–180 THB" },
-    hours: { en: "Typically 17:00–00:00", he: "בדרך כלל 17:00–00:00", es: "Suele abrir 17:00–00:00", ru: "Обычно 17:00–00:00" },
+    hours: H("Wed–Mon 09:00–00:00 · closed Tue", "ד׳–ב׳ 09:00–00:00 · סגור בג׳"),
+    hoursVerified: true,
   },
   "khao-soi-khun-yai": {
     price: { en: "฿ · 60–120 THB", he: "฿ · 60–120 ฿", es: "฿ · 60–120 THB", ru: "฿ · 60–120 THB" },
@@ -51,10 +58,13 @@ const OVERRIDE = {
   },
   "dining-on-the-rocks": {
     price: { en: "฿฿฿ · 1,500+ THB", he: "฿฿฿ · 1,500+ ฿", es: "฿฿฿ · 1.500+ THB", ru: "฿฿฿ · 1 500+ THB" },
-    hours: { en: "Dinner from 18:00 · book sunset", he: "ארוחת ערב מ־18:00 · הזמינו שקיעה", es: "Cena desde 18:00 · reserva el atardecer", ru: "Ужин с 18:00 · бронируйте закат" },
+    // Six Senses states opening hours may vary; no fixed hours published.
+    hours: H("Hours vary · contact the resort", "השעות משתנות · צרו קשר עם המלון"),
   },
   "bamboo-bar": {
     price: { en: "฿฿฿ · 450–900 THB", he: "฿฿฿ · 450–900 ฿", es: "฿฿฿ · 450–900 THB", ru: "฿฿฿ · 450–900 THB" },
+    hours: H("17:00–01:00 · weekends until 02:00", "17:00–01:00 · בסופי שבוע עד 02:00"),
+    hoursVerified: true,
   },
   "teens-of-thailand": {
     price: { en: "฿฿ · 350–550 THB", he: "฿฿ · 350–550 ฿", es: "฿฿ · 350–550 THB", ru: "฿฿ · 350–550 THB" },
@@ -71,6 +81,52 @@ const OVERRIDE = {
   },
   "pai-walking-street": {
     hours: { en: "Evenings from about 17:00", he: "בערבים בערך מ־17:00", es: "Por la tarde desde las 17:00", ru: "Вечером примерно с 17:00" },
+  },
+  // Verified-hours batch 1 (2026-12-25), from each venue's official site or
+  // official social page. Sources and quotes: docs/hours-sources.md.
+  // English text must stay parseable by parseHoursText below: one optional
+  // day range (Mon–Fri style), then one HH:MM–HH:MM range.
+  "err-bangkok": { hours: H("Thu–Tue 11:00–23:00 · closed Wed", "ה׳–ג׳ 11:00–23:00 · סגור בד׳"), hoursVerified: true },
+  "route-66": { hours: H("Daily 21:00–04:00", "כל יום 21:00–04:00"), hoursVerified: true },
+  "onyx-bangkok": { hours: H("Daily 22:00–04:00", "כל יום 22:00–04:00"), hoursVerified: true },
+  "divana-bangkok": { hours: H("11:00–23:00 · Sat to Mon from 10:00", "11:00–23:00 · שבת עד שני מ־10:00"), hoursVerified: true },
+  "wat-arun": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
+  "wat-phra-kaew": { hours: H("Daily 08:30–15:30 · last entry 15:30", "כל יום 08:30–15:30 · כניסה אחרונה 15:30"), hoursVerified: true },
+  "north-gate-jazz": { hours: H("Daily 19:00–00:00 · live music from 19:30", "כל יום 19:00–00:00 · מוזיקה חיה מ־19:30"), hoursVerified: true },
+  "zoe-in-yellow": { hours: H("Daily 17:00–00:30", "כל יום 17:00–00:30"), hoursVerified: true },
+  "warm-up-cafe": { hours: H("Daily 19:00–03:00", "כל יום 19:00–03:00"), hoursVerified: true },
+  "fah-lanna-spa": { hours: H("Daily 12:00–21:00 · last appointment 20:00", "כל יום 12:00–21:00 · תור אחרון 20:00"), hoursVerified: true },
+  "doi-suthep": { hours: H("Daily 05:00–21:00", "כל יום 05:00–21:00"), hoursVerified: true },
+  "elephant-nature-park": {
+    hours: H("Booked programs only · morning and afternoon visits", "רק בתוכניות מוזמנות מראש · ביקורי בוקר וצהריים"),
+    hoursVerified: true,
+  },
+  "baba-nest": { hours: H("Daily 17:00–20:00 · reservation required", "כל יום 17:00–20:00 · בהזמנה מראש"), hoursVerified: true },
+  "catch-beach": { hours: H("Daily 07:30–00:00", "כל יום 07:30–00:00"), hoursVerified: true },
+  "illuzion-phuket": { hours: H("Daily 20:30–03:00", "כל יום 20:30–03:00"), hoursVerified: true },
+  "naka-market": { hours: H("Sat–Sun 16:00–22:00 · street food on weekdays", "שבת–ראשון 16:00–22:00 · אוכל רחוב באמצע השבוע"), hoursVerified: true },
+  "lets-relax-phuket": { hours: H("Daily 10:00–00:00", "כל יום 10:00–00:00"), hoursVerified: true },
+  "sitra-samui": {
+    hours: H("Sun–Thu 12:00–22:00 · Fri 11:30–14:00 · Sat from 20:30", "א׳–ה׳ 12:00–22:00 · שישי 11:30–14:00 · שבת מ־20:30"),
+    hoursVerified: true,
+  },
+  "ark-bar": { hours: H("Daily 10:00–02:00", "כל יום 10:00–02:00"), hoursVerified: true },
+  "green-mango": { hours: H("Daily 22:00–04:00", "כל יום 22:00–04:00"), hoursVerified: true },
+  "tamarind-springs": { hours: H("09:00–18:00", "09:00–18:00"), hoursVerified: true },
+  "israeli-house-phangan": {
+    hours: H("Sun–Thu 11:00–22:30 · Fri 11:00–15:00 · Sat from 19:30", "א׳–ה׳ 11:00–22:30 · שישי 11:00–15:00 · שבת מ־19:30"),
+    hoursVerified: true,
+  },
+  "sanctuary-of-truth": { hours: H("Daily 08:00–20:30 · day and night tours", "כל יום 08:00–20:30 · סיורי יום ולילה"), hoursVerified: true },
+  "nong-nooch": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
+  "horizon-pattaya": { hours: H("Daily 16:00–01:00", "כל יום 16:00–01:00"), hoursVerified: true },
+  "krabi-town-market": { hours: H("Fri–Sun 17:00–22:00", "שישי–ראשון 17:00–22:00"), hoursVerified: true },
+  "ayutthaya-park": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
+  "hua-hin-night-market": { hours: H("Daily 17:00–23:00", "כל יום 17:00–23:00"), hoursVerified: true },
+  "wat-rong-khun": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00"), hoursVerified: true },
+  "chivasom-hua-hin": {
+    hours: H("Resort guests only · minimum 3-night stay", "לאורחי המלון בלבד · מינימום 3 לילות"),
+    hoursVerified: true,
   },
 };
 
@@ -113,10 +169,12 @@ OVERRIDE["maya-bay"] = {
     ru: "฿ · сбор парка около 400 THB",
   },
   hours: {
-    en: "Typically 07:00–16:00 · check park notices",
-    he: "בדרך כלל 07:00–16:00 · בדקו הודעות פארק",
-    es: "Suele abrir 07:00–16:00 · consulta avisos del parque",
-    ru: "Обычно 07:00–16:00 · смотрите объявления парка",
+    // Daily hours are not published by the park; the 1 Aug–30 Sep seasonal
+    // closure is official (see docs/hours-sources.md).
+    en: "Typically 07:00–16:00 · closed 1 Aug–30 Sep each year",
+    he: "בדרך כלל 07:00–16:00 · סגור בכל שנה מ־1 באוגוסט עד 30 בספטמבר",
+    es: "Suele abrir 07:00–16:00 · cerrado del 1 ago al 30 sep",
+    ru: "Обычно 07:00–16:00 · закрыт с 1 авг по 30 сен",
   },
 };
 
@@ -179,6 +237,157 @@ export function placePrice(place, lang, rates) {
 
 export function placeHours(place, lang) {
   return pick(OVERRIDE[place.id]?.hours, lang) || pick(HOURS[place.category], lang);
+}
+
+// True when this place's hours came from the venue itself (official site or
+// official social page), not from the per-category approximation.
+export function placeHoursVerified(place) {
+  return Boolean(OVERRIDE[place.id]?.hoursVerified);
+}
+
+// Verified Chabad house info (checked 2026-12-25 against the official
+// Chabad Thailand sites: jewishthailand.com and chabadthailand.co.il).
+// Shabbat meal times follow sunset, so no fixed clock times are shown;
+// registration is requested in advance and there is no fixed price —
+// guests are asked to donate so the next traveler can come too.
+// Duplicate entries (Chiang Mai, Pai) intentionally share the same info.
+const SHABBAT_LINE = {
+  en: "Shabbat meals every week — please register in advance so they can prepare. No fixed price; a donation keeps it going for the next traveler.",
+  he: "ארוחות שבת בכל שבוע — נא להירשם מראש כדי שיוכלו להיערך. אין מחיר קבוע; תרומה מאפשרת את הארוחה הבאה.",
+};
+const REGISTER_URL = "https://chabadthailand.co.il/shabbat";
+
+const CHABAD_INFO = {
+  "ohr-menachem": {
+    lines: {
+      en: [
+        "Meat restaurant, dairy cafe and kosher mini-market on site, near Khao San.",
+        "Friday: service at sunset, then the Shabbat meal. Saturday: class 09:30, service 10:00.",
+        SHABBAT_LINE.en,
+        "Office 02-629-2770 · Restaurant 02-629-2755",
+      ],
+      he: [
+        "מסעדה בשרית, בית קפה חלבי ומיני־מרקט כשר במקום, ליד קאו סן.",
+        "שישי: תפילה בשקיעה ואחריה סעודת שבת. שבת: שיעור 09:30, תפילה 10:00.",
+        SHABBAT_LINE.he,
+        "משרד 02-629-2770 · מסעדה 02-629-2755",
+      ],
+    },
+    sourceUrl: "https://www.jewishthailand.com/templates/articlecco_cdo/aid/4122600/jewish/chabad-bangkok-ohr-menachem.htm",
+    registerUrl: REGISTER_URL,
+  },
+  "chabad-chiang-mai": {
+    lines: {
+      en: [
+        "189/15 Chang Klan Road, near the Night Bazaar.",
+        "Kosher meat restaurant; packaged food for trips can be ordered.",
+        "Weekly Shabbat services and meals.",
+        SHABBAT_LINE.en,
+        "Phone 086-111-1770",
+      ],
+      he: [
+        "189/15 דרך צ'אנג קלאן, ליד שוק הלילה.",
+        "מסעדה כשרה בשרית; אפשר להזמין אוכל ארוז לטיולים.",
+        "תפילות וסעודות שבת בכל שבוע.",
+        SHABBAT_LINE.he,
+        "טלפון 086-111-1770",
+      ],
+    },
+    sourceUrl: "https://chabadthailand.co.il/houses/chiang-mai/",
+    registerUrl: REGISTER_URL,
+  },
+  "chabad-pai": {
+    lines: {
+      en: [
+        "Kosher meat restaurant and a shop with kosher and Israeli products.",
+        SHABBAT_LINE.en,
+        "Phone +66 65-719-5466",
+      ],
+      he: [
+        "מסעדה כשרה בשרית ומכולת עם מוצרים כשרים וישראליים.",
+        SHABBAT_LINE.he,
+        "טלפון ‎+66 65-719-5466",
+      ],
+    },
+    sourceUrl: "https://chabadthailand.co.il/houses/pai",
+    registerUrl: "https://chabadthailand.co.il/shabbat/?id=8",
+  },
+  "chabad-house-phuket": {
+    lines: {
+      en: [
+        "Meat restaurant, dairy restaurant and a large grocery with Israeli products, in Patong.",
+        SHABBAT_LINE.en,
+      ],
+      he: [
+        "מסעדה בשרית, מסעדה חלבית ומכולת גדולה עם מוצרים ישראליים, בפטונג.",
+        SHABBAT_LINE.he,
+      ],
+    },
+    sourceUrl: "https://chabadthailand.co.il/houses/phuket/",
+    registerUrl: REGISTER_URL,
+  },
+  "chabad-house-samui": {
+    lines: {
+      en: [
+        "Meat and dairy restaurants (including a pizzeria) and a kosher grocery. Open all year.",
+        SHABBAT_LINE.en,
+        "Phone 081-824-0588",
+      ],
+      he: [
+        "מסעדות בשרית וחלבית (כולל פיצרייה) ומכולת כשרה. פתוח כל השנה.",
+        SHABBAT_LINE.he,
+        "טלפון 081-824-0588",
+      ],
+    },
+    sourceUrl: "https://chabadthailand.co.il/houses/koh-samui/",
+    registerUrl: REGISTER_URL,
+  },
+  "chabad-house-phangan": {
+    lines: {
+      en: [
+        "Kosher meat restaurant and kosher grocery.",
+        SHABBAT_LINE.en,
+        "WhatsApp (Miri) +66 61-585-4786",
+      ],
+      he: [
+        "מסעדה כשרה בשרית ומכולת כשרה.",
+        SHABBAT_LINE.he,
+        "וואטסאפ (מירי) ‎+66 61-585-4786",
+      ],
+    },
+    sourceUrl: "https://chabadthailand.co.il/houses/koh-phangan",
+    registerUrl: REGISTER_URL,
+  },
+  "j-cafe-bangkok": {
+    lines: {
+      en: [
+        "Kosher dairy cafe with a bakery and kosher shop, 3rd floor of Mille Malle, Sukhumvit Soi 20.",
+        "Shabbat takeaway available on Fridays.",
+        "Phone +66 80-056-1944",
+      ],
+      he: [
+        "בית קפה כשר חלבי עם מאפייה וחנות כשרה, קומה 3 במיל מאל, סוקומוויט סוי 20.",
+        "בימי שישי אפשר לקחת אוכל לשבת.",
+        "טלפון ‎+66 80-056-1944",
+      ],
+    },
+    sourceUrl: "http://jcafekosher.com/",
+    registerUrl: null,
+  },
+};
+// The restaurant entries for the same houses share the house info.
+CHABAD_INFO["chabad-khao-san"] = CHABAD_INFO["ohr-menachem"];
+CHABAD_INFO["chabad-house-chiang-mai"] = CHABAD_INFO["chabad-chiang-mai"];
+CHABAD_INFO["chabad-house-pai"] = CHABAD_INFO["chabad-pai"];
+
+export function chabadInfo(place, lang) {
+  const info = CHABAD_INFO[place.id];
+  if (!info) return null;
+  return {
+    lines: info.lines[lang] || info.lines.en,
+    sourceUrl: info.sourceUrl,
+    registerUrl: info.registerUrl,
+  };
 }
 
 // "Probably open now" status, computed from the English hours text (the

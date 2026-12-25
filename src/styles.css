@@ -627,6 +627,13 @@ html[dir="rtl"] .back-btn svg { transform: scaleX(-1); }
   font-size: 12.5px;
   line-height: 1.4;
 }
+.chabad-links {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.chabad-links a {
+  color: var(--blue-ink);
+}
 .photo-caption {
   margin: 6px 2px 0;
   color: var(--muted);
