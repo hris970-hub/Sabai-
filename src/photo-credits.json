@@ -63,14 +63,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whaleshark_KohChang6.png",
     "title": "Whaleshark KohChang6.png"
   },
-  "beam-bangkok": {
-    "author": "Chainwit.",
-    "kind": "area",
-    "license": "CC BY 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_nightlife_at_Soi_Si_Lom_4_%282026%29_01.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_nightlife_at_Soi_Si_Lom_4_(2026)_01.jpg",
-    "title": "Bangkok nightlife at Soi Si Lom 4 (2026) 01.jpg"
-  },
   "blue-rice-kanchanaburi": {
     "author": "Basile Morin",
     "kind": "area",
@@ -303,6 +295,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Hill_Vineyard_-_panoramio_(1).jpg",
     "title": "Hua Hin Hill Vineyard - panoramio (1).jpg"
   },
+  "heka-bangkok": {
+    "author": "Don Ramey Logan",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Silom_Saladaeng_Soi_1_night_view_Don_Ramey_Logan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silom_Saladaeng_Soi_1_night_view_Don_Ramey_Logan.jpg",
+    "title": "Silom Saladaeng Soi 1 night view Don Ramey Logan.jpg"
+  },
   "hillel-krabi": {
     "author": "kallerna",
     "kind": "area",
@@ -503,14 +503,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_longtails.jpg",
     "title": "Koh Tao Mae Haad longtails.jpg"
   },
-  "maggie-choos": {
-    "author": "Eustaquio Santimano",
-    "kind": "area",
-    "license": "CC BY 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Longtable.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Longtable.jpg",
-    "title": "Longtable.jpg"
-  },
   "marine-disco": {
     "author": "Wpcpey",
     "kind": "area",
@@ -526,6 +518,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_2016_%28292_of_422%29_%2832243959961%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand_2016_(292_of_422)_(32243959961).jpg",
     "title": "Thailand 2016 (292 of 422) (32243959961).jpg"
+  },
+  "mustache-bangkok": {
+    "author": "Chainwit.",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_nightlife_at_Soi_Si_Lom_4_%282026%29_02.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_nightlife_at_Soi_Si_Lom_4_(2026)_02.jpg",
+    "title": "Bangkok nightlife at Soi Si Lom 4 (2026) 02.jpg"
   },
   "naka-market": {
     "author": "Sharon Hahn Darlin",

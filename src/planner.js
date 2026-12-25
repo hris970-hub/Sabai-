@@ -584,12 +584,17 @@ export function itineraryText(trip, { destName, placeName, t, lang = "en", fxRat
   for (const day of trip.days || []) {
     lines.push(`${t("day")} ${day.day} · ${destName(day.destination)}`);
     const stayId = day.stayId || "";
-    if (stayId && stayId !== lastStay) {
+    // Unknown ids (places removed from the catalog, e.g. permanently
+    // closed venues) resolve to "" and are skipped, never shown raw.
+    if (stayId && stayId !== lastStay && placeName(stayId)) {
       lines.push(`${t("whereToStay")}: ${placeName(stayId)}`);
       lastStay = stayId;
     }
     if (day.notes) lines.push(day.notes);
-    for (const id of day.placeIds || []) lines.push(`- ${placeName(id)}`);
+    for (const id of day.placeIds || []) {
+      const name = placeName(id);
+      if (name) lines.push(`- ${name}`);
+    }
     if (day.transit) {
       const arrow = lang === "he" ? "←" : "→";
       const airports = (day.transit.airports || [])

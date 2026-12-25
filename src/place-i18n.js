@@ -935,22 +935,22 @@ export const PLACE_I18N = {
       "tips": "Проверьте время сета. Приходите до начала."
     }
   },
-  "maggie-choos": {
-    "es": {
-      "name": "Maggie Choo's",
+  "heka-bangkok": {
+    "es":     {
+      "name": "Heka Bangkok",
       "area": "Silom, Bangkok",
-      "blurb": "Un bar en el sótano bajo Silom. Teatral, y concurrido tarde.",
-      "neighborhood": "Silom, cerca del distrito de hoteles antiguos.",
-      "description": "Una sala de sótano vestida, con una carta larga de cócteles. Es más escena que copa quieta. Bien si esa es la noche que quieres.",
-      "tips": "El fin de semana se llena después de las 10. Ve antes si quieres sitio."
+      "blurb": "A basement cocktail bar under Silom, opened in 2026.",
+      "neighborhood": "Basement of Hilton Garden Inn Bangkok Silom, 320 Silom Road.",
+      "description": "The new bar in the old Maggie Choo's basement. Egyptian-inspired design, warm light, disco, funk and house, and a cocktail list built on barrel-aged classics.",
+      "tips": "Hours vary by night — check their Instagram before you go."
     },
-    "ru": {
-      "name": "Maggie Choo's",
-      "area": "Силом, Бангкок",
-      "blurb": "Подземный бар под Силомом. Театрально и поздно людно.",
-      "neighborhood": "Силом, у района старых отелей.",
-      "description": "Нарядный подвальный зал с длинным списком коктейлей. Это скорее сцена, чем тихий напиток. Хорошо, если нужен именно такой вечер.",
-      "tips": "В выходные после 10 людно. Приходите раньше, если нужно место."
+    "ru":     {
+      "name": "Heka Bangkok",
+      "area": "Silom, Bangkok",
+      "blurb": "A basement cocktail bar under Silom, opened in 2026.",
+      "neighborhood": "Basement of Hilton Garden Inn Bangkok Silom, 320 Silom Road.",
+      "description": "The new bar in the old Maggie Choo's basement. Egyptian-inspired design, warm light, disco, funk and house, and a cocktail list built on barrel-aged classics.",
+      "tips": "Hours vary by night — check their Instagram before you go."
     }
   },
   "north-gate-jazz": {
@@ -1205,22 +1205,22 @@ export const PLACE_I18N = {
       "tips": "Закрытая обувь помогает на входе."
     }
   },
-  "beam-bangkok": {
-    "es": {
-      "name": "Beam",
-      "area": "Thonglor, Bangkok",
-      "blurb": "Un club de Thonglor. Más pequeño que RCA, igual de noche tardía.",
-      "neighborhood": "Thonglor.",
-      "description": "Una sala de club en Thonglor con DJ invitados algunas noches. El soi está lleno de bares si la puerta va lenta.",
-      "tips": "Los taxis de Thonglor son más fáciles en la calle principal."
+  "mustache-bangkok": {
+    "es":     {
+      "name": "Mustache Bangkok",
+      "area": "Decho Road, Silom, Bangkok",
+      "blurb": "Bangkok's house and techno club. Friday and Saturday only.",
+      "neighborhood": "2 Decho Road, Silom, a short walk from BTS Chong Nonsi.",
+      "description": "One room, one dancefloor, a VOID sound system and about 700 people. House early, melodic and peak-time techno after midnight.",
+      "tips": "20+ with real ID. No flip flops. Tickets are cheaper online than at the door."
     },
-    "ru": {
-      "name": "Beam",
-      "area": "Тонглор, Бангкок",
-      "blurb": "Клуб в Тонглоре. Меньше RCA, всё равно поздняя ночь.",
-      "neighborhood": "Тонглор.",
-      "description": "Клубный зал в Тонглоре, в некоторые вечера с приглашёнными диджеями. Если вход медленный, на soi полно баров.",
-      "tips": "Такси в Тонглоре проще ловить на главной дороге."
+    "ru":     {
+      "name": "Mustache Bangkok",
+      "area": "Decho Road, Silom, Bangkok",
+      "blurb": "Bangkok's house and techno club. Friday and Saturday only.",
+      "neighborhood": "2 Decho Road, Silom, a short walk from BTS Chong Nonsi.",
+      "description": "One room, one dancefloor, a VOID sound system and about 700 people. House early, melodic and peak-time techno after midnight.",
+      "tips": "20+ with real ID. No flip flops. Tickets are cheaper online than at the door."
     }
   },
   "warm-up-cafe": {

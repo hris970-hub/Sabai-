@@ -57,6 +57,7 @@ import {
 import {
   chabadInfo,
   convertPriceText,
+  displayCurrency,
   mapsUrl,
   placeHours,
   placeHoursVerified,
@@ -92,6 +93,18 @@ import {
   upsertLocalTrip,
 } from "./trips.js";
 import { cachedWeather, loadWeather, monthlyClimate, weatherCondition } from "./weather.js";
+import {
+  BUDGET_CATEGORIES,
+  BUDGET_CURRENCIES,
+  addExpense,
+  budgetTotals,
+  deleteExpense,
+  fromThb,
+  loadBudget,
+  saveBudget,
+  sortedExpenses,
+  toThb,
+} from "./budget.js";
 
 const FAV_KEY = "sabai-favorites";
 const LANG_KEY = "sabai-lang";
@@ -198,6 +211,9 @@ const state = {
   deleteReviewMessage: "",
   weather: {},
   weatherLoading: {},
+  budget: loadBudget(),
+  budgetDraft: { amount: "", currency: "THB", category: "food", note: "", date: "" },
+  online: navigator.onLine,
   mapHintSeen: localStorage.getItem(MAP_HINT_KEY) === "1",
 };
 
@@ -279,7 +295,11 @@ function installSheet() {
 function loadFavorites() {
   try {
     const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-    return Array.isArray(raw) ? raw : [];
+    if (!Array.isArray(raw)) return [];
+    // Drop ids of places that no longer exist (e.g. permanently closed
+    // venues removed from the catalog) so counts stay honest.
+    const known = new Set(PLACES.map((place) => place.id));
+    return raw.filter((id) => known.has(id));
   } catch {
     return [];
   }
@@ -417,6 +437,7 @@ function icon(name) {
     locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/></svg>',
     friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="2.6"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18c.8-2.6 2.6-4 4.5-4s3.7 1.4 4.5 4"/><path d="M13.2 18c.5-1.8 1.8-3 3.3-3 1.4 0 2.6.9 3.2 2.4"/></svg>',
     install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>',
+    budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l13-2.2A1.6 1.6 0 0 1 19 6.4V7"/><circle cx="16.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
   };
   return icons[name] || "";
 }
@@ -493,13 +514,17 @@ function openStatusChip(place) {
 // Wikimedia Commons via remoteUrl; every other place uses its local file.
 // If a remote photo fails to load, the card-photo error handler swaps in
 // the /og.jpg placeholder — never the old, wrong local photo.
-function photoSrc(place) {
-  return PHOTO_CREDITS[place.id]?.remoteUrl || place.photo;
+function photoSrc(place, width = 720) {
+  const remote = PHOTO_CREDITS[place.id]?.remoteUrl;
+  if (!remote) return place.photo;
+  // Card thumbnails render at 64px; asking Wikimedia for a 240px version
+  // instead of 720px cuts most of the bytes in lists. Detail keeps 720.
+  return width === 720 ? remote : remote.replace(/([?&]width=)\d+/, `$1${width}`);
 }
 
 function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
-    <img class="card-photo" src="${escapeAttr(photoSrc(place))}" alt="" loading="lazy" decoding="async" />
+    <img class="card-photo" src="${escapeAttr(photoSrc(place, 240))}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
@@ -681,6 +706,7 @@ function pickerSheet() {
         <button class="pick-tile" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
         <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
         <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
+        <button class="pick-tile" data-action="budget">${icon("budget")}<span>${t("tripBudget")}</span><small>${t("budgetHint")}</small></button>
         ${
           isStandaloneApp()
             ? ""
@@ -924,6 +950,115 @@ function toolsSheet() {
           ([key, number]) => `<a class="emergency-row" href="tel:${number.replaceAll(" ", "")}"><span>${t(key)}</span><strong>${number}</strong></a>`
         )
         .join("")}
+    </div>
+  </section>`;
+}
+
+// Trip budget: stored on-device in THB (see budget.js), shown in the
+// reader's currency (ILS in Hebrew, USD in English) like place prices.
+function budgetCategoryLabel(category) {
+  const key = {
+    food: "catFood",
+    transport: "catTransport",
+    hotel: "catHotel",
+    activities: "catActivities",
+    shopping: "catShopping",
+    other: "catOther",
+  }[category];
+  return t(key || "catOther");
+}
+
+function formatMoney(amount, currency) {
+  const locale = state.lang === "he" ? "he-IL" : "en-US";
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: Math.abs(amount) < 10 && amount % 1 !== 0 ? 2 : 0,
+  }).format(amount);
+}
+
+function formatThbAsDisplay(thb) {
+  const { code } = displayCurrency(state.lang);
+  return formatMoney(fromThb(thb, code, state.fxRates), code);
+}
+
+function budgetSheet() {
+  const { code } = displayCurrency(state.lang);
+  const totals = budgetTotals(state.budget);
+  const draft = state.budgetDraft;
+  const today = new Date().toISOString().slice(0, 10);
+  const budgetInputValue = totals.budgetThb
+    ? String(Math.round(fromThb(totals.budgetThb, code, state.fxRates)))
+    : "";
+  const categoryRows = BUDGET_CATEGORIES.filter((cat) => totals.byCategory[cat] > 0)
+    .map(
+      (cat) => `<div class="budget-cat-row"><span>${escapeHtml(budgetCategoryLabel(cat))}</span><strong>${ltr(formatThbAsDisplay(totals.byCategory[cat]))}</strong></div>`,
+    )
+    .join("");
+  const expenses = sortedExpenses(state.budget);
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("tripBudget")}</h2>
+      <p class="sub">${t("budgetHint")}</p>
+    </div>
+    <div class="sheet-body">
+      <article class="budget-summary">
+        <div class="budget-numbers">
+          <div><small>${t("spent")}</small><strong>${ltr(formatThbAsDisplay(totals.spentThb))}</strong></div>
+          <div><small>${t("remaining")}</small><strong class="${totals.overBudget ? "budget-over" : ""}">${ltr(formatThbAsDisplay(totals.remainingThb))}</strong></div>
+          <div><small>${t("totalBudget")}</small><strong>${totals.budgetThb ? ltr(formatThbAsDisplay(totals.budgetThb)) : "—"}</strong></div>
+        </div>
+        ${
+          totals.budgetThb
+            ? `<div class="budget-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(totals.progress * 100)}"><span class="${totals.overBudget ? "over" : ""}" style="width:${Math.round(totals.progress * 100)}%"></span></div>
+               ${totals.overBudget ? `<p class="budget-over-note">${escapeHtml(tf("overBudget", { amount: formatThbAsDisplay(totals.spentThb - totals.budgetThb) }))}</p>` : ""}`
+            : `<p class="hint">${t("budgetNoTotal")}</p>`
+        }
+      </article>
+      <form class="auth-form budget-form" data-budget-form>
+        <label>${t("totalBudget")} (${code})<input id="budget-total" inputmode="decimal" value="${escapeAttr(budgetInputValue)}" placeholder="0" /></label>
+        <button type="submit" class="auth-submit">${t("setBudget")}</button>
+      </form>
+      <p class="label budget-label">${t("addExpense")}</p>
+      <form class="auth-form budget-form" data-expense-form>
+        <div class="budget-row">
+          <label class="grow">${t("expenseAmount")}<input id="expense-amount" inputmode="decimal" value="${escapeAttr(draft.amount)}" placeholder="0" /></label>
+          <label>${t("expenseCurrency")}<select id="expense-currency">${BUDGET_CURRENCIES.map((cur) => `<option value="${cur}" ${draft.currency === cur ? "selected" : ""}>${cur}</option>`).join("")}</select></label>
+        </div>
+        <div class="budget-row">
+          <label class="grow">${t("expenseCategory")}<select id="expense-category">${BUDGET_CATEGORIES.map((cat) => `<option value="${cat}" ${draft.category === cat ? "selected" : ""}>${escapeHtml(budgetCategoryLabel(cat))}</option>`).join("")}</select></label>
+          <label>${t("expenseDate")}<input id="expense-date" type="date" value="${escapeAttr(draft.date || today)}" /></label>
+        </div>
+        <label>${t("expenseNote")}<input id="expense-note" value="${escapeAttr(draft.note)}" placeholder="${escapeAttr(t("expenseNotePlaceholder"))}" maxlength="120" /></label>
+        <button type="submit" class="auth-submit">${t("addExpense")}</button>
+      </form>
+      ${categoryRows ? `<p class="label budget-label">${t("byCategory")}</p>${categoryRows}` : ""}
+      ${
+        expenses.length
+          ? expenses
+              .map((expense) => {
+                const original = formatMoney(expense.amount, expense.currency);
+                const converted =
+                  expense.currency === code ? "" : ` · ${formatThbAsDisplay(expense.thb)}`;
+                const dateLabel = expense.date
+                  ? new Date(`${expense.date}T12:00:00`).toLocaleDateString(
+                      state.lang === "he" ? "he-IL" : "en-GB",
+                      { day: "numeric", month: "short" },
+                    )
+                  : "";
+                return `<article class="budget-expense">
+                  <div class="grow">
+                    <strong>${escapeHtml(budgetCategoryLabel(expense.category))}${expense.note ? ` · <span dir="auto">${escapeHtml(expense.note)}</span>` : ""}</strong>
+                    <small>${escapeHtml(dateLabel)}</small>
+                  </div>
+                  <strong>${ltr(original + converted)}</strong>
+                  <button type="button" class="remove-place" data-action="delete-expense" data-expense-id="${escapeAttr(expense.id)}" aria-label="${escapeAttr(t("deleteExpense"))}">×</button>
+                </article>`;
+              })
+              .join("")
+          : `<p class="empty">${t("budgetEmpty")}</p>`
+      }
     </div>
   </section>`;
 }
@@ -1442,7 +1577,7 @@ function friendsSheet() {
                         const person = friendsState.people[item.user_id];
                         const place = PLACES.find((entry) => entry.id === item.place_id);
                         const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
-                        return `<button type="button" class="feed-card" data-place="${escapeAttr(item.place_id)}">
+                        return `<button type="button" class="feed-card" ${place ? `data-place="${escapeAttr(place.id)}"` : "disabled"}>
                           <div class="feed-top">
                             ${avatarHtml(person || { display_name: item.author_name })}
                             <div class="grow">
@@ -1450,12 +1585,12 @@ function friendsSheet() {
                               ${reviewStarsHtml(item.rating)}
                             </div>
                           </div>
-                          <p>${escapeHtml(place ? placeText(place, "name") : item.place_id)}${place ? ` · ${escapeHtml(destName(place.destination))}` : ""}</p>
+                          <p>${escapeHtml(place ? placeText(place, "name") : t("placeNoLongerListed"))}${place ? ` · ${escapeHtml(destName(place.destination))}` : ""}</p>
                           ${item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
                           ${
                             photos.length
                               ? `<div class="review-photos">${photos
-                                  .map((url) => `<img src="${escapeAttr(url)}" alt="" />`)
+                                  .map((url) => `<img src="${escapeAttr(url)}" alt="" loading="lazy" decoding="async" />`)
                                   .join("")}</div>`
                               : ""
                           }
@@ -1492,7 +1627,7 @@ function myReviewsSheet() {
                     .map((item) => {
                       const place = PLACES.find((entry) => entry.id === item.place_id);
                       const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
-                      const title = place ? placeText(place, "name") : item.place_id;
+                      const title = place ? placeText(place, "name") : t("placeNoLongerListed");
                       const placeLine = place
                         ? `<button type="button" class="my-review-place" data-place="${escapeAttr(place.id)}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(destName(place.destination))}</span></button>`
                         : `<strong>${escapeHtml(title)}</strong>`;
@@ -1529,7 +1664,7 @@ function myReviewsSheet() {
                         ${
                           photos.length
                             ? `<div class="review-photos">${photos
-                                .map((url) => `<img class="my-review-photo" src="${escapeAttr(url)}" alt="" loading="lazy" />`)
+                                .map((url) => `<img class="my-review-photo" src="${escapeAttr(url)}" alt="" loading="lazy" decoding="async" />`)
                                 .join("")}</div>`
                             : ""
                         }
@@ -1667,6 +1802,7 @@ function sheetHtml() {
   if (state.sheet === "invite") return inviteSheet();
   if (state.sheet === "photo-credits") return photoCreditsSheet();
   if (state.sheet === "install") return installSheet();
+  if (state.sheet === "budget") return budgetSheet();
   return "";
 }
 
@@ -1712,6 +1848,7 @@ function render() {
       }
     </div>
     ${topbar()}
+    ${state.online ? "" : `<div class="offline-banner" role="status">${escapeHtml(t("offlineNow"))}</div>`}
     ${sheetHtml()}
     ${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ""}
   </div>`;
@@ -3360,6 +3497,14 @@ function onClick(event) {
     openSheet("seasons");
   } else if (action === "tools") {
     openSheet("tools");
+  } else if (action === "budget") {
+    openSheet("budget");
+  } else if (action === "delete-expense") {
+    const expenseId = event.target.closest("[data-expense-id]")?.getAttribute("data-expense-id");
+    if (expenseId && deleteExpense(state.budget, expenseId)) {
+      saveBudget(state.budget);
+      showToast(t("expenseDeleted"));
+    }
   } else if (action === "suggest") {
     openSheet("suggest");
   } else if (action === "photo-credits") {
@@ -3456,7 +3601,7 @@ async function shareCurrentTrip() {
     destName,
     placeName: (id) => {
       const place = PLACES.find((item) => item.id === id);
-      return place ? placeText(place, "name") : id;
+      return place ? placeText(place, "name") : "";
     },
     t,
     lang: state.lang,
@@ -3520,6 +3665,18 @@ async function openSharedTrip(token) {
 }
 
 async function onChange(event) {
+  if (event.target.id === "expense-currency") {
+    state.budgetDraft.currency = event.target.value;
+    return;
+  }
+  if (event.target.id === "expense-category") {
+    state.budgetDraft.category = event.target.value;
+    return;
+  }
+  if (event.target.id === "expense-date") {
+    state.budgetDraft.date = event.target.value;
+    return;
+  }
   if (event.target.id === "fx-from") {
     state.fxFrom = event.target.value;
     render();
@@ -3584,6 +3741,35 @@ async function onSubmit(event) {
     await submitAuth();
     return;
   }
+  if (event.target.matches("[data-budget-form]")) {
+    event.preventDefault();
+    const { code } = displayCurrency(state.lang);
+    const amount = Number(document.querySelector("#budget-total")?.value);
+    state.budget.budgetThb =
+      Number.isFinite(amount) && amount > 0 ? toThb(amount, code, state.fxRates) : 0;
+    saveBudget(state.budget);
+    showToast(t("budgetSaved"));
+    return;
+  }
+  if (event.target.matches("[data-expense-form]")) {
+    event.preventDefault();
+    const added = addExpense(
+      state.budget,
+      {
+        amount: document.querySelector("#expense-amount")?.value,
+        currency: document.querySelector("#expense-currency")?.value,
+        category: document.querySelector("#expense-category")?.value,
+        note: document.querySelector("#expense-note")?.value,
+        date: document.querySelector("#expense-date")?.value,
+      },
+      state.fxRates,
+    );
+    if (!added) return;
+    saveBudget(state.budget);
+    state.budgetDraft = { ...state.budgetDraft, amount: "", note: "" };
+    showToast(t("expenseAdded"));
+    return;
+  }
   if (event.target.matches("[data-suggest-form]")) {
     event.preventDefault();
     await sendSuggestion();
@@ -3622,6 +3808,14 @@ async function onSubmit(event) {
 }
 
 function onInput(event) {
+  if (event.target.id === "expense-amount") {
+    state.budgetDraft.amount = event.target.value;
+    return;
+  }
+  if (event.target.id === "expense-note") {
+    state.budgetDraft.note = event.target.value;
+    return;
+  }
   if (event.target.id === "review-text") {
     draft.text = event.target.value;
     return;
@@ -3839,6 +4033,14 @@ async function boot() {
   app.addEventListener("input", onInput);
   app.addEventListener("change", onChange);
   app.addEventListener("submit", onSubmit);
+  window.addEventListener("online", () => {
+    state.online = true;
+    render();
+  });
+  window.addEventListener("offline", () => {
+    state.online = false;
+    render();
+  });
   window.addEventListener("resize", () => {
     invalidateMetrics();
     layoutPins();
