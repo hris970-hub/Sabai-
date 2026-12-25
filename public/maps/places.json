@@ -774,5 +774,65 @@
   "chiang-khan-kitchen": {
     "x": 0.51707,
     "y": 0.23464
+  },
+  "lonely-beach-chang": {
+    "x": 0.58115,
+    "y": 0.54944
+  },
+  "klong-plu-waterfall": {
+    "x": 0.58494,
+    "y": 0.54788
+  },
+  "klong-chao-waterfall": {
+    "x": 0.60838,
+    "y": 0.56911
+  },
+  "ao-tapao-kood": {
+    "x": 0.60871,
+    "y": 0.56787
+  },
+  "sanctuary-of-truth": {
+    "x": 0.43677,
+    "y": 0.49921
+  },
+  "koh-larn": {
+    "x": 0.42533,
+    "y": 0.5021
+  },
+  "nong-nooch": {
+    "x": 0.44142,
+    "y": 0.50927
+  },
+  "phanom-rung": {
+    "x": 0.64936,
+    "y": 0.41604
+  },
+  "chang-arena": {
+    "x": 0.66548,
+    "y": 0.39285
+  },
+  "buriram-stay": {
+    "x": 0.66619,
+    "y": 0.39127
+  },
+  "buriram-kitchen": {
+    "x": 0.66685,
+    "y": 0.39141
+  },
+  "mekong-promenade-np": {
+    "x": 0.84016,
+    "y": 0.26099
+  },
+  "wat-phra-that-phanom": {
+    "x": 0.83334,
+    "y": 0.28634
+  },
+  "nakhon-phanom-stay": {
+    "x": 0.83999,
+    "y": 0.26105
+  },
+  "nakhon-phanom-kitchen": {
+    "x": 0.84007,
+    "y": 0.26096
   }
 }

@@ -81,25 +81,6 @@ const AUTH_RETURN_KEY = "sabai-auth-return";
 const AUTH_SHEET_KEY = "sabai-auth-sheet";
 const SPLASH_MS = 1500;
 
-const PIN_NUDGE = {
-  pai: { dx: -26, dy: -12 },
-  "chiang-mai": { dx: 38, dy: 10 },
-  bangkok: { dx: 8, dy: -4 },
-  pattaya: { dx: 34, dy: 2 },
-  "hua-hin": { dx: -38, dy: 16 },
-  "koh-chang": { dx: 10, dy: 6 },
-  "koh-tao": { dx: -54, dy: -30 },
-  "koh-samui": { dx: 40, dy: 18 },
-  phuket: { dx: -22, dy: 12 },
-  krabi: { dx: 30, dy: -8 },
-  "koh-phangan": { dx: -6, dy: 2 },
-  "ubon-ratchathani": { dx: -86, dy: 10 },
-  "udon-thani": { dx: -18, dy: -6 },
-  "khon-kaen": { dx: -16, dy: 8 },
-  "chiang-khan": { dx: 42, dy: 34 },
-  "khao-yai": { dx: 8, dy: 6 },
-};
-
 const PRIMARY = new Set(["pai", "chiang-mai", "bangkok", "koh-samui", "phuket", "krabi"]);
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 5.2;
@@ -107,7 +88,19 @@ const SECONDARY_ZOOM = 1.42;
 const PLACE_ZOOM = 2.15;
 const TOWN_ZOOM = 2.35;
 const CATEGORIES = ["hotels", "restaurants", "bars", "clubs", "diving", "attractions", "markets", "chabad"];
-const EASTERN = new Set(["khao-yai", "udon-thani", "khon-kaen", "ubon-ratchathani", "chiang-khan"]);
+const EASTERN = new Set([
+  "khao-yai",
+  "udon-thani",
+  "khon-kaen",
+  "ubon-ratchathani",
+  "chiang-khan",
+  "pattaya",
+  "koh-chang",
+  "koh-kood",
+  "koh-samet",
+  "buriram",
+  "nakhon-phanom",
+]);
 const FX_DEFAULTS = { ILS: 0.103, USD: 0.028, EUR: 0.026 };
 const FX_KEY = "sabai-fx-rates";
 const LANGS = ["en", "he", "es", "ru"];
@@ -171,6 +164,8 @@ const state = {
   sharedTrip: null,
   sharedTripError: "",
   openNotes: {},
+  profileEditOpen: false,
+  profileEmailOpen: false,
   weather: {},
   weatherLoading: {},
 };
@@ -380,7 +375,7 @@ function topbar() {
   const sheetOpen = Boolean(state.sheet);
   return `<div class="topbar">
     <div class="top-left">
-      <button class="icon-btn blue" data-action="account" aria-label="${t("account")}">${icon("user")}</button>
+      <button class="icon-btn blue" data-action="profile" aria-label="${t("myProfile")}">${icon("user")}</button>
       <button class="icon-btn" data-action="search" aria-label="${t("search")}">${icon("search")}</button>
     </div>
     <div class="top-right">
@@ -622,7 +617,7 @@ function tripDaysHtml(trip, { readOnly = false } = {}) {
 
 function plannerSheet() {
   const trip = state.trip;
-  return `<section class="sheet tall">
+  return `<section class="sheet tall" data-sheet="planner">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
       <h2>${t("tripPlanner")}</h2>
@@ -934,14 +929,17 @@ function accountPill() {
   </button>`;
 }
 
-function valuePreview(kind) {
+function valuePreview(kind, limit = 3) {
   const keys = {
     profile: ["previewProfile1", "previewProfile2", "previewProfile3"],
     friends: ["previewFriends1", "previewFriends2", "previewFriends3"],
     suggest: ["previewSuggest1", "previewSuggest2", "previewSuggest3"],
   }[kind] || [];
   if (!keys.length) return "";
-  return `<ul class="value-preview">${keys.map((key) => `<li>${t(key)}</li>`).join("")}</ul>`;
+  return `<ul class="value-preview">${keys
+    .slice(0, limit)
+    .map((key) => `<li>${t(key)}</li>`)
+    .join("")}</ul>`;
 }
 
 function signInCta(messageKey, previewKind = "") {
@@ -976,12 +974,44 @@ function friendRecommendBadge() {
   return `<p class="friend-badge">${escapeHtml(label)}</p>`;
 }
 
+function compactProfileSignIn() {
+  return `${valuePreview("profile", 2)}
+    <button type="button" class="google-btn" data-action="google" ${state.authBusy ? "disabled" : ""}>${t("continueGoogle")}</button>
+    <button type="button" class="email-btn" data-action="toggle-profile-email">${t("continueEmail")}</button>
+    ${
+      state.profileEmailOpen
+        ? `<div class="auth-tabs" role="tablist">
+            <button type="button" role="tab" data-auth-tab="signin" class="${state.authTab === "signin" ? "active" : ""}">${t("signIn")}</button>
+            <button type="button" role="tab" data-auth-tab="signup" class="${state.authTab === "signup" ? "active" : ""}">${t("createAccount")}</button>
+          </div>
+          <form class="auth-form" data-auth-form>
+            ${
+              state.authTab === "signup"
+                ? `<label>${t("displayName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
+                : ""
+            }
+            <label>${t("email")}<input id="auth-email" name="email" type="email" autocomplete="email" value="${escapeAttr(state.authEmail)}" /></label>
+            <label>${t("password")}<input id="auth-password" name="password" type="password" autocomplete="${state.authTab === "signup" ? "new-password" : "current-password"}" value="${escapeAttr(state.authPassword)}" /></label>
+            ${state.authError ? `<p class="auth-error">${escapeHtml(state.authError)}</p>` : ""}
+            ${state.authNote ? `<p class="auth-note">${escapeHtml(state.authNote)}</p>` : ""}
+            ${!supabaseConfigured ? `<p class="auth-note">${t("authUnavailable")}</p>` : ""}
+            <button type="submit" class="auth-submit" ${state.authBusy ? "disabled" : ""}>${
+              state.authBusy ? (state.authTab === "signup" ? t("creatingAccount") : t("signingIn")) : state.authTab === "signup" ? t("createAccount") : t("signIn")
+            }</button>
+          </form>`
+        : `${state.authError ? `<p class="auth-error">${escapeHtml(state.authError)}</p>` : ""}${
+            state.authNote ? `<p class="auth-note">${escapeHtml(state.authNote)}</p>` : ""
+          }${!supabaseConfigured ? `<p class="auth-note">${t("authUnavailable")}</p>` : ""}`
+    }`;
+}
+
 function profileSheet() {
   const signedIn = isSignedIn();
   const profile = profileState.profile;
   const draft = profileState.draft;
   const statusLen = String(draft.status_text || "").length;
-  return `<section class="sheet tall">
+  const display = profile?.display_name || displayName() || t("traveler");
+  return `<section class="sheet compact profile-sheet${state.profileEditOpen ? " is-editing" : ""}${state.profileEmailOpen ? " is-email" : ""}" data-sheet="profile">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
       <h2>${t("myProfile")}</h2>
@@ -989,17 +1019,24 @@ function profileSheet() {
     <div class="sheet-body">
       ${
         !signedIn
-          ? signInCta("signInForProfile", "profile")
+          ? compactProfileSignIn()
           : profileState.loading
             ? `<p class="empty">${t("loadingProfile")}</p>`
             : profileState.error
               ? `<p class="empty">${t("profileLoadError")}</p>`
-              : `<div class="profile-hero">
-                  ${avatarHtml({ ...profile, avatar_url: avatarSrc(profile) }, "avatar-lg", true)}
-                  <div>
-                    <h3>${escapeHtml(profile?.display_name || displayName() || t("traveler"))}</h3>
-                    <p>${profile?.username ? `@${escapeHtml(profile.username)}` : ""}</p>
-                    ${profile?.status_text ? `<p dir="auto">${escapeHtml(profile.status_text)}</p>` : ""}
+              : `<div class="profile-card">
+                  <label class="avatar-hit" aria-label="${escapeAttr(t("changePhoto"))}">
+                    ${avatarHtml({ ...profile, display_name: display, avatar_url: avatarSrc(profile) }, "avatar-md", true)}
+                    <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" />
+                  </label>
+                  <div class="profile-card-copy">
+                    <h3>${escapeHtml(display)}</h3>
+                    <p class="profile-handle">${profile?.username ? `@${escapeHtml(profile.username)}` : ""}</p>
+                    ${
+                      profile?.status_text
+                        ? `<p class="profile-status" dir="auto">${escapeHtml(profile.status_text)}</p>`
+                        : ""
+                    }
                     ${
                       profile?.share_location && profile.current_location
                         ? `<p><span class="loc-pill">${escapeHtml(destName(profile.current_location))}</span></p>`
@@ -1007,16 +1044,14 @@ function profileSheet() {
                     }
                   </div>
                 </div>
-                <div class="stat-row">
-                  <div class="stat-pill">${friendsState.accepted.length}<span>${t("friendsCount")}</span></div>
-                  <div class="stat-pill">${profileState.reviewCount}<span>${t("reviewsCount")}</span></div>
+                <div class="stat-row compact-stats">
+                  <div class="stat-pill">${friendsState.accepted.length} <span>${t("friendsCount")}</span></div>
+                  <div class="stat-pill">${profileState.reviewCount} <span>${t("reviewsCount")}</span></div>
                 </div>
-                <p class="label">${t("editProfile")}</p>
-                <form class="profile-form" data-profile-form>
-                  <div class="photo-edit">
-                    ${avatarHtml({ ...profile, avatar_url: avatarSrc(profile) }, "avatar-lg", true)}
-                    <label class="photo-btn">${t("changePhoto")}<input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                  </div>
+                <button type="button" class="edit-profile-toggle" data-action="toggle-profile-edit" aria-expanded="${state.profileEditOpen}">${t("editProfile")}</button>
+                ${
+                  state.profileEditOpen
+                    ? `<form class="profile-form" data-profile-form>
                   <label>${t("displayName")}<input id="profile-name" maxlength="60" value="${escapeAttr(draft.display_name)}" /></label>
                   <label>${t("username")}<input id="profile-username" maxlength="24" value="${escapeAttr(draft.username)}" /><span class="hint">${t("usernameHint")}</span></label>
                   <label>${t("shortStatus")}<textarea id="profile-status" maxlength="100" dir="auto" placeholder="${escapeAttr(t("statusPlaceholder"))}">${escapeHtml(draft.status_text)}</textarea></label>
@@ -1035,6 +1070,13 @@ function profileSheet() {
                   ${profileState.note ? `<p class="auth-note">${escapeHtml(profileState.note)}</p>` : ""}
                   <button type="submit" class="auth-submit" ${profileState.saving ? "disabled" : ""}>${t("saveProfile")}</button>
                 </form>`
+                    : profileState.note
+                      ? `<p class="auth-note">${escapeHtml(profileState.note)}</p>`
+                      : ""
+                }
+                <div class="profile-footer">
+                  <button type="button" class="text-btn sign-out-link" data-action="sign-out">${t("signOut")}</button>
+                </div>`
       }
     </div>
   </section>`;
@@ -1224,7 +1266,7 @@ function inviteSheet() {
 function accountSheet() {
   const signedIn = isSignedIn();
   const user = authState.user;
-  return `<section class="sheet tall auth-sheet">
+  return `<section class="sheet compact auth-sheet" data-sheet="account">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
       <h2>${t("account")}</h2>
@@ -1298,11 +1340,23 @@ function sheetHtml() {
   return "";
 }
 
+let renderedSheet = null;
+
+function currentSheetBody() {
+  return document.querySelector(".sheet .sheet-body");
+}
+
+function restoreSheetScroll(scrollTop) {
+  const body = currentSheetBody();
+  if (body) body.scrollTop = scrollTop;
+}
+
 function render() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "he" ? "rtl" : "ltr";
-  const previousBody = document.querySelector(".sheet-body.detail");
-  const detailScroll = previousBody && state.sheet === "detail" ? previousBody.scrollTop : 0;
+  const previousBody = currentSheetBody();
+  const keepSheetScroll = Boolean(previousBody && renderedSheet && renderedSheet === state.sheet);
+  const sheetScroll = keepSheetScroll ? previousBody.scrollTop : 0;
   app.innerHTML = `<div class="phone map">
     <div class="map-stage">
       <div class="map-world" id="map-world">
@@ -1337,8 +1391,11 @@ function render() {
     const len = input.value.length;
     input.setSelectionRange(len, len);
   }
-  const detailBody = document.querySelector(".sheet-body.detail");
-  if (detailBody) detailBody.scrollTop = detailScroll;
+  if (keepSheetScroll) {
+    restoreSheetScroll(sheetScroll);
+    window.requestAnimationFrame(() => restoreSheetScroll(sheetScroll));
+  }
+  renderedSheet = state.sheet;
   layoutPins();
   bindMapGestures();
   if (state.destination) ensureWeather(state.destination);
@@ -1393,7 +1450,7 @@ function mapMetrics(force = false) {
   const box = stage.getBoundingClientRect();
   const nw = img.naturalWidth || 1170;
   const nh = img.naturalHeight || 2340;
-  const base = Math.max(box.width / nw, box.height / nh);
+  const base = Math.min(box.width / nw, box.height / nh);
   metricsCache = { stage, img, box, worldW: nw * base, worldH: nh * base };
   return metricsCache;
 }
@@ -1447,17 +1504,20 @@ function layoutPins() {
   else img.addEventListener("load", apply, { once: true });
 }
 
+function pinScreenPoint(pin, metrics, left, top) {
+  return {
+    x: left + pin.x * metrics.worldW * view.scale,
+    y: top + pin.y * metrics.worldH * view.scale,
+  };
+}
+
 function positionPinsLive(metrics, left, top) {
   const layer = document.querySelector("#pins");
   if (!layer) return;
-  const nudgeFade = Math.max(0, Math.min(1, (1.5 - view.scale) / 0.5));
   for (const el of layer.querySelectorAll(".pin")) {
-    const nx = Number(el.dataset.nx);
-    const ny = Number(el.dataset.ny);
-    const ndx = Number(el.dataset.ndx || 0) * nudgeFade;
-    const ndy = Number(el.dataset.ndy || 0) * nudgeFade;
-    el.style.left = `${left + nx * metrics.worldW * view.scale + ndx}px`;
-    el.style.top = `${top + ny * metrics.worldH * view.scale + ndy}px`;
+    const point = pinScreenPoint({ x: Number(el.dataset.nx), y: Number(el.dataset.ny) }, metrics, left, top);
+    el.style.left = `${point.x}px`;
+    el.style.top = `${point.y}px`;
   }
 }
 
@@ -1496,14 +1556,9 @@ function setGesturing(on) {
   if (stage) stage.classList.toggle("gesturing", on);
 }
 
-function overlaps(a, b) {
-  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-}
-
 function layoutLabels(metrics, left, top) {
   const layer = document.querySelector("#pins");
   if (!layer) return;
-  const nudgeFade = Math.max(0, Math.min(1, (1.5 - view.scale) / 0.5));
   const towns = DESTINATIONS.filter((dest) => {
     if (!dest.pin || !state.rawPins?.[dest.id]) return false;
     if (state.destination && dest.id !== state.destination) return false;
@@ -1517,12 +1572,10 @@ function layoutLabels(metrics, left, top) {
   const html = [];
   for (const dest of towns) {
     const pin = state.rawPins[dest.id];
-    const nudge = PIN_NUDGE[dest.id] || { dx: 0, dy: 0 };
-    const x = left + pin.x * metrics.worldW * view.scale + nudge.dx * nudgeFade;
-    const y = top + pin.y * metrics.worldH * view.scale + nudge.dy * nudgeFade;
+    const point = pinScreenPoint(pin, metrics, left, top);
     const active = state.destination === dest.id ? "active" : "";
     html.push(
-      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" data-ndx="${nudge.dx}" data-ndy="${nudge.dy}" style="left:${x}px;top:${y}px">${dest[state.lang]}</button>`
+      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px">${dest[state.lang]}</button>`
     );
   }
   if (view.scale >= PLACE_ZOOM) {
@@ -1538,105 +1591,14 @@ function layoutLabels(metrics, left, top) {
       if (state.destination && place.destination !== state.destination) continue;
       const pin = state.placePins[place.id];
       if (!pin) continue;
-      const x = left + pin.x * metrics.worldW * view.scale;
-      const y = top + pin.y * metrics.worldH * view.scale;
-      if (x < -40 || y < -20 || x > metrics.box.width + 40 || y > metrics.box.height + 20) continue;
+      const point = pinScreenPoint(pin, metrics, left, top);
+      if (point.x < -40 || point.y < -20 || point.x > metrics.box.width + 40 || point.y > metrics.box.height + 20) continue;
       html.push(
-        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${x}px;top:${y}px"><span></span>${placeText(place, "name")}</button>`
+        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px"><span></span>${placeText(place, "name")}</button>`
       );
     }
   }
   layer.innerHTML = html.join("");
-
-  const stage = metrics.box;
-  const obstacles = [...document.querySelectorAll(".region-bubble, .zoom-controls, .season-pill, .topbar .icon-btn, .topbar .lang-btn, .topbar .lang-pop")]
-    .map((node) => {
-      const rect = node.getBoundingClientRect();
-      return {
-        left: rect.left - stage.left - 4,
-        right: rect.right - stage.left + 4,
-        top: rect.top - stage.top - 4,
-        bottom: rect.bottom - stage.top + 4,
-      };
-    });
-  const kept = [];
-  const offsets = [
-    [0, 0],
-    [0, -22],
-    [0, 22],
-    [28, -8],
-    [-28, -8],
-    [28, 16],
-    [-28, 16],
-    [0, -42],
-    [0, 40],
-    [46, 0],
-    [-46, 0],
-    [36, -28],
-    [-36, -28],
-  ];
-
-  const measure = (el) => {
-    const rect = el.getBoundingClientRect();
-    return {
-      left: rect.left - stage.left,
-      right: rect.right - stage.left,
-      top: rect.top - stage.top,
-      bottom: rect.bottom - stage.top,
-    };
-  };
-  const blocked = (box) => {
-    const width = box.right - box.left;
-    const visible = Math.min(box.right, stage.width - 6) - Math.max(box.left, 6);
-    const offscreen = visible < width * 0.92 || box.bottom < 56 || box.top > stage.height - 28;
-    const spaced = { left: box.left - 5, right: box.right + 5, top: box.top - 4, bottom: box.bottom + 4 };
-    const hit = kept.some((other) => overlaps(spaced, other));
-    const covered = obstacles.some((other) => overlaps(box, other));
-    return offscreen || hit || covered;
-  };
-
-  for (const el of [...layer.querySelectorAll(".pin")]) {
-    const baseLeft = parseFloat(el.style.left);
-    const baseTop = parseFloat(el.style.top);
-    const tries = el.classList.contains("place-pin")
-      ? offsets
-      : [
-          [0, 0],
-          [0, 28],
-          [0, 52],
-          [36, 24],
-          [56, 0],
-          [0, 78],
-          [48, 56],
-          [72, 36],
-          [28, 88],
-          [64, 80],
-          [0, 112],
-          [36, 112],
-          [68, 112],
-          [0, 140],
-          [44, 140],
-          [80, 96],
-          [-56, 24],
-          [-72, 48],
-          [88, 48],
-          [-40, 72],
-          [24, 120],
-          [-64, 120],
-        ];
-    let placed = false;
-    for (const [dx, dy] of tries) {
-      el.style.left = `${baseLeft + dx}px`;
-      el.style.top = `${baseTop + dy}px`;
-      const box = measure(el);
-      if (!blocked(box)) {
-        kept.push(box);
-        placed = true;
-        break;
-      }
-    }
-    if (!placed) el.remove();
-  }
 }
 
 function paintRegion() {
@@ -1657,6 +1619,81 @@ function paintRegion() {
       </filter>
     </defs>
     <path d="${path}" fill="rgba(126, 184, 255, 0.42)" stroke="#cfe6ff" stroke-width="4" filter="url(#region-glow)" />`;
+}
+
+let regionHitCtx = null;
+const regionHitPaths = new Map();
+const regionHitAreas = new Map();
+
+function regionHitContext() {
+  if (!regionHitCtx) {
+    const canvas = document.createElement("canvas");
+    regionHitCtx = canvas.getContext("2d");
+  }
+  return regionHitCtx;
+}
+
+function regionPathArea(id, d) {
+  if (regionHitAreas.has(id)) return regionHitAreas.get(id);
+  const nums = String(d || "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (let i = 0; i < nums.length - 1; i += 2) {
+    minX = Math.min(minX, nums[i]);
+    maxX = Math.max(maxX, nums[i]);
+    minY = Math.min(minY, nums[i + 1]);
+    maxY = Math.max(maxY, nums[i + 1]);
+  }
+  const area = Number.isFinite(minX) ? Math.max(1, (maxX - minX) * (maxY - minY)) : Number.POSITIVE_INFINITY;
+  regionHitAreas.set(id, area);
+  return area;
+}
+
+function destinationAtClientPoint(clientX, clientY) {
+  const metrics = mapMetrics(true);
+  if (!metrics || !state.regions) return "";
+  const { left, top } = viewOffset(metrics);
+  const worldX = (clientX - metrics.box.left - left) / view.scale;
+  const worldY = (clientY - metrics.box.top - top) / view.scale;
+  const svgX = (worldX / metrics.worldW) * 1170;
+  const svgY = (worldY / metrics.worldH) * 2340;
+  const ctx = regionHitContext();
+  if (!ctx) return "";
+  const hits = [];
+  for (const [id, d] of Object.entries(state.regions)) {
+    if (!d) continue;
+    let path = regionHitPaths.get(id);
+    if (!path) {
+      path = new Path2D(d);
+      regionHitPaths.set(id, path);
+    }
+    if (ctx.isPointInPath(path, svgX, svgY)) hits.push(id);
+  }
+  if (!hits.length) return "";
+  if (state.destination && hits.includes(state.destination)) return state.destination;
+  hits.sort((a, b) => regionPathArea(a, state.regions[a]) - regionPathArea(b, state.regions[b]));
+  return hits[0];
+}
+
+function clearDestinationSelection() {
+  state.destination = null;
+  if (state.sheet === "detail") {
+    state.sheet = "category";
+    state.placeId = null;
+  }
+  render();
+  replaceHistory();
+}
+
+function toggleMapDestination(id) {
+  if (!id) return;
+  if (state.destination === id) {
+    clearDestinationSelection();
+    return;
+  }
+  selectDestination(id);
 }
 
 function zoomAt(clientX, clientY, nextScale, mode = "full") {
@@ -1878,16 +1915,27 @@ function bindMapGestures() {
       }, 320);
       setGesturing(false);
       if (drag.pinPlace) openPlace(drag.pinPlace, "map");
-      else if (drag.pinDest) selectDestination(drag.pinDest);
+      else if (drag.pinDest) toggleMapDestination(drag.pinDest);
     } else if (!event.target.closest(".pin, button")) {
-      const now = Date.now();
-      if (now - lastTap < 280) {
-        const target = zoomTarget(event.clientX, event.clientY, Math.min(MAX_ZOOM, view.scale * 1.75));
-        animateView(target, 240);
+      const regionId = destinationAtClientPoint(event.clientX, event.clientY);
+      if (regionId) {
+        suppressClick = true;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 320);
         lastTap = 0;
-      } else {
-        lastTap = now;
         setGesturing(false);
+        toggleMapDestination(regionId);
+      } else {
+        const now = Date.now();
+        if (now - lastTap < 280) {
+          const target = zoomTarget(event.clientX, event.clientY, Math.min(MAX_ZOOM, view.scale * 1.75));
+          animateView(target, 240);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+          setGesturing(false);
+        }
       }
     } else {
       setGesturing(false);
@@ -2223,6 +2271,8 @@ async function syncSocial() {
 
 async function openProfile() {
   state.returnSheet = state.sheet === "picker" ? "picker" : state.returnSheet;
+  state.profileEditOpen = false;
+  state.profileEmailOpen = false;
   if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "profile");
   openSheet("profile");
   if (!isSignedIn()) return;
@@ -2306,7 +2356,7 @@ function afterSignedIn() {
     else openInvite(state.inviteHandle);
     return;
   }
-  state.sheet = "account";
+  state.sheet = "profile";
   render();
 }
 
@@ -2404,7 +2454,12 @@ function onClick(event) {
 
   const dest = event.target.closest("[data-dest]");
   if (dest) {
-    selectDestination(dest.getAttribute("data-dest"), { openPicker: state.sheet === "search" || state.sheet === "destinations" });
+    const destId = dest.getAttribute("data-dest");
+    if (dest.classList.contains("pin") && !state.sheet) {
+      toggleMapDestination(destId);
+      return;
+    }
+    selectDestination(destId, { openPicker: state.sheet === "search" || state.sheet === "destinations" });
     return;
   }
 
@@ -2440,8 +2495,15 @@ function onClick(event) {
   }
   const openNote = event.target.closest("[data-open-note]");
   if (openNote) {
-    state.openNotes[openNote.getAttribute("data-open-note")] = true;
+    const day = openNote.getAttribute("data-open-note");
+    const plannerBody = document.querySelector("#planner-body");
+    const plannerScroll = plannerBody ? plannerBody.scrollTop : 0;
+    state.openNotes[day] = true;
     render();
+    restoreSheetScroll(plannerScroll);
+    const noteField = document.querySelector(`[data-day-notes="${day}"]`);
+    noteField?.focus({ preventScroll: true });
+    restoreSheetScroll(plannerScroll);
     return;
   }
   const removePlace = event.target.closest("[data-remove-place]");
@@ -2449,9 +2511,12 @@ function onClick(event) {
     const [day, placeId] = removePlace.getAttribute("data-remove-place").split(":");
     const row = removePlace.closest(".trip-place");
     const finish = () => {
+      const plannerBody = document.querySelector("#planner-body");
+      const plannerScroll = plannerBody ? plannerBody.scrollTop : 0;
       const target = state.trip?.days?.find((item) => item.day === Number(day));
       if (target) target.placeIds = target.placeIds.filter((id) => id !== placeId);
       render();
+      restoreSheetScroll(plannerScroll);
     };
     if (row) {
       row.classList.add("leaving");
@@ -2559,6 +2624,12 @@ function onClick(event) {
     openSheet("account");
   } else if (action === "profile") {
     openProfile();
+  } else if (action === "toggle-profile-edit") {
+    state.profileEditOpen = !state.profileEditOpen;
+    render();
+  } else if (action === "toggle-profile-email") {
+    state.profileEmailOpen = !state.profileEmailOpen;
+    render();
   } else if (action === "friends") {
     openFriends();
   } else if (action === "share-location") {
@@ -2611,13 +2682,7 @@ function onClick(event) {
     state.kosherOnly = !state.kosherOnly;
     render();
   } else if (action === "clear-region") {
-    state.destination = null;
-    if (state.sheet === "detail") {
-      state.sheet = "category";
-      state.placeId = null;
-    }
-    render();
-    replaceHistory();
+    clearDestinationSelection();
   } else if (action === "close") {
     goBack();
   } else if (action === "rate") {
@@ -2661,7 +2726,9 @@ function onClick(event) {
     signOut().then(() => {
       resetProfileState();
       resetFriendsState();
-      state.sheet = "account";
+      state.profileEditOpen = false;
+      state.profileEmailOpen = false;
+      state.sheet = "profile";
       render();
     });
   } else if (action === "back") {
@@ -2844,7 +2911,9 @@ async function onChange(event) {
     const placeId = event.target.value;
     const target = state.trip?.days?.find((item) => item.day === day);
     if (target && placeId && !target.placeIds.includes(placeId)) target.placeIds.push(placeId);
+    const plannerScroll = document.querySelector("#planner-body")?.scrollTop || 0;
     render();
+    restoreSheetScroll(plannerScroll);
     return;
   }
   if (event.target.id === "suggest-dest") {

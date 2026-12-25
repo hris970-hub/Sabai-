@@ -13,7 +13,7 @@ export const REGIONS = {
   andaman: ["phuket", "krabi", "koh-phi-phi", "koh-lanta", "koh-lipe", "khao-lak", "khao-sok"],
   gulf: ["koh-samui", "koh-phangan", "koh-tao"],
   north: ["chiang-mai", "chiang-rai", "pai", "sukhothai"],
-  isan: ["khao-yai", "udon-thani", "khon-kaen", "ubon-ratchathani", "chiang-khan"],
+  isan: ["khao-yai", "udon-thani", "khon-kaen", "ubon-ratchathani", "chiang-khan", "buriram", "nakhon-phanom"],
   central: ["bangkok", "ayutthaya", "kanchanaburi", "hua-hin", "pattaya"],
   east: ["koh-chang", "koh-samet", "koh-kood"],
 };
@@ -349,6 +349,7 @@ function pickRoute(days, month, style, kosher) {
     "phuket", "krabi", "koh-phi-phi", "koh-lanta", "koh-lipe", "khao-lak", "khao-sok",
     "koh-samui", "koh-phangan", "koh-tao", "hua-hin", "koh-chang",
     "khao-yai", "udon-thani", "khon-kaen", "ubon-ratchathani", "chiang-khan",
+    "buriram", "nakhon-phanom", "koh-kood", "pattaya",
   ];
   const ranked = [...pool].sort((a, b) => scoreDestination(b, month, style, kosher) - scoreDestination(a, month, style, kosher));
   const stops = Math.max(2, Math.min(6, Math.round(days / 3.2)));
