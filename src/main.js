@@ -69,6 +69,7 @@ import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
   TRIP_STYLES,
+  addEventToTrip,
   addPlaceToTrip,
   airportLabel,
   destinationTransit,
@@ -93,6 +94,14 @@ import {
   upsertLocalTrip,
 } from "./trips.js";
 import { cachedWeather, loadWeather, monthlyClimate, weatherCondition } from "./weather.js";
+import {
+  EVENTS,
+  bangkokToday,
+  daysUntil,
+  nextEventForDestination,
+  nextOccurrence,
+  upcomingEvents,
+} from "./events.js";
 import {
   BUDGET_CATEGORIES,
   BUDGET_CURRENCIES,
@@ -212,6 +221,8 @@ const state = {
   weather: {},
   weatherLoading: {},
   budget: loadBudget(),
+  eventFilter: "all",
+  eventId: null,
   budgetDraft: { amount: "", currency: "THB", category: "food", note: "", date: "" },
   online: navigator.onLine,
   mapHintSeen: localStorage.getItem(MAP_HINT_KEY) === "1",
@@ -437,6 +448,7 @@ function icon(name) {
     locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/></svg>',
     friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="2.6"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18c.8-2.6 2.6-4 4.5-4s3.7 1.4 4.5 4"/><path d="M13.2 18c.5-1.8 1.8-3 3.3-3 1.4 0 2.6.9 3.2 2.4"/></svg>',
     install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>',
+    events: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
     budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l13-2.2A1.6 1.6 0 0 1 19 6.4V7"/><circle cx="16.5" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
   };
   return icons[name] || "";
@@ -691,6 +703,7 @@ function pickerSheet() {
     <div class="sheet-body">
       ${accountPill()}
       ${state.destination ? weatherBlock(state.destination) : ""}
+      ${state.destination ? nextEventBlock(state.destination) : ""}
       <p class="label">${t("explore")}</p>
       <div class="menu-grid">
         ${visibleCategories()
@@ -707,6 +720,7 @@ function pickerSheet() {
         <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
         <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
         <button class="pick-tile" data-action="budget">${icon("budget")}<span>${t("tripBudget")}</span><small>${t("budgetHint")}</small></button>
+        <button class="pick-tile" data-action="events">${icon("events")}<span>${t("events")}</span><small>${t("eventsHint")}</small></button>
         ${
           isStandaloneApp()
             ? ""
@@ -1783,6 +1797,134 @@ function escapeAttr(value) {
     .replaceAll("<", "&lt;");
 }
 
+// --- Events: big parties and festivals (data/logic in events.js) ---
+
+function eventText(event, field) {
+  return event[field]?.[state.lang] || event[field]?.en || "";
+}
+
+function formatEventDate(isoDay) {
+  const [y, m, d] = isoDay.split("-").map(Number);
+  return new Intl.DateTimeFormat(state.lang === "he" ? "he-IL" : "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function eventDateLabel(event, next, todayIso) {
+  if (!next) return event.typical ? eventText(event, "typical") : t("eventDateTba");
+  const range =
+    next.end && next.end !== next.start
+      ? `${formatEventDate(next.start)} – ${formatEventDate(next.end)}`
+      : formatEventDate(next.start);
+  const days = daysUntil(next.start, todayIso);
+  const countdown =
+    days <= 0 && daysUntil(next.end || next.start, todayIso) >= 0
+      ? t("eventToday")
+      : days === 1
+        ? t("eventTomorrow")
+        : tf("eventInDays", { n: days });
+  return `${range} · ${countdown}`;
+}
+
+function eventPriceLabel(event) {
+  if (!event.priceThb) return "";
+  if (event.priceThb === "Free") return t("eventFree");
+  return convertPriceText(event.priceThb, state.lang, state.fxRates);
+}
+
+function eventCard(event, next, todayIso) {
+  const price = eventPriceLabel(event);
+  return `<button type="button" class="event-card" data-action="open-event" data-event-id="${escapeAttr(event.id)}">
+    <span class="event-top"><strong>${escapeHtml(eventText(event, "name"))}</strong><span class="event-cat">${t(event.category === "party" ? "eventsParties" : "eventsFestivals")}</span></span>
+    <span class="event-when">${escapeHtml(eventDateLabel(event, next, todayIso))}</span>
+    <span class="event-where">${escapeHtml(destName(event.destination))} · ${escapeHtml(eventText(event, "venue"))}${price ? ` · ${escapeHtml(price)}` : ""}</span>
+    ${event.expected && next ? `<span class="event-expected">${t("eventExpected")}</span>` : ""}
+  </button>`;
+}
+
+function eventsSheet() {
+  const todayIso = bangkokToday();
+  const rows = upcomingEvents(todayIso, state.eventFilter);
+  const filters = [
+    ["all", "eventsAll"],
+    ["party", "eventsParties"],
+    ["festival", "eventsFestivals"],
+  ];
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("events")}</h2>
+      <p class="sub">${t("eventsHint")}</p>
+    </div>
+    <div class="sheet-body">
+      <div class="chip-row">${filters
+        .map(
+          ([value, key]) =>
+            `<button type="button" class="chip ${state.eventFilter === value ? "on" : ""}" data-action="event-filter" data-filter="${value}">${t(key)}</button>`,
+        )
+        .join("")}</div>
+      ${rows.map(({ event, next }) => eventCard(event, next, todayIso)).join("")}
+      <p class="hint">${t("eventsDisclaimer")}</p>
+    </div>
+  </section>`;
+}
+
+function eventDetailSheet() {
+  const event = EVENTS.find((item) => item.id === state.eventId);
+  if (!event) return eventsSheet();
+  const todayIso = bangkokToday();
+  const next = nextOccurrence(event, todayIso);
+  const price = eventPriceLabel(event);
+  const upcoming = (event.occurrences || [])
+    .filter((occ) => daysUntil(occ.end || occ.start, todayIso) >= 0)
+    .slice(0, 6);
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${escapeHtml(eventText(event, "name"))}</h2>
+      <p class="sub">${escapeHtml(destName(event.destination))} · ${escapeHtml(eventText(event, "venue"))}</p>
+    </div>
+    <div class="sheet-body">
+      <p class="event-when big">${escapeHtml(eventDateLabel(event, next, todayIso))}</p>
+      ${event.expected && next ? `<p class="event-expected">${t("eventExpected")}</p>` : ""}
+      ${price ? `<p><strong>${t("eventPrice")}:</strong> ${escapeHtml(price)}</p>` : ""}
+      <p>${escapeHtml(convertPriceText(eventText(event, "description"), state.lang, state.fxRates))}</p>
+      <p class="label">${t("tips")}</p>
+      <p>${escapeHtml(convertPriceText(eventText(event, "tips"), state.lang, state.fxRates))}</p>
+      ${
+        upcoming.length > 1
+          ? `<p class="label">${t("events")}</p><ul class="event-dates">${upcoming
+              .map(
+                (occ) =>
+                  `<li>${escapeHtml(occ.end && occ.end !== occ.start ? `${formatEventDate(occ.start)} – ${formatEventDate(occ.end)}` : formatEventDate(occ.start))}</li>`,
+              )
+              .join("")}</ul>`
+          : ""
+      }
+      <div class="place-actions">
+        <button type="button" class="action-btn trip-action" data-action="add-event-to-trip">${t("addToTripPlanner")}</button>
+        ${event.link ? `<a class="action-btn" href="${escapeAttr(event.link)}" target="_blank" rel="noopener noreferrer">${t("eventOfficialSite")}</a>` : ""}
+      </div>
+      <p class="hint">${t("eventsDisclaimer")}</p>
+    </div>
+  </section>`;
+}
+
+// Small banner on a destination's menu: its next big event, if any.
+function nextEventBlock(destinationId) {
+  const row = nextEventForDestination(destinationId, bangkokToday());
+  if (!row) return "";
+  return `<button type="button" class="event-banner" data-action="open-event" data-event-id="${escapeAttr(row.event.id)}">
+    <span class="label">${t("nextEventHere")}</span>
+    <strong>${escapeHtml(eventText(row.event, "name"))}</strong>
+    <span>${escapeHtml(eventDateLabel(row.event, row.next, bangkokToday()))}</span>
+  </button>`;
+}
+
 function sheetHtml() {
   if (state.sheet === "picker") return pickerSheet();
   if (state.sheet === "category") return categorySheet();
@@ -1803,6 +1945,8 @@ function sheetHtml() {
   if (state.sheet === "photo-credits") return photoCreditsSheet();
   if (state.sheet === "install") return installSheet();
   if (state.sheet === "budget") return budgetSheet();
+  if (state.sheet === "events") return eventsSheet();
+  if (state.sheet === "event-detail") return eventDetailSheet();
   return "";
 }
 
@@ -3521,6 +3665,30 @@ function onClick(event) {
     openSheet("tools");
   } else if (action === "budget") {
     openSheet("budget");
+  } else if (action === "events") {
+    openSheet("events");
+  } else if (action === "event-filter") {
+    state.eventFilter = event.target.closest("[data-filter]")?.getAttribute("data-filter") || "all";
+    render();
+  } else if (action === "open-event") {
+    state.eventId = event.target.closest("[data-event-id]")?.getAttribute("data-event-id") || null;
+    if (state.eventId) openSheet("event-detail");
+  } else if (action === "add-event-to-trip") {
+    const ev = EVENTS.find((item) => item.id === state.eventId);
+    if (!ev) return;
+    const next = nextOccurrence(ev, bangkokToday());
+    const note = `🎉 ${eventText(ev, "name")}${next ? ` · ${formatEventDate(next.start)}` : ""} · ${eventText(ev, "venue")}`;
+    const result = addEventToTrip(
+      state.trip,
+      { destination: ev.destination, note },
+      { id: crypto.randomUUID(), title: `${destName(ev.destination)} · ${t("tripPlanner")}` },
+    );
+    state.trip = result.trip;
+    openSheet("planner");
+    if (result.added) showToast(t("addedToTrip"));
+    window.requestAnimationFrame(() => {
+      document.querySelector(`[data-trip-day="${result.day}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   } else if (action === "delete-expense") {
     const expenseId = event.target.closest("[data-expense-id]")?.getAttribute("data-expense-id");
     if (expenseId && deleteExpense(state.budget, expenseId)) {

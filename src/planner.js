@@ -513,6 +513,48 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   };
 }
 
+// Add an event (party/festival) to a trip: the event is not a catalog
+// place, so it lands as a day note on the first day in its destination,
+// or on a new day appended at the end (with transit) when the trip does
+// not cover that destination yet. With no trip, a minimal one-day trip is
+// created. Never mutates the input trip. Returns { trip, day, added }.
+export function addEventToTrip(trip, { destination, note }, { title = "", id = "" } = {}) {
+  if (!destination || !note) return { trip, day: null, added: false };
+  const next = trip
+    ? { ...trip, days: (trip.days || []).map((day) => ({ ...day, placeIds: [...(day.placeIds || [])] })) }
+    : { id, title, days: [], meta: { days: 1, route: [destination] } };
+
+  let target = next.days.find((day) => day.destination === destination);
+  if (!target) {
+    const previous = next.days[next.days.length - 1];
+    target = {
+      day: next.days.length + 1,
+      destination,
+      notes: "",
+      stayId: "",
+      placeIds: [],
+      transit: null,
+    };
+    if (previous && previous.destination !== destination && !previous.transit) {
+      previous.transit = transitBetween(previous.destination, destination);
+    }
+    next.days.push(target);
+  }
+  if (!(target.notes || "").includes(note)) {
+    target.notes = target.notes ? `${target.notes}\n${note}` : note;
+  }
+  next.days.forEach((day, index) => {
+    day.day = index + 1;
+  });
+  if (next.meta) {
+    next.meta = { ...next.meta, days: next.days.length };
+    if (Array.isArray(next.meta.route) && !next.meta.route.includes(destination)) {
+      next.meta.route = [...next.meta.route, destination];
+    }
+  }
+  return { trip: next, day: target.day, added: true };
+}
+
 // Is this place already part of the trip — as a day place, or as the stay?
 export function tripHasPlace(trip, place) {
   if (!trip || !place) return false;
