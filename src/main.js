@@ -1,6 +1,7 @@
 import "./styles.css";
 import { PLACES } from "./data.js";
 import { DESTINATIONS, STRINGS } from "./i18n.js";
+import { ACTIVE_COUNTRY } from "./maps/index.js";
 import {
   addPhotos,
   deleteMyReview,
@@ -146,7 +147,7 @@ const EASTERN = new Set([
 const FX_DEFAULTS = { ILS: 0.103, USD: 0.028, EUR: 0.026 };
 const FX_KEY = "sabai-fx-rates";
 const LANGS = ["en", "he"];
-const THAILAND_BOUNDS = { minLat: 5.5, maxLat: 20.6, minLng: 97.2, maxLng: 105.7 };
+const THAILAND_BOUNDS = ACTIVE_COUNTRY.bounds;
 
 const view = { scale: 1, x: 0, y: 0 };
 let suppressClick = false;
@@ -1963,7 +1964,7 @@ function render() {
   app.innerHTML = `<div class="phone map">
     <div class="map-stage">
       <div class="map-world" id="map-world">
-        <img id="map-image" src="/maps/thailand-relief.jpg" alt="" draggable="false" decoding="async" fetchpriority="high" />
+        <div id="map-image" class="map-art" aria-hidden="true">${ACTIVE_COUNTRY.svg}</div>
         <svg id="region-layer" class="region-layer" viewBox="0 0 1170 2340" aria-hidden="true"></svg>
       </div>
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
@@ -2056,8 +2057,8 @@ function mapMetrics(force = false) {
   const img = document.querySelector("#map-image");
   if (!stage || !img) return null;
   const box = stage.getBoundingClientRect();
-  const nw = img.naturalWidth || 1170;
-  const nh = img.naturalHeight || 2340;
+  const nw = img.naturalWidth || ACTIVE_COUNTRY.width;
+  const nh = img.naturalHeight || ACTIVE_COUNTRY.height;
   const base = Math.min(box.width / nw, box.height / nh);
   metricsCache = { stage, img, box, worldW: nw * base, worldH: nh * base };
   return metricsCache;
@@ -4137,18 +4138,18 @@ async function boot() {
   const tagline = document.querySelector("#splash-tagline");
   if (tagline) tagline.textContent = t("tagline");
   try {
-    const meta = await fetch("/maps/meta.json").then((r) => r.json());
+    const meta = await fetch(ACTIVE_COUNTRY.metaUrl).then((r) => r.json());
     state.rawPins = meta.pins;
   } catch {
     state.rawPins = {};
   }
   try {
-    state.regions = await fetch("/maps/regions.json").then((r) => r.json());
+    state.regions = await fetch(ACTIVE_COUNTRY.regionsUrl).then((r) => r.json());
   } catch {
     state.regions = {};
   }
   try {
-    state.placePins = await fetch("/maps/places.json").then((r) => r.json());
+    state.placePins = await fetch(ACTIVE_COUNTRY.placesUrl).then((r) => r.json());
   } catch {
     state.placePins = {};
   }
