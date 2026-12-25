@@ -16,6 +16,19 @@ export const reviewState = {
   items: [],
 };
 
+// The signed-in user's own reviews, for the profile "My reviews" sheet.
+export const myReviewsState = {
+  loading: false,
+  error: "",
+  items: [],
+};
+
+export function resetMyReviewsState() {
+  myReviewsState.loading = false;
+  myReviewsState.error = "";
+  myReviewsState.items = [];
+}
+
 export const draft = {
   placeId: null,
   rating: 0,
@@ -224,6 +237,38 @@ export async function loadReviews(placeId) {
   } finally {
     if (reviewState.placeId === placeId) reviewState.loading = false;
   }
+}
+
+export async function loadMyReviews() {
+  myReviewsState.error = "";
+  if (!supabase || !isSignedIn() || !authState.user) {
+    resetMyReviewsState();
+    return myReviewsState.items;
+  }
+  const userId = authState.user.id;
+  myReviewsState.loading = true;
+  try {
+    const query = supabase
+      .from("reviews")
+      .select("id, place_id, user_id, author_name, rating, comment, photos, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+    // Same hang guard as loadReviews: never spin on "Loading…" forever.
+    const { data, error } = await Promise.race([
+      query,
+      new Promise((_, reject) => setTimeout(() => reject(new Error("reviews-timeout")), 8000)),
+    ]);
+    if (error) throw error;
+    if (authState.user?.id !== userId) return myReviewsState.items;
+    myReviewsState.items = Array.isArray(data) ? data : [];
+  } catch {
+    if (authState.user?.id !== userId) return myReviewsState.items;
+    myReviewsState.error = "load";
+    myReviewsState.items = [];
+  } finally {
+    if (authState.user?.id === userId) myReviewsState.loading = false;
+  }
+  return myReviewsState.items;
 }
 
 async function compressImage(file) {

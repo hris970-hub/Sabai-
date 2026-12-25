@@ -880,6 +880,29 @@ html[dir="rtl"] .detail h3 { text-align: right; }
 .review-card strong { font-family: var(--serif); font-size: 16px; }
 .review-card time { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
 .review-card p { margin: 8px 0 0; }
+/* "My reviews" sheet: place name is a button into the place page. */
+.my-review-card:first-of-type { margin-top: 0; }
+.my-review-place {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  min-width: 0;
+}
+.my-review-place strong { display: block; }
+.my-review-place span { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.my-review-place:hover strong, .my-review-place:focus-visible strong { color: var(--blue-ink, #1d5fa8); text-decoration: underline; }
+.my-review-photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  background: #d7e6cf;
+}
 .sign-in-review {
   margin-top: 12px;
   background: var(--blue);
