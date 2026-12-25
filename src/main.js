@@ -53,6 +53,7 @@ import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
   TRIP_STYLES,
+  addPlaceToTrip,
   airportLabel,
   destinationTransit,
   generateItinerary,
@@ -62,6 +63,7 @@ import {
   localizeTransitHours,
   monthGuide,
   monthName,
+  tripHasPlace,
 } from "./planner.js";
 import {
   decodeTripPayload,
@@ -606,7 +608,7 @@ function stayCard(day, previousDestination) {
   if (!day.stayId || day.destination === previousDestination) return "";
   const stay = PLACES.find((place) => place.id === day.stayId);
   if (!stay) return "";
-  return `<article class="stay-card">
+  return `<article class="stay-card" data-stay-day="${day.day}">
     <p class="label">${t("whereToStay")}</p>
     <button type="button" data-place="${stay.id}">${placeText(stay, "name")}</button>
     <small>${escapeHtml(destName(day.destination))}</small>
@@ -629,7 +631,7 @@ function tripDaysHtml(trip, { readOnly = false } = {}) {
       const unused = PLACES.filter(
         (place) => place.destination === day.destination && place.category !== "hotels" && !day.placeIds.includes(place.id),
       ).slice(0, 8);
-      const html = `${stayCard(day, previousDestination)}<article class="day-card">
+      const html = `${stayCard(day, previousDestination)}<article class="day-card" data-trip-day="${day.day}">
         <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
         ${dayNotesBlock(day, readOnly)}
         ${(day.placeIds || [])
@@ -906,6 +908,7 @@ function detailSheet() {
   const price = placePrice(place, state.lang, state.fxRates);
   const hours = placeHours(place, state.lang);
   const openStatus = placeOpenStatus(place);
+  const inTrip = tripHasPlace(state.trip, place);
   return `<section class="sheet">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -921,6 +924,7 @@ function detailSheet() {
       <div class="place-actions">
         <a class="action-btn primary" href="${mapsUrl(place)}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
         <button type="button" class="action-btn" data-action="share">${t("share")}</button>
+        <button type="button" class="action-btn trip-action${inTrip ? " in-trip" : ""}" data-action="add-to-trip" aria-pressed="${inTrip}">${inTrip ? t("inYourTrip") : t("addToTripPlanner")}</button>
       </div>
       ${price ? `<p class="meta-line"><span>${t("price")}</span>${price}</p>` : ""}
       ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${hours}</p>` : ""}
@@ -1143,7 +1147,7 @@ function profileSheet() {
                   </div>
                 </div>
                 <div class="stat-row compact-stats">
-                  <div class="stat-pill">${friendsState.accepted.length} <span>${t("friendsCount")}</span></div>
+                  <button type="button" class="stat-pill stat-link" data-action="friends" aria-label="${escapeAttr(t("friends"))}">${friendsState.accepted.length} <span>${t("friendsCount")}</span></button>
                   <div class="stat-pill">${profileState.reviewCount} <span>${t("reviewsCount")}</span></div>
                 </div>
                 <button type="button" class="edit-profile-toggle" data-action="toggle-profile-edit" aria-expanded="${state.profileEditOpen}">${t("editProfile")}</button>
@@ -2994,6 +2998,24 @@ function onClick(event) {
     });
   } else if (action === "back") {
     goBack();
+  } else if (action === "add-to-trip") {
+    const place = PLACES.find((item) => item.id === state.placeId);
+    if (!place) return;
+    // Like the planner's own add/remove edits, this updates the in-memory
+    // trip; it persists when the user taps Save trip in the planner.
+    const result = addPlaceToTrip(state.trip, place, {
+      id: crypto.randomUUID(),
+      title: `${destName(place.destination)} · ${t("tripPlanner")}`,
+    });
+    state.trip = result.trip;
+    openSheet("planner");
+    if (result.added) showToast(t("addedToTrip"));
+    window.requestAnimationFrame(() => {
+      const target =
+        document.querySelector(`[data-stay-day="${result.day}"]`) ||
+        document.querySelector(`[data-trip-day="${result.day}"]`);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   } else if (action === "planner") {
     openSheet("planner");
   } else if (action === "seasons") {

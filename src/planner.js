@@ -513,6 +513,71 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   };
 }
 
+// Is this place already part of the trip — as a day place, or as the stay?
+export function tripHasPlace(trip, place) {
+  if (!trip || !place) return false;
+  return (trip.days || []).some(
+    (day) => day.stayId === place.id || (day.placeIds || []).includes(place.id),
+  );
+}
+
+// Add a place picked from its detail page to a trip, without mutating the
+// input trip (a shared/read-only trip must never change). Hotels become the
+// stay for every day in their destination (replacing a previous stay — the
+// user explicitly chose this hotel); other places join the first day in
+// their destination. A destination the trip does not cover yet gets a new
+// day appended at the end, with the transit leg from the previous stop.
+// With no trip at all, a minimal one-day trip is created so Save/Share in
+// the planner work. Returns { trip, day, added, alreadyInTrip }.
+export function addPlaceToTrip(trip, place, { title = "", id = "" } = {}) {
+  if (!place) return { trip, day: null, added: false, alreadyInTrip: false };
+  const existing = (trip?.days || []).find(
+    (day) => day.stayId === place.id || (day.placeIds || []).includes(place.id),
+  );
+  if (existing) return { trip, day: existing.day, added: false, alreadyInTrip: true };
+
+  const next = trip
+    ? { ...trip, days: (trip.days || []).map((day) => ({ ...day, placeIds: [...(day.placeIds || [])] })) }
+    : { id, title, days: [], meta: { days: 1, route: [place.destination] } };
+
+  const matching = next.days.filter((day) => day.destination === place.destination);
+  let target;
+  if (!matching.length) {
+    const previous = next.days[next.days.length - 1];
+    target = {
+      day: next.days.length + 1,
+      destination: place.destination,
+      notes: "",
+      stayId: place.category === "hotels" ? place.id : "",
+      placeIds: place.category === "hotels" ? [] : [place.id],
+      transit: null,
+    };
+    if (previous && previous.destination !== place.destination && !previous.transit) {
+      previous.transit = transitBetween(previous.destination, place.destination);
+    }
+    next.days.push(target);
+  } else if (place.category === "hotels") {
+    matching.forEach((day) => {
+      day.stayId = place.id;
+    });
+    target = matching[0];
+  } else {
+    target = matching[0];
+    target.placeIds.push(place.id);
+  }
+
+  next.days.forEach((day, index) => {
+    day.day = index + 1;
+  });
+  if (next.meta) {
+    next.meta = { ...next.meta, days: next.days.length };
+    if (Array.isArray(next.meta.route) && !next.meta.route.includes(place.destination)) {
+      next.meta.route = [...next.meta.route, place.destination];
+    }
+  }
+  return { trip: next, day: target.day, added: true, alreadyInTrip: false };
+}
+
 export function itineraryText(trip, { destName, placeName, t, lang = "en", fxRates }) {
   const lines = [trip.title || t("tripPlanner"), ""];
   let lastStay = "";
