@@ -1,3 +1,5 @@
+import { placePrice } from "./place-meta.js";
+
 export const TRIP_LENGTHS = [5, 7, 10, 14, 21];
 export const TRIP_STYLES = ["couples", "family", "backpacker", "mix"];
 export const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -373,8 +375,31 @@ function venueKey(place) {
     .replace(/^chabad-/, "chabad-");
 }
 
-export function stayForDestination(places, destination) {
-  return (places || []).find((place) => place.destination === destination && place.category === "hotels") || null;
+// Rough price level from the display price ("฿", "฿฿", "฿฿฿" plus the
+// first number), so travel style can steer picks without new data fields.
+function priceLevel(place) {
+  const text = placePrice(place, "en") || "";
+  const tier = (text.match(/฿/g) || []).length || 2;
+  const amount = Number((text.replaceAll(",", "").match(/\d+/) || [0])[0]) || 0;
+  return tier * 100000 + amount;
+}
+
+export function stayForDestination(places, destination, style = "mix") {
+  const hotels = (places || []).filter(
+    (place) => place.destination === destination && place.category === "hotels",
+  );
+  if (!hotels.length) return null;
+  if (style === "mix") return hotels[0];
+  const ranked = hotels
+    .map((place, index) => ({ place, index, level: priceLevel(place) }))
+    .sort((a, b) => {
+      if (style === "backpacker") return a.level - b.level || a.index - b.index;
+      if (style === "couples") return b.level - a.level || a.index - b.index;
+      // family: comfortable mid-range first, luxury last
+      const mid = (level) => (level >= 300000 ? 2 : level >= 200000 ? 0 : 1);
+      return mid(a.level) - mid(b.level) || a.level - b.level || a.index - b.index;
+    });
+  return ranked[0].place;
 }
 
 function activityPool(places, destination) {
@@ -385,6 +410,12 @@ function activityPool(places, destination) {
 
 function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
   const local = activityPool(places, destination);
+  if (style === "backpacker" || style === "couples") {
+    // Stable sort: within each category, backpackers see cheaper places
+    // first and couples see the splurge options first.
+    const direction = style === "backpacker" ? 1 : -1;
+    local.sort((a, b) => direction * (priceLevel(a) - priceLevel(b)));
+  }
   const pick = [];
   const takenVenues = new Set();
   const canTake = (place, allowTripReuse) => {
@@ -454,7 +485,7 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   const itinerary = [];
   let dayNumber = 1;
   nights.forEach((stop, stopIndex) => {
-    const stay = stayForDestination(places, stop.destination);
+    const stay = stayForDestination(places, stop.destination, style);
     for (let i = 0; i < stop.days; i += 1) {
       const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday);
       const nextYesterday = new Set();

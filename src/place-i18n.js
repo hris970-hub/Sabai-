@@ -469,7 +469,7 @@ export const PLACE_I18N = {
   },
   "err-bangkok": {
     "es": {
-      "name": "Err",
+      "name": "Restaurante Err",
       "area": "Phra Nakhon, Bangkok",
       "blurb": "Cocina tailandesa en una casa antigua. De temporada, y no barata.",
       "neighborhood": "Casco antiguo, al oeste de Khao San.",
@@ -477,7 +477,7 @@ export const PLACE_I18N = {
       "tips": "Avisa de alergias al reservar."
     },
     "ru": {
-      "name": "Err",
+      "name": "Ресторан Err",
       "area": "Пхра Накхон, Бангкок",
       "blurb": "Тайская кухня в старом доме. Сезонная и недешёвая.",
       "neighborhood": "Старый город, к западу от Каосан.",

@@ -118,7 +118,7 @@ export function reviewsSection(t, lang) {
   const summary =
     reviewState.count > 0
       ? `<div class="review-summary"><span class="avg">${formatAverage(reviewState.average)}</span><div class="review-score">${starsHtml(rounded, false)}<span>${reviewState.count} ${reviewState.count === 1 ? t("reviewOne") : t("reviewMany")}</span></div></div>`
-      : `<p class="review-summary muted">${t("noReviews")}</p>`;
+      : "";
 
   const composer = reviewState.signedIn
     ? `<form class="review-form" data-review-form>
@@ -152,7 +152,9 @@ export function reviewsSection(t, lang) {
     ? `<p class="review-note">${t("loadingReviews")}</p>`
     : reviewState.error
       ? `<p class="review-note">${t("reviewsLoadError")}</p>`
-      : reviewState.items
+      : !reviewState.items.length
+        ? `<p class="review-note">${t("noReviews")}</p>`
+        : reviewState.items
           .map(
             (item) => `<article class="review-card">
               <div class="review-top">
@@ -197,11 +199,16 @@ export async function loadReviews(placeId) {
     return;
   }
   try {
-    const { data, error } = await supabase
+    const query = supabase
       .from("reviews")
       .select("id, place_id, user_id, author_name, rating, comment, photos, created_at")
       .eq("place_id", placeId)
       .order("created_at", { ascending: false });
+    // Never leave the section on "Loading reviews…" if the request hangs.
+    const { data, error } = await Promise.race([
+      query,
+      new Promise((_, reject) => setTimeout(() => reject(new Error("reviews-timeout")), 8000)),
+    ]);
     if (error) throw error;
     if (reviewState.placeId !== placeId) return;
     const items = Array.isArray(data) ? data : [];
