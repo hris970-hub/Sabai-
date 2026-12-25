@@ -5,8 +5,12 @@ import {
   addPhotos,
   draft,
   dropPhoto,
+  formatReviewDate,
+  loadMyReviews,
   loadReviews,
+  myReviewsState,
   resetDraft,
+  resetMyReviewsState,
   reviewState,
   reviewStarsHtml,
   reviewsSection,
@@ -1163,7 +1167,7 @@ function profileSheet() {
                 </div>
                 <div class="stat-row compact-stats">
                   <button type="button" class="stat-pill stat-link" data-action="friends" aria-label="${escapeAttr(friendsState.pendingCount ? `${t("friends")} · ${pendingRequestsLabel()}` : t("friends"))}">${friendsState.accepted.length} <span>${t("friendsCount")}</span>${pendingBadge("stat-badge")}</button>
-                  <div class="stat-pill">${profileState.reviewCount} <span>${t("reviewsCount")}</span></div>
+                  <button type="button" class="stat-pill stat-link" data-action="my-reviews" aria-label="${escapeAttr(t("myReviews"))}">${profileState.reviewCount} <span>${t("reviewsCount")}</span></button>
                 </div>
                 ${
                   friendsState.pendingCount
@@ -1353,6 +1357,54 @@ function friendsSheet() {
   </section>`;
 }
 
+function myReviewsSheet() {
+  const signedIn = isSignedIn();
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("myReviews")}</h2>
+    </div>
+    <div class="sheet-body">
+      ${
+        !signedIn
+          ? signInCta("signInForMyReviews")
+          : myReviewsState.loading
+            ? `<p class="empty">${t("loadingReviews")}</p>`
+            : myReviewsState.error
+              ? `<p class="empty">${t("reviewsLoadError")}</p>
+                 <button type="button" class="auth-submit" data-action="retry-my-reviews">${t("retry")}</button>`
+              : !myReviewsState.items.length
+                ? `<p class="empty">${t("noMyReviews")}</p>`
+                : myReviewsState.items
+                    .map((item) => {
+                      const place = PLACES.find((entry) => entry.id === item.place_id);
+                      const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
+                      const title = place ? placeText(place, "name") : item.place_id;
+                      const placeLine = place
+                        ? `<button type="button" class="my-review-place" data-place="${escapeAttr(place.id)}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(destName(place.destination))}</span></button>`
+                        : `<strong>${escapeHtml(title)}</strong>`;
+                      return `<article class="review-card my-review-card">
+                        <div class="review-top">
+                          ${placeLine}
+                          ${reviewStarsHtml(item.rating)}
+                        </div>
+                        <time datetime="${escapeAttr(item.created_at)}">${escapeHtml(formatReviewDate(item.created_at, state.lang))}</time>
+                        ${item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
+                        ${
+                          photos.length
+                            ? `<div class="review-photos">${photos
+                                .map((url) => `<img class="my-review-photo" src="${escapeAttr(url)}" alt="" loading="lazy" />`)
+                                .join("")}</div>`
+                            : ""
+                        }
+                      </article>`;
+                    })
+                    .join("")
+      }
+    </div>
+  </section>`;
+}
+
 function inviteSheet() {
   const profile = friendsState.inviteProfile;
   const status = friendsState.inviteStatus;
@@ -1465,6 +1517,7 @@ function sheetHtml() {
   if (state.sheet === "suggest") return suggestSheet();
   if (state.sheet === "profile") return profileSheet();
   if (state.sheet === "friends") return friendsSheet();
+  if (state.sheet === "my-reviews") return myReviewsSheet();
   if (state.sheet === "invite") return inviteSheet();
   if (state.sheet === "photo-credits") return photoCreditsSheet();
   return "";
@@ -2542,6 +2595,7 @@ async function syncSocial() {
   if (!isSignedIn()) {
     resetProfileState();
     resetFriendsState();
+    resetMyReviewsState();
     return;
   }
   try {
@@ -2582,6 +2636,19 @@ async function openFriends() {
   render();
   await loadFriendsGraph();
   if (state.sheet === "friends") render();
+}
+
+async function openMyReviews() {
+  state.returnSheet = state.sheet === "picker" ? "picker" : state.returnSheet;
+  if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "my-reviews");
+  // Retry from the error state reloads in place instead of stacking history.
+  if (state.sheet !== "my-reviews") openSheet("my-reviews");
+  if (!isSignedIn()) return;
+  myReviewsState.loading = true;
+  render();
+  await loadMyReviews();
+  if (!myReviewsState.error) profileState.reviewCount = myReviewsState.items.length;
+  if (state.sheet === "my-reviews") render();
 }
 
 async function openInvite(handle) {
@@ -2635,9 +2702,10 @@ function afterSignedIn() {
     openInvite(state.inviteHandle);
     return;
   }
-  if (returnSheet === "profile" || returnSheet === "friends" || returnSheet === "invite") {
+  if (returnSheet === "profile" || returnSheet === "friends" || returnSheet === "invite" || returnSheet === "my-reviews") {
     if (returnSheet === "profile") openProfile();
     else if (returnSheet === "friends") openFriends();
+    else if (returnSheet === "my-reviews") openMyReviews();
     else openInvite(state.inviteHandle);
     return;
   }
@@ -2924,6 +2992,8 @@ function onClick(event) {
     render();
   } else if (action === "friends") {
     openFriends();
+  } else if (action === "my-reviews" || action === "retry-my-reviews") {
+    openMyReviews();
   } else if (action === "share-location") {
     profileState.draft.share_location = !profileState.draft.share_location;
     render();
@@ -3002,7 +3072,7 @@ function onClick(event) {
       return;
     }
     if (state.authFromPlace) sessionStorage.setItem(AUTH_RETURN_KEY, state.authFromPlace);
-    if (state.sheet === "profile" || state.sheet === "friends" || state.sheet === "invite") {
+    if (state.sheet === "profile" || state.sheet === "friends" || state.sheet === "invite" || state.sheet === "my-reviews") {
       sessionStorage.setItem(AUTH_SHEET_KEY, state.sheet);
     }
     state.authBusy = true;
@@ -3018,6 +3088,7 @@ function onClick(event) {
     signOut().then(() => {
       resetProfileState();
       resetFriendsState();
+      resetMyReviewsState();
       state.profileEditOpen = false;
       state.profileEmailOpen = false;
       state.sheet = "profile";
