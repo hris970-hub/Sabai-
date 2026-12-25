@@ -1,0 +1,121 @@
+# Opening hours & Chabad info — sources
+
+Checked **2026-12-25**. Rule: hours are only added from the venue's own
+website or official Facebook/Instagram page (temples/parks: official site or
+Tourism Authority of Thailand). Third-party listings (Google, TripAdvisor,
+blogs, kosher directories) were never used as the source of hours — where no
+official hours were found, the place keeps its per-category approximate
+hours and is listed under "Not verified" below.
+
+In `src/place-meta.js`, verified entries carry `hoursVerified: true`; the
+detail page then shows "Hours from the venue — still worth checking before
+you go" instead of the generic approximate-hours disclaimer.
+
+## Verified hours (batch 1)
+
+| Place id | Hours shown in app | Source (official) | Notes |
+|---|---|---|---|
+| thipsamai | Wed–Mon 09:00–00:00 · closed Tue | https://thipsamai.com/ | "Open Daily: 9:00AM to 12:00AM, Close every Tuesday" |
+| err-bangkok | Thu–Tue 11:00–23:00 · closed Wed | http://www.errurbanrusticthai.co.th/ | Hours from the official site's indexed metadata; some listings claim dinner-only some days — unresolved |
+| bamboo-bar | 17:00–01:00 · weekends until 02:00 | https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/dine/the-bamboo-bar | Sun–Thu 17:00–01:00, Fri–Sat 17:00–02:00 |
+| route-66 | Daily 21:00–04:00 | http://www.route66club.com/ | Official site's indexed hours metadata |
+| onyx-bangkok | Daily 22:00–04:00 | https://onyxbangkok.club/ | Official site's indexed hours metadata; some listings say doors 21:00 |
+| divana-bangkok | 11:00–23:00 · Sat to Mon from 10:00 | https://www.divanawellness.com/en/spa/virtue-spa-bangkok/ | Branch page: Sat–Mon 10:00–23:00, Tue–Fri 11:00–23:00. Divana contact page says daily 11:00–23:00 — branch page used |
+| wat-arun | Daily 08:00–18:00 | https://www.tourismthailand.org/Attraction/phraprang-wat-arun-ratchawararam-ratchawora-mahawi | TAT. An older TAT article says 08:00–17:30 (possibly last entry) |
+| wat-phra-kaew | Daily 08:30–15:30 · last entry 15:30 | https://www.royalgrandpalace.th/en/search/palace | Official palace site. A 16:30 grounds-closing was not verified on the official site, so it is not shown |
+| north-gate-jazz | Daily 19:00–00:00 · live music from 19:30 | https://www.facebook.com/northgate.jazzcoop | Official FB hours field 19:00–00:00; page description says music 19:30–01:00 |
+| zoe-in-yellow | Daily 17:00–00:30 | https://www.facebook.com/share/bNR6cqwpoiPMQX7R/ | Official FB hours field; some listings say close 01:30 |
+| warm-up-cafe | Daily 19:00–03:00 | https://www.facebook.com/share/16mV2nhZwa/?mibextid=wwXIfr | Official FB hours field; some listings say close 02:00 |
+| fah-lanna-spa | Daily 12:00–21:00 · last appointment 20:00 | https://fahlanna.com/spa-gallery/ | Visible branch text (Old Town). The site's structured data says 10:00–22:00 — visible text used |
+| doi-suthep | Daily 05:00–21:00 | https://thai.tourismthailand.org/Attraction/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%B8%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3 | TAT (Thai page) indexed hours |
+| elephant-nature-park | Booked programs only · morning and afternoon visits | https://elephantnaturepark.org/visit-volunteer/half-day-morning-visit-to-elephant-nature-park/ | No general opening hours; visits are booked programs (morning pickup 07:30–08:00, afternoon 12:00–12:30). No open/closed chip is shown |
+| baba-nest | Daily 17:00–20:00 · reservation required | http://www.babaphuket.com/baba-nest-exclusive-rooftop-bar/ | "Open daily from 5pm – 8pm"; closed automatically in rain |
+| catch-beach | Daily 07:30–00:00 | http://www.catchbeachclub.com/ | "Daily: 7:30am – 12am" |
+| illuzion-phuket | Daily 20:30–03:00 | https://www.illuzionphuket.com/about-illuzion-club/ | Structured hours on official site; differs from commonly listed 21:00–04:00 |
+| naka-market | Sat–Sun 16:00–22:00 · street food on weekdays | https://www.phuketnakamarket.com/visit-us/ | Official site is internally inconsistent (header: weekend 16:00–23:00, Fri from 1 Jan 2027; FAQ: Sat–Sun 16:00–22:00). FAQ closing used |
+| lets-relax-phuket | Daily 10:00–00:00 | https://letsrelaxspa.com/branches/phuket-2nd-street/ | Patong 2nd Street branch (Raj-U-Thid Rd). Several Patong branches exist — re-check if the pin is another branch |
+| sitra-samui | Sun–Thu 12:00–22:00 · Fri 11:30–14:00 · Sat from 20:30 | https://www.chabadkohsamui.com/en/terms | Official Chabad Koh Samui ordering site ("Citra"). Open/closed chip only judges Sun–Thu; Fri/Sat show as closed rather than guessing |
+| ark-bar | Daily 10:00–02:00 | https://www.ark-bar.com/ | Beach club trading times, 7 days a week |
+| green-mango | Daily 22:00–04:00 | Official Facebook page description (site http://www.greenmangoclub.com/ states no hours) | "Monday–Sunday \| 10 PM – 4 AM" from the official FB description |
+| tamarind-springs | 09:00–18:00 | https://www.tamarindsprings.com/ | Official homepage gives times but no days; "daily" is not claimed |
+| israeli-house-phangan | Sun–Thu 11:00–22:30 · Fri 11:00–15:00 · Sat from 19:30 | https://www.instagram.com/israeli_house | Detailed hours on the official Instagram; the bio also says 11:00–23:00 daily — detailed hours used. Chip only judges Sun–Thu |
+
+| sanctuary-of-truth | Daily 08:00–20:30 · day and night tours | https://sanctuaryoftruthmuseum.com/visit-us/ | Day tickets 08:00–17:00, day tours to 18:00; night tickets 17:30–19:30, night tours to 20:30 |
+| nong-nooch | Daily 08:00–18:00 | https://www.nongnoochpattaya.com/zh/Buddhism | "Open daily, including public holidays (08:00 AM – 06:00 PM)" |
+| horizon-pattaya | Daily 16:00–01:00 | https://page.line.me/ihz3232i | Hilton Pattaya's official LINE account: "Open every day 4 pm – 1 am" |
+| krabi-town-market | Fri–Sun 17:00–22:00 | https://www.dit.go.th/th/market/2383/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95/%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%94-%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A/ | Thai Dept. of Internal Trade record; prose says 17:00–22:00, structured field 17:00–21:00 — closing uncertain |
+| ayutthaya-park | Daily 08:00–18:00 | https://www.tourismthailand.org/Articles/5-inspiring-historical-sites-to-visit-in-thailand | TAT article (old; admission fee in it is outdated, hours may be stale) |
+| hua-hin-night-market | Daily 17:00–23:00 | https://www.tourismthailand.org/Articles/vibrant-night-in-hua-hin | TAT article, ~2020 |
+| wat-rong-khun | Daily 08:00–17:00 | https://www.tourismchiangrai-phayao.com/2022/05/09/wat-rong-khun-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%B8%E0%B9%88%E0%B8%99/ | TAT Chiang Rai–Phayao office listing (indexed hours); other listings give a later close |
+| chivasom-hua-hin | Resort guests only · minimum 3-night stay | https://www.chivasom.com/en/chiva-som/faqs/ | No closing time published; outside guests not permitted. No open/closed chip is shown |
+
+## Honesty fixes (no verified hours, but previous text was wrong/unverifiable)
+
+| Place id | Change | Why |
+|---|---|---|
+| jay-fai | Hours now "Hours change · check before you go" (no chip) | Old listed hours (Wed–Mon 14:00–20:00) could not be verified officially and appear outdated; secondary sources attribute Wed–Sat 09:00–19:00 to the official Instagram, not yet confirmed directly |
+| dining-on-the-rocks | Hours now "Hours vary · contact the resort" (no chip) | Six Senses official page: "Opening hours may vary, please contact us" — https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/thailand/samui/dining/ |
+| maya-bay | Added "closed 1 Aug–30 Sep each year" | Seasonal closure is official (https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/313292 and TAT https://www.tatnews.org/2023/07/the-latest-opening-and-closing-status-of-thailands-national-parks/); daily hours are not published by the park, so they stay "typically" |
+
+## Not verified — kept category/previous hours (official hours not found)
+
+Bangkok/Chiang Mai: teens-of-thailand (official FB field says 12:00–01:00,
+conflicts with most listings at 18:00 — doubtful, not published),
+chatuchak-market (market site of unclear ownership conflicts with reported
+BMA hours), khao-soi-khun-yai, sp-chicken, warorot-market, huen-phen
+(official site found is the Nimman branch; app place is the Old City branch).
+
+Phuket/Samui: raya-phuket (official site lists no hours), one-chun,
+kosher-place-phuket, zaatar-phuket, fishermans-samui,
+fisherman-walking-street, baracha-samui, pomodoro-samui, coco-tams
+(official FB pages exist for one-chun/coco-tams; hours not retrievable
+without a live-browser check).
+
+Elsewhere: pai-walking-street (old TAT article says daily 16:00–22:00 —
+too old to publish as verified), hillel-krabi (no official page found),
+thepprasit-market, erawan-falls (no readable DNP/TAT hours),
+chiang-rai-night-bazaar, thong-sala-market, lotus-tao, mum-aroi (official
+FB found is a different branch), unni-phi-phi, kanchanaburi-night-market,
+ayutthaya-night-market, ruen-mai-krabi / choppers-tao / dont-cry-pai
+(official pages exist but hours only via search indexing — medium-low
+confidence, not published).
+
+**Possibly closed — needs a decision, not deleted here:** maggie-choos and
+beam-bangkok. Non-official Dec 2026 reports say both permanently closed
+(Maggie Choo's space reportedly now Heka Bangkok; BEAM reportedly closed
+31 Oct 2025). Verify existence before keeping them in the app.
+
+## Chabad houses — verified info
+
+Sources: https://www.jewishthailand.com (Chabad of Thailand, English) and
+https://chabadthailand.co.il (official Hebrew site, linked from
+jewishthailand.com). Checked 2026-12-25.
+
+Global (all six houses — Bangkok, Chiang Mai, Pai, Phuket, Koh Samui,
+Koh Phangan): Shabbat meals every week; guests are asked to register in
+advance; no fixed price, a donation is requested instead.
+Source: https://www.jewishthailand.com/templates/articlecco_cdo/aid/6284839/jewish/Mission.htm
+Registration: https://chabadthailand.co.il/shabbat (Pai:
+https://chabadthailand.co.il/shabbat/?id=8 — other houses' id values were
+not verified and were not guessed).
+Restaurant types per house:
+https://www.jewishthailand.com/templates/articlecco_cdo/aid/3202590/jewish/Kosher-Food-in-Thailand.htm
+
+| Place ids | Verified facts shown in app | Official page |
+|---|---|---|
+| ohr-menachem, chabad-khao-san | Meat restaurant + dairy cafe + kosher mini-market near Khao San; Friday service at sunset then Shabbat meal; Saturday class 09:30, service 10:00; office 02-629-2770, restaurant 02-629-2755 | https://www.jewishthailand.com/templates/articlecco_cdo/aid/4122600/jewish/chabad-bangkok-ohr-menachem.htm |
+| chabad-chiang-mai, chabad-house-chiang-mai | 189/15 Chang Klan Road; meat restaurant, packaged trip food; weekly Shabbat services and meals; 086-111-1770 | https://chabadthailand.co.il/houses/chiang-mai/ |
+| chabad-pai, chabad-house-pai | Meat restaurant + kosher/Israeli shop; +66 65-719-5466 | https://chabadthailand.co.il/houses/pai |
+| chabad-house-phuket | Meat + dairy restaurants, large grocery with Israeli products (Patong) | https://chabadthailand.co.il/houses/phuket/ |
+| chabad-house-samui | Meat + dairy restaurants incl. pizzeria, kosher grocery, open all year; 081-824-0588 | https://chabadthailand.co.il/houses/koh-samui/ |
+| chabad-house-phangan | Meat restaurant + kosher grocery; WhatsApp (Miri) +66 61-585-4786 | https://chabadthailand.co.il/houses/koh-phangan |
+| j-cafe-bangkok | Dairy cafe + bakery + kosher shop, Mille Malle 3rd floor Sukhumvit Soi 20; Friday Shabbat takeaway; +66 80-056-1944 | http://jcafekosher.com/ (linked from jewishthailand.com) |
+
+Not found on official pages (not shown): restaurant/house opening hours for
+every house; street addresses for Pai/Phuket/Samui/Phangan in the readable
+page text; a Phuket phone number; J Deli hours and meat/dairy status
+(j-deli-bangkok therefore has no info box). Bangkok address note: official
+pages conflict (18 Phra Athit Rd "new location" vs 18 Phra Sumen Rd; the
+house moved from 96 Ram Buttri in 2022) — the app says "near Khao San"
+rather than picking one. Hebrew house pages load much content as
+images/widgets, so a live-browser check may recover footer addresses/hours.

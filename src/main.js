@@ -54,7 +54,15 @@ import {
   signUpWithPassword,
   supabaseConfigured,
 } from "./auth.js";
-import { convertPriceText, mapsUrl, placeHours, placeOpenStatus, placePrice } from "./place-meta.js";
+import {
+  chabadInfo,
+  convertPriceText,
+  mapsUrl,
+  placeHours,
+  placeHoursVerified,
+  placeOpenStatus,
+  placePrice,
+} from "./place-meta.js";
 import PHOTO_CREDITS from "./photo-credits.json";
 import { searchCatalog } from "./search.js";
 import {
@@ -1016,7 +1024,9 @@ function detailSheet() {
   if (!place) return "";
   const price = placePrice(place, state.lang, state.fxRates);
   const hours = placeHours(place, state.lang);
+  const hoursVerified = placeHoursVerified(place);
   const openStatus = placeOpenStatus(place);
+  const chabad = chabadInfo(place, state.lang);
   const inTrip = tripHasPlace(state.trip, place);
   return `<section class="sheet">
     <div class="sheet-head">
@@ -1040,10 +1050,23 @@ function detailSheet() {
       ${
         openStatus
           ? `<p class="open-status detail-status ${openStatus.state}"><span class="open-dot" aria-hidden="true"></span>${escapeHtml(openStatusLabel(openStatus))}</p>
-      <p class="hours-note">${escapeHtml(tf("thailandTime", { time: openStatus.thailandTime }))} · ${escapeHtml(t("hoursDisclaimer"))}</p>`
-          : ""
+      <p class="hours-note">${escapeHtml(tf("thailandTime", { time: openStatus.thailandTime }))} · ${escapeHtml(t(hoursVerified ? "hoursDisclaimerVerified" : "hoursDisclaimer"))}</p>`
+          : hoursVerified
+            ? `<p class="hours-note">${escapeHtml(t("hoursDisclaimerVerified"))}</p>`
+            : ""
       }
       <p>${placeDisplayText(place, "description")}</p>
+      ${
+        chabad
+          ? `<p class="label">${t("chabadInfoTitle")}</p>
+      ${chabad.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}
+      <p class="chabad-links">${
+        chabad.registerUrl
+          ? `<a href="${escapeAttr(chabad.registerUrl)}" target="_blank" rel="noopener noreferrer">${t("chabadRegister")}</a> · `
+          : ""
+      }<a href="${escapeAttr(chabad.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t("chabadSource")}</a></p>`
+          : ""
+      }
       <p class="label">${t("neighborhood")}</p>
       <p>${placeDisplayText(place, "neighborhood")}</p>
       <p class="label">${t("tips")}</p>
