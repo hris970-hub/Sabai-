@@ -99,7 +99,8 @@ export async function refreshPendingCount() {
     if (error) throw error;
     friendsState.pendingCount = count || 0;
   } catch {
-    friendsState.pendingCount = 0;
+    // Keep the last known count: a failed refresh must not hide a badge that
+    // loadFriendsGraph already set correctly.
   }
   return friendsState.pendingCount;
 }
@@ -143,6 +144,7 @@ export async function loadFriendsGraph() {
   } catch {
     friendsState.error = "load";
     friendsState.incoming = [];
+    friendsState.pendingCount = 0;
     friendsState.outgoing = [];
     friendsState.accepted = [];
     friendsState.locations = [];

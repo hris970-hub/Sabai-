@@ -250,6 +250,19 @@ function tf(key, vars = {}) {
   return t(key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
 }
 
+// "1 friend request waiting" / "{count} friend requests waiting" (HE has its
+// own singular/plural strings), used in badges' accessible labels and the
+// profile notice so a pending request is impossible to miss.
+function pendingRequestsLabel(count = friendsState.pendingCount) {
+  return count === 1 ? t("friendRequestWaitingOne") : tf("friendRequestsWaitingMany", { count });
+}
+
+function pendingBadge(className) {
+  const count = friendsState.pendingCount;
+  if (!count) return "";
+  return `<span class="${className}" aria-hidden="true">${count > 9 ? "9+" : count}</span>`;
+}
+
 function destName(id) {
   const dest = DESTINATIONS.find((d) => d.id === id);
   if (!dest) return t("allThailand");
@@ -423,9 +436,11 @@ function langControl() {
 
 function topbar() {
   const sheetOpen = Boolean(state.sheet);
+  const pending = friendsState.pendingCount;
+  const profileLabel = pending ? `${t("myProfile")} · ${pendingRequestsLabel()}` : t("myProfile");
   return `<div class="topbar">
     <div class="top-left">
-      <button class="icon-btn blue" data-action="profile" aria-label="${t("myProfile")}">${icon("user")}</button>
+      <button class="icon-btn blue" data-action="profile" aria-label="${escapeAttr(profileLabel)}">${icon("user")}${pendingBadge("pending-badge")}</button>
       <button class="icon-btn" data-action="search" aria-label="${t("search")}">${icon("search")}</button>
     </div>
     <div class="top-right">
@@ -1147,9 +1162,14 @@ function profileSheet() {
                   </div>
                 </div>
                 <div class="stat-row compact-stats">
-                  <button type="button" class="stat-pill stat-link" data-action="friends" aria-label="${escapeAttr(t("friends"))}">${friendsState.accepted.length} <span>${t("friendsCount")}</span></button>
+                  <button type="button" class="stat-pill stat-link" data-action="friends" aria-label="${escapeAttr(friendsState.pendingCount ? `${t("friends")} · ${pendingRequestsLabel()}` : t("friends"))}">${friendsState.accepted.length} <span>${t("friendsCount")}</span>${pendingBadge("stat-badge")}</button>
                   <div class="stat-pill">${profileState.reviewCount} <span>${t("reviewsCount")}</span></div>
                 </div>
+                ${
+                  friendsState.pendingCount
+                    ? `<button type="button" class="request-notice" data-action="friends">${icon("friends")}<span>${escapeHtml(pendingRequestsLabel())}</span></button>`
+                    : ""
+                }
                 <button type="button" class="edit-profile-toggle" data-action="toggle-profile-edit" aria-expanded="${state.profileEditOpen}">${t("editProfile")}</button>
                 ${
                   state.profileEditOpen
@@ -1195,6 +1215,25 @@ function personLine(person, fallback = "") {
 
 function friendsSheet() {
   const signedIn = isSignedIn();
+  // Incoming requests go first when there are any, so someone who was sent a
+  // request sees it (and Accept/Decline) immediately instead of below search.
+  // With none, the section keeps its usual place with the empty text.
+  const incomingSection = `<div class="incoming-requests">
+              <p class="label">${t("incomingRequests")}${friendsState.incoming.length ? ` · ${escapeHtml(pendingRequestsLabel(friendsState.incoming.length))}` : ""}</p>
+              ${
+                friendsState.incoming.length
+                  ? friendsState.incoming
+                      .map((row) => {
+                        const person = friendsState.people[row.friendId];
+                        return `<article class="friend-card request-card">${personLine(person)}<div class="friend-actions">
+                          <button type="button" class="mini-btn primary" data-accept="${row.id}">${t("accept")}</button>
+                          <button type="button" class="mini-btn" data-decline="${row.id}">${t("decline")}</button>
+                        </div></article>`;
+                      })
+                      .join("")
+                  : `<p class="empty">${t("noIncoming")}</p>`
+              }
+              </div>`;
   return `<section class="sheet tall">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -1207,6 +1246,7 @@ function friendsSheet() {
           : friendsState.loading
             ? `<p class="empty">${t("loadingFriends")}</p>`
             : `${friendsState.error ? `<p class="empty">${t("friendsLoadError")}</p>` : ""}
+              ${friendsState.incoming.length ? incomingSection : ""}
               <p class="label">${t("whereFriendsAre")}</p>
               ${
                 friendsState.locations.length
@@ -1250,20 +1290,7 @@ function friendsSheet() {
                     : `<p class="empty">${t("noFriendResults")}</p>`
                   : ""
               }
-              <p class="label">${t("incomingRequests")}</p>
-              ${
-                friendsState.incoming.length
-                  ? friendsState.incoming
-                      .map((row) => {
-                        const person = friendsState.people[row.friendId];
-                        return `<article class="friend-card">${personLine(person)}<div class="friend-actions">
-                          <button type="button" class="mini-btn primary" data-accept="${row.id}">${t("accept")}</button>
-                          <button type="button" class="mini-btn" data-decline="${row.id}">${t("decline")}</button>
-                        </div></article>`;
-                      })
-                      .join("")
-                  : `<p class="empty">${t("noIncoming")}</p>`
-              }
+              ${friendsState.incoming.length ? "" : incomingSection}
               <p class="label">${t("sentRequests")}</p>
               ${
                 friendsState.outgoing.length
@@ -3495,6 +3522,18 @@ async function boot() {
   window.addEventListener("resize", () => {
     invalidateMetrics();
     layoutPins();
+  });
+  // A request can arrive while the app sits in the background (installed PWA
+  // resumed without a reload). Re-check the pending count on return to the
+  // foreground so the profile badge appears without reopening the app.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !isSignedIn()) return;
+    const before = friendsState.pendingCount;
+    refreshPendingCount()
+      .then(() => {
+        if (friendsState.pendingCount !== before) render();
+      })
+      .catch(() => {});
   });
   window.addEventListener("popstate", (event) => {
     applyingHistory = true;
