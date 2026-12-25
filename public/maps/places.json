@@ -275,10 +275,6 @@
     "x": 0.35093,
     "y": 0.681
   },
-  "marine-disco": {
-    "x": 0.4352,
-    "y": 0.50166
-  },
   "pai-circus": {
     "x": 0.1832,
     "y": 0.15463
@@ -290,10 +286,6 @@
   "lotus-tao": {
     "x": 0.32679,
     "y": 0.65129
-  },
-  "insomnia-huahin": {
-    "x": 0.34022,
-    "y": 0.5206
   },
   "koh-chang-late": {
     "x": 0.58084,
@@ -1510,5 +1502,101 @@
   "forra-diving-lipe": {
     "x": 0.2731,
     "y": 0.84007
+  },
+  "litera-hostel-huahin": {
+    "x": 0.3406,
+    "y": 0.52125
+  },
+  "g-hua-hin": {
+    "x": 0.3405,
+    "y": 0.52189
+  },
+  "holiday-inn-vana-nava": {
+    "x": 0.34081,
+    "y": 0.52274
+  },
+  "khao-takiab": {
+    "x": 0.34226,
+    "y": 0.52365
+  },
+  "phraya-nakhon-cave": {
+    "x": 0.33946,
+    "y": 0.54015
+  },
+  "vana-nava": {
+    "x": 0.3407,
+    "y": 0.52274
+  },
+  "ogen-hua-hin": {
+    "x": 0.34039,
+    "y": 0.52195
+  },
+  "ko-mark-huahin": {
+    "x": 0.33925,
+    "y": 0.51918
+  },
+  "chao-lay-seafood": {
+    "x": 0.34029,
+    "y": 0.52056
+  },
+  "cicada-market": {
+    "x": 0.34101,
+    "y": 0.52258
+  },
+  "tamarind-market": {
+    "x": 0.34091,
+    "y": 0.52242
+  },
+  "the-sky-huahin": {
+    "x": 0.34081,
+    "y": 0.52274
+  },
+  "nonze-hostel-pattaya": {
+    "x": 0.43546,
+    "y": 0.50174
+  },
+  "siam-at-siam-pattaya": {
+    "x": 0.43681,
+    "y": 0.50068
+  },
+  "centara-grand-mirage": {
+    "x": 0.4365,
+    "y": 0.49999
+  },
+  "pratumnak-big-buddha": {
+    "x": 0.43464,
+    "y": 0.50238
+  },
+  "wong-amat-beach": {
+    "x": 0.4365,
+    "y": 0.50009
+  },
+  "ramayana-water-park": {
+    "x": 0.44407,
+    "y": 0.51009
+  },
+  "alcazar-cabaret": {
+    "x": 0.43671,
+    "y": 0.50084
+  },
+  "birkat-eliyahu": {
+    "x": 0.4365,
+    "y": 0.50148
+  },
+  "shawarma-factory-pattaya": {
+    "x": 0.43609,
+    "y": 0.50158
+  },
+  "shambalooloo": {
+    "x": 0.43608,
+    "y": 0.50196
+  },
+  "walking-street-pattaya": {
+    "x": 0.43515,
+    "y": 0.5019
+  },
+  "lan-pho-market": {
+    "x": 0.43847,
+    "y": 0.4993
   }
 }

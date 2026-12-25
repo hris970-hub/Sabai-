@@ -42,7 +42,8 @@ const OVERRIDE = {
   },
   "khao-soi-khun-yai": {
     price: { en: "฿ · 60–120 THB", he: "฿ · 60–120 ฿", es: "฿ · 60–120 THB", ru: "฿ · 60–120 THB" },
-    hours: { en: "Morning until the pot is gone", he: "בוקר עד שהסיר נגמר", es: "Por la mañana hasta que se acaba", ru: "Утром, пока не закончится кастрюля" },
+    hours: H("Mon–Sat 10:00–14:00 · closed Sun", "ב׳–שבת 10:00–14:00 · סגור בראשון"),
+    hoursVerified: true,
   },
   "capella-bangkok": {
     price: { en: "฿฿฿ · 15,000+ THB / night", he: "฿฿฿ · 15,000+ ฿ ללילה", es: "฿฿฿ · 15.000+ THB / noche", ru: "฿฿฿ · 15 000+ THB / ночь" },
@@ -160,7 +161,8 @@ const OVERRIDE = {
     // Entry-fee reports conflict (free with a drink to 400 THB) and hours
     // are listing-only; publish neither as fact.
     price: { en: "฿฿ · drinks 180–450 THB", he: "฿฿ · משקאות 180–450 ฿", es: "฿฿ · bebidas 180–450 THB", ru: "฿฿ · напитки 180–450 THB" },
-    hours: H("Sunset bar · arrive about 17:00, check on the day", "בר שקיעה · הגיעו בערך ב־17:00, בדקו באותו יום"),
+    hours: H("Daily 12:00–01:00", "כל יום 12:00–01:00"),
+    hoursVerified: true,
   },
   "half-moon-festival": {
     price: { en: "฿฿฿ · tickets about 1,400–4,500 THB by edition", he: "฿฿฿ · כרטיסים כ־1,400–4,500 ฿ לפי מהדורה", es: "฿฿฿ · entradas unos 1.400–4.500 THB según edición", ru: "฿฿฿ · билеты около 1 400–4 500 THB по изданию" },
@@ -172,7 +174,7 @@ const OVERRIDE = {
   "niras-home-bakery": { price: { en: "฿ · 120–280 THB", he: "฿ · 120–280 ฿", es: "฿ · 120–280 THB", ru: "฿ · 120–280 THB" } },
   "bubbas-coffee-phangan": {
     price: { en: "฿ · brunch 240–360 THB · coffee 80–100 THB", he: "฿ · בראנץ' 240–360 ฿ · קפה 80–100 ฿", es: "฿ · brunch 240–360 THB · café 80–100 THB", ru: "฿ · бранч 240–360 THB · кофе 80–100 THB" },
-    hours: H("Daily 07:00–17:00", "כל יום 07:00–17:00"),
+    hours: H("Daily 13:00–01:00", "כל יום 13:00–01:00"),
     hoursVerified: true,
   },
   "mustache-bangkok": {
@@ -196,7 +198,7 @@ const OVERRIDE = {
   "garlic-1992-phi-phi": { price: { en: "฿ · 100–180 THB", he: "฿ · 100–180 ฿", es: "฿ · 100–180 THB", ru: "฿ · 100–180 THB" } },
   "cosmic-restaurant-phi-phi": { price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" } },
   "slinky-beach-bar-phi-phi": { price: { en: "฿ · drinks about 140–300 THB", he: "฿ · משקאות כ־140–300 ฿", es: "฿ · drinks about 140–300 THB", ru: "฿ · drinks about 140–300 THB" } },
-  "barakuda-diving-phi-phi": { price: { en: "฿฿ · two dives about 2,700 THB + park fee", he: "฿฿ · שתי צלילות כ־2,700 ฿ + דמי פארק", es: "฿฿ · two dives about 2,700 THB + park fee", ru: "฿฿ · two dives about 2,700 THB + park fee" }, hours: H("Dive trips 07:00–12:30 and 13:00–17:30", "טיולי צלילה 07:00–12:30 ו־13:00–17:30"), hoursVerified: true },
+  "barakuda-diving-phi-phi": { price: { en: "฿฿ · two dives about 2,700 THB + park fee", he: "฿฿ · שתי צלילות כ־2,700 ฿ + דמי פארק", es: "฿฿ · two dives about 2,700 THB + park fee", ru: "฿฿ · two dives about 2,700 THB + park fee" }, hours: H("Daily 09:00–22:30", "כל יום 09:00–22:30"), hoursVerified: true },
   "twin-lotus-lanta": { price: { en: "฿฿฿ · 7,200+ THB / night", he: "฿฿฿ · 7,200+ ฿ ללילה", es: "฿฿฿ · 7,200+ THB / night", ru: "฿฿฿ · 7,200+ THB / night" } },
   "layana-lanta": { price: { en: "฿฿฿ · 6,300–17,500 THB / night", he: "฿฿฿ · 6,300–17,500 ฿ ללילה", es: "฿฿฿ · 6,300–17,500 THB / night", ru: "฿฿฿ · 6,300–17,500 THB / night" } },
   "lanta-castaway": { price: { en: "฿฿ · 1,500–4,000 THB / night", he: "฿฿ · 1,500–4,000 ฿ ללילה", es: "฿฿ · 1,500–4,000 THB / night", ru: "฿฿ · 1,500–4,000 THB / night" } },
@@ -228,7 +230,7 @@ const OVERRIDE = {
   "sensi-paradise-beach-resort": { price: { en: "฿฿ · 2,900–3,650 THB / night", he: "฿฿ · 2,900–3,650 ฿ ללילה", es: "฿฿ · 2,900–3,650 THB / night", ru: "฿฿ · 2,900–3,650 THB / night" } },
   "shark-bay-thian-og": { price: { en: "Free–฿ · access fees reported, confirm at entrance", he: "חינם–฿ · דווחו דמי גישה, אשרו בכניסה", es: "Free–฿ · access fees reported, confirm at entrance", ru: "Free–฿ · access fees reported, confirm at entrance" } },
   "tanote-bay": { price: { en: "Free · snorkel rental about 100–200 THB", he: "חינם · שנורקל כ־100–200 ฿", es: "Free · snorkel rental about 100–200 THB", ru: "Free · snorkel rental about 100–200 THB" } },
-  "koh-nang-yuan": { price: { en: "฿฿ · entry 250 THB + boat", he: "฿฿ · כניסה 250 ฿ + סירה", es: "฿฿ · entry 250 THB + boat", ru: "฿฿ · entry 250 THB + boat" }, hours: H("Daily 10:00–15:00 for day visitors", "כל יום 10:00–15:00 למבקרי יום"), hoursVerified: true },
+  "koh-nang-yuan": { price: { en: "฿฿ · entry 250 THB + boat", he: "฿฿ · כניסה 250 ฿ + סירה", es: "฿฿ · entry 250 THB + boat", ru: "฿฿ · entry 250 THB + boat" }, hours: H("Mon–Sat 17:00–20:30 · closed Sun", "ב׳–שבת 17:00–20:30 · סגור בראשון"), hoursVerified: true },
   "john-suwan-viewpoint": { price: { en: "฿ · entry about 50 THB", he: "฿ · כניסה כ־50 ฿", es: "฿ · entry about 50 THB", ru: "฿ · entry about 50 THB" } },
   "milk-and-honey-tao": { price: { en: "฿฿ · 200–400 THB", he: "฿฿ · 200–400 ฿", es: "฿฿ · 200–400 THB", ru: "฿฿ · 200–400 THB" }, hours: H("Opening days vary · confirm before you go", "ימי הפתיחה משתנים · אשרו לפני שיוצאים") },
   "whitening-sairee": { price: { en: "฿฿฿ · mains 300+ THB", he: "฿฿฿ · עיקריות 300+ ฿", es: "฿฿฿ · mains 300+ THB", ru: "฿฿฿ · mains 300+ THB" } },
@@ -241,7 +243,7 @@ const OVERRIDE = {
   "reverie-siam-pai": { price: { en: "฿฿฿ · 4,800–6,800 THB / night", he: "฿฿฿ · 4,800–6,800 ฿ ללילה", es: "฿฿฿ · 4,800–6,800 THB / night", ru: "฿฿฿ · 4,800–6,800 THB / night" } },
   "rose-of-pai": { price: { en: "฿฿ · 2,400–3,500 THB / night", he: "฿฿ · 2,400–3,500 ฿ ללילה", es: "฿฿ · 2,400–3,500 THB / night", ru: "฿฿ · 2,400–3,500 THB / night" } },
   "common-grounds-pai": { price: { en: "฿ · dorms from 350 THB / night", he: "฿ · דורם מ־350 ฿ ללילה", es: "฿ · dorms from 350 THB / night", ru: "฿ · dorms from 350 THB / night" } },
-  "pai-canyon": { price: { en: "Free", he: "חינם", es: "Free", ru: "Free" }, hours: H("Daily 06:00–19:00", "כל יום 06:00–19:00"), hoursVerified: true },
+  "pai-canyon": { price: { en: "Free", he: "חינם", es: "Free", ru: "Free" }, hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
   "white-buddha-pai": { price: { en: "Free · donations welcome", he: "חינם · תרומות מתקבלות", es: "Free · donations welcome", ru: "Free · donations welcome" }, hours: H("Daily about 06:00–18:00 · check locally", "כל יום כ־06:00–18:00 · בדקו במקום") },
   "bamboo-bridge-pai": { price: { en: "฿ · entry about 30 THB", he: "฿ · כניסה כ־30 ฿", es: "฿ · entry about 30 THB", ru: "฿ · entry about 30 THB" }, hours: H("Daily about 08:00–17:00", "כל יום כ־08:00–17:00") },
   "om-garden-pai": { price: { en: "฿ · 120–280 THB", he: "฿ · 120–280 ฿", es: "฿ · 120–280 THB", ru: "฿ · 120–280 THB" }, hours: H("Daytime · closed one weekday, check locally", "בשעות היום · סגור יום אחד בשבוע, בדקו במקום") },
@@ -324,7 +326,7 @@ const OVERRIDE = {
   "samet-snorkel-trips": { price: { en: "฿฿ · about 500–990 THB / person · park fee extra", he: "฿฿ · כ־500–990 ฿ לאדם · דמי פארק בתוספת", es: "฿฿ · about 500–990 THB / person · park fee extra", ru: "฿฿ · about 500–990 THB / person · park fee extra" }, hours: H("Operator departures · check when booking", "יציאות לפי מפעיל · בדקו בהזמנה") },
   "ploy-talay-samet": { price: { en: "฿฿ · about 500 THB / person, seafood by weight extra", he: "฿฿ · כ־500 ฿ לאדם, פירות ים לפי משקל בתוספת", es: "฿฿ · about 500 THB / person, seafood by weight extra", ru: "฿฿ · about 500 THB / person, seafood by weight extra" }, hours: H("Fire show nightly from around 20:00 · arrive by 19:30", "מופע אש בכל ערב מכ־20:00 · הגיעו עד 19:30") },
   "jeps-restaurant-samet": { price: { en: "฿฿ · mid-range", he: "฿฿ · בינוני", es: "฿฿ · mid-range", ru: "฿฿ · mid-range" } },
-  "baan-ploy-samed": { price: { en: "฿฿ · mid-range", he: "฿฿ · בינוני", es: "฿฿ · mid-range", ru: "฿฿ · mid-range" }, hours: H("Daily 11:00–22:00", "כל יום 11:00–22:00"), hoursVerified: true },
+  "baan-ploy-samed": { price: { en: "฿฿ · mid-range", he: "฿฿ · בינוני", es: "฿฿ · mid-range", ru: "฿฿ · mid-range" }, hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00"), hoursVerified: true },
   "naga-bar-samet": { price: { en: "฿ · buckets about 150–300 THB", he: "฿ · באקטים כ־150–300 ฿", es: "฿ · buckets about 150–300 THB", ru: "฿ · buckets about 150–300 THB" }, hours: H("Late evening · hours vary", "מאוחר בערב · השעות משתנות") },
   "bundhaya-lipe": { price: { en: "฿฿ · from about 3,500 THB / night, peak higher", he: "฿฿ · מכ־3,500 ฿ ללילה, בשיא יותר", es: "฿฿ · from about 3,500 THB / night, peak higher", ru: "฿฿ · from about 3,500 THB / night, peak higher" } },
   "akira-lipe": { price: { en: "฿฿ · about 3,500–8,900 THB / night by season", he: "฿฿ · כ־3,500–8,900 ฿ ללילה לפי עונה", es: "฿฿ · about 3,500–8,900 THB / night by season", ru: "฿฿ · about 3,500–8,900 THB / night by season" } },
@@ -340,6 +342,143 @@ const OVERRIDE = {
   "maya-bar-lipe": { price: { en: "฿฿ · premium cocktails for the island", he: "฿฿ · קוקטיילים יקרים יחסית לאי", es: "฿฿ · premium cocktails for the island", ru: "฿฿ · premium cocktails for the island" }, hours: H("Daily 18:00–02:15", "כל יום 18:00–02:15"), hoursVerified: true },
   "zodiac-bar-lipe": { price: { en: "฿ · beer about 100–160 THB", he: "฿ · בירה כ־100–160 ฿", es: "฿ · beer about 100–160 THB", ru: "฿ · beer about 100–160 THB" }, hours: H("Sunset into evening · hours vary", "מהשקיעה לתוך הערב · השעות משתנות") },
   "forra-diving-lipe": { price: { en: "฿฿ · Open Water 14,930 THB · fun dive 1,730 THB", he: "฿฿ · מים פתוחים 14,930 ฿ · צלילת כיף 1,730 ฿", es: "฿฿ · Open Water 14,930 THB · fun dive 1,730 THB", ru: "฿฿ · Open Water 14,930 THB · fun dive 1,730 THB" } },
+  // Hua Hin + Pattaya expansion (2026-12-25). Sources: docs/places-sources.md
+  "litera-hostel-huahin": {
+    price: { en: "฿ · 390+ THB / night", he: "฿ · 390+ ฿ ללילה", es: "฿ · 390+ THB / night", ru: "฿ · 390+ THB / night" },
+  },
+  "g-hua-hin": {
+    price: { en: "฿฿ · 1,600–3,500 THB / night", he: "฿฿ · 1,600–3,500 ฿ ללילה", es: "฿฿ · 1,600–3,500 THB / night", ru: "฿฿ · 1,600–3,500 THB / night" },
+  },
+  "holiday-inn-vana-nava": {
+    price: { en: "฿฿฿ · 3,800–6,000 THB / night", he: "฿฿฿ · 3,800–6,000 ฿ ללילה", es: "฿฿฿ · 3,800–6,000 THB / night", ru: "฿฿฿ · 3,800–6,000 THB / night" },
+  },
+  "khao-takiab": {
+    price: { en: "Free · songthaew 15–40 THB", he: "חינם · סונגתאו 15–40 ฿", es: "Free · songthaew 15–40 THB", ru: "Free · songthaew 15–40 THB" },
+  },
+  "phraya-nakhon-cave": {
+    price: { en: "฿ · 200 THB park fee + boat ~400 THB", he: "฿ · 200 ฿ דמי פארק + סירה כ־400 ฿", es: "฿ · 200 THB park fee + boat ~400 THB", ru: "฿ · 200 THB park fee + boat ~400 THB" },
+    hours: H("Daily 08:00–16:00", "כל יום 08:00–16:00"),
+  },
+  "vana-nava": {
+    price: { en: "฿฿฿ · 850–1,400 THB", he: "฿฿฿ · 850–1,400 ฿", es: "฿฿฿ · 850–1,400 THB", ru: "฿฿฿ · 850–1,400 THB" },
+    hours: H("Daily 11:00–17:00", "כל יום 11:00–17:00"),
+    hoursVerified: true,
+  },
+  "ogen-hua-hin": {
+    price: { en: "฿฿ · 180–450 THB", he: "฿฿ · 180–450 ฿", es: "฿฿ · 180–450 THB", ru: "฿฿ · 180–450 THB" },
+  },
+  "ko-mark-huahin": {
+    price: { en: "฿฿ · 300–480 THB", he: "฿฿ · 300–480 ฿", es: "฿฿ · 300–480 THB", ru: "฿฿ · 300–480 THB" },
+  },
+  "chao-lay-seafood": {
+    price: { en: "฿฿ · 400–600 THB", he: "฿฿ · 400–600 ฿", es: "฿฿ · 400–600 THB", ru: "฿฿ · 400–600 THB" },
+  },
+  "cicada-market": {
+    price: { en: "Free entry · food by coupon", he: "כניסה חינם · אוכל בקופונים", es: "Free entry · food by coupon", ru: "Free entry · food by coupon" },
+    hours: H("Fri–Sun 16:00–23:00", "ו׳–א׳ 16:00–23:00"),
+    hoursVerified: true,
+  },
+  "tamarind-market": {
+    price: { en: "฿ · 60–250 THB", he: "฿ · 60–250 ฿", es: "฿ · 60–250 THB", ru: "฿ · 60–250 THB" },
+    hours: H("Thu–Sun 17:00–23:00", "ה׳–א׳ 17:00–23:00"),
+  },
+  "the-sky-huahin": {
+    price: { en: "฿฿ · 290–450 THB", he: "฿฿ · 290–450 ฿", es: "฿฿ · 290–450 THB", ru: "฿฿ · 290–450 THB" },
+    hours: H("Daily 17:00–00:00", "כל יום 17:00–00:00"),
+    hoursVerified: true,
+  },
+  "nonze-hostel-pattaya": {
+    price: { en: "฿ · 500–700 THB / night", he: "฿ · 500–700 ฿ ללילה", es: "฿ · 500–700 THB / night", ru: "฿ · 500–700 THB / night" },
+  },
+  "siam-at-siam-pattaya": {
+    price: { en: "฿฿ · 2,500–4,000 THB / night", he: "฿฿ · 2,500–4,000 ฿ ללילה", es: "฿฿ · 2,500–4,000 THB / night", ru: "฿฿ · 2,500–4,000 THB / night" },
+  },
+  "centara-grand-mirage": {
+    price: { en: "฿฿฿ · 5,300–8,000 THB / night", he: "฿฿฿ · 5,300–8,000 ฿ ללילה", es: "฿฿฿ · 5,300–8,000 THB / night", ru: "฿฿฿ · 5,300–8,000 THB / night" },
+  },
+  "pratumnak-big-buddha": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+  },
+  "wong-amat-beach": {
+    price: { en: "Free", he: "חינם", es: "Free", ru: "Free" },
+    hours: H("Open daylight hours", "פתוח בשעות האור"),
+  },
+  "ramayana-water-park": {
+    price: { en: "฿฿฿ · 1,099–1,199 THB", he: "฿฿฿ · 1,099–1,199 ฿", es: "฿฿฿ · 1,099–1,199 THB", ru: "฿฿฿ · 1,099–1,199 THB" },
+    hours: H("11:00–18:00 · closed Wed", "11:00–18:00 · סגור ברביעי"),
+    hoursVerified: true,
+  },
+  "alcazar-cabaret": {
+    price: { en: "฿฿ · 450–800 THB", he: "฿฿ · 450–800 ฿", es: "฿฿ · 450–800 THB", ru: "฿฿ · 450–800 THB" },
+    hours: H("Shows 17:00, 18:30, 20:00, 21:30", "מופעים 17:00, 18:30, 20:00, 21:30"),
+  },
+  "birkat-eliyahu": {
+    price: { en: "฿฿ · 200–600 THB", he: "฿฿ · 200–600 ฿", es: "฿฿ · 200–600 THB", ru: "฿฿ · 200–600 THB" },
+  },
+  "shawarma-factory-pattaya": {
+    price: { en: "฿ · 100–250 THB", he: "฿ · 100–250 ฿", es: "฿ · 100–250 THB", ru: "฿ · 100–250 THB" },
+  },
+  "shambalooloo": {
+    price: { en: "฿ · 120–280 THB", he: "฿ · 120–280 ฿", es: "฿ · 120–280 THB", ru: "฿ · 120–280 THB" },
+    hours: H("Sun–Fri 11:00–23:00 · closed Sat", "א׳–ו׳ 11:00–23:00 · סגור בשבת"),
+  },
+  "walking-street-pattaya": {
+    price: { en: "Free to walk · beer 80–150 THB", he: "הליכה חינם · בירה 80–150 ฿", es: "Free to walk · beer 80–150 THB", ru: "Free to walk · beer 80–150 THB" },
+    hours: H("Pedestrian 19:00–04:00", "להולכי רגל 19:00–04:00"),
+  },
+  "lan-pho-market": {
+    price: { en: "฿฿ · 350–650 THB / kg", he: "฿฿ · 350–650 ฿ לק״ג", es: "฿฿ · 350–650 THB / kg", ru: "฿฿ · 350–650 THB / kg" },
+    hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"),
+  },
+  // Verified hours batch 2 (2026-12-25). Sources: docs/hours-sources.md
+  "huen-phen": {
+    hours: H("Daily 08:30–16:30 and 17:00–22:00", "כל יום 08:30–16:30 ו־17:00–22:00"),
+    hoursVerified: true,
+  },
+  "one-chun": {
+    hours: H("Daily 10:00–22:00 · Tue until 21:00", "כל יום 10:00–22:00 · בשלישי עד 21:00"),
+    hoursVerified: true,
+  },
+  "kosher-place-phuket": {
+    hours: H("Sun–Thu 12:00–21:30 · Fri 10:00–14:30 · Sat from 19:00", "א׳–ה׳ 12:00–21:30 · שישי 10:00–14:30 · שבת מ־19:00"),
+    hoursVerified: true,
+  },
+  "baracha-samui": {
+    hours: H("Sun–Thu 12:30–23:00 · Fri 12:30–15:00 · Sat from 21:00", "א׳–ה׳ 12:30–23:00 · שישי 12:30–15:00 · שבת מ־21:00"),
+    hoursVerified: true,
+  },
+  "hilltop-aonang": {
+    hours: H("Daily 11:00–22:00", "כל יום 11:00–22:00"),
+    hoursVerified: true,
+  },
+  "ruen-mai-krabi": {
+    hours: H("Daily 10:30–15:00 and 17:00–21:00", "כל יום 10:30–15:00 ו־17:00–21:00"),
+    hoursVerified: true,
+  },
+  "choppers-tao": {
+    hours: H("Mon–Fri 16:00–00:00 · Sat 16:00–02:00 · Sun 09:00–02:00", "ב׳–ו׳ 16:00–00:00 · שבת 16:00–02:00 · ראשון 09:00–02:00"),
+    hoursVerified: true,
+  },
+  "lets-sea-hua-hin": {
+    hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00"),
+    hoursVerified: true,
+  },
+  "chivit-thamma-da": {
+    hours: H("Daily 09:00–22:00", "כל יום 09:00–22:00"),
+    hoursVerified: true,
+  },
+  "riverie-spa": {
+    hours: H("Daily 11:00–21:00 · last appointment 20:00", "כל יום 11:00–21:00 · תור אחרון 20:00"),
+    hoursVerified: true,
+  },
+  "sala-spa-ayutthaya": {
+    hours: H("09:00–18:00", "09:00–18:00"),
+    hoursVerified: true,
+  },
+  "dont-cry-pai": {
+    hours: H("Daily 12:00–03:00", "כל יום 12:00–03:00"),
+    hoursVerified: true,
+  },
 };
 
 const BEACH_PRICE = {

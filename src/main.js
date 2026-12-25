@@ -2155,6 +2155,10 @@ function positionPinsLive(metrics, left, top) {
       krabi: [point.x + w / 2 + 18, point.y + 18],
       "koh-phi-phi": [point.x - w / 2 - 18, point.y + 36],
       "koh-lanta": [point.x + w / 2 + 18, point.y + 36],
+      // Bangkok/Pattaya/Hua Hin cluster: Pattaya east over the sea,
+      // Hua Hin west over land, so all three names show at whole view.
+      pattaya: [point.x + w / 2 + 22, point.y],
+      "hua-hin": [point.x - w / 2 - 22, point.y],
     }[el.dataset.dest];
     // Try the preferred side (if any), then above the point, then
     // below/left/right, before hiding.

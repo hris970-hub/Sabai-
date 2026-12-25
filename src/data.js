@@ -1085,21 +1085,6 @@ const PLACES_BASE = [
     tips: { en: "Chaweng is walkable along the beach road. The side sois are darker.", he: "בצ'אוונג אפשר ללכת לאורך כביש החוף. הסמטאות הצדדיות חשוכות יותר." },
   },
   {
-    id: "marine-disco",
-    category: "clubs",
-    destination: "pattaya",
-    photo: "/photos/marine-disco.jpg",
-    name: { en: "Marine Disco", he: "Marine Disco" },
-    area: { en: "Walking Street, Pattaya", he: "ווקינג סטריט, פטאיה" },
-    blurb: { en: "A Walking Street club. Exactly what that street is.", he: "מועדון בווקינג סטריט. בדיוק מה שהרחוב הזה הוא." },
-    neighborhood: { en: "Walking Street.", he: "ווקינג סטריט." },
-    description: {
-      en: "A late club on Walking Street. Loud and direct. Fine if you want Pattaya at night, less so if you do not.",
-      he: "מועדון מאוחר בווקינג סטריט. רועש וישיר. בסדר אם אתם רוצים את פטאיה בלילה, פחות אם לא.",
-    },
-    tips: { en: "Walking Street is pedestrian at night. Watch the crowd.", he: "ווקינג סטריט להולכי רגל בלילה. שימו לב לקהל." },
-  },
-  {
     id: "pai-circus",
     category: "clubs",
     destination: "pai",
@@ -1143,21 +1128,6 @@ const PLACES_BASE = [
       he: "הלילה המאוחר של קו טאו הוא שורת ברי חוף. לחלקם יש רחבה. אף אחד מהם אינו מועדון גדול.",
     },
     tips: { en: "The beach path is dark in places. Walk with someone.", he: "שביל החוף חשוך בחלקים. לכו עם מישהו." },
-  },
-  {
-    id: "insomnia-huahin",
-    category: "clubs",
-    destination: "hua-hin",
-    photo: "/photos/insomnia-huahin.jpg",
-    name: { en: "Hua Hin after dark", he: "הואה הין אחרי החשכה" },
-    area: { en: "Hua Hin town", he: "עיירת הואה הין" },
-    blurb: { en: "A few late rooms in town. Hua Hin is not a club city.", he: "כמה חדרים מאוחרים בעיר. הואה הין אינה עיר מועדונים." },
-    neighborhood: { en: "Central Hua Hin.", he: "מרכז הואה הין." },
-    description: {
-      en: "Nightlife here is bars and the night market. A couple of rooms play louder music. Come for an easy evening.",
-      he: "חיי הלילה כאן הם ברים ושוק הלילה. כמה חדרים מנגנים מוזיקה חזקה יותר. בואו לערב קל.",
-    },
-    tips: { en: "The night market is the better first stop.", he: "שוק הלילה הוא העצירה הראשונה הטובה יותר." },
   },
   {
     id: "koh-chang-late",
