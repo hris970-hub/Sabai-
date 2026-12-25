@@ -903,6 +903,45 @@ html[dir="rtl"] .detail h3 { text-align: right; }
   display: block;
   background: #d7e6cf;
 }
+/* Edit/delete on own reviews, and the install sheet. */
+.my-review-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cream-deep);
+}
+.text-action {
+  border: 0;
+  background: var(--mint);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.text-action.danger { background: #fbe3e0; color: #a02c22; }
+.text-action:disabled { opacity: 0.6; cursor: default; }
+.my-review-edit { margin-top: 10px; }
+.my-review-edit .label { margin-top: 8px; }
+.submit-review.danger { background: #d64541; color: #fff; }
+.delete-confirm {
+  margin-top: 10px;
+  background: #fbe3e0;
+  border-radius: 16px;
+  padding: 12px;
+}
+.delete-confirm p { margin: 6px 0 0; }
+.install-body { margin: 4px 0 14px; line-height: 1.5; }
+.install-steps {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+}
 .sign-in-review {
   margin-top: 12px;
   background: var(--blue);

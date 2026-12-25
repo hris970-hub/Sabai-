@@ -107,13 +107,19 @@ export function reviewStarsHtml(rating) {
   return starsHtml(rating, false);
 }
 
-function starsHtml(rating, interactive) {
+// Interactive star picker for editing an existing review; the composer on a
+// place page keeps using data-action="rate" via starsHtml's default.
+export function reviewStarsPickerHtml(rating) {
+  return starsHtml(rating, true, "edit-rate");
+}
+
+function starsHtml(rating, interactive, action = "rate") {
   return `<div class="stars ${interactive ? "pick" : ""}" dir="ltr" role="${interactive ? "radiogroup" : "img"}" aria-label="${rating}">
     ${[1, 2, 3, 4, 5]
       .map((value) => {
         const fill = interactive ? (value <= rating ? "on" : "") : starFill(value, rating);
         if (!interactive) return `<span class="star ${fill}">${starGlyph(fill)}</span>`;
-        return `<button type="button" class="star ${fill}" data-action="rate" data-rating="${value}" aria-label="${value}">${starGlyph(fill)}</button>`;
+        return `<button type="button" class="star ${fill}" data-action="${action}" data-rating="${value}" aria-label="${value}">${starGlyph(fill)}</button>`;
       })
       .join("")}
   </div>`;
@@ -269,6 +275,54 @@ export async function loadMyReviews() {
     if (authState.user?.id === userId) myReviewsState.loading = false;
   }
   return myReviewsState.items;
+}
+
+// Edit/delete of the signed-in user's own reviews, from the "My reviews"
+// sheet. Both queries are scoped by id AND user_id, so they can only ever
+// touch the owner's row, on top of whatever row-level security Supabase
+// enforces. `.select()` returns the affected rows: an empty result means
+// nothing changed (not the owner, already gone, or a policy blocked it),
+// which is surfaced as an error instead of silently pretending it worked.
+// Photos are intentionally left as-is in this round.
+async function withReviewTimeout(query) {
+  const { data, error } = await Promise.race([
+    query,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("reviews-timeout")), 8000)),
+  ]);
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+}
+
+export async function updateMyReview(reviewId, { rating, comment }) {
+  if (!supabase || !isSignedIn() || !authState.user) throw new Error("signed-out");
+  const rows = await withReviewTimeout(
+    supabase
+      .from("reviews")
+      .update({ rating, comment })
+      .eq("id", reviewId)
+      .eq("user_id", authState.user.id)
+      .select("id, place_id, user_id, author_name, rating, comment, photos, created_at"),
+  );
+  if (!rows.length) throw new Error("not-updated");
+  const updated = rows[0];
+  const index = myReviewsState.items.findIndex((item) => item.id === reviewId);
+  if (index >= 0) myReviewsState.items[index] = { ...myReviewsState.items[index], ...updated };
+  return updated;
+}
+
+export async function deleteMyReview(reviewId) {
+  if (!supabase || !isSignedIn() || !authState.user) throw new Error("signed-out");
+  const rows = await withReviewTimeout(
+    supabase
+      .from("reviews")
+      .delete()
+      .eq("id", reviewId)
+      .eq("user_id", authState.user.id)
+      .select("id"),
+  );
+  if (!rows.length) throw new Error("not-deleted");
+  myReviewsState.items = myReviewsState.items.filter((item) => item.id !== reviewId);
+  return true;
 }
 
 async function compressImage(file) {
