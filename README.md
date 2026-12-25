@@ -23,6 +23,10 @@ npm run preview
 
 `npm run build` writes a static Vite SPA to `dist/`. Deploy that folder on Vercel with the same `VITE_SUPABASE_*` environment variables. `vercel.json` rewrites client routes to `index.html` and sets long-lived cache headers for hashed assets, photos, and fonts.
 
+## Place photos
+
+Most place photos are local files in `public/photos/`. The 101 credited replacement photos load directly from Wikimedia Commons instead: each entry in `src/photo-credits.json` records the photographer, license, source page, and a `remoteUrl`, and the app prefers that URL over the local file (the older local files for those places are unused). To bundle them locally, run `python3 scripts/fetch_credited_photos.py --force`, commit the downloaded JPGs, and drop `remoteUrl` from the credits file. `python3 scripts/audit_photos.py` checks for missing, duplicate, or undersized photos.
+
 ## Supabase
 
 The frontend reads and writes `public.reviews`, `public.trips`, `public.place_suggestions`, `public.profiles`, and `public.friendships`. Review photos go to the public `review-photos` bucket, and profile pictures go to the public `avatars` bucket. Enable Google and email/password auth in the Supabase project, and add the site origin to the Auth redirect allow list. Signed-out trips stay on the device until the traveler signs in.
