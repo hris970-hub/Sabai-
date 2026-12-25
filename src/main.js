@@ -47,7 +47,7 @@ import {
   signUpWithPassword,
   supabaseConfigured,
 } from "./auth.js";
-import { convertPriceText, mapsUrl, placeHours, placePrice } from "./place-meta.js";
+import { convertPriceText, mapsUrl, placeHours, placeOpenStatus, placePrice } from "./place-meta.js";
 import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
@@ -348,12 +348,40 @@ function heartButton(id) {
   return `<button class="heart ${on ? "on" : ""}" data-fav="${id}" aria-label="${t("saved")}">${on ? icon("heartOn") : icon("heart")}</button>`;
 }
 
+// Hedged open/closed status from the approximate hours, in Thailand time.
+// Returns "" when the hours are too vague to judge.
+function openStatusLabel(status) {
+  if (status.state === "open") return t("probablyOpenNow");
+  if (status.state === "closing-soon") return tf("closingSoon", { time: status.closesAt });
+  if (!status.opensAt) return t("probablyClosed");
+  const opens =
+    status.opensInDays === 0
+      ? tf("opensAt", { time: status.opensAt })
+      : status.opensInDays === 1
+        ? tf("opensTomorrow", { time: status.opensAt })
+        : tf("opensOnDay", {
+            day: new Intl.DateTimeFormat(state.lang === "he" ? "he-IL" : "en", {
+              weekday: "long",
+              timeZone: "UTC",
+            }).format(new Date(Date.UTC(2024, 0, 7 + status.opensWeekday))),
+            time: status.opensAt,
+          });
+  return `${t("probablyClosed")} · ${opens}`;
+}
+
+function openStatusChip(place) {
+  const status = placeOpenStatus(place);
+  if (!status) return "";
+  return `<p class="open-status ${status.state}"><span class="open-dot" aria-hidden="true"></span>${escapeHtml(openStatusLabel(status))}</p>`;
+}
+
 function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
     <img class="card-photo" src="${place.photo}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
+      ${openStatusChip(place)}
       <p class="blurb">${placeDisplayText(place, "blurb")}</p>
       ${place.kosher ? `<p class="kosher-tag">${t("kosher")}</p>` : ""}
     </div>
@@ -828,6 +856,7 @@ function detailSheet() {
   if (!place) return "";
   const price = placePrice(place, state.lang, state.fxRates);
   const hours = placeHours(place, state.lang);
+  const openStatus = placeOpenStatus(place);
   return `<section class="sheet">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -845,6 +874,12 @@ function detailSheet() {
       </div>
       ${price ? `<p class="meta-line"><span>${t("price")}</span>${price}</p>` : ""}
       ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${hours}</p>` : ""}
+      ${
+        openStatus
+          ? `<p class="open-status detail-status ${openStatus.state}"><span class="open-dot" aria-hidden="true"></span>${escapeHtml(openStatusLabel(openStatus))}</p>
+      <p class="hours-note">${escapeHtml(tf("thailandTime", { time: openStatus.thailandTime }))} · ${escapeHtml(t("hoursDisclaimer"))}</p>`
+          : ""
+      }
       <p>${placeDisplayText(place, "description")}</p>
       <p class="label">${t("neighborhood")}</p>
       <p>${placeDisplayText(place, "neighborhood")}</p>
