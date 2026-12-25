@@ -7,8 +7,16 @@ import {
   draft,
   dropPhoto,
   formatReviewDate,
+  closeReport,
+  isHiddenReview,
   loadMyReviews,
   loadReviews,
+  openReport,
+  reportButtonHtml,
+  reportMailtoUrl,
+  reportPanelHtml,
+  reportState,
+  submitReport,
   myReviewsState,
   resetDraft,
   resetMyReviewsState,
@@ -734,6 +742,7 @@ function pickerSheet() {
         }</button>
         <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
         <button class="pick-tile" data-action="photo-credits">${icon("camera")}<span>${t("photoCredits")}</span></button>
+        <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("camera")}<span>${t("privacyPolicy")}</span></a>
       </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
@@ -1578,13 +1587,14 @@ function friendsSheet() {
               }
               <p class="label">${t("friendsFeed")}</p>
               ${
-                friendsState.feed.length
+                friendsState.feed.filter((item) => !isHiddenReview(item.id)).length
                   ? friendsState.feed
+                      .filter((item) => !isHiddenReview(item.id))
                       .map((item) => {
                         const person = friendsState.people[item.user_id];
                         const place = PLACES.find((entry) => entry.id === item.place_id);
                         const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
-                        return `<button type="button" class="feed-card" ${place ? `data-place="${escapeAttr(place.id)}"` : "disabled"}>
+                        return `<article class="feed-card" ${place ? `data-place="${escapeAttr(place.id)}"` : ""}>
                           <div class="feed-top">
                             ${avatarHtml(person || { username: String(item.author_name || "").replace(/^@/, "") })}
                             <div class="grow">
@@ -1602,7 +1612,9 @@ function friendsSheet() {
                               : ""
                           }
                           <time>${escapeHtml(new Date(item.created_at).toLocaleDateString())}</time>
-                        </button>`;
+                          ${reportButtonHtml(t, item)}
+                          ${reportPanelHtml(t, item)}
+                        </article>`;
                       })
                       .join("")
                   : `<p class="empty">${t("noFriendsFeed")}</p>`
@@ -3293,7 +3305,7 @@ function onClick(event) {
   }
 
   const place = event.target.closest("[data-place]");
-  if (place) {
+  if (place && !event.target.closest("[data-action]")) {
     openPlace(place.getAttribute("data-place"), place.classList.contains("place-pin") ? "map" : state.sheet || "category");
     return;
   }
@@ -3513,6 +3525,34 @@ function onClick(event) {
     const reviewId = event.target.closest("[data-review-id]")?.getAttribute("data-review-id");
     const item = myReviewsState.items.find((entry) => String(entry.id) === String(reviewId));
     if (item) confirmReviewDelete(item.id);
+  } else if (action === "report-review") {
+    const reviewId = event.target.closest("[data-review-id]")?.getAttribute("data-review-id");
+    if (reviewId) openReport(reviewId);
+    render();
+  } else if (action === "cancel-report") {
+    closeReport();
+    render();
+  } else if (action === "report-reason") {
+    const el = event.target.closest("[data-review-id]");
+    const reviewId = el?.getAttribute("data-review-id");
+    const reason = el?.getAttribute("data-reason") || "other";
+    const item =
+      reviewState.items.find((entry) => String(entry.id) === String(reviewId)) ||
+      friendsState.feed.find((entry) => String(entry.id) === String(reviewId));
+    if (item && !reportState.busy) {
+      reportState.busy = true;
+      render();
+      submitReport(item, reason).then((saved) => {
+        closeReport();
+        if (saved) {
+          showToast(t("reportDone"));
+        } else {
+          showToast(t("reportMail"));
+          window.location.href = reportMailtoUrl(item, reason);
+        }
+        render();
+      });
+    }
   } else if (action === "share-location") {
     profileState.draft.share_location = !profileState.draft.share_location;
     render();

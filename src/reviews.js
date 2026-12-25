@@ -175,6 +175,7 @@ export function reviewsSection(t, lang) {
       : !reviewState.items.length
         ? `<p class="review-note">${t("noReviews")}</p>`
         : reviewState.items
+          .filter((item) => !isHiddenReview(item.id))
           .map(
             (item) => `<article class="review-card">
               <div class="review-top">
@@ -193,6 +194,8 @@ export function reviewsSection(t, lang) {
                       .join("")}</div>`
                   : ""
               }
+              ${reportButtonHtml(t, item)}
+              ${reportPanelHtml(t, item)}
             </article>`,
           )
           .join("");
@@ -203,6 +206,103 @@ export function reviewsSection(t, lang) {
     ${composer}
     <div class="review-list">${list}</div>
   </section>`;
+}
+
+
+// --- UGC reporting (Google Play policy) -----------------------------------
+// A discreet Report action on other people's reviews. Submitting tries to
+// insert into a Supabase `reports` table (owner creates it once — SQL in
+// docs/play-store.md). If the table does not exist yet or the insert fails,
+// the caller falls back to a mailto compose. Either way the review is hidden
+// locally for the reporter right away (report + block-ish action).
+const HIDDEN_REVIEWS_KEY = "sabai-hidden-reviews";
+// Owner: set the same contact email as in public/privacy.html.
+export const REPORT_EMAIL = "hris970@gmail.com";
+
+export const reportState = { reviewId: null, busy: false };
+
+function loadHiddenReviews() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HIDDEN_REVIEWS_KEY) || "[]");
+    return new Set(Array.isArray(raw) ? raw.map(String) : []);
+  } catch {
+    return new Set();
+  }
+}
+const hiddenReviews = loadHiddenReviews();
+
+export function isHiddenReview(id) {
+  return hiddenReviews.has(String(id));
+}
+
+export function hideReview(id) {
+  hiddenReviews.add(String(id));
+  try {
+    localStorage.setItem(HIDDEN_REVIEWS_KEY, JSON.stringify([...hiddenReviews].slice(-500)));
+  } catch {}
+}
+
+export function openReport(reviewId) {
+  reportState.reviewId = reviewId;
+  reportState.busy = false;
+}
+
+export function closeReport() {
+  reportState.reviewId = null;
+  reportState.busy = false;
+}
+
+export const REPORT_REASONS = ["spam", "offensive", "photo", "other"];
+
+export function reportPanelHtml(t, item) {
+  if (String(reportState.reviewId) !== String(item.id)) return "";
+  const label = { spam: "reportSpam", offensive: "reportOffensive", photo: "reportPhoto", other: "reportOther" };
+  return `<div class="report-panel" role="alertdialog" aria-label="${escapeHtml(t("reportTitle"))}">
+    <strong>${t("reportTitle")}</strong>
+    <p>${t("reportBody")}</p>
+    <div class="report-reasons">
+      ${REPORT_REASONS.map(
+        (reason) =>
+          `<button type="button" class="mini-btn" data-action="report-reason" data-review-id="${escapeHtml(item.id)}" data-reason="${reason}" ${reportState.busy ? "disabled" : ""}>${reportState.busy ? t("reportSending") : t(label[reason])}</button>`,
+      ).join("")}
+      <button type="button" class="mini-btn" data-action="cancel-report" ${reportState.busy ? "disabled" : ""}>${t("reportCancel")}</button>
+    </div>
+  </div>`;
+}
+
+export function reportButtonHtml(t, item) {
+  if (!item?.id || (authState.user && String(authState.user.id) === String(item.user_id))) return "";
+  return `<button type="button" class="report-btn" data-action="report-review" data-review-id="${escapeHtml(item.id)}">${t("reportReview")}</button>`;
+}
+
+// Returns true only if the report was actually saved to Supabase.
+export async function submitReport(item, reason) {
+  hideReview(item.id);
+  if (!supabase) return false;
+  try {
+    const { error } = await Promise.race([
+      supabase.from("reports").insert({
+        review_id: item.id,
+        place_id: item.place_id || null,
+        reported_user_id: item.user_id || null,
+        reporter_id: authState.user?.id || null,
+        reason,
+        status: "pending",
+      }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("report-timeout")), 8000)),
+    ]);
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+export function reportMailtoUrl(item, reason) {
+  const subject = encodeURIComponent(`Pin & Fly report: review ${item.id}`);
+  const body = encodeURIComponent(
+    `Reason: ${reason}\nReview ID: ${item.id}\nPlace: ${item.place_id || ""}\nAuthor: ${item.author_name || ""}\nComment: ${item.comment || ""}`,
+  );
+  return `mailto:${REPORT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 export async function loadReviews(placeId) {
