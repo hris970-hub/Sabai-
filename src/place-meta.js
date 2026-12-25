@@ -128,6 +128,20 @@ const OVERRIDE = {
     hours: H("Resort guests only · minimum 3-night stay", "לאורחי המלון בלבד · מינימום 3 לילות"),
     hoursVerified: true,
   },
+  // Replacements for permanently closed venues (2026-12-25). Heka opened
+  // Apr 2026 in Maggie Choo's old Silom basement (BK Magazine); secondary
+  // listings disagree on its nights/hours, so no fixed hours are shown.
+  // Mustache hours/tickets are from its official site. See
+  // docs/hours-sources.md.
+  "heka-bangkok": {
+    price: { en: "฿฿฿ · 400–1,200 THB", he: "฿฿฿ · 400–1,200 ฿", es: "฿฿฿ · 400–1.200 THB", ru: "฿฿฿ · 400–1 200 THB" },
+    hours: H("Hours change · check before you go", "השעות משתנות · בדקו לפני שמגיעים"),
+  },
+  "mustache-bangkok": {
+    price: { en: "฿฿ · entry 350–500 THB", he: "฿฿ · כניסה 350–500 ฿", es: "฿฿ · entrada 350–500 THB", ru: "฿฿ · вход 350–500 THB" },
+    hours: H("Fri–Sat 22:00–03:30", "שישי–שבת 22:00–03:30"),
+    hoursVerified: true,
+  },
 };
 
 const BEACH_PRICE = {

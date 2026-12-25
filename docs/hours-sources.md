@@ -80,10 +80,28 @@ ayutthaya-night-market, ruen-mai-krabi / choppers-tao / dont-cry-pai
 (official pages exist but hours only via search indexing — medium-low
 confidence, not published).
 
-**Possibly closed — needs a decision, not deleted here:** maggie-choos and
-beam-bangkok. Non-official Dec 2026 reports say both permanently closed
-(Maggie Choo's space reportedly now Heka Bangkok; BEAM reportedly closed
-31 Oct 2025). Verify existence before keeping them in the app.
+**Removed and replaced 2026-12-25 (verified permanently closed, owner
+approved):**
+- Maggie Choo's (Google/Tripadvisor permanently closed) -> **Heka
+  Bangkok**, opened 10 Apr 2026 in the same basement (Hilton Garden Inn
+  Bangkok Silom, 320 Silom Road): BK Magazine,
+  https://www.bkmagazine.com/nightlife/new-cocktail-spot-heka-opens-this-weekend-in-maggie-choos-old-spot-on-silom/
+  (Egyptian-inspired design, disco/funk/house, barrel-aged classics).
+  Secondary listings disagree on nights/hours (20:00-02:00 per Friday
+  Bangkok via bangkoknightlife.com; Wed-Sun 19:00-02:00 and cocktails
+  400-1,200 THB per bangkokvenues.com), so the app shows no fixed hours
+  for Heka, only "hours change - check before you go".
+- BEAM Thonglor (closed 31 Oct 2025 with the whole 72 Courtyard complex
+  per Mixmag Asia; no same-space replacement) -> **Mustache Bangkok**
+  (2 Decho Road, Silom), verified open on its official site
+  https://mustachebangkok.com/ checked 2026-12-25: house/techno, VOID
+  sound, ~700 capacity, Fri-Sat only 22:00-03:30, entry 350-500 THB,
+  20+ with real ID, no flip flops. Hours marked verified.
+- Photos: no freely-licensed exact photo exists for either venue on
+  Wikimedia Commons (searched 2026-12-25), so both use honest labeled
+  area photos with credit in src/photo-credits.json (Silom at night by
+  Don Ramey Logan, CC BY-SA 4.0; Soi Si Lom 4 nightlife by Chainwit.,
+  CC BY 4.0).
 
 ## Chabad houses — verified info
 

@@ -1606,3 +1606,86 @@ button.stat-link:hover, button.stat-link:focus-visible {
   font-weight: 700;
 }
 .invite-card h3 { margin: 8px 0 0; font-family: var(--serif); }
+
+/* Trip budget */
+.budget-summary {
+  background: var(--mint);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.budget-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.budget-numbers small { display: block; color: var(--muted); font-weight: 700; }
+.budget-numbers strong { font-size: 17px; }
+.budget-over { color: #9b2c2c; }
+.budget-bar {
+  margin-top: 12px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+}
+.budget-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #2e9e4f;
+}
+.budget-bar span.over { background: #c0503f; }
+.budget-over-note { margin: 8px 0 0; color: #9b2c2c; font-weight: 700; font-size: 13.5px; }
+.budget-form { margin-bottom: 12px; }
+.budget-row { display: flex; gap: 8px; }
+.budget-row .grow { flex: 1; min-width: 0; }
+.budget-label {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-ink);
+}
+.budget-cat-row, .budget-expense {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffdf4;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.budget-cat-row { justify-content: space-between; }
+.budget-expense .grow { flex: 1; min-width: 0; }
+.budget-expense small { display: block; color: var(--muted); }
+.budget-expense .remove-place {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  padding: 4px;
+}
+
+/* Offline indicator */
+.offline-banner {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: calc(64px + env(safe-area-inset-top));
+  z-index: 9;
+  background: rgba(42, 42, 42, 0.88);
+  color: #fff8e6;
+  border-radius: 14px;
+  padding: 9px 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
