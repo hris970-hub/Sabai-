@@ -2299,7 +2299,7 @@ function layoutLabels(metrics, left, top) {
 // The layer itself is pointer-events:none (see .region-layer in styles.css),
 // so the highlight never blocks taps.
 const REGION_OUTLINE_BLUE = "#1f7bff";
-const REGION_MIN_DISPLAY_DIM = 44; // viewBox units; smaller shapes scale up to this
+const REGION_MIN_DISPLAY_DIM = 40; // viewBox units; smaller shapes scale up to this
 const regionBoundsCache = new Map();
 let regionShapeScale = 1; // scale-up factor of the current selection's shape
 
@@ -2332,8 +2332,8 @@ function updateRegionHighlightScale() {
   const zoomComp = Math.pow(Math.max(1, view.scale), 0.7);
   // Divide by the shape scale-up so a scaled island outline is no thicker
   // on screen than Bangkok's.
-  const outlineWidth = Math.max(2.8, 9 / zoomComp) / regionShapeScale;
-  const underWidth = (Math.max(2.8, 9 / zoomComp) + Math.max(1.6, 4 / zoomComp)) / regionShapeScale;
+  const outlineWidth = Math.max(2.4, 7.5 / zoomComp) / regionShapeScale;
+  const underWidth = (Math.max(2.4, 7.5 / zoomComp) + Math.max(1.0, 2.2 / zoomComp)) / regionShapeScale;
   const setWidth = (selector, width) => {
     const el = svg.querySelector(selector);
     if (el) el.setAttribute("stroke-width", width.toFixed(2));
@@ -2362,8 +2362,8 @@ function paintRegion() {
       ? ` transform="translate(${bounds.cx.toFixed(1)} ${bounds.cy.toFixed(1)}) scale(${regionShapeScale.toFixed(3)}) translate(${(-bounds.cx).toFixed(1)} ${(-bounds.cy).toFixed(1)})"`
       : "";
   svg.innerHTML = `
-    <path class="region-outline-under" d="${path}"${transform} fill="none" stroke="rgba(255, 255, 255, 0.92)" stroke-linejoin="round" />
-    <path class="region-fill" d="${path}"${transform} fill="rgba(64, 156, 255, 0.30)" stroke="none" />
+    <path class="region-outline-under" d="${path}"${transform} fill="none" stroke="rgba(255, 255, 255, 0.80)" stroke-linejoin="round" />
+    <path class="region-fill" d="${path}"${transform} fill="rgba(64, 156, 255, 0.26)" stroke="none" />
     <path class="region-outline" d="${path}"${transform} fill="none" stroke="${REGION_OUTLINE_BLUE}" stroke-linejoin="round" />`;
   updateRegionHighlightScale();
 }
