@@ -53,6 +53,7 @@ import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
   TRIP_STYLES,
+  addPlaceToTrip,
   airportLabel,
   destinationTransit,
   generateItinerary,
@@ -62,6 +63,7 @@ import {
   localizeTransitHours,
   monthGuide,
   monthName,
+  tripHasPlace,
 } from "./planner.js";
 import {
   decodeTripPayload,
@@ -606,7 +608,7 @@ function stayCard(day, previousDestination) {
   if (!day.stayId || day.destination === previousDestination) return "";
   const stay = PLACES.find((place) => place.id === day.stayId);
   if (!stay) return "";
-  return `<article class="stay-card">
+  return `<article class="stay-card" data-stay-day="${day.day}">
     <p class="label">${t("whereToStay")}</p>
     <button type="button" data-place="${stay.id}">${placeText(stay, "name")}</button>
     <small>${escapeHtml(destName(day.destination))}</small>
@@ -629,7 +631,7 @@ function tripDaysHtml(trip, { readOnly = false } = {}) {
       const unused = PLACES.filter(
         (place) => place.destination === day.destination && place.category !== "hotels" && !day.placeIds.includes(place.id),
       ).slice(0, 8);
-      const html = `${stayCard(day, previousDestination)}<article class="day-card">
+      const html = `${stayCard(day, previousDestination)}<article class="day-card" data-trip-day="${day.day}">
         <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
         ${dayNotesBlock(day, readOnly)}
         ${(day.placeIds || [])
@@ -906,6 +908,7 @@ function detailSheet() {
   const price = placePrice(place, state.lang, state.fxRates);
   const hours = placeHours(place, state.lang);
   const openStatus = placeOpenStatus(place);
+  const inTrip = tripHasPlace(state.trip, place);
   return `<section class="sheet">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -921,6 +924,7 @@ function detailSheet() {
       <div class="place-actions">
         <a class="action-btn primary" href="${mapsUrl(place)}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
         <button type="button" class="action-btn" data-action="share">${t("share")}</button>
+        <button type="button" class="action-btn trip-action${inTrip ? " in-trip" : ""}" data-action="add-to-trip" aria-pressed="${inTrip}">${inTrip ? t("inYourTrip") : t("addToTripPlanner")}</button>
       </div>
       ${price ? `<p class="meta-line"><span>${t("price")}</span>${price}</p>` : ""}
       ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${hours}</p>` : ""}
@@ -1143,7 +1147,7 @@ function profileSheet() {
                   </div>
                 </div>
                 <div class="stat-row compact-stats">
-                  <div class="stat-pill">${friendsState.accepted.length} <span>${t("friendsCount")}</span></div>
+                  <button type="button" class="stat-pill stat-link" data-action="friends" aria-label="${escapeAttr(t("friends"))}">${friendsState.accepted.length} <span>${t("friendsCount")}</span></button>
                   <div class="stat-pill">${profileState.reviewCount} <span>${t("reviewsCount")}</span></div>
                 </div>
                 <button type="button" class="edit-profile-toggle" data-action="toggle-profile-edit" aria-expanded="${state.profileEditOpen}">${t("editProfile")}</button>
@@ -1683,6 +1687,9 @@ function applyView(mode = "full") {
       livePinBand = pinBand();
       return;
     }
+    // Keep the selection outline/ring a steady on-screen size while
+    // pinch-zooming, without rebuilding the region SVG every frame.
+    updateRegionHighlightScale();
     positionPinsLive(metrics, left, top);
     return;
   }
@@ -1758,24 +1765,109 @@ function layoutLabels(metrics, left, top) {
   positionPinsLive(metrics, left, top);
 }
 
+// Selected-city highlight. Every destination gets a strong blue outline
+// around its region shape (white under-stroke for contrast on the relief
+// map, soft blue fill inside). Island regions are only a few viewBox units
+// across (Koh Lipe is 3x2 in the 1170x2340 viewBox), so an outline alone is
+// an invisible speck at whole-Thailand zoom; those also get a blue ring
+// centered on the destination pin. Sizes are in viewBox units and are
+// compensated for the current zoom in updateRegionHighlightScale() so the
+// highlight stays clearly visible without ballooning when zoomed in.
+// The layer itself is pointer-events:none (see .region-layer in styles.css),
+// so the ring never blocks taps.
+const REGION_OUTLINE_BLUE = "#1f7bff";
+const REGION_RING_MAX_DIM = 40; // regions this small (the 9 islands) get a ring
+const regionBoundsCache = new Map();
+let regionRing = null; // { baseRadius, minRadius } for the current selection
+
+function regionPathBounds(id, d) {
+  if (regionBoundsCache.has(id)) return regionBoundsCache.get(id);
+  const nums = String(d || "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (let i = 0; i < nums.length - 1; i += 2) {
+    minX = Math.min(minX, nums[i]);
+    maxX = Math.max(maxX, nums[i]);
+    minY = Math.min(minY, nums[i + 1]);
+    maxY = Math.max(maxY, nums[i + 1]);
+  }
+  const bounds = Number.isFinite(minX)
+    ? { width: maxX - minX, height: maxY - minY }
+    : { width: 0, height: 0 };
+  regionBoundsCache.set(id, bounds);
+  return bounds;
+}
+
+function updateRegionHighlightScale() {
+  const svg = document.querySelector("#region-layer");
+  if (!svg || !svg.firstElementChild) return;
+  // viewBox units per screen pixel shrink as the user zooms in; dividing by
+  // scale^0.7 keeps the on-screen stroke growing only gently (about 3px at
+  // whole-Thailand view on a phone, about 5px at max zoom).
+  const zoomComp = Math.pow(Math.max(1, view.scale), 0.7);
+  const outlineWidth = Math.max(2.8, 9 / zoomComp);
+  const underWidth = outlineWidth + Math.max(1.6, 4 / zoomComp);
+  const ringWidth = Math.max(2.4, 7.5 / zoomComp);
+  const setWidth = (selector, width) => {
+    const el = svg.querySelector(selector);
+    if (el) el.setAttribute("stroke-width", width.toFixed(2));
+  };
+  setWidth(".region-outline-under", underWidth);
+  setWidth(".region-outline", outlineWidth);
+  setWidth(".region-ring-under", ringWidth + Math.max(1.4, 3.5 / zoomComp));
+  setWidth(".region-ring", ringWidth);
+  const ring = svg.querySelector(".region-ring");
+  const ringUnder = svg.querySelector(".region-ring-under");
+  if (ring && regionRing) {
+    // Ring shrinks in viewBox units as you zoom (so it does not balloon on
+    // screen), but never inside the island's own outline.
+    const radius = Math.max(regionRing.baseRadius / Math.sqrt(Math.max(1, view.scale)), regionRing.minRadius);
+    ring.setAttribute("r", radius.toFixed(2));
+    if (ringUnder) ringUnder.setAttribute("r", radius.toFixed(2));
+  }
+  const dot = svg.querySelector(".region-pin-dot");
+  if (dot) dot.setAttribute("r", Math.max(2.6, 5.5 / zoomComp).toFixed(2));
+}
+
 function paintRegion() {
   const svg = document.querySelector("#region-layer");
   if (!svg) return;
-  const path = state.destination ? state.regions[state.destination] : "";
-  if (!path) {
+  const id = state.destination;
+  const path = id ? state.regions[id] : "";
+  const pin = id ? state.rawPins?.[id] : null;
+  regionRing = null;
+  if (!path && !pin) {
     svg.innerHTML = "";
     return;
   }
-  svg.innerHTML = `<defs>
-      <filter id="region-glow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="10" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
-    <path d="${path}" fill="rgba(126, 184, 255, 0.42)" stroke="#cfe6ff" stroke-width="4" filter="url(#region-glow)" />`;
+  const bounds = path ? regionPathBounds(id, path) : { width: 0, height: 0 };
+  const isTiny = Math.max(bounds.width, bounds.height) < REGION_RING_MAX_DIM;
+  let ringHtml = "";
+  let dotHtml = "";
+  if (isTiny && pin) {
+    const cx = (pin.x * 1170).toFixed(1);
+    const cy = (pin.y * 2340).toFixed(1);
+    const halfDiag = Math.hypot(bounds.width, bounds.height) / 2;
+    regionRing = {
+      baseRadius: Math.min(46, Math.max(32, halfDiag + 20)),
+      minRadius: halfDiag + 9,
+    };
+    ringHtml = `
+    <circle class="region-ring-under" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="rgba(64, 156, 255, 0.14)" stroke="rgba(255, 255, 255, 0.92)" />
+    <circle class="region-ring" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="none" stroke="${REGION_OUTLINE_BLUE}" />`;
+    dotHtml = `
+    <circle class="region-pin-dot" cx="${cx}" cy="${cy}" r="5.5" fill="${REGION_OUTLINE_BLUE}" stroke="#fff" stroke-width="2" />`;
+  }
+  const pathHtml = path
+    ? `
+    <path class="region-outline-under" d="${path}" fill="none" stroke="rgba(255, 255, 255, 0.92)" stroke-linejoin="round" />
+    <path class="region-fill" d="${path}" fill="rgba(64, 156, 255, 0.30)" stroke="none" />
+    <path class="region-outline" d="${path}" fill="none" stroke="${REGION_OUTLINE_BLUE}" stroke-linejoin="round" />`
+    : "";
+  svg.innerHTML = `${ringHtml}${pathHtml}${dotHtml}`;
+  updateRegionHighlightScale();
 }
 
 let regionHitCtx = null;
@@ -2906,6 +2998,24 @@ function onClick(event) {
     });
   } else if (action === "back") {
     goBack();
+  } else if (action === "add-to-trip") {
+    const place = PLACES.find((item) => item.id === state.placeId);
+    if (!place) return;
+    // Like the planner's own add/remove edits, this updates the in-memory
+    // trip; it persists when the user taps Save trip in the planner.
+    const result = addPlaceToTrip(state.trip, place, {
+      id: crypto.randomUUID(),
+      title: `${destName(place.destination)} · ${t("tripPlanner")}`,
+    });
+    state.trip = result.trip;
+    openSheet("planner");
+    if (result.added) showToast(t("addedToTrip"));
+    window.requestAnimationFrame(() => {
+      const target =
+        document.querySelector(`[data-stay-day="${result.day}"]`) ||
+        document.querySelector(`[data-trip-day="${result.day}"]`);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   } else if (action === "planner") {
     openSheet("planner");
   } else if (action === "seasons") {
