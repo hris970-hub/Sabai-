@@ -263,3 +263,153 @@ Summer House (visit Nov 2026).
 Not added: Ayutthaya Historical Study Centre (closed to public since
 2019). Reserves: Kantary, Zleepinezz, Chao Sam Phraya Museum,
 Japanese/Portuguese Villages (fee/hours conflicts).
+
+## East islands expansion (2026-12-25)
+
+Koh Chang 10→20, Koh Kood 6→18, Koh Samet 4→18, Koh Lipe 4→18
+(app total 328→378). 51 places added, 1 removed (see Soneva Kiri
+below). Every added place was verified open/current in December 2026
+from its official site or a recent (2025–26) reliable source before
+being added. Prices are typical ranges from these sources, not live
+quotes; island prices swing hard by season, and Koh Kood/Koh Lipe
+largely close or reduce in the May–October monsoon. Hours are only
+marked verified when they come from the venue itself (Nong Bua, El
+Greco, Fisherman Hut, BB Divers Koh Kood, Baan Ploy Samed, Maya Bar —
+see `docs/hours-sources.md`); conflicting listing hours stay hedged.
+No Chabad house or certified-kosher venue was verified on any of the
+four islands (Chabad of Thailand list checked 9 Nov 2026 via
+visitasia.co.il island guides); nothing is labelled kosher. El Greco
+(Koh Chang) and Elephant (Koh Lipe) serve familiar Mediterranean food
+and are explicitly marked not kosher in the app. All 51 new photos are
+freely licensed Wikimedia Commons images recorded in
+`src/photo-credits.json` (credited total 220→271) and visually checked
+on contact sheets, with weak ones replaced after inspection: 9 exact
+photos of the place (Bang Bao pier, Klong Prao Beach, Ao Yai village,
+Ao Wong Duean, Ploy Talay fire show, Ao Hin Khok mermaid statue, Ko
+Jabang, Koh Adang, Sunrise Beach) and 42
+honestly labelled area photos. No hotel or press photos were used.
+
+### Removed: Soneva Kiri (Koh Kood)
+
+Renamed Kiri Private Reserve after a 2025 ownership change and closed
+since July 2025, with no confirmed reopening date found in December
+2026 checks (absoluteasiatours.com checked 24 Dec 2026;
+thailandlux.com checked 14 Dec 2026; explorekohchang.com 2026/27
+guide says closed for renovations until Q4 2026). Removed rather than
+renamed, so the planner cannot offer a closed hotel; High Season
+Pool Villa is the bookable luxury replacement. Its old local photo
+file remains in the repo unused (binary deletion is not possible via
+the push route), like the earlier closed-venue removals.
+
+### Koh Chang (10 new; 10 → 20)
+
+KC Grande (official site lists Christmas/New Year 2026 events,
+kckohchang.com), Dinso Resort & Villas (official IHG page; this is the
+former Emerald Cove/Amari, closed 2023, reopened late 2024 — old-name
+listings still circulate and were not used), Pajamas hostel (official
+site + Hostelworld; Klong Prao, not Lonely Beach as often mislisted),
+Kai Bae Viewpoint (guides updated Sep–Nov 2026), Bang Bao fishing
+village/pier (updated Nov 2026), Klong Prao Beach (2026 guides),
+Than Mayom Waterfall (park fee 200/100 THB foreign adult/child,
+same-day ticket covers Klong Plu; opening hour disputed 08:00 vs
+09:00 and 2026 flood/restoration closures reported — app hedges and
+says check before going), Nong Bua Seafood Klong Prao branch
+(official site, daily 07:00–22:00; not Bang Bao), El Greco (official
+site daily 14:00–23:00; relocated Klong Prao→Kai Bae late 2025; not
+kosher), Sabay Bar White Sand (nightlife guides checked Nov–Dec
+2026; hours conflict, hedged).
+Not added: Salak Phet mangrove boardwalk (temporarily closed Dec
+2026 after tourists fell through broken slats; rebuild expected
+2027/28), Ao Salak Phet/Klong Son as standalone beaches (weak/no
+clear public access), all elephant-riding camps (ethics; none is
+observation-only), "Mordi" as an Israeli place (Mordi e Fuggi is
+Italian/Tuscan, not Israeli/kosher). Reserves verified open: GajaPuri,
+AANA, Chang Buri, Oodie's Place, Mordi e Fuggi (as Italian), Koh Rang
+snorkelling trips, Salak Khok mangrove kayaking. Nirvana Resort held
+back: no dated 2026 official proof found.
+
+### Koh Kood (13 new, 1 removed; 6 → 18)
+
+Koh Kood Resort (Bang Bao; price sources conflict 2,500–6,200 THB by
+season — app shows from-range), Tolani Resort (formerly Away Koh
+Kood, name change confirmed; official tolanihotels.com), Shantaa
+(official FAQ reception 07:30–22:00, check-in 14:00), High Season
+Pool Villa (New Year's Eve 2026 dinner published; closed Jun–Jul
+2026 for renovation, reopened), Mark House Bungalow (budget; no
+official site, app says confirm before booking), Bang Bao Beach, Ao
+Phrao Beach, Giant Makka Tree (age estimates 200–500 years conflict —
+app shows the range), Ao Yai fishing village (restaurant count
+conflicts 1 vs 3 open — app says check on the day; not kosher), The
+Deck Bar (hours and fire-show nights conflict across Dec 2026
+sources — hedged), The Fisherman Hut (venue Instagram daily
+09:00–22:00), BB Divers Koh Kood (official pricing: 2 boat dives
+3,500 THB, Open Water 15,500 THB; official hours daily 09:00–18:00;
+Koh Rang park fee 200 vs 400 THB by activity — flagged), Klong Chao
+mangrove kayaking (SUP Point 400 THB/2h; other shops differ — noted).
+Not added: Away Koh Kood under its old name (now Tolani), Neverland
+"Beach Club" (no such club; a rustic resort of that name exists),
+Bann Makok (closed for renovations until Jan 2027), Cham's House
+(now Ajinta Resort — only under the new name if used later), any
+Israeli/kosher venue (none verified; OTA "kosher restaurant"
+template claims at Koh Kood Paradise Beach/Baan Suan have no
+certificate or venue source and were not repeated). Reserves verified
+open: Peter Pan, Tinkerbell, Captain Hook, The Beach Natural, Koh
+Kood Paradise Beach, Rest Sea, Ao Salad fishing village, Ao Khlong
+Hin, Klong Yai Kee and Huang Nam Keaw waterfalls (rainy-season flow;
+weak in December).
+
+### Koh Samet (14 new; 4 → 18)
+
+Sai Kaew Beach Resort (official Samed Resorts group; Winkks Beach
+Club official FAQ 11:00–23:00), Paradee (official paradee.com; also
+covers Ao Kiew, whose access is through the resort), Le Vimarn
+(official site), Tubtim (official site listed; Dec 2026 guides),
+Silver Sand (nightlife guide updated 24 Dec 2026; no reliable THB
+price sourced — app says mid-range/check dates; "Full Moon Party"
+claims unverified for 2026 and not published), Stay Samed hostel
+(Hostelworld live Dec 2026), Ao Wong Duean, Ao Hin Khok + mermaid
+statue (statues may have been moved/repainted — hedged), Southern Tip
+Viewpoint Laem Toei (confirmed Nov 2026; name aliases noted),
+5-/6-island snorkeling trips (local operator 500/700 THB vs KKday
+990 THB — range shown; outer-island park fee quoted as 300 total vs
+200+100 vs 400 total — app says confirm the total in writing), Ploy
+Talay (fire show confirmed Nov–Dec 2026; start quoted 19:30–20:30 —
+hedged), Jep's Restaurant (live listings; latest review Mar 2025,
+weaker verification, presented neutrally), Baan Ploy Samed
+restaurant (official baanploysea.com hours 11:00–22:00; hotel is
+Baan Ploy Sea), Naga Bar (Feb 2026 reviews; location/bucket
+price/closing time all conflict — hedged). National park fee
+verified: foreign adult 200 THB, child 100 THB on arrival.
+Not added: Samed Club under that name (renamed Aqua Beads Samed;
+official group transport page still says Samed Club — contradiction
+noted), Jep's Bungalows (succeeded by Avatara Resort), Ao Nuan/Ao
+Cho/Ao Lung Dam/Ao Kiew as standalone pins (thin documentation or
+resort-only access). Reserves verified open: Baan Ploy Sea hotel,
+Lima Coco, Samed Grandview, Avatara, Aqua Beads Samed.
+
+### Koh Lipe (14 new; 4 → 18)
+
+Bundhaya Resort (official site; not Bundhaya Villas), Akira Lipe
+(official site; renovated 2024), Castaway Resort (official site; fan
+bungalows, no air-con by design — warned in app), Bloom Cafe &
+Hostel (2026/27 dorm survey 400–600 THB), Sunrise Beach, Sunset
+Beach (English name only; Thai name disputed between sources), Karma
+Beach/North Point, Koh Adang + Chado Cliff (taxi-boat ~100 THB each
+way, some guides 150–200 — flagged; park islands closed 1 Jun–30
+Sep 2026, north/east Adang closed to 31 Dec 2026), Jabang Channel +
+Koh Hin Ngam snorkelling (shared tour ~700 THB + 200 THB park fee;
+Tarutao fee foreign adult 200/child 100 THB since Jun 2022, no later
+change announced), Elephant Cafe & Bar (shakshuka/falafel/hummus;
+explicitly not kosher; hours conflict, hedged), Papaya Mom (checked
+Nov 2026), Maya Bar (venue Facebook hours 18:00–02:15; relocated
+inland from Walking Street), Zodiac See Sun Beach Bar (Dec 2026
+review; hours conflict wildly — hedged), Forra Diving (official site
+Open Water 14,930 THB checked 15 Nov 2026; two bases, Sunrise and
+Pattaya — app says check which you booked).
+Not added: Boom Boom Bar (unverifiable 2025–26; mentions are
+2013–2017), "Forra Hostel" (no such hostel; Forra is dive resorts),
+Sea La Vie bar (flagged possibly closed Oct 2026), Chado Cliff or
+Tarutao National Park as standalone entries (covered inside Koh
+Adang/snorkelling). Reserves verified open: Sita Beach, Mali Resort
+Sunrise, Serendipity (20+ only), Varin, Mountain Resort, Nee Papaya,
+Castaway Divers, Adang Sea Divers.
