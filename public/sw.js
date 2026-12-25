@@ -1,4 +1,4 @@
-const CACHE = "sabai-shell-v4";
+const CACHE = "sabai-shell-v6";
 const PHOTO_CACHE = "sabai-photos-v1";
 // Cap the photo cache so offline support cannot eat the phone's storage.
 // Oldest entries are trimmed first; place cards use small thumbnails, so
@@ -25,9 +25,10 @@ const PRECACHE = [
   "/fonts/source-sans-400.ttf",
   "/fonts/source-sans-600.ttf",
   "/fonts/source-sans-700.ttf",
-  "/icon-192.png",
-  "/icon-512.png",
   "/favicon.svg",
+  "/icon.svg",
+  "/icon-maskable.svg",
+  "/logo-mark.svg",
   "/og.jpg",
 ];
 

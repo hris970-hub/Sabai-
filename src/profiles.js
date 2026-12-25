@@ -20,7 +20,6 @@ export const profileState = {
 
 function emptyDraft() {
   return {
-    display_name: "",
     username: "",
     status_text: "",
     share_location: false,
@@ -42,6 +41,14 @@ export function isValidUsername(value) {
   return USERNAME_RE.test(normalizeUsername(value));
 }
 
+// The one public identity: @username everywhere. The legacy display_name
+// column is kept untouched in the DB and only used as a fallback for old
+// profiles that somehow have no username.
+export function publicName(profile) {
+  if (profile?.username) return `@${profile.username}`;
+  return profile?.display_name || "";
+}
+
 export function suggestUsername(user = authState.user) {
   const named = displayName(user);
   const emailLocal = String(user?.email || "").split("@")[0] || "";
@@ -60,7 +67,6 @@ function googleAvatar(user = authState.user) {
 
 function applyDraft(profile) {
   profileState.draft = {
-    display_name: profile?.display_name || "",
     username: profile?.username || "",
     status_text: profile?.status_text || "",
     share_location: Boolean(profile?.share_location),
@@ -140,7 +146,7 @@ export async function searchProfiles(query, exceptId) {
   const { data, error } = await supabase
     .from("profiles")
     .select("id, display_name, username, avatar_url, status_text, current_location, share_location")
-    .or(`display_name.ilike.${pattern},username.ilike.${pattern}`)
+    .ilike("username", pattern)
     .limit(12);
   if (error) throw error;
   return (data || []).filter((row) => row.id !== exceptId);
@@ -158,14 +164,14 @@ export async function ensureProfile(user = authState.user) {
   const existing = await loadProfile(user.id);
   if (existing) {
     profileState.profile = existing;
-    if (!profileState.draft.display_name) applyDraft(existing);
+    if (!profileState.draft.username) applyDraft(existing);
     return existing;
   }
-  const display = displayName(user) || "Traveler";
   const username = await uniqueUsername(suggestUsername(user), user.id);
   const payload = {
     id: user.id,
-    display_name: display,
+    // Legacy column kept populated with the username; not user-editable.
+    display_name: username,
     username,
     avatar_url: googleAvatar(user) || null,
     status_text: null,
@@ -256,13 +262,8 @@ export async function saveOwnProfile(t) {
     profileState.note = t("signInForProfile");
     return false;
   }
-  const display = String(profileState.draft.display_name || "").trim();
   const username = normalizeUsername(profileState.draft.username);
   const status = String(profileState.draft.status_text || "").slice(0, 100);
-  if (!display) {
-    profileState.note = t("displayNameRequired");
-    return false;
-  }
   if (!isValidUsername(username)) {
     profileState.note = t("usernameInvalid");
     return false;
@@ -284,7 +285,6 @@ export async function saveOwnProfile(t) {
     const { data, error } = await supabase
       .from("profiles")
       .update({
-        display_name: display,
         username,
         status_text: status || null,
         share_location: share,

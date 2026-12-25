@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#FDE569"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#111">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#FBD83B"/>
+  <g fill="#000">
+  <path fill-rule="evenodd" d="M210 82a128 128 0 1 0 0 256 128 128 0 0 0 0-256Zm0 58a70 70 0 1 1 0 140 70 70 0 0 1 0-140Z"/>
+  <path d="M118 295h124L208 452Z"/>
+  <path d="M262 185h170l-30 67H330v46h58l-26 60h-32v40l-68 54Z"/>
+  </g>
 </svg>

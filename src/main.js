@@ -39,6 +39,7 @@ import {
   hydrateOwnProfile,
   pickAvatar,
   profileState,
+  publicName,
   resetProfileState,
   saveOwnProfile,
 } from "./profiles.js";
@@ -230,7 +231,7 @@ const state = {
 
 const app = document.querySelector("#app");
 
-// "Install Sabai" (add to home screen). Chrome/Android fires
+// "Install Pin & Fly" (add to home screen). Chrome/Android fires
 // beforeinstallprompt when the PWA is installable; we keep the event so the
 // menu tile can trigger the native prompt on tap. Registered at module load
 // because the event can fire before boot() finishes. No auto-popup: the
@@ -1290,8 +1291,8 @@ function destinationsSheet() {
 
 function avatarHtml(profile, size = "", own = false) {
   const src = own ? avatarSrc(profile) : profile?.avatar_url || "";
-  const name = profile?.display_name || t("traveler");
-  const letter = escapeHtml((name.trim()[0] || "S").toUpperCase());
+  const name = publicName(profile) || t("traveler");
+  const letter = escapeHtml((name.replace(/^@/, "").trim()[0] || "P").toUpperCase());
   if (src) return `<img class="avatar ${size}" src="${escapeAttr(src)}" alt="" />`;
   return `<span class="avatar-fallback ${size}">${letter}</span>`;
 }
@@ -1299,14 +1300,10 @@ function avatarHtml(profile, size = "", own = false) {
 function accountPill() {
   const profile = profileState.profile;
   const signedIn = isSignedIn();
-  const name = signedIn ? profile?.display_name || displayName() || t("traveler") : t("myProfile");
-  const sub = signedIn
-    ? profile?.username
-      ? `@${profile.username}`
-      : t("editProfile")
-    : t("signIn");
+  const name = signedIn ? publicName(profile) || displayName() || t("traveler") : t("myProfile");
+  const sub = signedIn ? t("editProfile") : t("signIn");
   return `<button type="button" class="account-pill" data-action="profile">
-    ${avatarHtml(signedIn ? profile || { display_name: name, avatar_url: "" } : { display_name: "S" }, "", signedIn)}
+    ${avatarHtml(signedIn ? profile || { username: name.replace(/^@/, ""), avatar_url: "" } : { username: "P" }, "", signedIn)}
     <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(sub)}</small></span>
   </button>`;
 }
@@ -1334,7 +1331,7 @@ function signInCta(messageKey, previewKind = "") {
     <form class="auth-form" data-auth-form>
       ${
         state.authTab === "signup"
-          ? `<label>${t("displayName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
+          ? `<label>${t("yourName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
           : ""
       }
       <label>${t("email")}<input id="auth-email" name="email" type="email" autocomplete="email" value="${escapeAttr(state.authEmail)}" /></label>
@@ -1369,7 +1366,7 @@ function compactProfileSignIn() {
           <form class="auth-form" data-auth-form>
             ${
               state.authTab === "signup"
-                ? `<label>${t("displayName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
+                ? `<label>${t("yourName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
                 : ""
             }
             <label>${t("email")}<input id="auth-email" name="email" type="email" autocomplete="email" value="${escapeAttr(state.authEmail)}" /></label>
@@ -1392,7 +1389,7 @@ function profileSheet() {
   const profile = profileState.profile;
   const draft = profileState.draft;
   const statusLen = String(draft.status_text || "").length;
-  const display = profile?.display_name || displayName() || t("traveler");
+  const display = publicName(profile) || displayName() || t("traveler");
   return `<section class="sheet compact profile-sheet${state.profileEditOpen ? " is-editing" : ""}${state.profileEmailOpen ? " is-email" : ""}" data-sheet="profile">
     <div class="sheet-head">
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
@@ -1408,12 +1405,11 @@ function profileSheet() {
               ? `<p class="empty">${t("profileLoadError")}</p>`
               : `<div class="profile-card">
                   <label class="avatar-hit" aria-label="${escapeAttr(t("changePhoto"))}">
-                    ${avatarHtml({ ...profile, display_name: display, avatar_url: avatarSrc(profile) }, "avatar-md", true)}
+                    ${avatarHtml({ ...profile, avatar_url: avatarSrc(profile) }, "avatar-md", true)}
                     <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" />
                   </label>
                   <div class="profile-card-copy">
                     <h3>${escapeHtml(display)}</h3>
-                    <p class="profile-handle">${profile?.username ? `@${escapeHtml(profile.username)}` : ""}</p>
                     ${
                       profile?.status_text
                         ? `<p class="profile-status" dir="auto">${escapeHtml(profile.status_text)}</p>`
@@ -1439,7 +1435,6 @@ function profileSheet() {
                 ${
                   state.profileEditOpen
                     ? `<form class="profile-form" data-profile-form>
-                  <label>${t("displayName")}<input id="profile-name" maxlength="60" value="${escapeAttr(draft.display_name)}" /></label>
                   <label>${t("username")}<input id="profile-username" maxlength="24" value="${escapeAttr(draft.username)}" /><span class="hint">${t("usernameHint")}</span></label>
                   <label>${t("shortStatus")}<textarea id="profile-status" maxlength="100" dir="auto" placeholder="${escapeAttr(t("statusPlaceholder"))}">${escapeHtml(draft.status_text)}</textarea></label>
                   <p class="char-count" id="status-count">${statusLen}/100</p>
@@ -1470,11 +1465,10 @@ function profileSheet() {
 }
 
 function personLine(person, fallback = "") {
-  const name = person?.display_name || fallback || t("traveler");
-  const handle = person?.username ? `@${person.username}` : "";
+  const name = publicName(person) || fallback || t("traveler");
   return `<div class="friend-row">
-    ${avatarHtml(person || { display_name: name })}
-    <div class="grow"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(handle)}</small></div>
+    ${avatarHtml(person || { username: name.replace(/^@/, "") })}
+    <div class="grow"><strong>${escapeHtml(name)}</strong>${person?.status_text ? `<small dir="auto">${escapeHtml(person.status_text)}</small>` : ""}</div>
   </div>`;
 }
 
@@ -1519,7 +1513,7 @@ function friendsSheet() {
                       .map(
                         (person) => `<button type="button" class="location-chip" data-friend-dest="${escapeAttr(person.current_location)}">
                           ${avatarHtml(person)}
-                          <strong>${escapeHtml(person.display_name || t("traveler"))}</strong>
+                          <strong>${escapeHtml(publicName(person) || t("traveler"))}</strong>
                           <span class="loc-pill">${escapeHtml(destName(person.current_location))}</span>
                           ${person.status_text ? `<small dir="auto">${escapeHtml(person.status_text)}</small>` : ""}
                         </button>`,
@@ -1592,9 +1586,9 @@ function friendsSheet() {
                         const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
                         return `<button type="button" class="feed-card" ${place ? `data-place="${escapeAttr(place.id)}"` : "disabled"}>
                           <div class="feed-top">
-                            ${avatarHtml(person || { display_name: item.author_name })}
+                            ${avatarHtml(person || { username: String(item.author_name || "").replace(/^@/, "") })}
                             <div class="grow">
-                              <strong>${escapeHtml(person?.display_name || item.author_name || t("traveler"))}</strong>
+                              <strong>${escapeHtml(publicName(person) || item.author_name || t("traveler"))}</strong>
                               ${reviewStarsHtml(item.rating)}
                             </div>
                           </div>
@@ -1717,8 +1711,8 @@ function inviteSheet() {
              </div>`
           : `<article class="invite-card">
               ${personLine(profile, friendsState.inviteHandle)}
-              <h3>${escapeHtml(profile?.display_name || friendsState.inviteHandle || t("traveler"))}</h3>
-              <p>${escapeHtml(tf("inviteBody", { name: profile?.display_name || friendsState.inviteHandle || t("traveler") }))}</p>
+              <h3>${escapeHtml(publicName(profile) || friendsState.inviteHandle || t("traveler"))}</h3>
+              <p>${escapeHtml(tf("inviteBody", { name: publicName(profile) || friendsState.inviteHandle || t("traveler") }))}</p>
               ${
                 status === "self"
                   ? `<p class="empty">${t("cannotAddSelf")}</p>`
@@ -1751,7 +1745,7 @@ function accountSheet() {
         signedIn
           ? `<div class="account-card">
               <p class="account-kicker">${t("signedInAs")}</p>
-              <h3>${escapeHtml(displayName(user) || t("traveler"))}</h3>
+              <h3>${escapeHtml(publicName(profileState.profile) || displayName(user) || t("traveler"))}</h3>
               <p class="account-email">${escapeHtml(user?.email || "")}</p>
               <button type="button" class="auth-submit" data-action="profile">${t("myProfile")}</button>
               <button type="button" class="auth-submit" data-action="sign-out">${t("signOut")}</button>
@@ -1764,7 +1758,7 @@ function accountSheet() {
             <form class="auth-form" data-auth-form>
               ${
                 state.authTab === "signup"
-                  ? `<label>${t("displayName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
+                  ? `<label>${t("yourName")}<input id="auth-name" name="name" autocomplete="name" value="${escapeAttr(state.authName)}" /></label>`
                   : ""
               }
               <label>${t("email")}<input id="auth-email" name="email" type="email" autocomplete="email" value="${escapeAttr(state.authEmail)}" /></label>
@@ -2294,20 +2288,20 @@ function layoutLabels(metrics, left, top) {
   positionPinsLive(metrics, left, top);
 }
 
-// Selected-city highlight. Every destination gets a strong blue outline
-// around its region shape (white under-stroke for contrast on the relief
-// map, soft blue fill inside). Island regions are only a few viewBox units
-// across (Koh Lipe is 3x2 in the 1170x2340 viewBox), so an outline alone is
-// an invisible speck at whole-Thailand zoom; those also get a blue ring
-// centered on the destination pin. Sizes are in viewBox units and are
-// compensated for the current zoom in updateRegionHighlightScale() so the
-// highlight stays clearly visible without ballooning when zoomed in.
+// Selected-city highlight. Every destination shows its real region shape in
+// blue, uniformly: white under-stroke for contrast on the relief map, soft
+// blue fill inside, blue outline. Island regions are only a few viewBox
+// units across (Koh Lipe is 3x2 in the 1170x2340 viewBox), so their shape is
+// scaled up around its own center to a minimum display size and selecting
+// one zooms in moderately (see focusTown) — the shape itself is what shows,
+// never a circle. Stroke widths are compensated for zoom and for that
+// scale-up in updateRegionHighlightScale() so the highlight stays soft.
 // The layer itself is pointer-events:none (see .region-layer in styles.css),
-// so the ring never blocks taps.
+// so the highlight never blocks taps.
 const REGION_OUTLINE_BLUE = "#1f7bff";
-const REGION_RING_MAX_DIM = 40; // regions this small (the 9 islands) get a ring
+const REGION_MIN_DISPLAY_DIM = 40; // viewBox units; smaller shapes scale up to this
 const regionBoundsCache = new Map();
-let regionRing = null; // { baseRadius, minRadius } for the current selection
+let regionShapeScale = 1; // scale-up factor of the current selection's shape
 
 function regionPathBounds(id, d) {
   if (regionBoundsCache.has(id)) return regionBoundsCache.get(id);
@@ -2323,8 +2317,8 @@ function regionPathBounds(id, d) {
     maxY = Math.max(maxY, nums[i + 1]);
   }
   const bounds = Number.isFinite(minX)
-    ? { width: maxX - minX, height: maxY - minY }
-    : { width: 0, height: 0 };
+    ? { width: maxX - minX, height: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 }
+    : { width: 0, height: 0, cx: 0, cy: 0 };
   regionBoundsCache.set(id, bounds);
   return bounds;
 }
@@ -2336,28 +2330,16 @@ function updateRegionHighlightScale() {
   // scale^0.7 keeps the on-screen stroke growing only gently (about 3px at
   // whole-Thailand view on a phone, about 5px at max zoom).
   const zoomComp = Math.pow(Math.max(1, view.scale), 0.7);
-  const outlineWidth = Math.max(2.8, 9 / zoomComp);
-  const underWidth = outlineWidth + Math.max(1.6, 4 / zoomComp);
-  const ringWidth = Math.max(2.4, 7.5 / zoomComp);
+  // Divide by the shape scale-up so a scaled island outline is no thicker
+  // on screen than Bangkok's.
+  const outlineWidth = Math.max(2.4, 7.5 / zoomComp) / regionShapeScale;
+  const underWidth = (Math.max(2.4, 7.5 / zoomComp) + Math.max(1.0, 2.2 / zoomComp)) / regionShapeScale;
   const setWidth = (selector, width) => {
     const el = svg.querySelector(selector);
     if (el) el.setAttribute("stroke-width", width.toFixed(2));
   };
   setWidth(".region-outline-under", underWidth);
   setWidth(".region-outline", outlineWidth);
-  setWidth(".region-ring-under", ringWidth + Math.max(1.4, 3.5 / zoomComp));
-  setWidth(".region-ring", ringWidth);
-  const ring = svg.querySelector(".region-ring");
-  const ringUnder = svg.querySelector(".region-ring-under");
-  if (ring && regionRing) {
-    // Ring shrinks in viewBox units as you zoom (so it does not balloon on
-    // screen), but never inside the island's own outline.
-    const radius = Math.max(regionRing.baseRadius / Math.sqrt(Math.max(1, view.scale)), regionRing.minRadius);
-    ring.setAttribute("r", radius.toFixed(2));
-    if (ringUnder) ringUnder.setAttribute("r", radius.toFixed(2));
-  }
-  const dot = svg.querySelector(".region-pin-dot");
-  if (dot) dot.setAttribute("r", Math.max(2.6, 5.5 / zoomComp).toFixed(2));
 }
 
 function paintRegion() {
@@ -2365,37 +2347,24 @@ function paintRegion() {
   if (!svg) return;
   const id = state.destination;
   const path = id ? state.regions[id] : "";
-  const pin = id ? state.rawPins?.[id] : null;
-  regionRing = null;
-  if (!path && !pin) {
+  regionShapeScale = 1;
+  if (!path) {
     svg.innerHTML = "";
     return;
   }
-  const bounds = path ? regionPathBounds(id, path) : { width: 0, height: 0 };
-  const isTiny = Math.max(bounds.width, bounds.height) < REGION_RING_MAX_DIM;
-  let ringHtml = "";
-  let dotHtml = "";
-  if (isTiny && pin) {
-    const cx = (pin.x * 1170).toFixed(1);
-    const cy = (pin.y * 2340).toFixed(1);
-    const halfDiag = Math.hypot(bounds.width, bounds.height) / 2;
-    regionRing = {
-      baseRadius: Math.min(46, Math.max(32, halfDiag + 20)),
-      minRadius: halfDiag + 9,
-    };
-    ringHtml = `
-    <circle class="region-ring-under" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="rgba(64, 156, 255, 0.14)" stroke="rgba(255, 255, 255, 0.92)" />
-    <circle class="region-ring" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="none" stroke="${REGION_OUTLINE_BLUE}" />`;
-    dotHtml = `
-    <circle class="region-pin-dot" cx="${cx}" cy="${cy}" r="5.5" fill="${REGION_OUTLINE_BLUE}" stroke="#fff" stroke-width="2" />`;
-  }
-  const pathHtml = path
-    ? `
-    <path class="region-outline-under" d="${path}" fill="none" stroke="rgba(255, 255, 255, 0.92)" stroke-linejoin="round" />
-    <path class="region-fill" d="${path}" fill="rgba(64, 156, 255, 0.30)" stroke="none" />
-    <path class="region-outline" d="${path}" fill="none" stroke="${REGION_OUTLINE_BLUE}" stroke-linejoin="round" />`
-    : "";
-  svg.innerHTML = `${ringHtml}${pathHtml}${dotHtml}`;
+  const bounds = regionPathBounds(id, path);
+  const maxDim = Math.max(bounds.width, bounds.height);
+  // Tiny islands: scale the real shape up around its center so it reads
+  // clearly, the same soft blue as a big province. No ring, no dot.
+  regionShapeScale = maxDim > 0 ? Math.max(1, REGION_MIN_DISPLAY_DIM / maxDim) : 1;
+  const transform =
+    regionShapeScale > 1
+      ? ` transform="translate(${bounds.cx.toFixed(1)} ${bounds.cy.toFixed(1)}) scale(${regionShapeScale.toFixed(3)}) translate(${(-bounds.cx).toFixed(1)} ${(-bounds.cy).toFixed(1)})"`
+      : "";
+  svg.innerHTML = `
+    <path class="region-outline-under" d="${path}"${transform} fill="none" stroke="rgba(255, 255, 255, 0.80)" stroke-linejoin="round" />
+    <path class="region-fill" d="${path}"${transform} fill="rgba(64, 156, 255, 0.26)" stroke="none" />
+    <path class="region-outline" d="${path}"${transform} fill="none" stroke="${REGION_OUTLINE_BLUE}" stroke-linejoin="round" />`;
   updateRegionHighlightScale();
 }
 
@@ -2569,7 +2538,12 @@ function animateView(target, duration = 520) {
 function focusTown(id) {
   const pin = state.rawPins?.[id];
   if (!pin) return;
-  animateView(viewForPin(pin, Math.max(view.scale, TOWN_ZOOM)));
+  // Small islands zoom in a bit more so their blue shape is clearly visible,
+  // but stay well short of max zoom (the relief map softens up close).
+  const path = state.regions?.[id];
+  const maxDim = path ? Math.max(regionPathBounds(id, path).width, regionPathBounds(id, path).height) : 0;
+  const target = maxDim > 0 && maxDim < 10 ? 3.1 : maxDim > 0 && maxDim < REGION_MIN_DISPLAY_DIM ? 2.8 : TOWN_ZOOM;
+  animateView(viewForPin(pin, Math.max(view.scale, target)));
 }
 
 function bindMapGestures() {
@@ -3174,7 +3148,7 @@ async function shareInviteLink() {
   const url = inviteUrl(profileState.profile);
   try {
     if (navigator.share) {
-      await navigator.share({ title: "Sabai", text: t("inviteTitle"), url });
+      await navigator.share({ title: "Pin & Fly", text: t("inviteTitle"), url });
       return;
     }
     await navigator.clipboard.writeText(url);
@@ -3753,7 +3727,7 @@ async function sendSuggestion() {
   render();
   try {
     await submitPlaceSuggestion({
-      author_name: displayName() || t("traveler"),
+      author_name: publicName(profileState.profile) || t("traveler"),
       place_name: placeName,
       destination: state.suggestDest,
       category: state.suggestCat,
@@ -3966,11 +3940,9 @@ async function onSubmit(event) {
   }
   if (event.target.matches("[data-profile-form]")) {
     event.preventDefault();
-    const name = document.querySelector("#profile-name");
     const username = document.querySelector("#profile-username");
     const status = document.querySelector("#profile-status");
     const location = document.querySelector("#profile-location");
-    if (name) profileState.draft.display_name = name.value;
     if (username) profileState.draft.username = username.value;
     if (status) profileState.draft.status_text = status.value.slice(0, 100);
     if (location) profileState.draft.current_location = location.value;
@@ -4058,10 +4030,6 @@ function onInput(event) {
   }
   if (event.target.id === "suggest-maps") {
     state.suggestMaps = event.target.value;
-    return;
-  }
-  if (event.target.id === "profile-name") {
-    profileState.draft.display_name = event.target.value;
     return;
   }
   if (event.target.id === "profile-username") {
