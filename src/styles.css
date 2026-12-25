@@ -1743,3 +1743,49 @@ button.stat-link:hover, button.stat-link:focus-visible {
 }
 .report-panel p { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
 .report-reasons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* List filters: subcategory / hotel stars / price chips (2026-12-26) */
+.filter-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-label {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+.filter-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  color: var(--ink, inherit);
+}
+.filter-chip small {
+  font-weight: 600;
+  opacity: 0.65;
+  margin-inline-start: 2px;
+}
+.hotel-stars {
+  margin: 2px 0 0;
+  color: #d99a06;
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+.hotel-stars.detail-stars {
+  font-size: 16px;
+  margin: 4px 0 2px;
+}
