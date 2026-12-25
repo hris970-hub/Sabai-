@@ -413,3 +413,66 @@ Tarutao National Park as standalone entries (covered inside Koh
 Adang/snorkelling). Reserves verified open: Sita Beach, Mali Resort
 Sunrise, Serendipity (20+ only), Varin, Mountain Resort, Nee Papaya,
 Castaway Divers, Adang Sea Divers.
+
+## Hua Hin + Pattaya expansion (2026-12-25)
+
+App total 378→400. Hua Hin 9→20 (12 added, 1 removed), Pattaya 10→21
+(12 added, 1 removed). Every new place: full EN/HE, THB price shown as
+ILS/USD, map pin, credited Wikimedia photo (5 exact, 19 labeled area;
+credited total 271→294, after removing 1 credited closed place).
+Photos visually checked on a contact sheet.
+
+### Hua Hin (12 new; 9 → 20)
+
+Litera Hostel (2026 hostel roundups; cash only, check-in 14:00–18:00),
+G Hua Hin Resort & Mall (live Dec 2026 rates), Holiday Inn Vana Nava
+(IHG official; free park entry for guests), Khao Takiab (guides updated
+22–24 Dec 2026; no official hours published), Phraya Nakhon Cave (TAT
+park fee 200/100 THB, 08:00–16:00; boat ~400 THB confirm on spot),
+Vana Nava Water Jungle (official daily 11:00–17:00, adult 1,200–1,400
+THB), Ogen (Israeli, Soi 94; **not kosher-certified** — Hua Hin has no
+certified kosher food and no Chabad house; never label kosher), Ko Mark
+(TripAdvisor reviews through Nov 2026), Chao Lay Seafood (reviews
+through Jul 2026; mixed service/price), Cicada Market (operator
+Fri–Sun 16:00–23:00), Tamarind Market (Thu–Sun 17:00–23:00 per
+municipality/TAT; older listings Fri–Sun), THE SKY Hua Hin (IHG
+official daily 17:00–24:00; formerly Vana Nava Sky).
+Removed: insomnia-huahin — Insomnia Hua Hin is permanently closed;
+THE SKY is the nightlife replacement. lets-relax-bar kept: it is a
+generic beach-bars entry, not the spa chain.
+Not added: Chabad/kosher (none exists in Hua Hin), Selina (no Hua Hin
+property found), Hilton Hua Hin (renovation closure announced
+May–Oct 2027), Market Village/Bluport malls (low pin value). Reserves
+verified open: Hua Hin Railway Station (trains moved Dec 2023),
+Rajabhakti Park, Maruekhathaiyawan Palace (Fri–Sun only), Black
+Mountain Water Park, Centara Grand, Avani+, ibis, Ob-Oon, Pae Mai
+Tuesday Market.
+
+### Pattaya (12 new; 10 → 21)
+
+Nonze Hostel (Dec 2026 hostel roundups), Siam@Siam (Skybar checked
+Sep–Oct 2026), Centara Grand Mirage (official site, from 5,347++
+THB), Pratumnak Big Buddha + Viewpoint (free; temple/viewpoint hours
+differ by source — app advises daylight/sunset, no verified hours),
+Wong Amat Beach (Nov–Dec 2026 guides), Ramayana Water Park (official
+11:00–18:00, closed Wednesdays; tourist 1,099/1,199 THB, 799 is
+Thai-resident only), Alcazar Cabaret (shows 17:00/18:30/20:00/21:30
+checked 7 Dec 2026), Birkat Eliyahu (Shilat Avenue hotel + Moshe
+ve-Yosef synagogue; **kosher claimed, not verified certified** —
+KohSher Dec 2026 lists Pattaya as 0 certified food places; app says
+check the certificate; there is no Chabad house in Pattaya), Shawarma
+Factory (open checked 3 Dec 2026; not kosher), Shambalooloo (official
+menu; Sun–Fri 11:00–23:00, closed Sat; no kosher certificate found),
+Walking Street as an area pin (pedestrian 19:00–04:00; clubs 20+),
+Lan Pho Naklua Market (updated 22 Dec 2026; opening hour sources
+differ 06:00/08:00, app shows 08:00–18:00).
+Removed: marine-disco — closed April 2023; successor Boss Club was
+shut after a Sep 2025 raid; Walking Street is the replacement.
+Not added: Chabad Pattaya (does not exist), Boss/Badshah/Leela
+(unverifiable), The Place Restaurant (last reviews 2020), Yasmin
+(kosher claim unverified, name confusion), Columbia Pictures
+Aquaverse / Underwater World / Mini Siam / Frost (verified open,
+lower priority), Pattaya Beach (Wong Amat/Jomtien/Koh Larn cover
+beaches better), Terminal 21 (verified reserve). Existing checks:
+Horizon open daily 16:00–01:00, Mum Aroi open (branch confusion
+warned), Koh Larn ferry now 40 THB, Thepprasit fullest Fri–Sun.

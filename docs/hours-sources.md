@@ -176,3 +176,53 @@ Elephant Cafe hours (07:00–23:00 vs 08:00–22:00 listings), Zodiac bar
 hours (three conflicting versions), Koh Samet outer-island park fee
 (300 total vs 200+100 vs 400 total), Koh Rang park fee on Koh Kood
 dives (200 vs 400 THB by activity).
+
+## Verified hours (batch 2, 2026-12-25)
+
+26 places, official venue sites / official Facebook hours fields only.
+
+| Place id | Hours shown in app | Source (official) | Notes |
+|---|---|---|---|
+| huen-phen | Daily 08:30–16:30 and 17:00–22:00 | https://huenphenchiangmai.com/en/branches | Official branch page: open daily 8:30 AM–4:30 PM and 5:00–10:00 PM |
+| khao-soi-khun-yai | Mon–Sat 10:00–14:00 · closed Sun | https://thailandtravel.or.jp/khao-soi-khun-yai/ | Official TAT Japan page; no venue-owned page exists |
+| one-chun | Daily 10:00–22:00 · Tue until 21:00 | https://www.facebook.com/OneChunPhuket | Official FB hours field; some listings differ |
+| kosher-place-phuket | Sun–Thu 12:00–21:30 · Fri 10:00–14:30 · Sat from 19:00 | Venue Facebook place page | FB hours field; chip judges Sun–Thu only |
+| niras-home-bakery | Daily 07:00–17:00 | https://www.facebook.com/Niras-home-bakery-120700347943551 | Official FB hours field |
+| mamas-schnitzel | Daily 13:00–01:00 | https://www.facebook.com/MamasSchnitzel | Official FB hours field |
+| amsterdam-bar | Daily 12:00–01:00 | Venue Facebook place page | FB hours field |
+| baracha-samui | Sun–Thu 12:30–23:00 · Fri 12:30–15:00 · Sat from 21:00 | Venue Facebook place page | FB hours field; chip judges Sun–Thu only |
+| hilltop-aonang | Daily 11:00–22:00 | Venue Facebook hours field | FB field; TripAdvisor lists 23:00 close |
+| ruen-mai-krabi | Daily 10:30–15:00 and 17:00–21:00 | https://www.facebook.com/ruenmaikrabirestuarant | FB hours field |
+| kodam-kitchen-aonang | Daily 11:00–22:00 | https://www.kodamkitchen.com/ | Venue description 11:00–22:00; FB field says 22:30, conservative shown |
+| choppers-tao | Mon–Fri 16:00–00:00 · Sat 16:00–02:00 · Sun 09:00–02:00 | Venue Facebook place page | FB hours field |
+| whitening-sairee | Daily 11:15–00:00 | Venue Facebook place page | FB hours field |
+| fishbowl-beach-bar | Daily 15:00–02:00 | https://www.facebook.com/fishbowlbeachbar/ | Official FB hours field |
+| roctopus-dive-tao | Daily 08:00–18:00 | https://www.roctopusdive.com/ | Official site business data |
+| garlic-1992-phi-phi | Daily 11:00–23:00 | https://www.facebook.com/Garlic-1992-Restaurant-1957549731160427 | Official FB hours field |
+| cosmic-restaurant-phi-phi | Daily 09:00–22:30 | https://www.facebook.com/Cosmic-Phiphi-Island-566858290182509 | Official FB hours field |
+| yang-garden-lanta | Tue–Sun 17:30–22:00 · closed Mon | Venue Facebook place page | FB field; seasonal closures reported |
+| why-not-bar-lanta | Daily 11:00–02:00 | https://www.facebook.com/WhyNotBarKohLanta | Official FB hours field |
+| loro-loco-lanta | Mon–Sat 17:00–20:30 · closed Sun | https://www.facebook.com/loroloco2/ | Official FB hours field |
+| lets-sea-hua-hin | Daily 07:00–22:00 | https://www.letussea.com/dining/ | Official dining page / FB field |
+| chivit-thamma-da | Daily 09:00–22:00 | https://www.chivitthammada.com/ | Official site opening hours |
+| riverie-spa | Daily 11:00–21:00 · last appointment 20:00 | https://www.theriverie.com/facilities/tivaa-ratrii-spa/ | Official hotel site |
+| sala-spa-ayutthaya | 09:00–18:00 | https://www.salahospitality.com/ayutthaya/wellness/ | Official site; days not stated, no 'daily' claimed |
+| dont-cry-pai | Daily 12:00–03:00 | https://www.facebook.com/pages/Dont-cry-Bar/335451279840439 | Official FB hours field |
+| jeps-restaurant-samet | Daily 07:00–22:00 | https://www.facebook.com/Jeps-Restaurant-111215546968259 | Official FB hours field |
+
+Hedged/skipped on purpose (official channels conflict, nothing invented):
+j-cafe-bangkok (FB vs LINE hours conflict), teens-of-thailand (noon vs
+18:00 opening), shish-kebab-srithanu (Saturday closing dispute),
+chatuchak-market (opening/Friday meaning conflict), fishermans-phangan,
+crystal-dive-tao, big-blue-diving-tao, mallika-city, doi-tung-chiang-rai,
+sabay-bar-chang, forra-diving-lipe (branch mess). No official hours found:
+j-deli-bangkok, raya-phuket, coco-tams, sp-chicken, warorot-market,
+mum-aroi, efe-mediterranean-phi-phi, and authority attractions
+(sukhothai-park, phanom-rung, wat-mahathat-ayutthaya, bang-pa-in-palace,
+erawan-falls) where Fine Arts Dept / DNP hours are only reported
+second-hand.
+
+Flags from batch 2 research: heka-bangkok may be temporarily closed
+(status check needed); barracuda-tao app entry says Mae Haad but real
+branches are Sairee/Chalok; granmonte pin looks off (~12 km) and hours
+conflict.

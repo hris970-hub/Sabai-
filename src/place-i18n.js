@@ -1277,24 +1277,6 @@ export const PLACE_I18N = {
       "tips": "По Чавенгу удобно идти вдоль пляжной дороги. Боковые soi темнее."
     }
   },
-  "marine-disco": {
-    "es": {
-      "name": "Marine Disco",
-      "area": "Walking Street, Pattaya",
-      "blurb": "Un club de Walking Street. Exactamente lo que es esa calle.",
-      "neighborhood": "Walking Street.",
-      "description": "Un club tardío en Walking Street. Ruidoso y directo. Bien si quieres Pattaya de noche, menos si no.",
-      "tips": "Walking Street es peatonal de noche. Vigila a la multitud."
-    },
-    "ru": {
-      "name": "Marine Disco",
-      "area": "Walking Street, Паттайя",
-      "blurb": "Клуб на Walking Street. Именно то, чем является эта улица.",
-      "neighborhood": "Walking Street.",
-      "description": "Поздний клуб на Walking Street. Громко и прямо. Хорошо, если нужна ночная Паттайя, и меньше, если нет.",
-      "tips": "Ночью Walking Street пешеходная. Следите за толпой."
-    }
-  },
   "pai-circus": {
     "es": {
       "name": "Pai Circus",
@@ -1347,24 +1329,6 @@ export const PLACE_I18N = {
       "neighborhood": "Пляж Сайри.",
       "description": "Поздняя ночь Ко Тао — череда пляжных баров. У некоторых есть танцпол. Ни один не большой клуб.",
       "tips": "Пляжная тропа местами тёмная. Идите не одни."
-    }
-  },
-  "insomnia-huahin": {
-    "es": {
-      "name": "Hua Hin de noche",
-      "area": "Pueblo de Hua Hin",
-      "blurb": "Unas pocas salas tardías en el pueblo. Hua Hin no es una ciudad de clubes.",
-      "neighborhood": "Hua Hin centro.",
-      "description": "La noche aquí son bares y el mercado nocturno. Un par de salas ponen música más alta. Ven por una noche fácil.",
-      "tips": "El mercado nocturno es la mejor primera parada."
-    },
-    "ru": {
-      "name": "Хуахин после темноты",
-      "area": "Город Хуахин",
-      "blurb": "Несколько поздних мест в городе. Хуахин — не клубный город.",
-      "neighborhood": "Центр Хуахина.",
-      "description": "Ночная жизнь здесь — бары и ночной рынок. Пара мест играет громче. Приходите за спокойным вечером.",
-      "tips": "Ночной рынок — лучшая первая остановка."
     }
   },
   "koh-chang-late": {

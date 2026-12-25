@@ -1239,14 +1239,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Faehre1.jpg",
     "title": "Koh_Phangan_Faehre1.jpg"
   },
-  "marine-disco": {
-    "author": "Wpcpey",
-    "kind": "area",
-    "license": "CC BY-SA 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street_Night_view_2018.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_Street_Night_view_2018.jpg",
-    "title": "Walking Street Night view 2018.jpg"
-  },
   "mark-house-kood": {
     "author": "josef knecht",
     "kind": "area",
@@ -2166,5 +2158,285 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Mai%2C_Thailand%2C_Preparty%2C_DJ.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Mai,_Thailand,_Preparty,_DJ.jpg",
     "title": "Chiang Mai, Thailand, Preparty, DJ.jpg"
+  },
+  "litera-hostel-huahin": {
+    "author": "josef knecht",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Busy%20Hua%20Hin%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busy_Hua_Hin_-_panoramio.jpg",
+    "title": "Busy Hua Hin - panoramio.jpg"
+  },
+  "g-hua-hin": {
+    "author": "Ahoerstemeier",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua%20Hin%20hotels.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_hotels.jpg",
+    "title": "Hua Hin hotels.jpg"
+  },
+  "holiday-inn-vana-nava": {
+    "author": "Joe Desousa",
+    "kind": "area",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cha%20Am%20Beach%20Thailand%20%28153903959%29.jpeg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cha_Am_Beach_Thailand_(153903959).jpeg",
+    "title": "Cha Am Beach Thailand (153903959).jpeg"
+  },
+  "khao-takiab": {
+    "author": "Athikhun.suw",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao%20Takiab%202018.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khao_Takiab_2018.jpg",
+    "title": "Khao Takiab 2018.jpg"
+  },
+  "phraya-nakhon-cave": {
+    "author": "Ariberth",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phraya%20Nakhon%20Cave%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phraya_Nakhon_Cave_Thailand.jpg",
+    "title": "Phraya Nakhon Cave Thailand.jpg"
+  },
+  "vana-nava": {
+    "author": "josef knecht",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach-Boheme%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach-Boheme_-_panoramio.jpg",
+    "title": "Beach-Boheme - panoramio.jpg"
+  },
+  "ogen-hua-hin": {
+    "author": "Orenrosenfeld",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hummus%20plate.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hummus_plate.jpg",
+    "title": "Hummus plate.jpg"
+  },
+  "ko-mark-huahin": {
+    "author": "Takeaway",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thanin%20market%20grilled%20fish%2001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thanin_market_grilled_fish_01.jpg",
+    "title": "Thanin market grilled fish 01.jpg"
+  },
+  "chao-lay-seafood": {
+    "author": "josef knecht",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fish-Harbour%20Hua%20Hin%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish-Harbour_Hua_Hin_-_panoramio.jpg",
+    "title": "Fish-Harbour Hua Hin - panoramio.jpg"
+  },
+  "cicada-market": {
+    "author": "Wutthichai Charoenburi",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cicada%20Hua%20Hin%20Night%20Market.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cicada_Hua_Hin_Night_Market.jpg",
+    "title": "Cicada Hua Hin Night Market.jpg"
+  },
+  "tamarind-market": {
+    "author": "Slyronit",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua%20Hin%20Night%20Market%2001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
+    "title": "Hua Hin Night Market 01.jpg"
+  },
+  "the-sky-huahin": {
+    "author": "Adam Jones",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Evening%20Scene%20-%20Hua%20Hin%20-%20Thailand%20%2834513749240%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evening_Scene_-_Hua_Hin_-_Thailand_(34513749240).jpg",
+    "title": "Evening Scene - Hua Hin - Thailand (34513749240).jpg"
+  },
+  "nonze-hostel-pattaya": {
+    "author": "Nandu forever",
+    "kind": "area",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya%20Street2.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya_Street2.jpg",
+    "title": "Pattaya Street2.jpg"
+  },
+  "siam-at-siam-pattaya": {
+    "author": "VN.NguyenDucDuy",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Pattaya%20from%20Somerset%20Pattaya%20Hotel.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Pattaya_from_Somerset_Pattaya_Hotel.jpg",
+    "title": "View of Pattaya from Somerset Pattaya Hotel.jpg"
+  },
+  "centara-grand-mirage": {
+    "author": "Георгий Долгопский",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wong%20Amat%20Beach%20%282%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wong_Amat_Beach_(2).jpg",
+    "title": "Wong Amat Beach (2).jpg"
+  },
+  "pratumnak-big-buddha": {
+    "author": "Joachim Lutz",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/20190407%20Pattaya%20%283%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190407_Pattaya_(3).jpg",
+    "title": "20190407 Pattaya (3).jpg"
+  },
+  "wong-amat-beach": {
+    "author": "Георгий Долгопский",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wong%20Amat%20Beach%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wong_Amat_Beach_(1).jpg",
+    "title": "Wong Amat Beach (1).jpg"
+  },
+  "ramayana-water-park": {
+    "author": "PattayaPatrol",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%205141%20Twilight%20on%20Pattaya%20Beach%20evening%20lights%20begin%20to%20glow%20as%20locals%20and%20visitors%20stroll%20the%20shoreline%20with%20the%20city%20skyline%20rising%20in%20the%20distance.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5141_Twilight_on_Pattaya_Beach_evening_lights_begin_to_glow_as_locals_and_visitors_stroll_the_shoreline_with_the_city_skyline_rising_in_the_distance.jpg",
+    "title": "DFC 5141 Twilight on Pattaya Beach evening lights begin to glow as locals and visitors stroll the shoreline with the city skyline rising in the distance.jpg"
+  },
+  "alcazar-cabaret": {
+    "author": "PattayaPatrol",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%200857%20A%20bustling%20outdoor%20market%20with%20colorful%20pink-and-black%20vendor%20tents%20set%20up%20in%20front%20of%20the%20Terminal%2021%20shopping%20complex%20beneath%20a%20dramatic%20full-size%20airplane%20display%20suspended%20above%20the%20plaza.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_0857_A_bustling_outdoor_market_with_colorful_pink-and-black_vendor_tents_set_up_in_front_of_the_Terminal_21_shopping_complex_beneath_a_dramatic_full-size_airplane_display_suspended_above_the_plaza.jpg",
+    "title": "DFC 0857 A bustling outdoor market with colorful pink-and-black vendor tents set up in front of the Terminal 21 shopping complex beneath a dramatic full-size airplane display suspended above the plaza.jpg"
+  },
+  "birkat-eliyahu": {
+    "author": "Supanut Arunoprayote",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Naklua.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Naklua.jpg",
+    "title": "View of Naklua.jpg"
+  },
+  "shawarma-factory-pattaya": {
+    "author": "PattayaPatrol",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%205160%20Night%20markets%20come%20alive%20along%20Pattaya%20beachfront%20-%20food%20stalls%20shoppers%20and%20neon%20lights%20lining%20the%20promenade%20in%20Nong%20Pla%20Lai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5160_Night_markets_come_alive_along_Pattaya_beachfront_-_food_stalls_shoppers_and_neon_lights_lining_the_promenade_in_Nong_Pla_Lai.jpg",
+    "title": "DFC 5160 Night markets come alive along Pattaya beachfront - food stalls shoppers and neon lights lining the promenade in Nong Pla Lai.jpg"
+  },
+  "shambalooloo": {
+    "author": "PattayaPatrol",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%200884%20Crispy%20fries%20and%20golden%20schnitzel%20served%20with%20tangy%20coleslaw%20a%20lemon%20wedge%20and%20savory%20gravy%20on%20the%20side.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_0884_Crispy_fries_and_golden_schnitzel_served_with_tangy_coleslaw_a_lemon_wedge_and_savory_gravy_on_the_side.jpg",
+    "title": "DFC 0884 Crispy fries and golden schnitzel served with tangy coleslaw a lemon wedge and savory gravy on the side.jpg"
+  },
+  "walking-street-pattaya": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya%2C%20Walking%20Street%20at%20night%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya,_Walking_Street_at_night,_Thailand.jpg",
+    "title": "Pattaya, Walking Street at night, Thailand.jpg"
+  },
+  "lan-pho-market": {
+    "author": "KAI LARS SCHERER",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NAKLUA%20BEACH%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NAKLUA_BEACH_-_panoramio.jpg",
+    "title": "NAKLUA BEACH - panoramio.jpg"
+  },
+  "hilton-pattaya": {
+    "author": "Skaterlight2013",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hilton_Pattaya_Hotel.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilton_Pattaya_Hotel.jpg",
+    "title": "Hilton Pattaya Hotel.jpg"
+  },
+  "jay-fai": {
+    "author": "Sais.isa",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jay_Fai%2C_bangkok_20180406.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jay_Fai%2C_bangkok_20180406.jpg",
+    "title": "Jay_Fai,_bangkok_20180406.jpg"
+  },
+  "chatuchak-market": {
+    "author": "Azreey",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_-_Jatujak_Market_02.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Jatujak_Market_02.JPG",
+    "title": "Bangkok - Jatujak Market 02.JPG"
+  },
+  "kata-beach": {
+    "author": "HutheMeow",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kata_Beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kata_Beach.jpg",
+    "title": "Kata Beach.jpg"
+  },
+  "ark-bar": {
+    "author": "Damian Moore",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg",
+    "title": "Chaweng Beach, Koh Samui (27953535942).jpg"
+  },
+  "bans-diving-resort": {
+    "author": "jackrachane@gmail.co…",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/ASIA_DIVERS_RESORT_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASIA_DIVERS_RESORT_-_panoramio.jpg",
+    "title": "ASIA DIVERS RESORT - panoramio.jpg"
+  },
+  "137-pillars": {
+    "author": "Nawit science",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+    "title": "0020-วัดพระสิงห์วรมหาวิหาร.jpg"
+  },
+  "wat-arun": {
+    "author": "KOSIN SUKHUM",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Arun_Ratchawararam_Ratchawaramahawihan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Arun_Ratchawararam_Ratchawaramahawihan.jpg",
+    "title": "Wat Arun Ratchawararam Ratchawaramahawihan.jpg"
+  },
+  "maya-bay": {
+    "author": "Mike Clegg",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Maya_Bay%2C_Thailand_by_Mike_Clegg_Photography.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maya_Bay%2C_Thailand_by_Mike_Clegg_Photography.jpg",
+    "title": "Maya Bay, Thailand by Mike Clegg Photography.jpg"
+  },
+  "doi-suthep": {
+    "author": "Poohpachatpimuk",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Doi_Suthep.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doi_Suthep.jpg",
+    "title": "Doi Suthep.jpg"
+  },
+  "erawan-falls": {
+    "author": "Kanchanaphum Jantrathip",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Erawan_Waterfall.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erawan_Waterfall.jpg",
+    "title": "Erawan Waterfall.jpg"
   }
 }
