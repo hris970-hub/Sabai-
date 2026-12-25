@@ -48,6 +48,7 @@ import {
   supabaseConfigured,
 } from "./auth.js";
 import { convertPriceText, mapsUrl, placeHours, placeOpenStatus, placePrice } from "./place-meta.js";
+import PHOTO_CREDITS from "./photo-credits.json";
 import { searchCatalog } from "./search.js";
 import {
   TRIP_LENGTHS,
@@ -296,6 +297,7 @@ function icon(name) {
     season: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h10M4 12h16M4 17h8"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>',
     suggest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
     markets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.2 10.2A1.5 1.5 0 0 1 17.3 20.5H6.7a1.5 1.5 0 0 1-1.5-1.3L4 9z"/><path d="M8 9V7.5A4 4 0 0 1 16 7.5V9"/></svg>',
     chabad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
@@ -375,9 +377,17 @@ function openStatusChip(place) {
   return `<p class="open-status ${status.state}"><span class="open-dot" aria-hidden="true"></span>${escapeHtml(openStatusLabel(status))}</p>`;
 }
 
+// Credited replacement photos (photo-credits.json) load directly from
+// Wikimedia Commons via remoteUrl; every other place uses its local file.
+// If a remote photo fails to load, the card-photo error handler swaps in
+// the /og.jpg placeholder — never the old, wrong local photo.
+function photoSrc(place) {
+  return PHOTO_CREDITS[place.id]?.remoteUrl || place.photo;
+}
+
 function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
-    <img class="card-photo" src="${place.photo}" alt="" loading="lazy" decoding="async" />
+    <img class="card-photo" src="${escapeAttr(photoSrc(place))}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
@@ -564,6 +574,7 @@ function pickerSheet() {
           friendsState.pendingCount ? `<span class="badge">${friendsState.pendingCount}</span>` : ""
         }</button>
         <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
+        <button class="pick-tile" data-action="photo-credits">${icon("camera")}<span>${t("photoCredits")}</span></button>
       </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
@@ -851,6 +862,44 @@ function categorySheet() {
   </section>`;
 }
 
+// Honest caption under the detail photo: "Area photo" when the image shows
+// the surroundings rather than the place itself, plus photographer credit
+// when we have one recorded in photo-credits.json.
+function photoCaption(place) {
+  const credit = PHOTO_CREDITS[place.id];
+  if (!credit) return "";
+  const parts = [];
+  if (credit.kind === "area") parts.push(t("areaPhoto"));
+  if (credit.author) {
+    parts.push(tf("photoBy", { author: credit.author, license: credit.license || "" }));
+  }
+  if (!parts.length) return "";
+  return `<p class="photo-caption">${escapeHtml(parts.join(" · "))}</p>`;
+}
+
+function photoCreditsSheet() {
+  const rows = PLACES.filter((place) => PHOTO_CREDITS[place.id])
+    .map((place) => {
+      const credit = PHOTO_CREDITS[place.id];
+      const kind = credit.kind === "area" ? ` · ${t("areaPhoto")}` : "";
+      const source = credit.sourceUrl
+        ? ` · <a href="${escapeAttr(credit.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.title || t("photoCredits"))}</a>`
+        : "";
+      return `<li><strong>${escapeHtml(placeText(place, "name"))}</strong>${escapeHtml(kind)}<br /><span dir="auto">${escapeHtml(credit.author || "")} · ${escapeHtml(credit.license || "")}</span>${source}</li>`;
+    })
+    .join("");
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("photoCredits")}</h2>
+    </div>
+    <div class="sheet-body">
+      <p class="sub">${t("photoCreditsIntro")}</p>
+      <ul class="credit-list">${rows}</ul>
+    </div>
+  </section>`;
+}
+
 function detailSheet() {
   const place = PLACES.find((p) => p.id === state.placeId);
   if (!place) return "";
@@ -862,7 +911,8 @@ function detailSheet() {
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
     </div>
     <div class="sheet-body detail">
-      <img class="detail-photo card-photo" src="${place.photo}" alt="" decoding="async" />
+      <img class="detail-photo card-photo" src="${escapeAttr(photoSrc(place))}" alt="" decoding="async" />
+      ${photoCaption(place)}
       <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
         <h3>${placeText(place, "name")}</h3>
         ${heartButton(place.id)}
@@ -1385,6 +1435,7 @@ function sheetHtml() {
   if (state.sheet === "profile") return profileSheet();
   if (state.sheet === "friends") return friendsSheet();
   if (state.sheet === "invite") return inviteSheet();
+  if (state.sheet === "photo-credits") return photoCreditsSheet();
   return "";
 }
 
@@ -2863,6 +2914,8 @@ function onClick(event) {
     openSheet("tools");
   } else if (action === "suggest") {
     openSheet("suggest");
+  } else if (action === "photo-credits") {
+    openSheet("photo-credits");
   } else if (action === "trip-kosher") {
     state.tripKosher = !state.tripKosher;
     render();
