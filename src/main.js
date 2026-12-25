@@ -3,6 +3,7 @@ import { PLACES } from "./data.js";
 import { DESTINATIONS, STRINGS } from "./i18n.js";
 import {
   addPhotos,
+  deleteMyReview,
   draft,
   dropPhoto,
   formatReviewDate,
@@ -13,8 +14,10 @@ import {
   resetMyReviewsState,
   reviewState,
   reviewStarsHtml,
+  reviewStarsPickerHtml,
   reviewsSection,
   submitReview,
+  updateMyReview,
 } from "./reviews.js";
 import {
   acceptedFriendIds,
@@ -177,12 +180,93 @@ const state = {
   openNotes: {},
   profileEditOpen: false,
   profileEmailOpen: false,
+  editingReviewId: null,
+  editReviewRating: 0,
+  editReviewText: "",
+  editReviewBusy: false,
+  editReviewMessage: "",
+  confirmDeleteReviewId: null,
+  deleteReviewBusy: false,
+  deleteReviewMessage: "",
   weather: {},
   weatherLoading: {},
   mapHintSeen: localStorage.getItem(MAP_HINT_KEY) === "1",
 };
 
 const app = document.querySelector("#app");
+
+// "Install Sabai" (add to home screen). Chrome/Android fires
+// beforeinstallprompt when the PWA is installable; we keep the event so the
+// menu tile can trigger the native prompt on tap. Registered at module load
+// because the event can fire before boot() finishes. No auto-popup: the
+// only entry point is the menu tile (plus its instructions sheet).
+let deferredInstallPrompt = null;
+
+function isStandaloneApp() {
+  return (
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIosDevice() {
+  return (
+    /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
+    (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1)
+  );
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (appBooted && (state.sheet === "picker" || state.sheet === "install")) render();
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (!appBooted) return;
+  if (state.sheet === "install") render();
+  else showToast(t("installDone"));
+});
+
+async function promptInstall() {
+  if (!deferredInstallPrompt) {
+    openSheet("install");
+    return;
+  }
+  const promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  try {
+    await promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice?.outcome === "accepted") showToast(t("installDone"));
+    else render();
+  } catch {
+    render();
+  }
+}
+
+function installSheet() {
+  const steps = isIosDevice()
+    ? [t("installIosStep1"), t("installIosStep2"), t("installIosStep3")]
+    : [t("installOtherStep1"), t("installOtherStep2"), t("installOtherStep3")];
+  return `<section class="sheet tall">
+    <div class="sheet-head">
+      <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
+      <h2>${t("installSabai")}</h2>
+    </div>
+    <div class="sheet-body">
+      <p class="install-body">${t("installBody")}</p>
+      ${
+        isStandaloneApp()
+          ? `<p class="empty">${t("installAlready")}</p>`
+          : deferredInstallPrompt
+            ? `<button type="button" class="auth-submit" data-action="install-now">${t("installNow")}</button>`
+            : `<ol class="install-steps">${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+      }
+    </div>
+  </section>`;
+}
 
 function loadFavorites() {
   try {
@@ -324,6 +408,7 @@ function icon(name) {
     chevron: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6 8 12l6 6"/></svg>',
     locate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/></svg>',
     friends: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="2.6"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18c.8-2.6 2.6-4 4.5-4s3.7 1.4 4.5 4"/><path d="M13.2 18c.5-1.8 1.8-3 3.3-3 1.4 0 2.6.9 3.2 2.4"/></svg>',
+    install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>',
   };
   return icons[name] || "";
 }
@@ -588,6 +673,11 @@ function pickerSheet() {
         <button class="pick-tile" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
         <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
         <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
+        ${
+          isStandaloneApp()
+            ? ""
+            : `<button class="pick-tile" data-action="install-app">${icon("install")}<span>${t("installSabai")}</span><small>${t("installSabaiHint")}</small></button>`
+        }
       </div>
       <p class="label">${t("community")}</p>
       <div class="menu-grid">
@@ -1383,19 +1473,52 @@ function myReviewsSheet() {
                       const placeLine = place
                         ? `<button type="button" class="my-review-place" data-place="${escapeAttr(place.id)}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(destName(place.destination))}</span></button>`
                         : `<strong>${escapeHtml(title)}</strong>`;
+                      const editing = state.editingReviewId === item.id;
+                      const confirmingDelete = state.confirmDeleteReviewId === item.id;
+                      const busy = state.editReviewBusy || state.deleteReviewBusy;
+                      const editForm = `<form class="review-form my-review-edit" data-edit-review-form>
+                          <p class="label">${t("yourRating")}</p>
+                          ${reviewStarsPickerHtml(state.editReviewRating)}
+                          <label class="label" for="edit-review-text">${t("yourReview")}</label>
+                          <textarea id="edit-review-text" dir="auto" maxlength="800" placeholder="${escapeAttr(t("reviewPlaceholder"))}">${escapeHtml(state.editReviewText)}</textarea>
+                          <div class="review-actions">
+                            <button type="button" class="photo-btn" data-action="cancel-edit-review" ${state.editReviewBusy ? "disabled" : ""}>${t("cancelEdit")}</button>
+                            <button type="submit" class="submit-review" ${state.editReviewBusy ? "disabled" : ""}>${state.editReviewBusy ? t("savingReview") : t("saveReviewChanges")}</button>
+                          </div>
+                          ${state.editReviewMessage ? `<p class="review-note">${escapeHtml(state.editReviewMessage)}</p>` : ""}
+                        </form>`;
+                      const deleteConfirm = `<div class="delete-confirm" role="alertdialog" aria-label="${escapeAttr(t("deleteReviewConfirm"))}">
+                          <strong>${t("deleteReviewConfirm")}</strong>
+                          <p>${t("deleteReviewBody")}</p>
+                          <div class="review-actions">
+                            <button type="button" class="photo-btn" data-action="cancel-delete-review" ${state.deleteReviewBusy ? "disabled" : ""}>${t("cancelEdit")}</button>
+                            <button type="button" class="submit-review danger" data-action="confirm-delete-review" data-review-id="${escapeAttr(item.id)}" ${state.deleteReviewBusy ? "disabled" : ""}>${state.deleteReviewBusy ? t("deletingReview") : t("deleteReview")}</button>
+                          </div>
+                          ${state.deleteReviewMessage ? `<p class="review-note">${escapeHtml(state.deleteReviewMessage)}</p>` : ""}
+                        </div>`;
                       return `<article class="review-card my-review-card">
                         <div class="review-top">
                           ${placeLine}
-                          ${reviewStarsHtml(item.rating)}
+                          ${editing ? "" : reviewStarsHtml(item.rating)}
                         </div>
                         <time datetime="${escapeAttr(item.created_at)}">${escapeHtml(formatReviewDate(item.created_at, state.lang))}</time>
-                        ${item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
+                        ${editing ? editForm : item.comment ? `<p dir="auto">${escapeHtml(item.comment)}</p>` : ""}
                         ${
                           photos.length
                             ? `<div class="review-photos">${photos
                                 .map((url) => `<img class="my-review-photo" src="${escapeAttr(url)}" alt="" loading="lazy" />`)
                                 .join("")}</div>`
                             : ""
+                        }
+                        ${
+                          confirmingDelete
+                            ? deleteConfirm
+                            : editing
+                              ? ""
+                              : `<div class="my-review-actions">
+                                  <button type="button" class="text-action" data-action="edit-review" data-review-id="${escapeAttr(item.id)}" ${busy ? "disabled" : ""}>${t("editReview")}</button>
+                                  <button type="button" class="text-action danger" data-action="delete-review" data-review-id="${escapeAttr(item.id)}" ${busy ? "disabled" : ""}>${t("deleteReview")}</button>
+                                </div>`
                         }
                       </article>`;
                     })
@@ -1520,6 +1643,7 @@ function sheetHtml() {
   if (state.sheet === "my-reviews") return myReviewsSheet();
   if (state.sheet === "invite") return inviteSheet();
   if (state.sheet === "photo-credits") return photoCreditsSheet();
+  if (state.sheet === "install") return installSheet();
   return "";
 }
 
@@ -2638,11 +2762,70 @@ async function openFriends() {
   if (state.sheet === "friends") render();
 }
 
+function clearReviewEditState() {
+  state.editingReviewId = null;
+  state.editReviewRating = 0;
+  state.editReviewText = "";
+  state.editReviewBusy = false;
+  state.editReviewMessage = "";
+  state.confirmDeleteReviewId = null;
+  state.deleteReviewBusy = false;
+  state.deleteReviewMessage = "";
+}
+
+async function saveReviewEdit() {
+  const reviewId = state.editingReviewId;
+  if (!reviewId || state.editReviewBusy) return;
+  const text = document.querySelector("#edit-review-text");
+  if (text) state.editReviewText = text.value;
+  if (!state.editReviewRating) {
+    state.editReviewMessage = t("needRating");
+    render();
+    return;
+  }
+  state.editReviewBusy = true;
+  state.editReviewMessage = "";
+  render();
+  try {
+    await updateMyReview(reviewId, {
+      rating: state.editReviewRating,
+      comment: state.editReviewText.trim(),
+    });
+    clearReviewEditState();
+    showToast(t("reviewUpdated"));
+  } catch {
+    // Keep the form and the typed text: the review itself is unchanged.
+    state.editReviewBusy = false;
+    state.editReviewMessage = t("reviewUpdateFailed");
+    render();
+  }
+}
+
+async function confirmReviewDelete(reviewId) {
+  if (!reviewId || state.deleteReviewBusy) return;
+  state.deleteReviewBusy = true;
+  state.deleteReviewMessage = "";
+  render();
+  try {
+    await deleteMyReview(reviewId);
+    clearReviewEditState();
+    profileState.reviewCount = myReviewsState.items.length;
+    showToast(t("reviewDeleted"));
+  } catch {
+    state.deleteReviewBusy = false;
+    state.deleteReviewMessage = t("reviewDeleteFailed");
+    render();
+  }
+}
+
 async function openMyReviews() {
   state.returnSheet = state.sheet === "picker" ? "picker" : state.returnSheet;
   if (!isSignedIn()) sessionStorage.setItem(AUTH_SHEET_KEY, "my-reviews");
   // Retry from the error state reloads in place instead of stacking history.
-  if (state.sheet !== "my-reviews") openSheet("my-reviews");
+  if (state.sheet !== "my-reviews") {
+    clearReviewEditState();
+    openSheet("my-reviews");
+  }
   if (!isSignedIn()) return;
   myReviewsState.loading = true;
   render();
@@ -2994,6 +3177,39 @@ function onClick(event) {
     openFriends();
   } else if (action === "my-reviews" || action === "retry-my-reviews") {
     openMyReviews();
+  } else if (action === "install-app" || action === "install-now") {
+    promptInstall();
+  } else if (action === "edit-review") {
+    const reviewId = event.target.closest("[data-review-id]")?.getAttribute("data-review-id");
+    const item = myReviewsState.items.find((entry) => String(entry.id) === String(reviewId));
+    if (!item) return;
+    clearReviewEditState();
+    state.editingReviewId = item.id;
+    state.editReviewRating = Number(item.rating) || 0;
+    state.editReviewText = item.comment || "";
+    render();
+    window.requestAnimationFrame(() => document.querySelector("#edit-review-text")?.focus());
+  } else if (action === "edit-rate") {
+    state.editReviewRating = Number(event.target.closest("[data-rating]")?.getAttribute("data-rating") || 0);
+    state.editReviewMessage = "";
+    render();
+  } else if (action === "cancel-edit-review") {
+    clearReviewEditState();
+    render();
+  } else if (action === "delete-review") {
+    const reviewId = event.target.closest("[data-review-id]")?.getAttribute("data-review-id");
+    const item = myReviewsState.items.find((entry) => String(entry.id) === String(reviewId));
+    if (!item) return;
+    clearReviewEditState();
+    state.confirmDeleteReviewId = item.id;
+    render();
+  } else if (action === "cancel-delete-review") {
+    clearReviewEditState();
+    render();
+  } else if (action === "confirm-delete-review") {
+    const reviewId = event.target.closest("[data-review-id]")?.getAttribute("data-review-id");
+    const item = myReviewsState.items.find((entry) => String(entry.id) === String(reviewId));
+    if (item) confirmReviewDelete(item.id);
   } else if (action === "share-location") {
     profileState.draft.share_location = !profileState.draft.share_location;
     render();
@@ -3089,6 +3305,7 @@ function onClick(event) {
       resetProfileState();
       resetFriendsState();
       resetMyReviewsState();
+      clearReviewEditState();
       state.profileEditOpen = false;
       state.profileEmailOpen = false;
       state.sheet = "profile";
@@ -3366,6 +3583,11 @@ async function onSubmit(event) {
     else render();
     return;
   }
+  if (event.target.matches("[data-edit-review-form]")) {
+    event.preventDefault();
+    await saveReviewEdit();
+    return;
+  }
   if (!event.target.matches("[data-review-form]")) return;
   event.preventDefault();
   const text = document.querySelector("#review-text");
@@ -3379,6 +3601,10 @@ async function onSubmit(event) {
 function onInput(event) {
   if (event.target.id === "review-text") {
     draft.text = event.target.value;
+    return;
+  }
+  if (event.target.id === "edit-review-text") {
+    state.editReviewText = event.target.value;
     return;
   }
   if (event.target.id === "auth-email") {
