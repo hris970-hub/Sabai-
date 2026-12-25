@@ -80,6 +80,7 @@ const LANG_KEY = "sabai-lang";
 const AUTH_RETURN_KEY = "sabai-auth-return";
 const AUTH_SHEET_KEY = "sabai-auth-sheet";
 const SPLASH_MS = 1500;
+const MAP_HINT_KEY = "sabai-map-hint-seen";
 
 const PRIMARY = new Set(["pai", "chiang-mai", "bangkok", "koh-samui", "phuket", "krabi"]);
 const MIN_ZOOM = 1;
@@ -168,6 +169,7 @@ const state = {
   profileEmailOpen: false,
   weather: {},
   weatherLoading: {},
+  mapHintSeen: localStorage.getItem(MAP_HINT_KEY) === "1",
 };
 
 const app = document.querySelector("#app");
@@ -338,7 +340,7 @@ function heartButton(id) {
 
 function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
-    <img src="${place.photo}" alt="" loading="lazy" decoding="async" />
+    <img class="card-photo" src="${place.photo}" alt="" loading="lazy" decoding="async" />
     <div>
       <h3>${placeText(place, "name")}</h3>
       <p class="area">${placeText(place, "area")}</p>
@@ -823,7 +825,7 @@ function detailSheet() {
       <button class="back-btn" data-action="back">${icon("chevron")} ${t("back")}</button>
     </div>
     <div class="sheet-body detail">
-      <img class="detail-photo" src="${place.photo}" alt="" decoding="async" />
+      <img class="detail-photo card-photo" src="${place.photo}" alt="" decoding="async" />
       <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
         <h3>${placeText(place, "name")}</h3>
         ${heartButton(place.id)}
@@ -879,7 +881,10 @@ function searchSheet() {
     <div class="sheet-body">
       ${
         !state.query.trim()
-          ? ""
+          ? `<p class="label">${t("searchTry")}</p>
+             <div class="chip-row">${[destName("bangkok"), destName("koh-samui"), t("markets"), t("diving"), t("chabad")]
+               .map((example) => `<button type="button" class="chip" data-search-example="${escapeAttr(example)}">${escapeHtml(example)}</button>`)
+               .join("")}</div>`
           : `${hits.towns.length ? `<p class="label">${t("towns")}</p>` : ""}
              ${hits.towns
                .map((d) => `<button class="dest-item" data-dest="${d.id}">${d[state.lang]}</button>`)
@@ -1366,6 +1371,7 @@ function render() {
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
       ${state.sheet ? "" : zoomControls()}
       ${state.sheet ? "" : `<button type="button" class="season-pill" data-action="seasons">${t("seasonGuide")}</button>`}
+      ${!state.sheet && !state.destination && !state.mapHintSeen ? `<div class="map-hint" role="note">${t("mapHint")}</div>` : ""}
       ${
         state.destination && !state.sheet
           ? `<div class="region-bubble">
@@ -1418,7 +1424,10 @@ async function hydrateReviews(placeId) {
   const scrollTop = body ? body.scrollTop : 0;
   if (isSignedIn() && !acceptedFriendIds().length) {
     try {
-      await loadFriendsGraph();
+      await Promise.race([
+        loadFriendsGraph(),
+        new Promise((resolve) => setTimeout(resolve, 4000)),
+      ]);
     } catch {
       /* keep the place sheet even if friends cannot load */
     }
@@ -1514,10 +1523,55 @@ function pinScreenPoint(pin, metrics, left, top) {
 function positionPinsLive(metrics, left, top) {
   const layer = document.querySelector("#pins");
   if (!layer) return;
+  // Labels stay locked to their geographic point while panning, but a
+  // lower-priority label is hidden when it would overlap an already
+  // placed one, and labels near the edge are nudged inside the screen
+  // instead of being clipped. DOM order is priority order (active city,
+  // primary towns, eastern/tier towns, then places).
+  const placed = [];
+  const margin = 4;
   for (const el of layer.querySelectorAll(".pin")) {
     const point = pinScreenPoint({ x: Number(el.dataset.nx), y: Number(el.dataset.ny) }, metrics, left, top);
-    el.style.left = `${point.x}px`;
-    el.style.top = `${point.y}px`;
+    if (!el.dataset.labelW) {
+      el.dataset.labelW = String(el.offsetWidth || 60);
+      el.dataset.labelH = String(el.offsetHeight || 24);
+    }
+    const w = Number(el.dataset.labelW);
+    const h = Number(el.dataset.labelH);
+    const lift = el.classList.contains("place-pin") ? 1.3 : 1.2;
+    const offscreen =
+      point.x < 0 || point.x > metrics.box.width || point.y < 0 || point.y > metrics.box.height;
+    // Try above the point first, then below/left/right, before hiding.
+    const candidates = [
+      [point.x, point.y],
+      [point.x, point.y + 6 + lift * h],
+      [point.x - w / 2 - 8, point.y + (lift - 0.5) * h],
+      [point.x + w / 2 + 8, point.y + (lift - 0.5) * h],
+    ];
+    let x = point.x;
+    let y = point.y;
+    let rect = null;
+    for (const [cx, cy] of candidates) {
+      const nx = Math.min(metrics.box.width - margin - w / 2, Math.max(margin + w / 2, cx));
+      const ny = Math.min(
+        metrics.box.height - margin + (lift - 1) * h,
+        Math.max(margin + lift * h, cy),
+      );
+      const next = { left: nx - w / 2 - 3, right: nx + w / 2 + 3, top: ny - lift * h - 2, bottom: ny - (lift - 1) * h + 2 };
+      const collides = placed.some(
+        (other) => next.left < other.right && next.right > other.left && next.top < other.bottom && next.bottom > other.top,
+      );
+      x = nx;
+      y = ny;
+      rect = next;
+      if (!collides) break;
+      rect = null;
+    }
+    const hide = offscreen || !rect;
+    el.classList.toggle("pin-hidden", hide);
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    if (!hide) placed.push(rect);
   }
 }
 
@@ -1566,7 +1620,15 @@ function layoutLabels(metrics, left, top) {
     if (dest.tier === 3) return view.scale >= 1.78;
     return view.scale >= SECONDARY_ZOOM;
   }).sort((a, b) => {
-    const rank = (dest) => (PRIMARY.has(dest.id) ? 0 : EASTERN.has(dest.id) ? 1 : 2);
+    const primaryOrder = ["bangkok", "chiang-mai", "phuket", "koh-samui", "krabi", "pai"];
+    const rank = (dest) =>
+      dest.id === state.destination
+        ? 0
+        : PRIMARY.has(dest.id)
+          ? 1 + primaryOrder.indexOf(dest.id) / 10
+          : EASTERN.has(dest.id) || dest.tier === 1
+            ? 2
+            : 3;
     return rank(a) - rank(b);
   });
   const html = [];
@@ -1582,7 +1644,7 @@ function layoutLabels(metrics, left, top) {
     const places = [...PLACES].sort((a, b) => {
       const aPri = a.category === state.category ? 0 : 1;
       const bPri = b.category === state.category ? 0 : 1;
-      return aPri - bPri;
+      return aPri - bPri || (b.rating || 0) - (a.rating || 0);
     });
     for (const place of places) {
       if (state.kosherOnly && state.category === "restaurants" && place.category === "restaurants" && !place.kosher) {
@@ -1599,6 +1661,7 @@ function layoutLabels(metrics, left, top) {
     }
   }
   layer.innerHTML = html.join("");
+  positionPinsLive(metrics, left, top);
 }
 
 function paintRegion() {
@@ -1685,6 +1748,14 @@ function clearDestinationSelection() {
   }
   render();
   replaceHistory();
+  // Deselecting a city returns to the whole-Thailand view.
+  resetView();
+}
+
+function markMapHintSeen() {
+  if (state.mapHintSeen) return;
+  state.mapHintSeen = true;
+  localStorage.setItem(MAP_HINT_KEY, "1");
 }
 
 function toggleMapDestination(id) {
@@ -2087,6 +2158,7 @@ function openCategory(category, destination = state.destination) {
 }
 
 function selectDestination(id, { openPicker = false } = {}) {
+  markMapHintSeen();
   state.destination = id === "all" ? null : id;
   state.screen = "map";
   state.placeId = null;
@@ -2442,6 +2514,13 @@ function onClick(event) {
     state.authTab = tab.getAttribute("data-auth-tab");
     state.authError = "";
     state.authNote = "";
+    render();
+    return;
+  }
+
+  const searchExample = event.target.closest("[data-search-example]");
+  if (searchExample) {
+    state.query = searchExample.getAttribute("data-search-example") || "";
     render();
     return;
   }
@@ -3190,6 +3269,18 @@ async function boot() {
   else render();
   historyReady = true;
   app.addEventListener("click", onClick);
+  // A missing/broken place photo should never show as a blank grey box.
+  app.addEventListener(
+    "error",
+    (event) => {
+      const img = event.target;
+      if (img instanceof HTMLImageElement && img.classList.contains("card-photo") && !img.dataset.fallback) {
+        img.dataset.fallback = "1";
+        img.src = "/og.jpg";
+      }
+    },
+    true,
+  );
   app.addEventListener("input", onInput);
   app.addEventListener("change", onChange);
   app.addEventListener("submit", onSubmit);

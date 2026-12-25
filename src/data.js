@@ -400,7 +400,7 @@ const PLACES_BASE = [
     category: "restaurants",
     destination: "bangkok",
     photo: "/photos/err-bangkok.jpg",
-    name: { en: "Err", he: "Err" },
+    name: { en: "Err Restaurant", he: "מסעדת Err" },
     area: { en: "Phra Nakhon, Bangkok", he: "פרה נקון, בנגקוק" },
     blurb: { en: "Thai cooking in an old house. Seasonal, and not cheap.", he: "בישול תאילנדי בבית ישן. עונתי, ולא זול." },
     neighborhood: { en: "Old town, west of Khao San.", he: "העיר העתיקה, מערבית לקאו סן." },

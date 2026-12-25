@@ -371,6 +371,7 @@ html[dir="rtl"] .region-bubble {
   font-weight: 700;
   font-size: 13px;
   padding: 6px 10px;
+  white-space: nowrap;
 }
 .region-bubble .weather-card {
   margin-top: 8px;
@@ -379,15 +380,15 @@ html[dir="rtl"] .region-bubble {
 }
 .region-bubble .clear-link {
   display: inline-block;
-  margin-top: 8px;
-  border: 0;
-  padding: 0;
-  background: transparent;
+  margin-top: 0;
+  border: 1.5px solid #8a7a4d;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #fffdf4;
   color: #2a2a2a;
   font-weight: 700;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 .clear-region {
   border: 0;
@@ -421,6 +422,7 @@ html[dir="rtl"] .region-bubble {
   z-index: 2;
 }
 .pin.active { background: #fff; outline: 2px solid var(--blue); }
+.pin.pin-hidden { visibility: hidden; pointer-events: none; }
 .pin.place-pin {
   z-index: 1;
   display: inline-flex;
@@ -597,7 +599,7 @@ html[dir="rtl"] .back-btn svg { transform: scaleX(-1); }
   height: 64px;
   object-fit: cover;
   border-radius: 14px;
-  background: #d7e6cf;
+  background: linear-gradient(135deg, #f6d98a, #a8c8a0);
 }
 .card h3 {
   margin: 0;
@@ -1002,6 +1004,24 @@ html[dir="rtl"] .detail h3 { text-align: right; }
   box-shadow: var(--shadow);
 }
 html[dir="rtl"] .season-pill { left: auto; right: 12px; }
+.map-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  z-index: 5;
+  max-width: calc(100% - 112px);
+  text-align: center;
+  border-radius: 999px;
+  background: rgba(42, 42, 42, 0.82);
+  color: #fff8e6;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.35;
+  padding: 7px 14px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .chip {
   border: 0;
