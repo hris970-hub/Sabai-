@@ -906,5 +906,213 @@
   "bubbas-coffee-phangan": {
     "x": 0.34096,
     "y": 0.6684
+  },
+  "ao-nang-landmark-night-market": {
+    "x": 0.22152,
+    "y": 0.7591
+  },
+  "bamboo-island-phi-phi": {
+    "x": 0.21987,
+    "y": 0.77092
+  },
+  "barakuda-diving-phi-phi": {
+    "x": 0.21759,
+    "y": 0.77491
+  },
+  "big-blue-diving-tao": {
+    "x": 0.32696,
+    "y": 0.65118
+  },
+  "blanco-beach-bar-hostel": {
+    "x": 0.21763,
+    "y": 0.77478
+  },
+  "blanco-hideout-railay": {
+    "x": 0.22488,
+    "y": 0.76065
+  },
+  "blanco-hostel-lanta": {
+    "x": 0.24472,
+    "y": 0.78192
+  },
+  "blue-planet-divers-lanta": {
+    "x": 0.24524,
+    "y": 0.77971
+  },
+  "centara-ao-nang": {
+    "x": 0.22301,
+    "y": 0.75979
+  },
+  "cosmic-restaurant-phi-phi": {
+    "x": 0.21755,
+    "y": 0.77496
+  },
+  "efe-mediterranean-phi-phi": {
+    "x": 0.21749,
+    "y": 0.77499
+  },
+  "emerald-pool-krabi": {
+    "x": 0.26886,
+    "y": 0.76525
+  },
+  "fishbowl-beach-bar": {
+    "x": 0.32683,
+    "y": 0.65149
+  },
+  "garlic-1992-phi-phi": {
+    "x": 0.21767,
+    "y": 0.77487
+  },
+  "haadtien-beach-resort": {
+    "x": 0.3273,
+    "y": 0.65295
+  },
+  "hong-island-krabi": {
+    "x": 0.20771,
+    "y": 0.75722
+  },
+  "john-suwan-viewpoint": {
+    "x": 0.32702,
+    "y": 0.65325
+  },
+  "kantiang-bay": {
+    "x": 0.24884,
+    "y": 0.78774
+  },
+  "klong-dao-beach": {
+    "x": 0.24411,
+    "y": 0.78047
+  },
+  "kodam-kitchen-aonang": {
+    "x": 0.22238,
+    "y": 0.75932
+  },
+  "koh-nang-yuan": {
+    "x": 0.32547,
+    "y": 0.65029
+  },
+  "krabi-seabass-hotel": {
+    "x": 0.23228,
+    "y": 0.75766
+  },
+  "lanta-castaway": {
+    "x": 0.24468,
+    "y": 0.78226
+  },
+  "lanta-old-town": {
+    "x": 0.25084,
+    "y": 0.78586
+  },
+  "layana-lanta": {
+    "x": 0.24446,
+    "y": 0.78169
+  },
+  "loro-loco-lanta": {
+    "x": 0.24485,
+    "y": 0.7818
+  },
+  "milk-and-honey-tao": {
+    "x": 0.32689,
+    "y": 0.65267
+  },
+  "monkey-beach-phi-phi": {
+    "x": 0.21645,
+    "y": 0.77474
+  },
+  "mu-ko-lanta-national-park": {
+    "x": 0.25126,
+    "y": 0.78917
+  },
+  "phi-phi-natural-resort": {
+    "x": 0.21639,
+    "y": 0.77279
+  },
+  "phi-phi-the-beach-resort": {
+    "x": 0.2191,
+    "y": 0.77553
+  },
+  "phi-phi-viewpoint": {
+    "x": 0.21807,
+    "y": 0.77462
+  },
+  "phra-nang-cave-beach": {
+    "x": 0.22434,
+    "y": 0.76103
+  },
+  "pileh-lagoon": {
+    "x": 0.21698,
+    "y": 0.77788
+  },
+  "pp-princess-resort": {
+    "x": 0.21752,
+    "y": 0.77489
+  },
+  "railay-bay-resort": {
+    "x": 0.22432,
+    "y": 0.7608
+  },
+  "roctopus-dive-tao": {
+    "x": 0.32695,
+    "y": 0.65116
+  },
+  "saii-phi-phi-island-village": {
+    "x": 0.2175,
+    "y": 0.77382
+  },
+  "sairee-cottage-resort": {
+    "x": 0.32687,
+    "y": 0.65129
+  },
+  "saladan-walking-street": {
+    "x": 0.24492,
+    "y": 0.77974
+  },
+  "schnitzel-challah-krabi": {
+    "x": 0.22155,
+    "y": 0.75907
+  },
+  "sensi-paradise-beach-resort": {
+    "x": 0.32612,
+    "y": 0.65215
+  },
+  "shark-bay-thian-og": {
+    "x": 0.32731,
+    "y": 0.65296
+  },
+  "slinky-beach-bar-phi-phi": {
+    "x": 0.21753,
+    "y": 0.77484
+  },
+  "srilanta-resort": {
+    "x": 0.24635,
+    "y": 0.78575
+  },
+  "tanote-bay": {
+    "x": 0.32895,
+    "y": 0.65195
+  },
+  "tarna-align-resort": {
+    "x": 0.32785,
+    "y": 0.6513
+  },
+  "tiger-cave-temple-krabi": {
+    "x": 0.23332,
+    "y": 0.75484
+  },
+  "twin-lotus-lanta": {
+    "x": 0.24397,
+    "y": 0.78006
+  },
+  "whitening-sairee": {
+    "x": 0.32685,
+    "y": 0.65147
+  },
+  "why-not-bar-lanta": {
+    "x": 0.24853,
+    "y": 0.78757
+  },
+  "yang-garden-lanta": {
+    "x": 0.24477,
+    "y": 0.7827
   }
 }

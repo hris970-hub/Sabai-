@@ -23,6 +23,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thong_Nai_Pan_beach_Ko_Phangan.jpg",
     "title": "Thong_Nai_Pan_beach_Ko_Phangan.jpg"
   },
+  "ao-nang-landmark-night-market": {
+    "author": "Ilya Plekhanov",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khanom_bueang_01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khanom_bueang_01.jpg",
+    "title": "Khanom_bueang_01.jpg"
+  },
   "ayutthaya-night-market": {
     "author": "Per Meistrup",
     "kind": "area",
@@ -38,6 +46,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koyao_Island_Resort_pool_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koyao_Island_Resort_pool_-_panoramio.jpg",
     "title": "Koyao Island Resort pool - panoramio.jpg"
+  },
+  "bamboo-island-phi-phi": {
+    "author": "Maksym Kozlenko",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bamboo_Beach%2C_Ko_Mai_Phai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_Beach%2C_Ko_Mai_Phai.jpg",
+    "title": "Bamboo_Beach,_Ko_Mai_Phai.jpg"
   },
   "ban-watcharachai": {
     "author": "Diego Delso",
@@ -63,6 +79,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Israeli_breakfast_in_Tel_Aviv.jpg",
     "title": "Liat Portal for Foodie Disorder - Israeli breakfast in Tel Aviv.jpg"
   },
+  "barakuda-diving-phi-phi": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phi_Phi_Island%2C_Tonsai_Pier_%286222524019%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phi_Phi_Island%2C_Tonsai_Pier_%286222524019%29.jpg",
+    "title": "Phi_Phi_Island,_Tonsai_Pier_(6222524019).jpg"
+  },
   "barracuda-tao": {
     "author": "Whatsinaname",
     "kind": "area",
@@ -78,6 +102,46 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Whaleshark_KohChang6.png?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whaleshark_KohChang6.png",
     "title": "Whaleshark KohChang6.png"
+  },
+  "big-blue-diving-tao": {
+    "author": "Amada44",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Diving_boat_at_Koh_Tao%2C_Thailand_1075.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diving_boat_at_Koh_Tao%2C_Thailand_1075.jpg",
+    "title": "Diving_boat_at_Koh_Tao,_Thailand_1075.jpg"
+  },
+  "blanco-beach-bar-hostel": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_Bay.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay.jpg",
+    "title": "Loh_Dalum_Bay.jpg"
+  },
+  "blanco-hideout-railay": {
+    "author": "deror_avi",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Railay_P1120031.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_Railay_P1120031.JPG",
+    "title": "East_Railay_P1120031.JPG"
+  },
+  "blanco-hostel-lanta": {
+    "author": "Tom Ek",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lanta_sunset_%2832666575686%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lanta_sunset_%2832666575686%29.jpg",
+    "title": "Koh_Lanta_sunset_(32666575686).jpg"
+  },
+  "blue-planet-divers-lanta": {
+    "author": "portioid",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Spotfin_Lionfish%2C_Hin_Daeng%2C_Koh_Lanta%2C_Thailand_imported_from_iNaturalist_photo_340436981.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spotfin_Lionfish%2C_Hin_Daeng%2C_Koh_Lanta%2C_Thailand_imported_from_iNaturalist_photo_340436981.jpg",
+    "title": "Spotfin_Lionfish,_Hin_Daeng,_Koh_Lanta,_Thailand_imported_from_iNaturalist_photo_340436981.jpg"
   },
   "blue-rice-kanchanaburi": {
     "author": "Basile Morin",
@@ -134,6 +198,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_at_Bang_Tao_beach_-_01.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Bang_Tao_beach_-_01.jpg",
     "title": "Sunset at Bang Tao beach - 01.jpg"
+  },
+  "centara-ao-nang": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_panorama_1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_1.jpg",
+    "title": "Ao_Nang_beach_panorama_1.jpg"
   },
   "centara-udon": {
     "author": "Stefan Fussan",
@@ -279,6 +351,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Haad_Rin_street03-2004.jpg",
     "title": "Koh_Phangan_Haad_Rin_street03-2004.jpg"
   },
+  "cosmic-restaurant-phi-phi": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Ton_Sai_Pier.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Ton_Sai_Pier.jpg",
+    "title": "View_of_Ton_Sai_Pier.jpg"
+  },
   "dewa-koh-chang": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -295,6 +375,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milk_bath_spa_in_DVN_(2413988302).jpg",
     "title": "Milk bath spa in DVN (2413988302).jpg"
   },
+  "efe-mediterranean-phi-phi": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ton_Sai_Bay.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ton_Sai_Bay.jpg",
+    "title": "Ton_Sai_Bay.jpg"
+  },
   "elephant-nature-park": {
     "author": "Chirstelle EL JAMALI",
     "kind": "exact",
@@ -302,6 +390,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_d%27Asie_%28Elephant_nature_park%2C_Tha%C3%AFlande%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
     "title": "Elephant d'Asie (Elephant nature park, Thaïlande).jpg"
+  },
+  "emerald-pool-krabi": {
+    "author": "Karelj",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Emerald_pool_park%2C_Krabi_provicne%2C_Thailand_2018_4.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emerald_pool_park%2C_Krabi_provicne%2C_Thailand_2018_4.jpg",
+    "title": "Emerald_pool_park,_Krabi_provicne,_Thailand_2018_4.jpg"
   },
   "err-bangkok": {
     "author": "azq123",
@@ -327,6 +423,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui_(THAILAND-LANDSCAPE)_(4568298226).jpg",
     "title": "Koh Samui (THAILAND-LANDSCAPE) (4568298226).jpg"
   },
+  "fishbowl-beach-bar": {
+    "author": "Nick Steemans",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Tao_beach_in_the_evening_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_beach_in_the_evening_-_panoramio.jpg",
+    "title": "Koh_Tao_beach_in_the_evening_-_panoramio.jpg"
+  },
   "fishermans-phangan": {
     "author": "Davide Dioporto",
     "kind": "area",
@@ -334,6 +438,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Work_on_boat_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Work_on_boat_-_panoramio.jpg",
     "title": "Work_on_boat_-_panoramio.jpg"
+  },
+  "garlic-1992-phi-phi": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonsai_Pier.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonsai_Pier.jpg",
+    "title": "Tonsai_Pier.jpg"
   },
   "granmonte": {
     "author": "Phong  Phat G",
@@ -359,6 +471,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haad_Yao%2C_Ko_Phangan_in_2023_1.jpg",
     "title": "Haad_Yao,_Ko_Phangan_in_2023_1.jpg"
   },
+  "haadtien-beach-resort": {
+    "author": "Kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Shark_Bay_Ko_Tao_Villas.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shark_Bay_Ko_Tao_Villas.jpg",
+    "title": "Shark_Bay_Ko_Tao_Villas.jpg"
+  },
   "half-moon-festival": {
     "author": "Per Meistrup",
     "kind": "area",
@@ -382,6 +502,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_5.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_5.jpg",
     "title": "Ao Nang beach 5.jpg"
+  },
+  "hong-island-krabi": {
+    "author": "Vladimir Pankratov",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lagoon_of_Hong_island.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lagoon_of_Hong_island.jpg",
+    "title": "Lagoon_of_Hong_island.jpg"
   },
   "horizon-pattaya": {
     "author": "PattayaPatrol",
@@ -439,6 +567,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sukhumvit_soi_20,_Bangkok,_at_night.jpg",
     "title": "Sukhumvit soi 20, Bangkok, at night.jpg"
   },
+  "john-suwan-viewpoint": {
+    "author": "kallerna",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/John-Suwan_Viewpoint_Ko_Tao_2.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:John-Suwan_Viewpoint_Ko_Tao_2.jpg",
+    "title": "John-Suwan_Viewpoint_Ko_Tao_2.jpg"
+  },
   "jomtien-beach": {
     "author": "Pescov",
     "kind": "exact",
@@ -454,6 +590,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC_2094_Evening_buzz_at_a_busy_night_market_-_food_stalls_colorful_lights_and_people_strolling_through_the_crowded_aisle.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_2094_Evening_buzz_at_a_busy_night_market_-_food_stalls_colorful_lights_and_people_strolling_through_the_crowded_aisle.jpg",
     "title": "DFC 2094 Evening buzz at a busy night market - food stalls colorful lights and people strolling through the crowded aisle.jpg"
+  },
+  "kantiang-bay": {
+    "author": "Stefan Fussan",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_-_Kantiang_Bay_-_0001-Pano.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Kantiang_Bay_-_0001-Pano.jpg",
+    "title": "Ko_Lanta_-_Kantiang_Bay_-_0001-Pano.jpg"
   },
   "khao-sok-spa": {
     "author": "Wanjak Atikomchakorn",
@@ -495,6 +639,30 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Kut,_Thailand,_Island_waterfall_and_lake.jpg",
     "title": "Koh Kut, Thailand, Island waterfall and lake.jpg"
   },
+  "klong-dao-beach": {
+    "author": "Vaclav Zrno",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lanta_Island_resort_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lanta_Island_resort_-_panoramio.jpg",
+    "title": "Lanta_Island_resort_-_panoramio.jpg"
+  },
+  "kodam-kitchen-aonang": {
+    "author": "Takeaway",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaeng_matsaman_kai.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaeng_matsaman_kai.JPG",
+    "title": "Kaeng_matsaman_kai.JPG"
+  },
+  "koh-nang-yuan": {
+    "author": "Pavel Bondarchuk",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_sand_of_koh_nang_yuan_island_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_sand_of_koh_nang_yuan_island_-_panoramio.jpg",
+    "title": "White_sand_of_koh_nang_yuan_island_-_panoramio.jpg"
+  },
   "kosher-place-phuket": {
     "author": "Ewong17",
     "kind": "area",
@@ -502,6 +670,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Patong_Beach_in_Phuket.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patong_Beach_in_Phuket.jpg",
     "title": "Patong Beach in Phuket.jpg"
+  },
+  "krabi-seabass-hotel": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Krabi_-_Khao_Khanab_Nam_-_0004.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krabi_-_Khao_Khanab_Nam_-_0004.jpg",
+    "title": "Krabi_-_Khao_Khanab_Nam_-_0004.jpg"
   },
   "krabi-town-market": {
     "author": "Edson Aoki",
@@ -511,6 +687,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krabi_Night_Market_(cropped).JPG",
     "title": "Krabi Night Market (cropped).JPG"
   },
+  "lanta-castaway": {
+    "author": "Luděk Chmurovský",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_panoramio_%283%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_panoramio_%283%29.jpg",
+    "title": "Long_Beach_-_panoramio_(3).jpg"
+  },
+  "lanta-old-town": {
+    "author": "Stefan Fussan",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_-_Lanta_Old_Town_-_0043.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_0043.jpg",
+    "title": "Ko_Lanta_-_Lanta_Old_Town_-_0043.jpg"
+  },
   "lanta-old-town-market": {
     "author": "Stefan Fussan",
     "kind": "exact",
@@ -518,6 +710,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_-_Lanta_Old_Town_-_Stadtansicht_-_0020.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_Stadtansicht_-_0020.jpg",
     "title": "Ko Lanta - Lanta Old Town - Stadtansicht - 0020.jpg"
+  },
+  "layana-lanta": {
+    "author": "Владимир Е",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
+    "title": "Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg"
   },
   "legendha-spa": {
     "author": "Chainwit.",
@@ -567,6 +767,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lanta_sunset_(32666575686).jpg",
     "title": "Koh Lanta sunset (32666575686).jpg"
   },
+  "loro-loco-lanta": {
+    "author": "Максим Улитин",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2816%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2816%29.jpg",
+    "title": "Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(16).jpg"
+  },
   "mae-haad-market": {
     "author": "Unknown",
     "kind": "area",
@@ -591,6 +799,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_Street_Night_view_2018.jpg",
     "title": "Walking Street Night view 2018.jpg"
   },
+  "milk-and-honey-tao": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chalok_Baan_Kao_Bay%2C_Koh_Tao_%2848109553932%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chalok_Baan_Kao_Bay%2C_Koh_Tao_%2848109553932%29.jpg",
+    "title": "Chalok_Baan_Kao_Bay,_Koh_Tao_(48109553932).jpg"
+  },
   "milky-bay-resort": {
     "author": "Christophe95",
     "kind": "area",
@@ -598,6 +814,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg",
     "title": "Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg"
+  },
+  "monkey-beach-phi-phi": {
+    "author": "Alexey Komarov",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Monkey_Beach_at_Phi_Phi_Don_Island_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monkey_Beach_at_Phi_Phi_Don_Island_-_panoramio.jpg",
+    "title": "Monkey_Beach_at_Phi_Phi_Don_Island_-_panoramio.jpg"
+  },
+  "mu-ko-lanta-national-park": {
+    "author": "Krzysztof Golik",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lighthouse_in_Mu_Ko_Lanta_NP_%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lighthouse_in_Mu_Ko_Lanta_NP_%281%29.jpg",
+    "title": "Lighthouse_in_Mu_Ko_Lanta_NP_(1).jpg"
   },
   "mum-aroi": {
     "author": "Weldon Kennedy from London, UK",
@@ -695,6 +927,38 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steep_road_palm_plantations_Koh_Phangan_Surat_Thani_sunrise.jpg",
     "title": "Steep_road_palm_plantations_Koh_Phangan_Surat_Thani_sunrise.jpg"
   },
+  "phi-phi-natural-resort": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Laemtong_Beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laemtong_Beach.jpg",
+    "title": "Laemtong_Beach.jpg"
+  },
+  "phi-phi-the-beach-resort": {
+    "author": "Anton Zelenov",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Tail_boat_Phi_Phi_Don_01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Tail_boat_Phi_Phi_Don_01.jpg",
+    "title": "Long_Tail_boat_Phi_Phi_Don_01.jpg"
+  },
+  "phi-phi-viewpoint": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Ko_Phi_Phi_Don_and_Ko_Phi_Phi_Le.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Ko_Phi_Phi_Don_and_Ko_Phi_Phi_Le.jpg",
+    "title": "View_of_Ko_Phi_Phi_Don_and_Ko_Phi_Phi_Le.jpg"
+  },
+  "phra-nang-cave-beach": {
+    "author": "kallerna",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phra_Nang_beach_10.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phra_Nang_beach_10.jpg",
+    "title": "Phra_Nang_beach_10.jpg"
+  },
   "phu-thok-chiang-khan": {
     "author": "Christophe95",
     "kind": "exact",
@@ -702,6 +966,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phu_Thok_3.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phu_Thok_3.jpg",
     "title": "Phu Thok 3.jpg"
+  },
+  "pileh-lagoon": {
+    "author": "Vincent",
+    "kind": "exact",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Phi_Leh_Lagoon_1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Phi_Leh_Lagoon_1.jpg",
+    "title": "Ao_Phi_Leh_Lagoon_1.jpg"
   },
   "pimalai-lanta": {
     "author": "Fabio Achilli",
@@ -719,6 +991,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_restaurant_.jpg",
     "title": "Italian restaurant .jpg"
   },
+  "pp-princess-resort": {
+    "author": "Krzysztof Golik",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_beach_%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_beach_%281%29.jpg",
+    "title": "Loh_Dalum_beach_(1).jpg"
+  },
   "pullman-khon-kaen": {
     "author": "Rawipad C.KKU from Khon Kaen, Thailand",
     "kind": "area",
@@ -734,6 +1014,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rachamankha.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rachamankha.jpg",
     "title": "Rachamankha.jpg"
+  },
+  "railay-bay-resort": {
+    "author": "Wendy Harman",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Railay.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railay.jpg",
+    "title": "Railay.jpg"
   },
   "raya-phuket": {
     "author": "Mussi Katz from Israel",
@@ -767,6 +1055,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:201303311401a_Andaman_Princess_Resort_%26_Spa.jpg",
     "title": "201303311401a Andaman Princess Resort & Spa.jpg"
   },
+  "roctopus-dive-tao": {
+    "author": "Amada44",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Diving_Ko_Tao%2C_Thailand_1055.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diving_Ko_Tao%2C_Thailand_1055.jpg",
+    "title": "Diving_Ko_Tao,_Thailand_1055.jpg"
+  },
   "route-66": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -782,6 +1078,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sai_Kaew_Beach.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sai_Kaew_Beach.jpg",
     "title": "Sai Kaew Beach.jpg"
+  },
+  "saii-phi-phi-island-village": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Ba_Kao_Bay.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Ba_Kao_Bay.jpg",
+    "title": "Loh_Ba_Kao_Bay.jpg"
+  },
+  "sairee-cottage-resort": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sairee_Beach%2C_Koh_Tao_%2848114176791%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sairee_Beach%2C_Koh_Tao_%2848114176791%29.jpg",
+    "title": "Sairee_Beach,_Koh_Tao_(48114176791).jpg"
   },
   "sala-ayutthaya": {
     "author": "Radosław Botev",
@@ -799,6 +1111,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spa_massage_parlor_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
     "title": "Spa massage parlor in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg"
   },
+  "saladan-walking-street": {
+    "author": "Neitram",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_koh_lanta_ban_saladan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand_koh_lanta_ban_saladan.jpg",
+    "title": "Thailand_koh_lanta_ban_saladan.jpg"
+  },
+  "schnitzel-challah-krabi": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach.jpg",
+    "title": "Ao_Nang_beach.jpg"
+  },
   "seaflower-bungalows": {
     "author": "Christophe95",
     "kind": "area",
@@ -806,6 +1134,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Salad_Beach_2.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_Beach_2.jpg",
     "title": "Salad_Beach_2.jpg"
+  },
+  "sensi-paradise-beach-resort": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boats_on_Sairee_beach_Mae_Haad_Ko_Tao.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boats_on_Sairee_beach_Mae_Haad_Ko_Tao.jpg",
+    "title": "Boats_on_Sairee_beach_Mae_Haad_Ko_Tao.jpg"
+  },
+  "shark-bay-thian-og": {
+    "author": "Charles J. Sharp",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Shark_Bay_from_Jamahkiri_Dive_Resort%2C_Koh_Tao%2C_Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shark_Bay_from_Jamahkiri_Dive_Resort%2C_Koh_Tao%2C_Thailand.jpg",
+    "title": "Shark_Bay_from_Jamahkiri_Dive_Resort,_Koh_Tao,_Thailand.jpg"
   },
   "shiralea-phangan": {
     "author": "Renek78",
@@ -831,6 +1175,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mediterranean_food_in_an_Ikarian_restaurant.jpg",
     "title": "Mediterranean food in an Ikarian restaurant.jpg"
   },
+  "slinky-beach-bar-phi-phi": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_Bay_in_the_evening.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay_in_the_evening.jpg",
+    "title": "Loh_Dalum_Bay_in_the_evening.jpg"
+  },
+  "srilanta-resort": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Klong_Nin_Beach%2C_Koh_Lanta.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klong_Nin_Beach%2C_Koh_Lanta.jpg",
+    "title": "Klong_Nin_Beach,_Koh_Lanta.jpg"
+  },
   "sukhothai-night-market": {
     "author": "Dragfyre",
     "kind": "area",
@@ -846,6 +1206,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Samui_jungle.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samui_jungle.jpg",
     "title": "Samui jungle.jpg"
+  },
+  "tanote-bay": {
+    "author": "Fabio Achilli",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanote_Bay%2C_Koh_Tao_%2848114018028%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tanote_Bay%2C_Koh_Tao_%2848114018028%29.jpg",
+    "title": "Tanote_Bay,_Koh_Tao_(48114018028).jpg"
+  },
+  "tarna-align-resort": {
+    "author": "Fabio Achilli",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sairee_Beach%2C_Koh_Tao_%2848114225568%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sairee_Beach%2C_Koh_Tao_%2848114225568%29.jpg",
+    "title": "Sairee_Beach,_Koh_Tao_(48114225568).jpg"
   },
   "the-siam": {
     "author": "Diego Delso",
@@ -863,6 +1239,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SunriseAtThongNaiPan.jpg",
     "title": "SunriseAtThongNaiPan.jpg"
   },
+  "tiger-cave-temple-krabi": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Krabi%2C_Tiger_Cave_Temple%2C_Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krabi%2C_Tiger_Cave_Temple%2C_Thailand.jpg",
+    "title": "Krabi,_Tiger_Cave_Temple,_Thailand.jpg"
+  },
   "tohsang-ubon": {
     "author": "Oatz",
     "kind": "area",
@@ -878,6 +1262,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC_2592_Crowded_indoor_night_market_with_rows_of_food_stalls_and_diners_under_a_high_green_roof_illuminated_sign_reading_TON_TANN_above_the_scene.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_2592_Crowded_indoor_night_market_with_rows_of_food_stalls_and_diners_under_a_high_green_roof_illuminated_sign_reading_TON_TANN_above_the_scene.jpg",
     "title": "DFC 2592 Crowded indoor night market with rows of food stalls and diners under a high green roof illuminated sign reading TON TANN above the scene.jpg"
+  },
+  "twin-lotus-lanta": {
+    "author": "Tom Ek",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Lanta_%2832766532132%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lanta_%2832766532132%29.jpg",
+    "title": "Koh_Lanta_(32766532132).jpg"
   },
   "u-inchantree": {
     "author": "PumpkinSky",
@@ -918,6 +1310,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Siam%C3%A9s_en_concert_%C3%A0_Paris_le_7_octobre_2023.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siam%C3%A9s_en_concert_%C3%A0_Paris_le_7_octobre_2023.jpg",
     "title": "Siamés en concert à Paris le 7 octobre 2023.jpg"
+  },
+  "whitening-sairee": {
+    "author": "David Sim",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_south_end_of_Sairee_beach%2C_Koh_Tao%2C_Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_south_end_of_Sairee_beach%2C_Koh_Tao%2C_Thailand.jpg",
+    "title": "The_south_end_of_Sairee_beach,_Koh_Tao,_Thailand.jpg"
+  },
+  "why-not-bar-lanta": {
+    "author": "Alexey Komarov",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Why_not_bar%2C_Ko_Lanta_Yai%2C_April%2C_2018.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Why_not_bar%2C_Ko_Lanta_Yai%2C_April%2C_2018.jpg",
+    "title": "Why_not_bar,_Ko_Lanta_Yai,_April,_2018.jpg"
+  },
+  "yang-garden-lanta": {
+    "author": "Максим Улитин",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2815%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2815%29.jpg",
+    "title": "Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(15).jpg"
   },
   "zaatar-phuket": {
     "author": "Mohammad Shad Siddiqui",
