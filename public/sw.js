@@ -1,4 +1,4 @@
-const CACHE = "sabai-shell-v6";
+const CACHE = "sabai-shell-v7";
 const PHOTO_CACHE = "sabai-photos-v1";
 // Cap the photo cache so offline support cannot eat the phone's storage.
 // Oldest entries are trimmed first; place cards use small thumbnails, so
@@ -9,7 +9,6 @@ const PRECACHE = [
   "/index.html",
   "/manifest.json",
   "/manifest.webmanifest",
-  "/maps/thailand-relief.jpg",
   "/maps/meta.json",
   "/maps/places.json",
   "/maps/regions.json",

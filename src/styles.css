@@ -159,7 +159,9 @@ button { cursor: pointer; }
   backface-visibility: hidden;
   transition: none;
 }
-.map-world img {
+.map-world img,
+.map-world .map-art,
+.map-world .map-art svg {
   display: block;
   width: 100%;
   height: 100%;
