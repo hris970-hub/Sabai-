@@ -719,7 +719,6 @@ function pickerSheet() {
         <button class="pick-tile" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
         <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
         <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
-        <button class="pick-tile" data-action="budget">${icon("budget")}<span>${t("tripBudget")}</span><small>${t("budgetHint")}</small></button>
         <button class="pick-tile" data-action="events">${icon("events")}<span>${t("events")}</span><small>${t("eventsHint")}</small></button>
         ${
           isStandaloneApp()
