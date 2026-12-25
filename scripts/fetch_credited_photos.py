@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download credited place photos from Wikimedia Commons into public/photos/.
 
-The app currently loads the 220 credited replacement photos directly from
+The app currently loads the 271 credited replacement photos directly from
 Wikimedia Commons (remoteUrl in src/photo-credits.json) because they could
 not be committed as binary files. Run this script to bundle them locally
 instead; once the downloaded JPGs are committed, remoteUrl can be dropped

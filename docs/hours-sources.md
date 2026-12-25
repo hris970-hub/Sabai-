@@ -151,3 +151,28 @@ hours (official directory 08:00–17:00 vs park listings ~08:30–16:30),
 Amsterdam Bar entry fee/hours (reports span free-with-drink to 400 THB),
 Half Moon Festival dates (2027 calendar unpublished; editions move), Full Moon
 Party start time (evening–sunrise; gate fee ฿200 is organiser-side).
+
+## East islands expansion (2026-12-25)
+
+Verified hours are only those from the venue itself; everything else
+keeps category-approximate or hedged text. Full verification sources:
+`docs/places-sources.md`.
+
+| Place id | Hours shown in app | Source (official) | Notes |
+|---|---|---|---|
+| nong-bua-seafood | Daily 07:00–22:00 | https://nongbuaseafood.com/ | Both branches; listings say 09:30/10:00 opening |
+| el-greco-koh-chang | Daily 14:00–23:00 | https://elgrecothailand.com/ | Kai Bae branch |
+| fisherman-hut-kood | Daily 09:00–22:00 | Venue Instagram via thaiisles.com (Dec 2026) | |
+| bb-divers-kood | Daily 09:00–18:00 | https://bbdivers.com/koh-kood/dive-sites-koh-kood/ | |
+| baan-ploy-samed | Daily 11:00–22:00 | https://www.baanploysea.com/restaurants | Official page fetched 25 Dec 2026 |
+| maya-bar-lipe | Daily 18:00–02:15 | https://www.facebook.com/mayabarkohlipe/ | Venue's own listing |
+
+Hedged on purpose (sources conflict, nothing invented): Than Mayom
+Waterfall opening hour (08:00 vs 09:00, plus 2026 flood/restoration
+closures), Sabay Bar hours (18:00–02:00 venue Facebook vs 14:00–23:00
+listings), The Deck Bar hours and fire-show nights, Ploy Talay
+fire-show start (19:30/20:00/20:30), Naga Bar location/price/closing,
+Elephant Cafe hours (07:00–23:00 vs 08:00–22:00 listings), Zodiac bar
+hours (three conflicting versions), Koh Samet outer-island park fee
+(300 total vs 200+100 vs 400 total), Koh Rang park fee on Koh Kood
+dives (200 vs 400 THB by activity).

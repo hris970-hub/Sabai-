@@ -379,10 +379,6 @@
     "x": 0.49551,
     "y": 0.52076
   },
-  "soneva-kiri": {
-    "x": 0.60855,
-    "y": 0.569
-  },
   "klong-chao-beach": {
     "x": 0.60753,
     "y": 0.56941
@@ -1310,5 +1306,209 @@
   "summer-house-ayutthaya": {
     "x": 0.40433,
     "y": 0.42713
+  },
+  "kc-grande-koh-chang": {
+    "x": 0.57988,
+    "y": 0.54498
+  },
+  "dinso-koh-chang": {
+    "x": 0.58249,
+    "y": 0.54869
+  },
+  "pajamas-koh-chang": {
+    "x": 0.58161,
+    "y": 0.54741
+  },
+  "kai-bae-viewpoint": {
+    "x": 0.58221,
+    "y": 0.54975
+  },
+  "bang-bao-village": {
+    "x": 0.58435,
+    "y": 0.5523
+  },
+  "klong-prao-beach": {
+    "x": 0.58227,
+    "y": 0.54831
+  },
+  "than-mayom-waterfall": {
+    "x": 0.59001,
+    "y": 0.54679
+  },
+  "nong-bua-seafood": {
+    "x": 0.58162,
+    "y": 0.54742
+  },
+  "el-greco-koh-chang": {
+    "x": 0.58231,
+    "y": 0.54913
+  },
+  "sabay-bar-chang": {
+    "x": 0.58002,
+    "y": 0.54511
+  },
+  "koh-kood-resort": {
+    "x": 0.60749,
+    "y": 0.57116
+  },
+  "tolani-koh-kood": {
+    "x": 0.60822,
+    "y": 0.56995
+  },
+  "shantaa-koh-kood": {
+    "x": 0.60706,
+    "y": 0.56909
+  },
+  "high-season-koh-kood": {
+    "x": 0.60851,
+    "y": 0.57026
+  },
+  "mark-house-kood": {
+    "x": 0.60894,
+    "y": 0.56989
+  },
+  "bang-bao-beach-kood": {
+    "x": 0.60739,
+    "y": 0.57143
+  },
+  "ao-phrao-kood": {
+    "x": 0.61081,
+    "y": 0.57243
+  },
+  "makka-tree-kood": {
+    "x": 0.60998,
+    "y": 0.56831
+  },
+  "ao-yai-kood": {
+    "x": 0.6135,
+    "y": 0.57164
+  },
+  "deck-bar-kood": {
+    "x": 0.60747,
+    "y": 0.57117
+  },
+  "fisherman-hut-kood": {
+    "x": 0.60791,
+    "y": 0.56936
+  },
+  "bb-divers-kood": {
+    "x": 0.60863,
+    "y": 0.57016
+  },
+  "klong-chao-kayak": {
+    "x": 0.60853,
+    "y": 0.57016
+  },
+  "sai-kaew-beach-resort": {
+    "x": 0.49669,
+    "y": 0.5207
+  },
+  "paradee-samet": {
+    "x": 0.49447,
+    "y": 0.52268
+  },
+  "le-vimarn-samet": {
+    "x": 0.4949,
+    "y": 0.52067
+  },
+  "tubtim-samet": {
+    "x": 0.49552,
+    "y": 0.52107
+  },
+  "silver-sand-samet": {
+    "x": 0.49578,
+    "y": 0.52093
+  },
+  "stay-samed": {
+    "x": 0.4962,
+    "y": 0.52061
+  },
+  "ao-wong-duean": {
+    "x": 0.49517,
+    "y": 0.5215
+  },
+  "ao-hin-khok": {
+    "x": 0.49609,
+    "y": 0.52082
+  },
+  "samet-southern-tip": {
+    "x": 0.49455,
+    "y": 0.52299
+  },
+  "samet-snorkel-trips": {
+    "x": 0.49651,
+    "y": 0.52077
+  },
+  "ploy-talay-samet": {
+    "x": 0.4963,
+    "y": 0.52088
+  },
+  "jeps-restaurant-samet": {
+    "x": 0.49602,
+    "y": 0.52084
+  },
+  "baan-ploy-samed": {
+    "x": 0.49571,
+    "y": 0.52033
+  },
+  "naga-bar-samet": {
+    "x": 0.49578,
+    "y": 0.52093
+  },
+  "bundhaya-lipe": {
+    "x": 0.27272,
+    "y": 0.84043
+  },
+  "akira-lipe": {
+    "x": 0.27242,
+    "y": 0.84034
+  },
+  "castaway-lipe": {
+    "x": 0.27321,
+    "y": 0.84036
+  },
+  "bloom-hostel-lipe": {
+    "x": 0.27288,
+    "y": 0.84031
+  },
+  "sunrise-beach-lipe": {
+    "x": 0.27299,
+    "y": 0.84022
+  },
+  "sunset-beach-lipe": {
+    "x": 0.27216,
+    "y": 0.84008
+  },
+  "karma-beach-lipe": {
+    "x": 0.27278,
+    "y": 0.83994
+  },
+  "koh-adang": {
+    "x": 0.27227,
+    "y": 0.83747
+  },
+  "jabang-snorkeling": {
+    "x": 0.26815,
+    "y": 0.83896
+  },
+  "elephant-lipe": {
+    "x": 0.2727,
+    "y": 0.84035
+  },
+  "papaya-mom-lipe": {
+    "x": 0.27276,
+    "y": 0.84033
+  },
+  "maya-bar-lipe": {
+    "x": 0.27265,
+    "y": 0.8402
+  },
+  "zodiac-bar-lipe": {
+    "x": 0.27286,
+    "y": 0.83991
+  },
+  "forra-diving-lipe": {
+    "x": 0.2731,
+    "y": 0.84007
   }
 }
