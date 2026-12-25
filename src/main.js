@@ -1683,6 +1683,9 @@ function applyView(mode = "full") {
       livePinBand = pinBand();
       return;
     }
+    // Keep the selection outline/ring a steady on-screen size while
+    // pinch-zooming, without rebuilding the region SVG every frame.
+    updateRegionHighlightScale();
     positionPinsLive(metrics, left, top);
     return;
   }
@@ -1758,24 +1761,109 @@ function layoutLabels(metrics, left, top) {
   positionPinsLive(metrics, left, top);
 }
 
+// Selected-city highlight. Every destination gets a strong blue outline
+// around its region shape (white under-stroke for contrast on the relief
+// map, soft blue fill inside). Island regions are only a few viewBox units
+// across (Koh Lipe is 3x2 in the 1170x2340 viewBox), so an outline alone is
+// an invisible speck at whole-Thailand zoom; those also get a blue ring
+// centered on the destination pin. Sizes are in viewBox units and are
+// compensated for the current zoom in updateRegionHighlightScale() so the
+// highlight stays clearly visible without ballooning when zoomed in.
+// The layer itself is pointer-events:none (see .region-layer in styles.css),
+// so the ring never blocks taps.
+const REGION_OUTLINE_BLUE = "#1f7bff";
+const REGION_RING_MAX_DIM = 40; // regions this small (the 9 islands) get a ring
+const regionBoundsCache = new Map();
+let regionRing = null; // { baseRadius, minRadius } for the current selection
+
+function regionPathBounds(id, d) {
+  if (regionBoundsCache.has(id)) return regionBoundsCache.get(id);
+  const nums = String(d || "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) || [];
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (let i = 0; i < nums.length - 1; i += 2) {
+    minX = Math.min(minX, nums[i]);
+    maxX = Math.max(maxX, nums[i]);
+    minY = Math.min(minY, nums[i + 1]);
+    maxY = Math.max(maxY, nums[i + 1]);
+  }
+  const bounds = Number.isFinite(minX)
+    ? { width: maxX - minX, height: maxY - minY }
+    : { width: 0, height: 0 };
+  regionBoundsCache.set(id, bounds);
+  return bounds;
+}
+
+function updateRegionHighlightScale() {
+  const svg = document.querySelector("#region-layer");
+  if (!svg || !svg.firstElementChild) return;
+  // viewBox units per screen pixel shrink as the user zooms in; dividing by
+  // scale^0.7 keeps the on-screen stroke growing only gently (about 3px at
+  // whole-Thailand view on a phone, about 5px at max zoom).
+  const zoomComp = Math.pow(Math.max(1, view.scale), 0.7);
+  const outlineWidth = Math.max(2.8, 9 / zoomComp);
+  const underWidth = outlineWidth + Math.max(1.6, 4 / zoomComp);
+  const ringWidth = Math.max(2.4, 7.5 / zoomComp);
+  const setWidth = (selector, width) => {
+    const el = svg.querySelector(selector);
+    if (el) el.setAttribute("stroke-width", width.toFixed(2));
+  };
+  setWidth(".region-outline-under", underWidth);
+  setWidth(".region-outline", outlineWidth);
+  setWidth(".region-ring-under", ringWidth + Math.max(1.4, 3.5 / zoomComp));
+  setWidth(".region-ring", ringWidth);
+  const ring = svg.querySelector(".region-ring");
+  const ringUnder = svg.querySelector(".region-ring-under");
+  if (ring && regionRing) {
+    // Ring shrinks in viewBox units as you zoom (so it does not balloon on
+    // screen), but never inside the island's own outline.
+    const radius = Math.max(regionRing.baseRadius / Math.sqrt(Math.max(1, view.scale)), regionRing.minRadius);
+    ring.setAttribute("r", radius.toFixed(2));
+    if (ringUnder) ringUnder.setAttribute("r", radius.toFixed(2));
+  }
+  const dot = svg.querySelector(".region-pin-dot");
+  if (dot) dot.setAttribute("r", Math.max(2.6, 5.5 / zoomComp).toFixed(2));
+}
+
 function paintRegion() {
   const svg = document.querySelector("#region-layer");
   if (!svg) return;
-  const path = state.destination ? state.regions[state.destination] : "";
-  if (!path) {
+  const id = state.destination;
+  const path = id ? state.regions[id] : "";
+  const pin = id ? state.rawPins?.[id] : null;
+  regionRing = null;
+  if (!path && !pin) {
     svg.innerHTML = "";
     return;
   }
-  svg.innerHTML = `<defs>
-      <filter id="region-glow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="10" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-    </defs>
-    <path d="${path}" fill="rgba(126, 184, 255, 0.42)" stroke="#cfe6ff" stroke-width="4" filter="url(#region-glow)" />`;
+  const bounds = path ? regionPathBounds(id, path) : { width: 0, height: 0 };
+  const isTiny = Math.max(bounds.width, bounds.height) < REGION_RING_MAX_DIM;
+  let ringHtml = "";
+  let dotHtml = "";
+  if (isTiny && pin) {
+    const cx = (pin.x * 1170).toFixed(1);
+    const cy = (pin.y * 2340).toFixed(1);
+    const halfDiag = Math.hypot(bounds.width, bounds.height) / 2;
+    regionRing = {
+      baseRadius: Math.min(46, Math.max(32, halfDiag + 20)),
+      minRadius: halfDiag + 9,
+    };
+    ringHtml = `
+    <circle class="region-ring-under" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="rgba(64, 156, 255, 0.14)" stroke="rgba(255, 255, 255, 0.92)" />
+    <circle class="region-ring" cx="${cx}" cy="${cy}" r="${regionRing.baseRadius}" fill="none" stroke="${REGION_OUTLINE_BLUE}" />`;
+    dotHtml = `
+    <circle class="region-pin-dot" cx="${cx}" cy="${cy}" r="5.5" fill="${REGION_OUTLINE_BLUE}" stroke="#fff" stroke-width="2" />`;
+  }
+  const pathHtml = path
+    ? `
+    <path class="region-outline-under" d="${path}" fill="none" stroke="rgba(255, 255, 255, 0.92)" stroke-linejoin="round" />
+    <path class="region-fill" d="${path}" fill="rgba(64, 156, 255, 0.30)" stroke="none" />
+    <path class="region-outline" d="${path}" fill="none" stroke="${REGION_OUTLINE_BLUE}" stroke-linejoin="round" />`
+    : "";
+  svg.innerHTML = `${ringHtml}${pathHtml}${dotHtml}`;
+  updateRegionHighlightScale();
 }
 
 let regionHitCtx = null;
