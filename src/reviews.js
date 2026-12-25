@@ -1,4 +1,5 @@
-import { displayName, isSignedIn, authState } from "./auth.js";
+import { isSignedIn, authState } from "./auth.js";
+import { profileState, publicName } from "./profiles.js";
 import { supabase } from "./supabase.js";
 
 const MAX_PHOTOS = 4;
@@ -132,7 +133,7 @@ function photoList(item) {
 
 export function reviewsSection(t, lang) {
   reviewState.signedIn = isSignedIn();
-  reviewState.viewerName = displayName();
+  reviewState.viewerName = publicName(profileState.profile);
   const rounded = roundAverage(reviewState.average);
   const summary =
     reviewState.count > 0
@@ -209,7 +210,7 @@ export async function loadReviews(placeId) {
   reviewState.loading = true;
   reviewState.error = "";
   reviewState.signedIn = isSignedIn();
-  reviewState.viewerName = displayName();
+  reviewState.viewerName = publicName(profileState.profile);
   if (!supabase) {
     reviewState.items = [];
     reviewState.count = 0;
@@ -393,7 +394,7 @@ export async function submitReview(placeId, t) {
     const { error } = await supabase.from("reviews").insert({
       place_id: placeId,
       user_id: user.id,
-      author_name: displayName(user) || t("traveler"),
+      author_name: publicName(profileState.profile) || t("traveler"),
       rating: draft.rating,
       comment: draft.text.trim(),
       photos: photoUrls,

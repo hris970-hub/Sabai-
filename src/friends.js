@@ -1,5 +1,5 @@
 import { authState, isSignedIn } from "./auth.js";
-import { ensureProfile, findProfile, loadProfile, searchProfiles } from "./profiles.js";
+import { ensureProfile, findProfile, loadProfile, publicName, searchProfiles } from "./profiles.js";
 import { supabase, supabaseConfigured } from "./supabase.js";
 
 export const friendsState = {
@@ -283,7 +283,7 @@ export function friendRecommendations(reviews, minRating = 4) {
     .filter((item) => ids.has(item.user_id) && Number(item.rating) >= minRating)
     .map((item) => ({
       userId: item.user_id,
-      name: friendsState.people[item.user_id]?.display_name || item.author_name,
+      name: publicName(friendsState.people[item.user_id]) || item.author_name,
       rating: item.rating,
     }));
 }
