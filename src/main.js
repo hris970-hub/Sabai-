@@ -1964,7 +1964,7 @@ function render() {
   app.innerHTML = `<div class="phone map">
     <div class="map-stage">
       <div class="map-world" id="map-world">
-        <div id="map-image" class="map-art" aria-hidden="true">${ACTIVE_COUNTRY.svg}</div>
+        <img id="map-image" src="${ACTIVE_COUNTRY.imageSrc}" alt="" draggable="false" decoding="async" fetchpriority="high" />
         <svg id="region-layer" class="region-layer" viewBox="0 0 1170 2340" aria-hidden="true"></svg>
       </div>
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
