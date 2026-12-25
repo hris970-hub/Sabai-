@@ -1731,3 +1731,15 @@ button.stat-link:hover, button.stat-link:focus-visible {
 }
 .event-banner .label { display: block; margin: 0 0 2px; }
 .event-banner span:last-child { display: block; color: var(--muted); }
+
+/* UGC report (Google Play policy): discreet text action + reason panel */
+.report-btn {
+  display: block; margin-top: 8px; padding: 4px 0; border: 0; background: none;
+  color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer;
+}
+.report-panel {
+  margin-top: 10px; padding: 12px; border: 1px solid var(--line, #e3d9c2);
+  border-radius: 12px; background: rgba(255, 255, 255, 0.55);
+}
+.report-panel p { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+.report-reasons { display: flex; flex-wrap: wrap; gap: 8px; }
