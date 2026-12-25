@@ -204,6 +204,7 @@ html[dir="rtl"] .zoom-controls { right: auto; left: 12px; }
 .top-left, .top-right { display: flex; gap: 8px; align-items: center; }
 
 .icon-btn {
+  position: relative;
   width: 44px;
   height: 44px;
   border: 0;
@@ -213,6 +214,24 @@ html[dir="rtl"] .zoom-controls { right: auto; left: 12px; }
   background: var(--cream);
   color: #2a2a2a;
   box-shadow: 0 4px 14px rgba(60, 48, 16, 0.12);
+}
+/* Pending friend-request count on the profile icon, visible from the map. */
+.pending-badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px #fffdf4;
+  pointer-events: none;
 }
 .icon-btn.blue { background: var(--blue); }
 .icon-btn.square { border-radius: 14px; }
@@ -1383,6 +1402,41 @@ button.stat-link:hover, button.stat-link:focus-visible {
   box-shadow: inset 0 0 0 2px var(--blue);
   outline: none;
 }
+/* Pending friend-request count inside the profile friends pill. */
+.compact-stats .stat-pill .stat-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
+/* Full-width "a friend request is waiting" notice under the profile stats. */
+.request-notice {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  padding: 12px 14px;
+  margin: 0 0 8px;
+  cursor: pointer;
+  text-align: start;
+}
+.request-notice svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.request-notice:hover, .request-notice:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--blue);
+  outline: none;
+}
 .loc-pill {
   display: inline-flex;
   align-items: center;
@@ -1443,6 +1497,13 @@ button.stat-link:hover, button.stat-link:focus-visible {
 }
 .mini-btn.primary { background: var(--blue); color: #1d2a38; }
 .mini-btn.danger { background: #f3d6d0; }
+/* Incoming requests sit at the top of the friends sheet, highlighted. */
+.incoming-requests .request-card {
+  background: #eaf3ff;
+  box-shadow: inset 0 0 0 2px #9cc4ff;
+}
+.incoming-requests .mini-btn { padding: 10px 16px; }
+.incoming-requests .mini-btn.primary { background: #2b7fff; color: #fff; }
 .location-strip {
   display: flex;
   gap: 8px;
