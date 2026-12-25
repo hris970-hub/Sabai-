@@ -137,6 +137,44 @@ const OVERRIDE = {
     price: { en: "฿฿฿ · 400–1,200 THB", he: "฿฿฿ · 400–1,200 ฿", es: "฿฿฿ · 400–1.200 THB", ru: "฿฿฿ · 400–1 200 THB" },
     hours: H("Hours change · check before you go", "השעות משתנות · בדקו לפני שמגיעים"),
   },
+  // Koh Phangan expansion (2026-12-25). Prices are typical ranges from
+  // official sites / 2026 guides, not live quotes; Full Moon weeks spike.
+  // Sources per place: docs/places-sources.md.
+  "anantara-rasananda": { price: { en: "฿฿฿ · 11,900+ THB / night", he: "฿฿฿ · 11,900+ ฿ ללילה", es: "฿฿฿ · 11.900+ THB / noche", ru: "฿฿฿ · 11 900+ THB / ночь" } },
+  "explorar-phangan": { price: { en: "฿฿฿ · 4,500–14,500 THB / night", he: "฿฿฿ · 4,500–14,500 ฿ ללילה", es: "฿฿฿ · 4.500–14.500 THB / noche", ru: "฿฿฿ · 4 500–14 500 THB / ночь" } },
+  "cocohut-phangan": { price: { en: "฿฿ · 2,500–4,500 THB / night", he: "฿฿ · 2,500–4,500 ฿ ללילה", es: "฿฿ · 2.500–4.500 THB / noche", ru: "฿฿ · 2 500–4 500 THB / ночь" } },
+  "milky-bay-resort": { price: { en: "฿฿ · 1,300–2,300 THB / night", he: "฿฿ · 1,300–2,300 ฿ ללילה", es: "฿฿ · 1.300–2.300 THB / noche", ru: "฿฿ · 1 300–2 300 THB / ночь" } },
+  "seaflower-bungalows": { price: { en: "฿ · 900–2,500 THB / night", he: "฿ · 900–2,500 ฿ ללילה", es: "฿ · 900–2.500 THB / noche", ru: "฿ · 900–2 500 THB / ночь" } },
+  "shiralea-phangan": { price: { en: "฿ · dorm 350–600 THB · bungalows 750+ THB / night", he: "฿ · מעונות 350–600 ฿ · בקתות 750+ ฿ ללילה", es: "฿ · dormitorio 350–600 THB · bungalows 750+ THB / noche", ru: "฿ · дорм 350–600 THB · бунгало 750+ THB / ночь" } },
+  "haad-rin-full-moon": {
+    price: { en: "Beach free · party entry about 200 THB", he: "החוף חינם · כניסה למסיבה כ־200 ฿", es: "Playa gratis · entrada a la fiesta unos 200 THB", ru: "Пляж бесплатно · вход на вечеринку около 200 THB" },
+    hours: H("Beach open 24 hours · party monthly, evening to sunrise", "החוף פתוח 24 שעות · מסיבה חודשית, מהערב עד הזריחה"),
+  },
+  "phaeng-waterfall": {
+    price: { en: "฿ · park entry about 100 THB", he: "฿ · כניסה לפארק כ־100 ฿", es: "฿ · entrada al parque unos 100 THB", ru: "฿ · вход в парк около 100 THB" },
+    // Park hours conflict between official directory and park listings;
+    // stay hedged rather than publish one set as fact.
+    hours: H("Daytime · last entry mid-afternoon, check at the gate", "בשעות היום · כניסה אחרונה באמצע אחר הצהריים, בדקו בשער"),
+  },
+  "amsterdam-bar": {
+    // Entry-fee reports conflict (free with a drink to 400 THB) and hours
+    // are listing-only; publish neither as fact.
+    price: { en: "฿฿ · drinks 180–450 THB", he: "฿฿ · משקאות 180–450 ฿", es: "฿฿ · bebidas 180–450 THB", ru: "฿฿ · напитки 180–450 THB" },
+    hours: H("Sunset bar · arrive about 17:00, check on the day", "בר שקיעה · הגיעו בערך ב־17:00, בדקו באותו יום"),
+  },
+  "half-moon-festival": {
+    price: { en: "฿฿฿ · tickets about 1,400–4,500 THB by edition", he: "฿฿฿ · כרטיסים כ־1,400–4,500 ฿ לפי מהדורה", es: "฿฿฿ · entradas unos 1.400–4.500 THB según edición", ru: "฿฿฿ · билеты около 1 400–4 500 THB по изданию" },
+    hours: H("Festival dates change · check the organiser page", "תאריכי הפסטיבל משתנים · בדקו בדף המארגן"),
+  },
+  "mamas-schnitzel": { price: { en: "฿ · 180–350 THB", he: "฿ · 180–350 ฿", es: "฿ · 180–350 THB", ru: "฿ · 180–350 THB" } },
+  "shish-kebab-srithanu": { price: { en: "฿฿ · 250–500 THB", he: "฿฿ · 250–500 ฿", es: "฿฿ · 250–500 THB", ru: "฿฿ · 250–500 THB" } },
+  "fishermans-phangan": { price: { en: "฿฿ · 500–900 THB", he: "฿฿ · 500–900 ฿", es: "฿฿ · 500–900 THB", ru: "฿฿ · 500–900 THB" } },
+  "niras-home-bakery": { price: { en: "฿ · 120–280 THB", he: "฿ · 120–280 ฿", es: "฿ · 120–280 THB", ru: "฿ · 120–280 THB" } },
+  "bubbas-coffee-phangan": {
+    price: { en: "฿ · brunch 240–360 THB · coffee 80–100 THB", he: "฿ · בראנץ' 240–360 ฿ · קפה 80–100 ฿", es: "฿ · brunch 240–360 THB · café 80–100 THB", ru: "฿ · бранч 240–360 THB · кофе 80–100 THB" },
+    hours: H("Daily 07:00–17:00", "כל יום 07:00–17:00"),
+    hoursVerified: true,
+  },
   "mustache-bangkok": {
     price: { en: "฿฿ · entry 350–500 THB", he: "฿฿ · כניסה 350–500 ฿", es: "฿฿ · entrada 350–500 THB", ru: "฿฿ · вход 350–500 THB" },
     hours: H("Fri–Sat 22:00–03:30", "שישי–שבת 22:00–03:30"),
@@ -167,6 +205,9 @@ const PUBLIC_BEACHES = [
   "railay-west",
   "chaweng-beach",
   "bottle-beach",
+  "zen-beach",
+  "haad-yao-beach",
+  "thong-nai-pan",
   "sairee-beach",
   "hua-hin-beach",
   "jomtien-beach",

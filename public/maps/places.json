@@ -834,5 +834,77 @@
   "mustache-bangkok": {
     "x": 0.4006,
     "y": 0.4594
+  },
+  "anantara-rasananda": {
+    "x": 0.35043,
+    "y": 0.66801
+  },
+  "explorar-phangan": {
+    "x": 0.35097,
+    "y": 0.67322
+  },
+  "cocohut-phangan": {
+    "x": 0.35169,
+    "y": 0.67364
+  },
+  "milky-bay-resort": {
+    "x": 0.34645,
+    "y": 0.6721
+  },
+  "seaflower-bungalows": {
+    "x": 0.34082,
+    "y": 0.66885
+  },
+  "shiralea-phangan": {
+    "x": 0.34142,
+    "y": 0.66804
+  },
+  "haad-rin-full-moon": {
+    "x": 0.35175,
+    "y": 0.6734
+  },
+  "zen-beach": {
+    "x": 0.34066,
+    "y": 0.66915
+  },
+  "haad-yao-beach": {
+    "x": 0.3411,
+    "y": 0.66822
+  },
+  "thong-nai-pan": {
+    "x": 0.35051,
+    "y": 0.66798
+  },
+  "phaeng-waterfall": {
+    "x": 0.34603,
+    "y": 0.67033
+  },
+  "amsterdam-bar": {
+    "x": 0.3425,
+    "y": 0.67088
+  },
+  "half-moon-festival": {
+    "x": 0.3478,
+    "y": 0.67166
+  },
+  "mamas-schnitzel": {
+    "x": 0.35166,
+    "y": 0.67346
+  },
+  "shish-kebab-srithanu": {
+    "x": 0.34121,
+    "y": 0.66939
+  },
+  "fishermans-phangan": {
+    "x": 0.3468,
+    "y": 0.67217
+  },
+  "niras-home-bakery": {
+    "x": 0.34328,
+    "y": 0.67165
+  },
+  "bubbas-coffee-phangan": {
+    "x": 0.34096,
+    "y": 0.6684
   }
 }
