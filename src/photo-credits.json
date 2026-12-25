@@ -31,6 +31,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khanom_bueang_01.jpg",
     "title": "Khanom_bueang_01.jpg"
   },
+  "ayutthaya-boat-tour": {
+    "author": "Radosław Botev",
+    "kind": "area",
+    "license": "CC BY 3.0 pl",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chao%20Phraya%20in%20Ayutthaya.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chao%20Phraya%20in%20Ayutthaya.jpg",
+    "title": "Chao Phraya in Ayutthaya.jpg"
+  },
   "ayutthaya-night-market": {
     "author": "Per Meistrup",
     "kind": "area",
@@ -39,6 +47,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Samui_Bike_Week_Food-stalls_IMG20250502225617.jpg",
     "title": "2025 Samui Bike Week Food-stalls IMG20250502225617.jpg"
   },
+  "baan-dam-museum": {
+    "author": "Szwendam się",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Muzeum%20Baan%20Dam%2C%20nazywane%20%E2%80%9ECzarnym%20Domem%E2%80%9D%20w%20Chiang%20Rai%2C%20Tajlandia.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muzeum%20Baan%20Dam%2C%20nazywane%20%E2%80%9ECzarnym%20Domem%E2%80%9D%20w%20Chiang%20Rai%2C%20Tajlandia.jpg",
+    "title": "Muzeum Baan Dam, nazywane „Czarnym Domem” w Chiang Rai, Tajlandia.jpg"
+  },
+  "baan-tye-wang-ayutthaya": {
+    "author": "Don Ramey Logan",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Phra%20Si%20Sanphet%20Ayutthaya%20Thailand%20by%20Don%20Ramey%20Logan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat%20Phra%20Si%20Sanphet%20Ayutthaya%20Thailand%20by%20Don%20Ramey%20Logan.jpg",
+    "title": "Wat Phra Si Sanphet Ayutthaya Thailand by Don Ramey Logan.jpg"
+  },
   "baba-nest": {
     "author": "Jaakko H.",
     "kind": "area",
@@ -46,6 +70,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koyao_Island_Resort_pool_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koyao_Island_Resort_pool_-_panoramio.jpg",
     "title": "Koyao Island Resort pool - panoramio.jpg"
+  },
+  "bamboo-bridge-pai": {
+    "author": "Eerin25",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice%20paddy%20in%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rice%20paddy%20in%20Thailand.jpg",
+    "title": "Rice paddy in Thailand.jpg"
   },
   "bamboo-island-phi-phi": {
     "author": "Maksym Kozlenko",
@@ -71,6 +103,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cha-am_Wednesday_Night_Market.jpg",
     "title": "Cha-am Wednesday Night Market.jpg"
   },
+  "bang-pa-in-palace": {
+    "author": "CHAMRAT CHAROENKHET",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20Bang%20Pa-In%20Palace%20-%20panoramio%20-%20CHAMRAT%20CHAROENKHET%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View%20Bang%20Pa-In%20Palace%20-%20panoramio%20-%20CHAMRAT%20CHAROENKHET%20%281%29.jpg",
+    "title": "View Bang Pa-In Palace - panoramio - CHAMRAT CHAROENKHET (1).jpg"
+  },
   "baracha-samui": {
     "author": "HaJunkiyada",
     "kind": "area",
@@ -86,6 +126,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phi_Phi_Island%2C_Tonsai_Pier_%286222524019%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phi_Phi_Island%2C_Tonsai_Pier_%286222524019%29.jpg",
     "title": "Phi_Phi_Island,_Tonsai_Pier_(6222524019).jpg"
+  },
+  "barrab-chiang-rai": {
+    "author": "Jpatokal",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/ChiangRai%20NightBazaar%20FoodCourt.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChiangRai%20NightBazaar%20FoodCourt.JPG",
+    "title": "ChiangRai NightBazaar FoodCourt.JPG"
   },
   "barracuda-tao": {
     "author": "Whatsinaname",
@@ -158,6 +206,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan%2C_Bottle_Beach_%286217794395%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan,_Bottle_Beach_(6217794395).jpg",
     "title": "Koh Phangan, Bottle Beach (6217794395).jpg"
+  },
+  "bridge-river-kwai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchanaburi%2C%20Kwai%20River%20and%20River%20Kwai%20bridge%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanchanaburi%2C%20Kwai%20River%20and%20River%20Kwai%20bridge%2C%20Thailand.jpg",
+    "title": "Kanchanaburi, Kwai River and River Kwai bridge, Thailand.jpg"
   },
   "bubbas-coffee-phangan": {
     "author": "Christophe95",
@@ -287,6 +343,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chang_Noi_beach,_Koh_Chang,_Thailand_07.jpg",
     "title": "Chang Noi beach, Koh Chang, Thailand 07.jpg"
   },
+  "charlie-and-lek-pai": {
+    "author": "Chen Zhi",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%2C%20Pai%20District%2C%20Mae%20Hong%20Son%2058130%2C%20Thailand%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%2C%20Pai%20District%2C%20Mae%20Hong%20Son%2058130%2C%20Thailand%20-%20panoramio.jpg",
+    "title": "Pai, Pai District, Mae Hong Son 58130, Thailand - panoramio.jpg"
+  },
   "chiang-khan-kitchen": {
     "author": "Christophe95",
     "kind": "area",
@@ -310,6 +374,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Khan_Walking_Street.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Khan_Walking_Street.jpg",
     "title": "Chiang Khan Walking Street.jpg"
+  },
+  "chiang-rai-clock-tower": {
+    "author": "Roundtheworld",
+    "kind": "exact",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Rai%20Clock%20Tower.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20Clock%20Tower.JPG",
+    "title": "Chiang Rai Clock Tower.JPG"
   },
   "chiang-rai-night-bazaar": {
     "author": "BrokenSphere",
@@ -335,6 +407,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Boat_noodles_restaurant_Philippines5.jpg",
     "title": "Ayutthaya Boat noodles restaurant Philippines5.jpg"
   },
+  "choui-fong-tea": {
+    "author": "Pixabay user Denchai",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Choui%20Fong%20tea%20plantation.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Choui%20Fong%20tea%20plantation.jpg",
+    "title": "Choui Fong tea plantation.jpg"
+  },
   "chow-lay-chang": {
     "author": "SarKaLay စာကလေး",
     "kind": "area",
@@ -343,6 +423,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E1%80%91%E1%80%99%E1%80%84%E1%80%BA%E1%80%B8%E1%80%80%E1%80%BC%E1%80%B1%E1%80%AC%E1%80%BA.jpg",
     "title": "ထမင်းကြော်.jpg"
   },
+  "classic-kameo-ayutthaya": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayutthaya%20-%20Wat%20Worachettharam%20-%200020.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayutthaya%20-%20Wat%20Worachettharam%20-%200020.jpg",
+    "title": "Ayutthaya - Wat Worachettharam - 0020.jpg"
+  },
   "cocohut-phangan": {
     "author": "Manfred Werner - Tsui",
     "kind": "area",
@@ -350,6 +438,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Phangan_Haad_Rin_street03-2004.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Haad_Rin_street03-2004.jpg",
     "title": "Koh_Phangan_Haad_Rin_street03-2004.jpg"
+  },
+  "common-grounds-pai": {
+    "author": "Kansaikiwi",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Street%20in%20Pai%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street%20in%20Pai%2C%20Thailand.jpg",
+    "title": "Street in Pai, Thailand.jpg"
   },
   "cosmic-restaurant-phi-phi": {
     "author": "Christophe95",
@@ -375,6 +471,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milk_bath_spa_in_DVN_(2413988302).jpg",
     "title": "Milk bath spa in DVN (2413988302).jpg"
   },
+  "doi-tung-chiang-rai": {
+    "author": "Elgaard",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DoiTungGarden.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DoiTungGarden.JPG",
+    "title": "DoiTungGarden.JPG"
+  },
+  "earth-tone-pai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%20near%20Mae%20Hong%20Son%2C%20Bridge%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%20near%20Mae%20Hong%20Son%2C%20Bridge%2C%20Thailand.jpg",
+    "title": "Pai River near Mae Hong Son, Bridge, Thailand.jpg"
+  },
   "efe-mediterranean-phi-phi": {
     "author": "Christophe95",
     "kind": "area",
@@ -390,6 +502,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_d%27Asie_%28Elephant_nature_park%2C_Tha%C3%AFlande%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
     "title": "Elephant d'Asie (Elephant nature park, Thaïlande).jpg"
+  },
+  "elephantsworld-kanchanaburi": {
+    "author": "James B Cutchin",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Asian%20Elephant%20in%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asian%20Elephant%20in%20Thailand.jpg",
+    "title": "Asian Elephant in Thailand.jpg"
   },
   "emerald-pool-krabi": {
     "author": "Karelj",
@@ -423,6 +543,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui_(THAILAND-LANDSCAPE)_(4568298226).jpg",
     "title": "Koh Samui (THAILAND-LANDSCAPE) (4568298226).jpg"
   },
+  "felix-river-kwai": {
+    "author": "PumpkinSky",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge%20on%20the%20River%20Kwai%20-%20floating%20market%205.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge%20on%20the%20River%20Kwai%20-%20floating%20market%205.JPG",
+    "title": "Bridge on the River Kwai - floating market 5.JPG"
+  },
   "fishbowl-beach-bar": {
     "author": "Nick Steemans",
     "kind": "area",
@@ -439,6 +567,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Work_on_boat_-_panoramio.jpg",
     "title": "Work_on_boat_-_panoramio.jpg"
   },
+  "floathouse-river-kwai": {
+    "author": "Krzysztof Golik",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20Kwai%20Bridge.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:River%20Kwai%20Bridge.jpg",
+    "title": "River Kwai Bridge.jpg"
+  },
   "garlic-1992-phi-phi": {
     "author": "Christophe95",
     "kind": "area",
@@ -446,6 +582,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonsai_Pier.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonsai_Pier.jpg",
     "title": "Tonsai_Pier.jpg"
+  },
+  "giant-rain-tree-kanchanaburi": {
+    "author": "Chainwit.",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2021%20%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C%20%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5%20Giant%20Samanea%20saman%20%28CHAMCHURI%29%20%40%20Kanchanaburi%2003.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021%20%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C%20%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5%20Giant%20Samanea%20saman%20%28CHAMCHURI%29%20%40%20Kanchanaburi%2003.jpg",
+    "title": "2021 ต้นจามจุรียักษ์ กาญจนบุรี Giant Samanea saman (CHAMCHURI) @ Kanchanaburi 03.jpg"
+  },
+  "golden-triangle-chiang-rai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Saen%2C%20Golden%20Triangle%2C%20Mekong%20River%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Saen%2C%20Golden%20Triangle%2C%20Mekong%20River%2C%20Thailand.jpg",
+    "title": "Chiang Saen, Golden Triangle, Mekong River, Thailand.jpg"
+  },
+  "good-times-kanchanaburi": {
+    "author": "PumpkinSky",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge%20on%20the%20River%20Kwai%20-%20floating%20market%204.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge%20on%20the%20River%20Kwai%20-%20floating%20market%204.JPG",
+    "title": "Bridge on the River Kwai - floating market 4.JPG"
   },
   "granmonte": {
     "author": "Phong  Phat G",
@@ -495,6 +655,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silom_Saladaeng_Soi_1_night_view_Don_Ramey_Logan.jpg",
     "title": "Silom Saladaeng Soi 1 night view Don Ramey Logan.jpg"
   },
+  "hellfire-pass": {
+    "author": "Niels Mickers",
+    "kind": "exact",
+    "license": "CC BY 3.0 nl",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hellfire%20Pass%202.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hellfire%20Pass%202.jpg",
+    "title": "Hellfire Pass 2.jpg"
+  },
   "hillel-krabi": {
     "author": "kallerna",
     "kind": "area",
@@ -502,6 +670,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_5.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_5.jpg",
     "title": "Ao Nang beach 5.jpg"
+  },
+  "hintok-river-camp": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchanaburi%2C%20Thailand%2C%20Acacia%20tree.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanchanaburi%2C%20Thailand%2C%20Acacia%20tree.jpg",
+    "title": "Kanchanaburi, Thailand, Acacia tree.jpg"
   },
   "hong-island-krabi": {
     "author": "Vladimir Pankratov",
@@ -719,6 +895,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
     "title": "Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg"
   },
+  "le-meridien-chiang-rai": {
+    "author": "cloud.shepherd",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mae%20Kok%20River%20-%20Chiang%20Rai%20%2818820240405%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae%20Kok%20River%20-%20Chiang%20Rai%20%2818820240405%29.jpg",
+    "title": "Mae Kok River - Chiang Rai (18820240405).jpg"
+  },
   "legendha-spa": {
     "author": "Chainwit.",
     "kind": "area",
@@ -775,6 +959,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2816%29.jpg",
     "title": "Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(16).jpg"
   },
+  "lung-lek-boat-noodles": {
+    "author": "Flickr user Alpha",
+    "kind": "exact",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boat%20noodles.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat%20noodles.jpg",
+    "title": "Boat noodles.jpg"
+  },
   "mae-haad-market": {
     "author": "Unknown",
     "kind": "area",
@@ -782,6 +974,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Tao_Mae_Haad_longtails.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_longtails.jpg",
     "title": "Koh Tao Mae Haad longtails.jpg"
+  },
+  "malakor-ayutthaya": {
+    "author": "Thaila31",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wihan%20Phra%20Mongkhon%20Bophit%20%28parc%20historique%20d%27Ayutthaya%29%20-%20Tha%C3%AFlande.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wihan%20Phra%20Mongkhon%20Bophit%20%28parc%20historique%20d%27Ayutthaya%29%20-%20Tha%C3%AFlande.jpg",
+    "title": "Wihan Phra Mongkhon Bophit (parc historique d'Ayutthaya) - Thaïlande.jpg"
+  },
+  "mallika-city": {
+    "author": "ekeidar",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/River%20Qwai%20and%20Sugar%20Cane%20Raft%20Houses%20-%20panoramio%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:River%20Qwai%20and%20Sugar%20Cane%20Raft%20Houses%20-%20panoramio%20%281%29.jpg",
+    "title": "River Qwai and Sugar Cane Raft Houses - panoramio (1).jpg"
   },
   "mamas-schnitzel": {
     "author": "Manfred Werner",
@@ -798,6 +1006,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Walking_Street_Night_view_2018.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_Street_Night_view_2018.jpg",
     "title": "Walking Street Night view 2018.jpg"
+  },
+  "melt-in-your-mouth-chiang-rai": {
+    "author": "cloud.shepherd",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mae%20Kok%20River%20%2818805747125%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae%20Kok%20River%20%2818805747125%29.jpg",
+    "title": "Mae Kok River (18805747125).jpg"
+  },
+  "mercy-hostel-chiang-rai": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Rai%20-%20Night%20Bazaar%20-%200001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20-%20Night%20Bazaar%20-%200001.jpg",
+    "title": "Chiang Rai - Night Bazaar - 0001.jpg"
   },
   "milk-and-honey-tao": {
     "author": "Fabio Achilli",
@@ -847,6 +1071,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_nightlife_at_Soi_Si_Lom_4_(2026)_02.jpg",
     "title": "Bangkok nightlife at Soi Si Lom 4 (2026) 02.jpg"
   },
+  "nak-nakara-chiang-rai": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Rai%20-%20Wat%20Phra%20Sing%20-%200001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20-%20Wat%20Phra%20Sing%20-%200001.jpg",
+    "title": "Chiang Rai - Wat Phra Sing - 0001.jpg"
+  },
   "naka-market": {
     "author": "Sharon Hahn Darlin",
     "kind": "area",
@@ -887,6 +1119,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dusk_at_Sukhumvit,_Bangkok_2.jpg",
     "title": "Dusk at Sukhumvit, Bangkok 2.jpg"
   },
+  "om-garden-pai": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%20in%20Mae%20Hong%20Son%20District.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%20in%20Mae%20Hong%20Son%20District.jpg",
+    "title": "Pai River in Mae Hong Son District.jpg"
+  },
+  "ons-thai-issan": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Som%20Tam%20green%20papaya%20salad%2C%20Bangkok%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Som%20Tam%20green%20papaya%20salad%2C%20Bangkok%2C%20Thailand.jpg",
+    "title": "Som Tam green papaya salad, Bangkok, Thailand.jpg"
+  },
   "onyx-bangkok": {
     "author": "Jonas Weckschmied",
     "kind": "area",
@@ -894,6 +1142,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd_HM1_Nightclub_Dresden.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crowd_HM1_Nightclub_Dresden.jpg",
     "title": "Crowd HM1 Nightclub Dresden.jpg"
+  },
+  "pai-canyon": {
+    "author": "Sgroey",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20canyon%203.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20canyon%203.jpg",
+    "title": "Pai canyon 3.jpg"
   },
   "pai-hotspring-spa": {
     "author": "Beyond My Ken",
@@ -1047,6 +1303,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lanta_(32766532132).jpg",
     "title": "Koh Lanta (32766532132).jpg"
   },
+  "reverie-siam-pai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%20near%20Mae%20Hong%20Son%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%20near%20Mae%20Hong%20Son%2C%20Thailand.jpg",
+    "title": "Pai River near Mae Hong Son, Thailand.jpg"
+  },
   "riverie-spa": {
     "author": "Hartmann Linge",
     "kind": "area",
@@ -1063,6 +1327,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diving_Ko_Tao%2C_Thailand_1055.jpg",
     "title": "Diving_Ko_Tao,_Thailand_1055.jpg"
   },
+  "rose-of-pai": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20Walking%20Street%204.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20Walking%20Street%204.jpg",
+    "title": "Pai Walking Street 4.jpg"
+  },
+  "roti-sai-mai-mae-pom": {
+    "author": "Takeaway",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Roti%20sai%20mai%202.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti%20sai%20mai%202.jpg",
+    "title": "Roti sai mai 2.jpg"
+  },
   "route-66": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -1078,6 +1358,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sai_Kaew_Beach.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sai_Kaew_Beach.jpg",
     "title": "Sai Kaew Beach.jpg"
+  },
+  "sai-yok-noi-waterfall": {
+    "author": "Ananda",
+    "kind": "exact",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sai%20Yok%20Noi%20Waterfall%20-%20Sai%20Yok%20National%20Park.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sai%20Yok%20Noi%20Waterfall%20-%20Sai%20Yok%20National%20Park.jpg",
+    "title": "Sai Yok Noi Waterfall - Sai Yok National Park.jpg"
   },
   "saii-phi-phi-island-village": {
     "author": "Christophe95",
@@ -1167,6 +1455,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:KoPhaNganMar2025_06.jpg",
     "title": "KoPhaNganMar2025_06.jpg"
   },
+  "singha-park-chiang-rai": {
+    "author": "Douglas Perkins",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Rai%20Province%20Hills%2004.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20Province%20Hills%2004.jpg",
+    "title": "Chiang Rai Province Hills 04.jpg"
+  },
   "sitra-samui": {
     "author": "Contaminadas",
     "kind": "area",
@@ -1183,6 +1479,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay_in_the_evening.jpg",
     "title": "Loh_Dalum_Bay_in_the_evening.jpg"
   },
+  "spirit-bar-pai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%2C%20Mae%20Hong%20Son%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%2C%20Mae%20Hong%20Son%2C%20Thailand.jpg",
+    "title": "Pai River, Mae Hong Son, Thailand.jpg"
+  },
   "srilanta-resort": {
     "author": "Fabio Achilli",
     "kind": "area",
@@ -1191,6 +1495,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klong_Nin_Beach%2C_Koh_Lanta.jpg",
     "title": "Klong_Nin_Beach,_Koh_Lanta.jpg"
   },
+  "stockhome-hostel-ayutthaya": {
+    "author": "Diego Delso",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercado%20flotante%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2008.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercado%20flotante%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2008.jpg",
+    "title": "Mercado flotante, Ayutthaya, Tailandia, 2013-08-23, DD 08.jpg"
+  },
   "sukhothai-night-market": {
     "author": "Dragfyre",
     "kind": "area",
@@ -1198,6 +1510,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Food_cart_Yasothon_02.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_cart_Yasothon_02.jpg",
     "title": "Food cart Yasothon 02.jpg"
+  },
+  "summer-house-ayutthaya": {
+    "author": "Mr.Peerapong Prasutr",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayutthaya%20Wat%20Chaiwatthanaram%201.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayutthaya%20Wat%20Chaiwatthanaram%201.jpg",
+    "title": "Ayutthaya Wat Chaiwatthanaram 1.jpg"
   },
   "tamarind-springs": {
     "author": "Koudkeu",
@@ -1222,6 +1542,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sairee_Beach%2C_Koh_Tao_%2848114225568%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sairee_Beach%2C_Koh_Tao_%2848114225568%29.jpg",
     "title": "Sairee_Beach,_Koh_Tao_(48114225568).jpg"
+  },
+  "thailand-burma-railway-centre": {
+    "author": "Arthur Taksin",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand-Burma%20Railway%20Centre%20mosaic.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand-Burma%20Railway%20Centre%20mosaic.jpg",
+    "title": "Thailand-Burma Railway Centre mosaic.jpg"
   },
   "the-siam": {
     "author": "Diego Delso",
@@ -1310,6 +1638,70 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Siam%C3%A9s_en_concert_%C3%A0_Paris_le_7_octobre_2023.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siam%C3%A9s_en_concert_%C3%A0_Paris_le_7_octobre_2023.jpg",
     "title": "Siamés en concert à Paris le 7 octobre 2023.jpg"
+  },
+  "wat-chaiwatthanaram": {
+    "author": "No(0)GoodNamesLeft",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/02f-Wat%20Chaiwatthanaram%20%28NgnL%29-08789.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:02f-Wat%20Chaiwatthanaram%20%28NgnL%29-08789.jpg",
+    "title": "02f-Wat Chaiwatthanaram (NgnL)-08789.jpg"
+  },
+  "wat-huay-pla-kang": {
+    "author": "Chainwit.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Rai%20-%20Wat%20Huay%20Pla%20Kang%20%282026%29%20-%20img%2005.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20-%20Wat%20Huay%20Pla%20Kang%20%282026%29%20-%20img%2005.jpg",
+    "title": "Chiang Rai - Wat Huay Pla Kang (2026) - img 05.jpg"
+  },
+  "wat-mahathat-ayutthaya": {
+    "author": "Diego Delso",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20Mahathat%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2006.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo%20Mahathat%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2006.jpg",
+    "title": "Templo Mahathat, Ayutthaya, Tailandia, 2013-08-23, DD 06.jpg"
+  },
+  "wat-phanan-choeng": {
+    "author": "พระเมธีวราภรณ์ วัดพนัญเชิง",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Phanan%20Choeng%202019-01-15.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat%20Phanan%20Choeng%202019-01-15.jpg",
+    "title": "Wat Phanan Choeng 2019-01-15.jpg"
+  },
+  "wat-rong-suea-ten": {
+    "author": "Welcome to Thailand",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20bleu%20Wat%20Rong%20Suea%20Ten%202.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple%20bleu%20Wat%20Rong%20Suea%20Ten%202.jpg",
+    "title": "Temple bleu Wat Rong Suea Ten 2.jpg"
+  },
+  "wat-tham-sua-kanchanaburi": {
+    "author": "กสิณธร ราชโอรส",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Tham%20Suea%2CKanchanaburi%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat%20Tham%20Suea%2CKanchanaburi%20%281%29.jpg",
+    "title": "Wat Tham Suea,Kanchanaburi (1).jpg"
+  },
+  "wat-yai-chai-mongkhon": {
+    "author": "Marc White",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%20Ayutthaya%20Wat%20Yai%20Chai%20Mongkon.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand%20Ayutthaya%20Wat%20Yai%20Chai%20Mongkon.jpg",
+    "title": "Thailand Ayutthaya Wat Yai Chai Mongkon.jpg"
+  },
+  "white-buddha-pai": {
+    "author": "Arnab Chaudhary",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%28White%20Buddha%29%20What%20Phra%20That%20Mae%20Yen%2C%20Pai.png?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%28White%20Buddha%29%20What%20Phra%20That%20Mae%20Yen%2C%20Pai.png",
+    "title": "(White Buddha) What Phra That Mae Yen, Pai.png"
   },
   "whitening-sairee": {
     "author": "David Sim",

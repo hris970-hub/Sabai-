@@ -1114,5 +1114,201 @@
   "yang-garden-lanta": {
     "x": 0.24477,
     "y": 0.7827
+  },
+  "reverie-siam-pai": {
+    "x": 0.18386,
+    "y": 0.15487
+  },
+  "rose-of-pai": {
+    "x": 0.18355,
+    "y": 0.15454
+  },
+  "common-grounds-pai": {
+    "x": 0.18324,
+    "y": 0.15449
+  },
+  "pai-canyon": {
+    "x": 0.18438,
+    "y": 0.15756
+  },
+  "white-buddha-pai": {
+    "x": 0.18449,
+    "y": 0.15498
+  },
+  "bamboo-bridge-pai": {
+    "x": 0.18096,
+    "y": 0.15828
+  },
+  "om-garden-pai": {
+    "x": 0.18314,
+    "y": 0.1546
+  },
+  "earth-tone-pai": {
+    "x": 0.18414,
+    "y": 0.15493
+  },
+  "charlie-and-lek-pai": {
+    "x": 0.18304,
+    "y": 0.15454
+  },
+  "spirit-bar-pai": {
+    "x": 0.18329,
+    "y": 0.15447
+  },
+  "le-meridien-chiang-rai": {
+    "x": 0.32905,
+    "y": 0.12341
+  },
+  "nak-nakara-chiang-rai": {
+    "x": 0.3277,
+    "y": 0.12429
+  },
+  "mercy-hostel-chiang-rai": {
+    "x": 0.32708,
+    "y": 0.12434
+  },
+  "wat-rong-suea-ten": {
+    "x": 0.32822,
+    "y": 0.12346
+  },
+  "baan-dam-museum": {
+    "x": 0.33008,
+    "y": 0.11977
+  },
+  "wat-huay-pla-kang": {
+    "x": 0.32324,
+    "y": 0.12203
+  },
+  "singha-park-chiang-rai": {
+    "x": 0.31806,
+    "y": 0.12732
+  },
+  "golden-triangle-chiang-rai": {
+    "x": 0.35309,
+    "y": 0.09968
+  },
+  "doi-tung-chiang-rai": {
+    "x": 0.3248,
+    "y": 0.10332
+  },
+  "choui-fong-tea": {
+    "x": 0.32594,
+    "y": 0.10818
+  },
+  "chiang-rai-clock-tower": {
+    "x": 0.32718,
+    "y": 0.12433
+  },
+  "barrab-chiang-rai": {
+    "x": 0.32734,
+    "y": 0.12455
+  },
+  "melt-in-your-mouth-chiang-rai": {
+    "x": 0.32765,
+    "y": 0.12376
+  },
+  "floathouse-river-kwai": {
+    "x": 0.24314,
+    "y": 0.42898
+  },
+  "felix-river-kwai": {
+    "x": 0.29288,
+    "y": 0.44234
+  },
+  "good-times-kanchanaburi": {
+    "x": 0.29412,
+    "y": 0.44261
+  },
+  "hintok-river-camp": {
+    "x": 0.23692,
+    "y": 0.42684
+  },
+  "bridge-river-kwai": {
+    "x": 0.29325,
+    "y": 0.44229
+  },
+  "thailand-burma-railway-centre": {
+    "x": 0.29545,
+    "y": 0.44275
+  },
+  "hellfire-pass": {
+    "x": 0.23638,
+    "y": 0.42563
+  },
+  "wat-tham-sua-kanchanaburi": {
+    "x": 0.30324,
+    "y": 0.44715
+  },
+  "sai-yok-noi-waterfall": {
+    "x": 0.24728,
+    "y": 0.43166
+  },
+  "mallika-city": {
+    "x": 0.28044,
+    "y": 0.44074
+  },
+  "giant-rain-tree-kanchanaburi": {
+    "x": 0.29703,
+    "y": 0.44501
+  },
+  "elephantsworld-kanchanaburi": {
+    "x": 0.27453,
+    "y": 0.43727
+  },
+  "ons-thai-issan": {
+    "x": 0.29493,
+    "y": 0.44267
+  },
+  "classic-kameo-ayutthaya": {
+    "x": 0.40666,
+    "y": 0.42588
+  },
+  "baan-tye-wang-ayutthaya": {
+    "x": 0.40324,
+    "y": 0.42567
+  },
+  "stockhome-hostel-ayutthaya": {
+    "x": 0.4041,
+    "y": 0.4253
+  },
+  "wat-mahathat-ayutthaya": {
+    "x": 0.40351,
+    "y": 0.42541
+  },
+  "wat-chaiwatthanaram": {
+    "x": 0.40079,
+    "y": 0.42618
+  },
+  "wat-phanan-choeng": {
+    "x": 0.40468,
+    "y": 0.42608
+  },
+  "wat-yai-chai-mongkhon": {
+    "x": 0.40614,
+    "y": 0.42604
+  },
+  "bang-pa-in-palace": {
+    "x": 0.40459,
+    "y": 0.4321
+  },
+  "ayutthaya-boat-tour": {
+    "x": 0.40449,
+    "y": 0.42508
+  },
+  "roti-sai-mai-mae-pom": {
+    "x": 0.40485,
+    "y": 0.42559
+  },
+  "lung-lek-boat-noodles": {
+    "x": 0.40362,
+    "y": 0.42522
+  },
+  "malakor-ayutthaya": {
+    "x": 0.40362,
+    "y": 0.42526
+  },
+  "summer-house-ayutthaya": {
+    "x": 0.40433,
+    "y": 0.42713
   }
 }
