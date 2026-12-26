@@ -3,7 +3,7 @@ import { supabase } from "./supabase.js";
 
 // Owner-only admin dashboard. The entry point and sheet are gated on the
 // signed-in email; the real protection is Supabase RLS (see docs/admin.md):
-// regular users cannot read other people's trips/friendships/suggestions/
+// regular users cannot read other people's trips/suggestions/
 // reports/place_views even if they find this code.
 export const OWNER_EMAIL = "hris970@gmail.com";
 
@@ -54,12 +54,10 @@ export async function loadAdmin() {
   if (!isOwner() || adminState.loading) return;
   adminState.loading = true;
   const since30 = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
-  const [profiles, reviews, trips, friendships, pending, suggestions, reports, views] = await Promise.all([
+  const [profiles, reviews, trips, suggestions, reports, views] = await Promise.all([
     readTable("profiles", { fields: "id, username, display_name, created_at", order: "created_at", limit: 10 }),
     readTable("reviews", { fields: "id, place_id, author_name, rating, comment, created_at", order: "created_at", limit: 10 }),
     readTable("trips", { fields: "id, title, created_at", order: "created_at", limit: 5 }),
-    readTable("friendships", { fields: "id, status, created_at" }),
-    readTable("friendships", { fields: "id", filter: (q) => q.eq("status", "pending") }),
     readTable("place_suggestions", {
       fields: "id, place_name, destination, category, author_name, status, created_at",
       order: "created_at",
@@ -73,7 +71,7 @@ export async function loadAdmin() {
       filter: (q) => q.gte("created_at", since30),
     }),
   ]);
-  adminState.sections = { profiles, reviews, trips, friendships, pending, suggestions, reports, views };
+  adminState.sections = { profiles, reviews, trips, suggestions, reports, views };
   adminState.loading = false;
   adminState.loaded = true;
 }
@@ -134,7 +132,7 @@ export function adminSheetHtml(t, { lang, placeName }) {
   if (adminState.loading || !adminState.loaded) {
     return `${head}<p class="admin-note">${t("adminLoading")}</p></div></section>`;
   }
-  const blocked = [s.trips, s.friendships, s.suggestions, s.reports, s.views].some((x) => x && !x.ok);
+  const blocked = [s.trips, s.suggestions, s.reports, s.views].some((x) => x && !x.ok);
   const since7 = Date.now() - 7 * 24 * 3600 * 1000;
   const viewRows = s.views?.rows || [];
   const views7 = viewRows.filter((row) => new Date(row.created_at).getTime() >= since7).length;
@@ -147,7 +145,6 @@ export function adminSheetHtml(t, { lang, placeName }) {
       ${statCard(t, "adminUsers", s.profiles)}
       ${statCard(t, "adminReviews", s.reviews)}
       ${statCard(t, "adminTrips", s.trips)}
-      ${statCard(t, "adminFriendships", s.friendships, s.pending?.ok ? ` · ${s.pending.count} ${t("adminPending")}` : "")}
       ${statCard(t, "adminSuggestions", s.suggestions)}
       ${statCard(t, "adminReports", s.reports)}
     </div>
