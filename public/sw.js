@@ -1,4 +1,4 @@
-const CACHE = "sabai-shell-v6";
+const CACHE = "sabai-shell-v7";
 const PHOTO_CACHE = "sabai-photos-v1";
 // Cap the photo cache so offline support cannot eat the phone's storage.
 // Oldest entries are trimmed first; place cards use small thumbnails, so
@@ -106,6 +106,23 @@ self.addEventListener("fetch", (event) => {
   // and a stale one is better than a blank box offline.
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(cacheFirst(request, CACHE));
+    return;
+  }
+  // Map data JSON changes between releases (region shapes, pins): always
+  // try the network first so a stale cached copy can never pin the app to
+  // old shapes; fall back to the cache offline.
+  if (url.pathname.startsWith("/maps/") && url.pathname.endsWith(".json")) {
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request, { ignoreSearch: true })),
+    );
     return;
   }
   if (url.pathname.startsWith("/photos/")) {
