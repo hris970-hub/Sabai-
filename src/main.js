@@ -4372,19 +4372,25 @@ async function hideSplash() {
 async function boot() {
   const tagline = document.querySelector("#splash-tagline");
   if (tagline) tagline.textContent = t("tagline");
+  // Map data files are versioned: phones that cached the pre-PR-#26
+  // regions.json (ellipse placeholders for 7 destinations) kept serving it
+  // from the service-worker + HTTP cache, so the blue highlight stayed an
+  // ellipse. A versioned URL misses both caches and forces a fresh copy.
+  // Bump MAP_DATA_VERSION whenever public/maps/*.json changes.
+  const MAP_DATA_VERSION = "20261226";
   try {
-    const meta = await fetch("/maps/meta.json").then((r) => r.json());
+    const meta = await fetch(`/maps/meta.json?v=${MAP_DATA_VERSION}`).then((r) => r.json());
     state.rawPins = meta.pins;
   } catch {
     state.rawPins = {};
   }
   try {
-    state.regions = await fetch("/maps/regions.json").then((r) => r.json());
+    state.regions = await fetch(`/maps/regions.json?v=${MAP_DATA_VERSION}`).then((r) => r.json());
   } catch {
     state.regions = {};
   }
   try {
-    state.placePins = await fetch("/maps/places.json").then((r) => r.json());
+    state.placePins = await fetch(`/maps/places.json?v=${MAP_DATA_VERSION}`).then((r) => r.json());
   } catch {
     state.placePins = {};
   }
