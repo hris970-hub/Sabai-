@@ -1790,3 +1790,38 @@ button.stat-link:hover, button.stat-link:focus-visible {
   font-size: 16px;
   margin: 4px 0 2px;
 }
+
+/* Owner dashboard (visible only to the owner account) */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.admin-stat {
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e8ee);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.admin-stat strong { display: block; font-size: 22px; line-height: 1.15; }
+.admin-stat span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.admin-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 10px; }
+.admin-note.warn {
+  background: #fdf3d7;
+  border: 1px solid #ecd27a;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: #6b5510;
+}
+.admin-rows { list-style: none; margin: 4px 0 16px; padding: 0; }
+.admin-rows li {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line, #e3e8ee);
+  font-size: 14px;
+}
+.admin-rows li small { display: block; color: var(--muted); margin-top: 2px; }
+.admin-count { float: inline-end; font-weight: 800; }
+.admin-date { float: inline-end; color: var(--muted); font-size: 12.5px; }
+.admin-refresh { margin: 4px 0 18px; }

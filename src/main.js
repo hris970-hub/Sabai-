@@ -1,5 +1,6 @@
 import "./styles.css";
 import { PLACES } from "./data.js";
+import { adminSheetHtml, adminState, isOwner, loadAdmin, trackPlaceView } from "./admin.js";
 import { DESTINATIONS, STRINGS } from "./i18n.js";
 import {
   addPhotos,
@@ -460,6 +461,7 @@ function icon(name) {
     suggest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>',
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="m9 11.8 2.1 2.1L15.4 9.6"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20v-9"/></svg>',
     markets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.2 10.2A1.5 1.5 0 0 1 17.3 20.5H6.7a1.5 1.5 0 0 1-1.5-1.3L4 9z"/><path d="M8 9V7.5A4 4 0 0 1 16 7.5V9"/></svg>',
     chabad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
@@ -895,6 +897,7 @@ function pickerSheet() {
         <button class="pick-tile" data-action="suggest">${icon("suggest")}<span>${t("suggestPlace")}</span></button>
         <button class="pick-tile" data-action="photo-credits">${icon("camera")}<span>${t("photoCredits")}</span></button>
         <a class="pick-tile" href="/privacy.html" target="_blank" rel="noopener noreferrer">${icon("shield")}<span>${t("privacyPolicy")}</span></a>
+        ${isOwner() ? `<button class="pick-tile" data-action="admin">${icon("chart")}<span>${t("adminTitle")}</span></button>` : ""}
       </div>
       ${state.destination ? transitBlock(state.destination) : ""}
     </div>
@@ -2109,6 +2112,14 @@ function sheetHtml() {
   if (state.sheet === "budget") return budgetSheet();
   if (state.sheet === "events") return eventsSheet();
   if (state.sheet === "event-detail") return eventDetailSheet();
+  if (state.sheet === "admin" && isOwner())
+    return adminSheetHtml(t, {
+      lang: state.lang,
+      placeName: (id) => {
+        const place = PLACES.find((item) => item.id === id);
+        return place ? placeText(place, "name") : id || "—";
+      },
+    });
   return "";
 }
 
@@ -3001,6 +3012,7 @@ function openPlace(placeId, from = "category") {
   state.screen = "map";
   state.lightbox = null;
   if (draft.placeId !== state.placeId) resetDraft(state.placeId);
+  trackPlaceView(place.id);
   reviewState.loading = true;
   reviewState.items = [];
   reviewState.count = 0;
@@ -3884,6 +3896,17 @@ function onClick(event) {
     openSheet("suggest");
   } else if (action === "photo-credits") {
     openSheet("photo-credits");
+  } else if (action === "admin" && isOwner()) {
+    openSheet("admin");
+    loadAdmin().then(() => {
+      if (state.sheet === "admin") render();
+    });
+  } else if (action === "admin-refresh" && isOwner()) {
+    adminState.loaded = false;
+    render();
+    loadAdmin().then(() => {
+      if (state.sheet === "admin") render();
+    });
   } else if (action === "trip-kosher") {
     state.tripKosher = !state.tripKosher;
     render();
