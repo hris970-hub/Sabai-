@@ -203,6 +203,7 @@ const state = {
   attractionSub: "all",
   hotelStarsFilter: "all",
   hotelPriceFilter: "all",
+  hotelFiltersOpen: false,
   restaurantPriceFilter: "all",
   favorites: loadFavorites(),
   pins: {},
@@ -598,6 +599,81 @@ function priceFilterOptions(base) {
   ];
 }
 
+function hotelStarCount(base, value) {
+  return base.filter((place) => {
+    const stars = hotelStars(place);
+    if (value === "unrated") return !stars;
+    if (value === "2") return stars !== null && stars <= 2;
+    return stars === Number(value);
+  }).length;
+}
+
+function hotelFilterActiveCount() {
+  return (state.hotelStarsFilter !== "all" ? 1 : 0) + (state.hotelPriceFilter !== "all" ? 1 : 0);
+}
+
+function hotelCountLabel(count) {
+  return count === 1 ? t("hotelCountOne") : tf("hotelCountMany", { count });
+}
+
+function hotelFilterChips(options, active, action) {
+  return options
+    .filter((option) => option.value === "all" || option.count > 0)
+    .map(
+      (option) =>
+        `<button type="button" class="chip filter-chip ${active === option.value ? "on" : ""}" data-action="${action}" data-filter="${option.value}" aria-pressed="${active === option.value}">${isolated(option.label)} <small>${option.count}</small></button>`,
+    )
+    .join("");
+}
+
+// Compact hotel filters: one toolbar row by default, with stars and price
+// tucked into a two-section panel so the list stays near the top on mobile.
+function hotelFiltersHtml(base) {
+  const shown = filteredPlaces().length;
+  const activeCount = hotelFilterActiveCount();
+  const starOptions = [
+    { value: "all", label: t("filterAllHotel"), count: base.length },
+    { value: "5", label: t("starsChip5"), count: hotelStarCount(base, "5") },
+    { value: "4", label: t("starsChip4"), count: hotelStarCount(base, "4") },
+    { value: "3", label: t("starsChip3"), count: hotelStarCount(base, "3") },
+    { value: "2", label: t("starsChip2"), count: hotelStarCount(base, "2") },
+    { value: "unrated", label: t("starsUnrated"), count: hotelStarCount(base, "unrated") },
+  ];
+  const priceOptions = [
+    { value: "all", label: t("filterAllHotel"), count: base.length },
+    { value: "1", label: t("priceBudget"), count: base.filter((p) => placePriceLevel(p) === 1).length },
+    { value: "2", label: t("priceMidShort"), count: base.filter((p) => placePriceLevel(p) === 2).length },
+    { value: "3", label: t("priceExpensive"), count: base.filter((p) => placePriceLevel(p) === 3).length },
+  ];
+  return `<div class="hotel-filters">
+    <div class="hotel-filter-bar">
+      <button type="button" class="hotel-filter-toggle ${activeCount ? "on" : ""} ${state.hotelFiltersOpen ? "open" : ""}" data-action="toggle-hotel-filters" aria-expanded="${state.hotelFiltersOpen}">
+        ${isolated(activeCount ? tf("filterActive", { count: activeCount }) : t("filter"))}
+      </button>
+      ${activeCount ? `<button type="button" class="hotel-filter-clear" data-action="clear-hotel-filters">${isolated(t("clear"))}</button>` : ""}
+      <span class="hotel-filter-count">${isolated(hotelCountLabel(shown))}</span>
+    </div>
+    ${
+      state.hotelFiltersOpen
+        ? `<div class="hotel-filter-panel">
+            <div class="hotel-filter-section">
+              <p class="hotel-filter-heading">${isolated(t("starsHeading"))}</p>
+              <div class="hotel-filter-options" role="group" aria-label="${escapeAttr(t("starsHeading"))}">
+                ${hotelFilterChips(starOptions, state.hotelStarsFilter, "filter-hotel-stars")}
+              </div>
+            </div>
+            <div class="hotel-filter-section">
+              <p class="hotel-filter-heading">${isolated(t("priceLevel"))}</p>
+              <div class="hotel-filter-options" role="group" aria-label="${escapeAttr(t("priceLevel"))}">
+                ${hotelFilterChips(priceOptions, state.hotelPriceFilter, "filter-hotel-price")}
+              </div>
+            </div>
+          </div>`
+        : ""
+    }
+  </div>`;
+}
+
 function categoryFiltersHtml() {
   const base = categoryBasePlaces();
   if (state.category === "attractions") {
@@ -616,34 +692,7 @@ function categoryFiltersHtml() {
     });
   }
   if (state.category === "hotels") {
-    const starCount = (value) =>
-      base.filter((p) => {
-        const stars = hotelStars(p);
-        if (value === "unrated") return !stars;
-        if (value === "2") return stars !== null && stars <= 2;
-        return stars === Number(value);
-      }).length;
-    return (
-      filterChipRow({
-        label: t("hotelLevel"),
-        action: "filter-hotel-stars",
-        active: state.hotelStarsFilter,
-        options: [
-          { value: "all", label: t("filterAll"), count: base.length },
-          { value: "5", label: t("stars5"), count: starCount("5") },
-          { value: "4", label: t("stars4"), count: starCount("4") },
-          { value: "3", label: t("stars3"), count: starCount("3") },
-          { value: "2", label: t("stars2"), count: starCount("2") },
-          { value: "unrated", label: t("starsUnrated"), count: starCount("unrated") },
-        ],
-      }) +
-      filterChipRow({
-        label: t("priceLevel"),
-        action: "filter-hotel-price",
-        active: state.hotelPriceFilter,
-        options: priceFilterOptions(base),
-      })
-    );
+    return hotelFiltersHtml(base);
   }
   if (state.category === "restaurants") {
     return filterChipRow({
@@ -2357,6 +2406,23 @@ function pinScreenPoint(pin, metrics, left, top) {
   };
 }
 
+function mapChromeRects(metrics) {
+  const stageBox = metrics.box;
+  return [...document.querySelectorAll(".season-pill, .dest-pill, .zoom-controls, .map-hint, .region-bubble")].map((el) => {
+    const rect = el.getBoundingClientRect();
+    return {
+      left: rect.left - stageBox.left - 3,
+      right: rect.right - stageBox.left + 3,
+      top: rect.top - stageBox.top - 3,
+      bottom: rect.bottom - stageBox.top + 3,
+    };
+  });
+}
+
+function rectsOverlap(a, b) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
 function positionPinsLive(metrics, left, top) {
   const layer = document.querySelector("#pins");
   if (!layer) return;
@@ -2364,8 +2430,11 @@ function positionPinsLive(metrics, left, top) {
   // lower-priority label is hidden when it would overlap an already
   // placed one, and labels near the edge are nudged inside the screen
   // instead of being clipped. DOM order is priority order (active city,
-  // primary towns, eastern/tier towns, then places).
+  // primary towns, eastern/tier towns, then places). Bottom map controls
+  // and the first-visit hint are treated as occupied space so names such
+  // as Koh Lipe stay readable.
   const placed = [];
+  const chrome = mapChromeRects(metrics);
   const margin = 4;
   for (const el of layer.querySelectorAll(".pin")) {
     const point = pinScreenPoint({ x: Number(el.dataset.nx), y: Number(el.dataset.ny) }, metrics, left, top);
@@ -2427,9 +2496,8 @@ function positionPinsLive(metrics, left, top) {
         Math.max(margin + lift * h, cy),
       );
       const next = { left: nx - w / 2 - 3, right: nx + w / 2 + 3, top: ny - lift * h - 2, bottom: ny - (lift - 1) * h + 2 };
-      const collides = placed.some(
-        (other) => next.left < other.right && next.right > other.left && next.top < other.bottom && next.bottom > other.top,
-      );
+      const collides =
+        placed.some((other) => rectsOverlap(next, other)) || chrome.some((other) => rectsOverlap(next, other));
       x = nx;
       y = ny;
       rect = next;
@@ -3096,6 +3164,7 @@ function openCategory(category, destination = state.destination) {
   state.attractionSub = "all";
   state.hotelStarsFilter = "all";
   state.hotelPriceFilter = "all";
+  state.hotelFiltersOpen = false;
   state.restaurantPriceFilter = "all";
   state.destination = destination;
   state.placeId = null;
@@ -3843,6 +3912,13 @@ function onClick(event) {
     openSheet("destinations");
   } else if (action === "kosher") {
     state.kosherOnly = !state.kosherOnly;
+    render();
+  } else if (action === "toggle-hotel-filters") {
+    state.hotelFiltersOpen = !state.hotelFiltersOpen;
+    render();
+  } else if (action === "clear-hotel-filters") {
+    state.hotelStarsFilter = "all";
+    state.hotelPriceFilter = "all";
     render();
   } else if (action.startsWith("filter-")) {
     const value = event.target.closest("[data-filter]")?.getAttribute("data-filter") || "all";
