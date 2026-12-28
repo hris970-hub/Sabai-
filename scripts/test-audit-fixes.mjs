@@ -1,5 +1,6 @@
 import { PLACES } from "../src/data.js";
-import { DESTINATIONS } from "../src/i18n.js";
+import { DESTINATIONS, STRINGS } from "../src/i18n.js";
+import { readFileSync } from "node:fs";
 import { convertPriceText, placeHours, placeOpenStatus, placePriceLevel } from "../src/place-meta.js";
 import {
   generateItinerary,
@@ -42,6 +43,20 @@ function parseDurationMinutes(text) {
   if (onlyM) return { min: Number(onlyM[1]), max: Number(onlyM[1]) };
   return null;
 }
+
+// Compact Filter panel for restaurants (price) and attractions (type),
+// same pattern as hotels: one toggle button, panel opens on tap.
+for (const lang of ["en", "he"]) {
+  for (const key of ["filter", "filterActive", "typeHeading", "restaurantCountOne", "restaurantCountMany", "attractionCountOne", "attractionCountMany"]) {
+    assert(Boolean(STRINGS[lang]?.[key]), `Missing ${lang} string ${key}`);
+  }
+}
+const mainSource = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
+for (const action of ["toggle-restaurant-filters", "clear-restaurant-filters", "toggle-attraction-filters", "clear-attraction-filters", "toggle-hotel-filters"]) {
+  assert(mainSource.includes(`data-action="${action}"`) || mainSource.includes(`toggleAction: "${action}"`) || mainSource.includes(`clearAction: "${action}"`), `Missing filter action ${action}`);
+  assert(mainSource.includes(`action === "${action}"`), `Missing handler for ${action}`);
+}
+assert(!mainSource.includes("filterChipRow"), "Old always-open chip rows should be gone");
 
 assert(PLACES.length === 492, `Expected 492 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
