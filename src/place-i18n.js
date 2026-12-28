@@ -437,7 +437,7 @@ export const PLACE_I18N = {
       "area": "Casco antiguo, Bangkok",
       "blurb": "Un mostrador famoso por la tortilla de cangrejo. La espera forma parte de la comida.",
       "neighborhood": "Maha Chai Road, cerca del casco antiguo.",
-      "description": "Una cocina de calle conocida por la tortilla de cangrejo y platos de marisco secos. Es cara para la sala, y la cola es real. Ve si ese plato es el motivo.",
+      "description": "Una cocina de calle conocida por la tortilla de cangrejo y platos de marisco secos. Es cara para un puesto callejero, y la cola es real. Ve si ese plato es el motivo.",
       "tips": "Reserva si puedes. Las esperas sin reserva son largas."
     },
     "ru": {
@@ -445,7 +445,7 @@ export const PLACE_I18N = {
       "area": "Старый город, Бангкок",
       "blurb": "Знаменитая стойка с крабовым омлетом. Ожидание — часть еды.",
       "neighborhood": "Maha Chai Road, у старого города.",
-      "description": "Уличная кухня, известная крабовым омлетом и сухими блюдами из морепродуктов. Для такой комнаты дорого, и очередь настоящая. Идите, если важно именно это блюдо.",
+      "description": "Уличная кухня, известная крабовым омлетом и сухими блюдами из морепродуктов. Для уличного прилавка дорого, и очередь настоящая. Идите, если важно именно это блюдо.",
       "tips": "Бронируйте, если можете. Без брони ждут долго."
     }
   },

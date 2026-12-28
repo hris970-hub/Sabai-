@@ -169,7 +169,7 @@ button { cursor: pointer; }
 .zoom-controls {
   position: absolute;
   right: 12px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  bottom: calc(92px + env(safe-area-inset-bottom));
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -441,6 +441,10 @@ html[dir="rtl"] .region-bubble {
   z-index: 2;
 }
 .pin.active { background: #fff; outline: 2px solid #1f7bff; box-shadow: 0 0 0 4px rgba(31, 123, 255, 0.22), 0 4px 10px rgba(40, 40, 20, 0.14); }
+.pin.compact {
+  font-size: 10px;
+  padding: 4px 6px;
+}
 .pin.pin-hidden { visibility: hidden; pointer-events: none; }
 .pin.place-pin {
   z-index: 1;
@@ -694,6 +698,12 @@ html[dir="rtl"] .detail h3 { text-align: right; }
   margin: 3px 0 0;
   color: var(--muted);
   font-size: 13px;
+}
+.area-photo-tag {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
 }
 .card .blurb {
   margin: 4px 0 0;
@@ -1156,6 +1166,21 @@ html[dir="rtl"] .detail h3 { text-align: right; }
   box-shadow: var(--shadow);
 }
 html[dir="rtl"] .season-pill { left: auto; right: 12px; }
+.dest-pill {
+  position: absolute;
+  left: 12px;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  z-index: 5;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 246, 205, 0.94);
+  color: #1d1d1d;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow);
+}
+html[dir="rtl"] .dest-pill { left: auto; right: 12px; }
 .map-hint {
   position: absolute;
   left: 50%;
@@ -1253,13 +1278,19 @@ html[dir="rtl"] .trip-place.leaving { transform: translateX(-28px); }
 .pick-tile svg { width: 20px; height: 20px; color: #3d7ec9; }
 a.pick-tile { color: inherit; text-decoration: none; }
 .pick-tile small { color: var(--muted); font-weight: 700; }
+.pick-tile.install-tile {
+  grid-column: 1 / -1;
+}
+.pick-tile.install-tile span {
+  white-space: nowrap;
+}
 .weather-card {
   background: var(--mint);
   border-radius: 16px;
   padding: 12px 14px;
   margin: 8px 0 12px;
 }
-.weather-now { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.weather-now { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
 .weather-pill {
   display: inline-flex;
   gap: 6px;
@@ -1268,6 +1299,8 @@ a.pick-tile { color: inherit; text-decoration: none; }
   border-radius: 999px;
   padding: 6px 10px;
   font-weight: 700;
+  white-space: nowrap;
+  max-width: 100%;
 }
 .forecast-row {
   display: grid;
@@ -1749,7 +1782,8 @@ button.stat-link:hover, button.stat-link:focus-visible {
 .filter-row {
   margin-top: 10px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .filter-label {
@@ -1760,11 +1794,11 @@ button.stat-link:hover, button.stat-link:focus-visible {
 }
 .filter-chips {
   display: flex;
+  flex: 1 1 180px;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
+  overflow: visible;
   padding: 2px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .filter-chips::-webkit-scrollbar { display: none; }
 .filter-chip {

@@ -375,8 +375,8 @@ const PLACES_BASE = [
     blurb: { en: "A famous crab omelette counter. The wait is part of the meal.", he: "דוכן מפורסם לחביתת סרטן. ההמתנה היא חלק מהארוחה." },
     neighborhood: { en: "Maha Chai Road, near the old town.", he: "רחוב מהא צ'אי, ליד העיר העתיקה." },
     description: {
-      en: "A street-side kitchen known for crab omelette and dry seafood plates. It is expensive for the room, and the queue is real. Go if that one dish is the point.",
-      he: "מטבח רחוב הידוע בחביתת סרטן ובמנות פירות ים יבשות. יקר ביחס לחדר, והתור אמיתי. לכו אם המנה הזו היא העניין.",
+      en: "A street-side kitchen known for crab omelette and dry seafood plates. It is expensive for a street stall, and the queue is real. Go if that one dish is the point.",
+      he: "מטבח רחוב הידוע בחביתת סרטן ובמנות פירות ים יבשות. יקר ביחס לדוכן רחוב, והתור אמיתי. לכו אם המנה הזו היא העניין.",
     },
     tips: { en: "Book if you can. Walk-in waits run long.", he: "הזמינו אם אפשר. המתנה בלי הזמנה ארוכה." },
   },
