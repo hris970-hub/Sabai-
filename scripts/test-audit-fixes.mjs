@@ -163,10 +163,23 @@ for (const days of TRIP_LENGTHS) {
       for (const month of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
         const trip = generateItinerary({ days, style, month, kosher, places: PLACES });
         const seen = new Set();
+        const daysByDest = {};
+        for (const day of trip.days) daysByDest[day.destination] = (daysByDest[day.destination] || 0) + 1;
         for (const day of trip.days) {
           const dayPlaces = (day.placeIds || []).map((id) => PLACES.find((place) => place.id === id)).filter(Boolean);
+          const eligible = PLACES.filter((place) => {
+            if (place.destination !== day.destination || place.category === "hotels") return false;
+            if (!["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving"].includes(place.category)) return false;
+            if (style === "family" && (place.category === "clubs" || place.category === "bars")) return false;
+            if (!kosher && (place.kosher || place.category === "chabad")) return false;
+            return true;
+          }).length;
+          const destDays = daysByDest[day.destination] || 1;
+          if (dayPlaces.length === 0 && eligible >= destDays) {
+            failures.push(`Zero-place day ${day.day} in ${style}/${days}/kosher=${kosher}/month=${month} ${day.destination} despite ${eligible} places over ${destDays} days`);
+          }
           assert(
-            dayPlaces.length > 0 || Boolean(day.notes),
+            dayPlaces.length > 0 || Boolean(day.notes) || eligible < destDays,
             `Empty day ${day.day} in ${style}/${days}/kosher=${kosher}/month=${month} ${day.destination}`,
           );
           for (const place of dayPlaces) {

@@ -625,7 +625,23 @@ const RELAXED_DAY_NOTE = {
   he: "יום רגוע · שיטוט בשכונה, שוק מקומי או זמן בחוף",
 };
 
-function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
+function dayQuotas(placeCount, dayCount, maxPerDay = 3) {
+  const usable = Math.min(placeCount, dayCount * maxPerDay);
+  const base = Math.floor(usable / dayCount);
+  const extra = usable % dayCount;
+  return Array.from({ length: dayCount }, (_, index) => Math.min(maxPerDay, base + (index < extra ? 1 : 0)));
+}
+
+function nightlifePool(places, destination, kosher) {
+  return (places || []).filter((place) => {
+    if (place.destination !== destination || !isNightlifePlace(place)) return false;
+    if (!kosher && (place.kosher || place.category === "chabad")) return false;
+    return true;
+  });
+}
+
+function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday, maxPlaces = 3) {
+  if (maxPlaces <= 0) return [];
   const local = activityPool(places, destination, kosher, style);
   if (style === "backpacker" || style === "couples") {
     // Stable sort: within each category, backpackers see cheaper places
@@ -637,12 +653,15 @@ function placesForDay(places, destination, style, kosher, usedTrip, usedYesterda
   const takenVenues = new Set();
   const canTake = (place, allowTripReuse) => {
     if (!place || pick.includes(place)) return false;
+    if (pick.length >= maxPlaces) return false;
     if (takenVenues.has(venueKey(place))) return false;
     if (usedYesterday.has(place.id) || usedYesterday.has(venueKey(place))) return false;
     if (usedTrip.has(place.id) || usedTrip.has(venueKey(place))) return false;
+    if (isFoodStop(place) && pick.filter(isFoodStop).length >= 2) return false;
     return true;
   };
   const take = (predicate, allowTripReuse = false) => {
+    if (pick.length >= maxPlaces) return;
     const found = local.find((place) => predicate(place) && canTake(place, allowTripReuse));
     if (found) {
       pick.push(found);
@@ -657,17 +676,20 @@ function placesForDay(places, destination, style, kosher, usedTrip, usedYesterda
   take((place) => place.category === "restaurants");
   take((place) => place.category === "markets");
   take((place) => place.category === "attractions" || place.category === "restaurants" || place.category === "markets");
-  if (pick.length < 2) {
-    for (const place of local) {
-      if (pick.length >= 3) break;
-      if (canTake(place, false)) {
-        pick.push(place);
-        takenVenues.add(venueKey(place));
-      }
+  const fillOrder = [...local.filter((place) => !isFoodStop(place)), ...local.filter(isFoodStop)];
+  for (const place of fillOrder) {
+    if (pick.length >= maxPlaces) break;
+    if (canTake(place, false)) {
+      pick.push(place);
+      takenVenues.add(venueKey(place));
     }
   }
-  const balanced = balanceDayPlaces(pick, local, canTake);
-  return balanced;
+  const balanced = balanceDayPlaces(pick, local, canTake).slice(0, maxPlaces);
+  if (style !== "family" && balanced.length < maxPlaces && !balanced.some(isNightlifePlace)) {
+    const night = nightlifePool(places, destination, kosher).find((place) => canTake(place, false) && !balanced.includes(place));
+    if (night) balanced.push(night);
+  }
+  return balanced.slice(0, maxPlaces);
 }
 
 export function generateItinerary({ days, style, month, kosher, places }) {
@@ -701,8 +723,18 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   nights.forEach((stop, stopIndex) => {
     const stay = stayForDestination(places, stop.destination, style);
     const stayNote = style === "backpacker" && !stay ? "noBudgetStay" : "";
+    const eligible = activityPool(places, stop.destination, kosher, style).filter(
+      (place) => !usedTrip.has(place.id) && !usedTrip.has(venueKey(place)),
+    );
+    const nightlifeCount =
+      style === "family"
+        ? 0
+        : nightlifePool(places, stop.destination, kosher).filter(
+            (place) => !usedTrip.has(place.id) && !usedTrip.has(venueKey(place)),
+          ).length;
+    const quotas = dayQuotas(eligible.length + Math.min(nightlifeCount, stop.days), stop.days);
     for (let i = 0; i < stop.days; i += 1) {
-      const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday);
+      const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday, quotas[i]);
       const nextYesterday = new Set();
       dayPlaces.forEach((place) => {
         usedTrip.add(place.id);
