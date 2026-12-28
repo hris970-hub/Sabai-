@@ -122,8 +122,9 @@ for (const [label, list] of [
   const mid = list.filter((place) => placePriceLevel(place) === 2).length;
   const exp = list.filter((place) => placePriceLevel(place) === 3).length;
   const none = list.filter((place) => placePriceLevel(place) == null).length;
-  assert(none === 0, `${label} still has ${none} unclassified prices`);
-  assert(cheap + mid + exp === list.length, `${label} counts ${cheap}+${mid}+${exp} != ${list.length}`);
+  // No known price = no price level. Never guess from stars/category, so
+  // unclassified places stay unclassified instead of inflating "cheap".
+  assert(cheap + mid + exp + none === list.length, `${label} counts ${cheap}+${mid}+${exp}+${none} != ${list.length}`);
 }
 
 const ids = DESTINATIONS.map((dest) => dest.id);
@@ -150,6 +151,18 @@ for (const from of ids) {
       assert(!repeatedWord.test(text), `${from}->${to} ${lang} hours repeat a word: ${text}`);
       assert(!repeatedToken.test(text), `${from}->${to} ${lang} hours repeat a token: ${text}`);
     }
+  }
+}
+
+// Displayed transit line must state the flight time once: hours already
+// carries it, so renderers must not append flightHours a second time.
+for (const from of ids) {
+  for (const to of ids) {
+    if (from === to) continue;
+    const leg = transitBetween(from, to);
+    if (!leg?.flightHours) continue;
+    const mentions = (leg.hours.match(new RegExp(leg.flightHours.replace(/[.*+?^${"{}"}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+    assert(mentions <= 1, `${from}->${to} hours mention flight time ${mentions} times: ${leg.hours}`);
   }
 }
 
@@ -247,4 +260,12 @@ console.log("restaurant counts", {
   cheap: restaurants.filter((place) => placePriceLevel(place) === 1).length,
   mid: restaurants.filter((place) => placePriceLevel(place) === 2).length,
   exp: restaurants.filter((place) => placePriceLevel(place) === 3).length,
+  none: restaurants.filter((place) => placePriceLevel(place) == null).length,
+});
+console.log("hotel counts", {
+  all: hotels.length,
+  cheap: hotels.filter((place) => placePriceLevel(place) === 1).length,
+  mid: hotels.filter((place) => placePriceLevel(place) === 2).length,
+  exp: hotels.filter((place) => placePriceLevel(place) === 3).length,
+  none: hotels.filter((place) => placePriceLevel(place) == null).length,
 });

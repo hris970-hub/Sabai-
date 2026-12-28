@@ -1,5 +1,3 @@
-import { HOTEL_STARS } from "./place-filters.js";
-
 const PRICE = {
   hotels: { en: "฿฿ · 2,500–6,000 THB / night", he: "฿฿ · 2,500–6,000 ฿ ללילה", es: "฿฿ · 2.500–6.000 THB / noche", ru: "฿฿ · 2 500–6 000 THB / ночь" },
   restaurants: { en: "฿ · 80–250 THB", he: "฿ · 80–250 ฿", es: "฿ · 80–250 THB", ru: "฿ · 80–250 THB" },
@@ -73,9 +71,6 @@ const OVERRIDE = {
     price: { en: "฿฿ · 350–550 THB", he: "฿฿ · 350–550 ฿", es: "฿฿ · 350–550 THB", ru: "฿฿ · 350–550 THB" },
     hours: { en: "Typically 19:00–01:00", he: "בדרך כלל 19:00–01:00", es: "Suele abrir 19:00–01:00", ru: "Обычно 19:00–01:00" },
   },
-  "err-bangkok": {
-    price: { en: "฿฿฿ · 1,500+ THB", he: "฿฿฿ · 1,500+ ฿", es: "฿฿฿ · 1.500+ THB", ru: "฿฿฿ · 1 500+ THB" },
-  },
   "chatuchak-market": {
     hours: { en: "Sat–Sun 09:00–18:00", he: "שבת–ראשון 09:00–18:00", es: "Sáb–dom 09:00–18:00", ru: "Сб–вс 09:00–18:00" },
   },
@@ -90,7 +85,7 @@ const OVERRIDE = {
   // English text must stay parseable by parseHoursText below: one optional
   // day range (Mon–Fri style), then one or more HH:MM–HH:MM ranges.
   // Split daily shifts are joined with and / & / , / (e.g. Huen Phen).
-  "err-bangkok": { hours: H("Thu–Tue 11:00–23:00 · closed Wed", "ה׳–ג׳ 11:00–23:00 · סגור בד׳"), hoursVerified: true },
+  "err-bangkok": { price: { en: "฿฿ · about 400–1,200 THB / person", he: "฿฿ · כ־400–1,200 ฿ לאדם", es: "฿฿ · about 400–1,200 THB / person", ru: "฿฿ · about 400–1,200 THB / person" }, hours: H("Thu–Tue 11:00–23:00 · closed Wed", "ה׳–ג׳ 11:00–23:00 · סגור בד׳"), hoursVerified: true },
   "route-66": { hours: H("Daily 21:00–04:00", "כל יום 21:00–04:00"), hoursVerified: true },
   "onyx-bangkok": { hours: H("Daily 22:00–04:00", "כל יום 22:00–04:00"), hoursVerified: true },
   "divana-bangkok": { hours: H("11:00–23:00 · Sat to Mon from 10:00", "11:00–23:00 · שבת עד שני מ־10:00"), hoursVerified: true },
@@ -111,6 +106,7 @@ const OVERRIDE = {
   "naka-market": { hours: H("Sat–Sun 16:00–22:00 · street food on weekdays", "שבת–ראשון 16:00–22:00 · אוכל רחוב באמצע השבוע"), hoursVerified: true },
   "lets-relax-phuket": { hours: H("Daily 10:00–00:00", "כל יום 10:00–00:00"), hoursVerified: true },
   "sitra-samui": {
+    price: { en: "฿฿ · moderate · schnitzel meal under $10 (2019)", he: "฿฿ · בינוני · ארוחת שניצל מתחת ל־10$ (2019)", es: "฿฿ · moderate · schnitzel meal under $10 (2019)", ru: "฿฿ · moderate · schnitzel meal under $10 (2019)" },
     hours: H("Sun–Thu 12:00–22:00 · Fri 11:30–14:00 · Sat from 20:30", "א׳–ה׳ 12:00–22:00 · שישי 11:30–14:00 · שבת מ־20:30"),
     hoursVerified: true,
   },
@@ -118,6 +114,7 @@ const OVERRIDE = {
   "green-mango": { hours: H("Daily 22:00–04:00", "כל יום 22:00–04:00"), hoursVerified: true },
   "tamarind-springs": { hours: H("09:00–18:00", "09:00–18:00"), hoursVerified: true },
   "israeli-house-phangan": {
+    price: { en: "฿฿ · full meal about 200–350 THB", he: "฿฿ · ארוחה מלאה כ־200–350 ฿", es: "฿฿ · full meal about 200–350 THB", ru: "฿฿ · full meal about 200–350 THB" },
     hours: H("Sun–Thu 11:00–22:30 · Fri 11:00–15:00 · Sat from 19:30", "א׳–ה׳ 11:00–22:30 · שישי 11:00–15:00 · שבת מ־19:30"),
     hoursVerified: true,
   },
@@ -435,10 +432,12 @@ const OVERRIDE = {
   },
   // Verified hours batch 2 (2026-12-25). Sources: docs/hours-sources.md
   "huen-phen": {
+    price: { en: "฿ · dishes about 80–250 THB", he: "฿ · מנות כ־80–250 ฿", es: "฿ · dishes about 80–250 THB", ru: "฿ · dishes about 80–250 THB" },
     hours: H("Daily 08:30–16:30 and 17:00–22:00", "כל יום 08:30–16:30 ו־17:00–22:00"),
     hoursVerified: true,
   },
   "one-chun": {
+    price: { en: "฿฿ · about 250–500 THB / person", he: "฿฿ · כ־250–500 ฿ לאדם", es: "฿฿ · about 250–500 THB / person", ru: "฿฿ · about 250–500 THB / person" },
     hours: H("Daily 10:00–22:00 · Tue until 21:00", "כל יום 10:00–22:00 · בשלישי עד 21:00"),
     hoursVerified: true,
   },
@@ -455,6 +454,7 @@ const OVERRIDE = {
     hoursVerified: true,
   },
   "ruen-mai-krabi": {
+    price: { en: "฿฿ · about 200–500 THB / person", he: "฿฿ · כ־200–500 ฿ לאדם", es: "฿฿ · about 200–500 THB / person", ru: "฿฿ · about 200–500 THB / person" },
     hours: H("Daily 10:30–15:00 and 17:00–21:00", "כל יום 10:30–15:00 ו־17:00–21:00"),
     hoursVerified: true,
   },
@@ -463,10 +463,12 @@ const OVERRIDE = {
     hoursVerified: true,
   },
   "lets-sea-hua-hin": {
+    price: { en: "฿฿฿ · mains about 390–860 THB + tax/service", he: "฿฿฿ · עיקריות כ־390–860 ฿ + מס ושירות", es: "฿฿฿ · mains about 390–860 THB + tax/service", ru: "฿฿฿ · mains about 390–860 THB + tax/service" },
     hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00"),
     hoursVerified: true,
   },
   "chivit-thamma-da": {
+    price: { en: "฿฿ · about 250–500 THB / person", he: "฿฿ · כ־250–500 ฿ לאדם", es: "฿฿ · about 250–500 THB / person", ru: "฿฿ · about 250–500 THB / person" },
     hours: H("Daily 09:00–22:00", "כל יום 09:00–22:00"),
     hoursVerified: true,
   },
@@ -546,7 +548,7 @@ const OVERRIDE = {
     price: { en: "Free–50 THB", he: "חינם–50 ฿", es: "Free–50 THB", ru: "Free–50 THB" },
   },
   "chocolate-factory-khao-yai": {
-    price: { en: "Free entry · pay for food", he: "כניסה חינם · משלמים על אוכל", es: "Free entry · pay for food", ru: "Free entry · pay for food" },
+    price: { en: "฿฿ · about 200–1,000 THB · free entry", he: "฿฿ · כ־200–1,000 ฿ · כניסה חינם", es: "฿฿ · about 200–1,000 THB · free entry", ru: "฿฿ · about 200–1,000 THB · free entry" },
   },
   "midwinter-khao-yai": {
     price: { en: "฿฿฿ · 500–1,000 THB", he: "฿฿฿ · 500–1,000 ฿", es: "฿฿฿ · 500–1,000 THB", ru: "฿฿฿ · 500–1,000 THB" },
@@ -763,6 +765,54 @@ const OVERRIDE = {
   "chiangkhan-cozy-hotel": {
     price: { en: "฿ · ~1,300 THB / night", he: "฿ · כ־1,300 ฿ ללילה", es: "฿ · ~1,300 THB / night", ru: "฿ · ~1,300 THB / night" },
   },
+  // Price-level completion round (2026-12-26): real price signals from
+  // official sites/menus, Agoda/Booking/Expedia/Google Hotels, Tripadvisor,
+  // Wongnai/MICHELIN. Sources per place: docs/filters-sources.md.
+  "sala-ayutthaya": { price: { en: "฿฿฿ · about 5,950–6,650 THB / night", he: "฿฿฿ · כ־5,950–6,650 ฿ ללילה", es: "฿฿฿ · about 5,950–6,650 THB / night", ru: "฿฿฿ · about 5,950–6,650 THB / night" } },
+  "ariyasom": { price: { en: "฿฿฿ · about 5,300+ THB / night", he: "฿฿฿ · כ־5,300+ ฿ ללילה", es: "฿฿฿ · about 5,300+ THB / night", ru: "฿฿฿ · about 5,300+ THB / night" } },
+  "137-pillars": { price: { en: "฿฿฿ · about 21,000+ THB / night", he: "฿฿฿ · כ־21,000+ ฿ ללילה", es: "฿฿฿ · about 21,000+ THB / night", ru: "฿฿฿ · about 21,000+ THB / night" } },
+  "rachamankha": { price: { en: "฿฿฿ · about 9,900+ THB / night", he: "฿฿฿ · כ־9,900+ ฿ ללילה", es: "฿฿฿ · about 9,900+ THB / night", ru: "฿฿฿ · about 9,900+ THB / night" } },
+  "riverie-chiang-rai": { price: { en: "฿฿฿ · about 3,200–4,600 THB / night", he: "฿฿฿ · כ־3,200–4,600 ฿ ללילה", es: "฿฿฿ · about 3,200–4,600 THB / night", ru: "฿฿฿ · about 3,200–4,600 THB / night" } },
+  "anantara-hua-hin": { price: { en: "฿฿฿ · about 7,900+ THB / night", he: "฿฿฿ · כ־7,900+ ฿ ללילה", es: "฿฿฿ · about 7,900+ THB / night", ru: "฿฿฿ · about 7,900+ THB / night" } },
+  "hyatt-hua-hin": { price: { en: "฿฿฿ · about 7,800+ THB / night", he: "฿฿฿ · כ־7,800+ ฿ ללילה", es: "฿฿฿ · about 7,800+ THB / night", ru: "฿฿฿ · about 7,800+ THB / night" } },
+  "u-inchantree": { price: { en: "฿฿ · about 2,500–3,800 THB / night", he: "฿฿ · כ־2,500–3,800 ฿ ללילה", es: "฿฿ · about 2,500–3,800 THB / night", ru: "฿฿ · about 2,500–3,800 THB / night" } },
+  "sarojin-khao-lak": { price: { en: "฿฿฿ · about 7,300+ THB / night", he: "฿฿฿ · כ־7,300+ ฿ ללילה", es: "฿฿฿ · about 7,300+ THB / night", ru: "฿฿฿ · about 7,300+ THB / night" } },
+  "our-jungle-house": { price: { en: "฿฿ · about 1,800–3,800 THB / night", he: "฿฿ · כ־1,800–3,800 ฿ ללילה", es: "฿฿ · about 1,800–3,800 THB / night", ru: "฿฿ · about 1,800–3,800 THB / night" } },
+  "kirimaya-khao-yai": { price: { en: "฿฿฿ · about 9,000+ THB / night", he: "฿฿฿ · כ־9,000+ ฿ ללילה", es: "฿฿฿ · about 9,000+ THB / night", ru: "฿฿฿ · about 9,000+ THB / night" } },
+  "pullman-khon-kaen": { price: { en: "฿฿ · about 1,900–2,400 THB / night", he: "฿฿ · כ־1,900–2,400 ฿ ללילה", es: "฿฿ · about 1,900–2,400 THB / night", ru: "฿฿ · about 1,900–2,400 THB / night" } },
+  "santhiya-chang": { price: { en: "฿฿฿ · about 8,300+ THB / night", he: "฿฿฿ · כ־8,300+ ฿ ללילה", es: "฿฿฿ · about 8,300+ THB / night", ru: "฿฿฿ · about 8,300+ THB / night" } },
+  "dewa-koh-chang": { price: { en: "฿฿ · about 4,000 THB / night, high season higher", he: "฿฿ · כ־4,000 ฿ ללילה, בעונה גבוה יותר", es: "฿฿ · about 4,000 THB / night, high season higher", ru: "฿฿ · about 4,000 THB / night, high season higher" } },
+  "pimalai-lanta": { price: { en: "฿฿฿ · about 9,500+ THB / night", he: "฿฿฿ · כ־9,500+ ฿ ללילה", es: "฿฿฿ · about 9,500+ THB / night", ru: "฿฿฿ · about 9,500+ THB / night" } },
+  "idyllic-lipe": { price: { en: "฿฿฿ · about 6,500 THB / night in season", he: "฿฿฿ · כ־6,500 ฿ ללילה בעונה", es: "฿฿฿ · about 6,500 THB / night in season", ru: "฿฿฿ · about 6,500 THB / night in season" } },
+  "sanctuary-phangan": { price: { en: "฿ · dorms/budget huts from about 1,200 THB / night", he: "฿ · מעונות/בקתות תקציביות מכ־1,200 ฿ ללילה", es: "฿ · dorms/budget huts from about 1,200 THB / night", ru: "฿ · dorms/budget huts from about 1,200 THB / night" } },
+  "ao-prao-samet": { price: { en: "฿฿฿ · about 8,850 THB / night", he: "฿฿฿ · כ־8,850 ฿ ללילה", es: "฿฿฿ · about 8,850 THB / night", ru: "฿฿฿ · about 8,850 THB / night" } },
+  "library-samui": { price: { en: "฿฿฿ · about 10,700+ THB / night", he: "฿฿฿ · כ־10,700+ ฿ ללילה", es: "฿฿฿ · about 10,700+ THB / night", ru: "฿฿฿ · about 10,700+ THB / night" } },
+  "bans-diving-resort": { price: { en: "฿ · dorms/fan rooms from about 700 THB / night", he: "฿ · מעונות/חדרי מאוורר מכ־700 ฿ ללילה", es: "฿ · dorms/fan rooms from about 700 THB / night", ru: "฿ · dorms/fan rooms from about 700 THB / night" } },
+  "jamahkiri": { price: { en: "฿฿฿ · about 4,900+ THB / night", he: "฿฿฿ · כ־4,900+ ฿ ללילה", es: "฿฿฿ · about 4,900+ THB / night", ru: "฿฿฿ · about 4,900+ THB / night" } },
+  "phulay-bay": { price: { en: "฿฿฿ · about 28,000+ THB / night", he: "฿฿฿ · כ־28,000+ ฿ ללילה", es: "฿฿฿ · about 28,000+ THB / night", ru: "฿฿฿ · about 28,000+ THB / night" } },
+  "belle-villa-pai": { price: { en: "฿฿ · about 1,500–2,100 THB / night", he: "฿฿ · כ־1,500–2,100 ฿ ללילה", es: "฿฿ · about 1,500–2,100 THB / night", ru: "฿฿ · about 1,500–2,100 THB / night" } },
+  "pai-village": { price: { en: "฿฿ · about 2,600–3,200 THB / night", he: "฿฿ · כ־2,600–3,200 ฿ ללילה", es: "฿฿ · about 2,600–3,200 THB / night", ru: "฿฿ · about 2,600–3,200 THB / night" } },
+  "hilton-pattaya": { price: { en: "฿฿฿ · about 5,200+ THB / night", he: "฿฿฿ · כ־5,200+ ฿ ללילה", es: "฿฿฿ · about 5,200+ THB / night", ru: "฿฿฿ · about 5,200+ THB / night" } },
+  "the-slate": { price: { en: "฿฿฿ · about 8,300+ THB / night", he: "฿฿฿ · כ־8,300+ ฿ ללילה", es: "฿฿฿ · about 8,300+ THB / night", ru: "฿฿฿ · about 8,300+ THB / night" } },
+  "trisara": { price: { en: "฿฿฿ · about 40,000+ THB / night", he: "฿฿฿ · כ־40,000+ ฿ ללילה", es: "฿฿฿ · about 40,000+ THB / night", ru: "฿฿฿ · about 40,000+ THB / night" } },
+  "tharaburi-sukhothai": { price: { en: "฿฿ · about 3,200 THB / night", he: "฿฿ · כ־3,200 ฿ ללילה", es: "฿฿ · about 3,200 THB / night", ru: "฿฿ · about 3,200 THB / night" } },
+  "tohsang-ubon": { price: { en: "฿฿฿ · about 2,800 THB / night", he: "฿฿฿ · כ־2,800 ฿ ללילה", es: "฿฿฿ · about 2,800 THB / night", ru: "฿฿฿ · about 2,800 THB / night" } },
+  "centara-udon": { price: { en: "฿฿ · about 1,900+ THB / night", he: "฿฿ · כ־1,900+ ฿ ללילה", es: "฿฿ · about 1,900+ THB / night", ru: "฿฿ · about 1,900+ THB / night" } },
+  "ban-watcharachai": { price: { en: "฿฿ · about 300–500 THB / person", he: "฿฿ · כ־300–500 ฿ לאדם", es: "฿฿ · about 300–500 THB / person", ru: "฿฿ · about 300–500 THB / person" } },
+  "j-cafe-bangkok": { price: { en: "฿ · dishes about 189–229 THB", he: "฿ · מנות כ־189–229 ฿", es: "฿ · dishes about 189–229 THB", ru: "฿ · dishes about 189–229 THB" } },
+  "j-deli-bangkok": { price: { en: "฿฿ · mains about 390–590 THB", he: "฿฿ · עיקריות כ־390–590 ฿", es: "฿฿ · mains about 390–590 THB", ru: "฿฿ · mains about 390–590 THB" } },
+  "sp-chicken": { price: { en: "฿ · whole chicken about 140–190 THB", he: "฿ · עוף שלם כ־140–190 ฿", es: "฿ · whole chicken about 140–190 THB", ru: "฿ · whole chicken about 140–190 THB" } },
+  "blue-rice-kanchanaburi": { price: { en: "฿ · dishes about 120–180 THB", he: "฿ · מנות כ־120–180 ฿", es: "฿ · dishes about 120–180 THB", ru: "฿ · dishes about 120–180 THB" } },
+  "chow-lay-chang": { price: { en: "฿฿ · about 300–500 THB / person", he: "฿฿ · כ־300–500 ฿ לאדם", es: "฿฿ · about 300–500 THB / person", ru: "฿฿ · about 300–500 THB / person" } },
+  "red-snapper-lanta": { price: { en: "฿฿ · mains about 200–400 THB", he: "฿฿ · עיקריות כ־200–400 ฿", es: "฿฿ · mains about 200–400 THB", ru: "฿฿ · mains about 200–400 THB" } },
+  "unni-phi-phi": { price: { en: "฿฿ · mains about 280–450 THB", he: "฿฿ · עיקריות כ־280–450 ฿", es: "฿฿ · mains about 280–450 THB", ru: "฿฿ · mains about 280–450 THB" } },
+  "pomodoro-samui": { price: { en: "฿฿ · mains about 400–500 THB", he: "฿฿ · עיקריות כ־400–500 ฿", es: "฿฿ · mains about 400–500 THB", ru: "฿฿ · mains about 400–500 THB" } },
+  "barracuda-tao": { price: { en: "฿฿฿ · set menus about 700–1,200 THB", he: "฿฿฿ · תפריטי סט כ־700–1,200 ฿", es: "฿฿฿ · set menus about 700–1,200 THB", ru: "฿฿฿ · set menus about 700–1,200 THB" } },
+  "nas-kitchen": { price: { en: "฿ · dishes about 60–130 THB", he: "฿ · מנות כ־60–130 ฿", es: "฿ · dishes about 60–130 THB", ru: "฿ · dishes about 60–130 THB" } },
+  "mum-aroi": { price: { en: "฿฿ · about 500–1,000 THB / person", he: "฿฿ · כ־500–1,000 ฿ לאדם", es: "฿฿ · about 500–1,000 THB / person", ru: "฿฿ · about 500–1,000 THB / person" } },
+  "raya-phuket": { price: { en: "฿฿ · about 300–600 THB / person", he: "฿฿ · כ־300–600 ฿ לאדם", es: "฿฿ · about 300–600 THB / person", ru: "฿฿ · about 300–600 THB / person" } },
+  "chopper-sukhothai": { price: { en: "฿฿ · about 300 THB / person", he: "฿฿ · כ־300 ฿ לאדם", es: "฿฿ · about 300 THB / person", ru: "฿฿ · about 300 THB / person" } },
+
 };
 
 const BEACH_PRICE = {
@@ -910,9 +960,10 @@ function amountTier(place, text) {
 }
 
 // Price band for list filters: 1 (cheap) / 2 (mid) / 3 (expensive).
-// Explicit OVERRIDE ฿ tiers always win. Otherwise derive from the place's
-// own price text, hotel star class, THB amounts, then the category default
-// so chip counts add up to All without rewriting recorded tiers.
+// Only the place's own recorded price counts: an explicit OVERRIDE ฿ tier,
+// its own ฿ tier, or a THB amount in that same recorded price. No known
+// price means no price level (null) — never guess from hotel stars or a
+// category default, so a filter chip only counts places we actually know.
 export function placePriceLevel(place) {
   const override = pick(OVERRIDE[place.id]?.price, "en");
   const explicit = bahtTier(override);
@@ -920,15 +971,7 @@ export function placePriceLevel(place) {
   const own = place?.price?.en || place?.price || "";
   const ownTier = bahtTier(own);
   if (ownTier) return ownTier;
-  if (place?.category === "hotels") {
-    const stars = HOTEL_STARS[place.id];
-    if (stars >= 5) return 3;
-    if (stars >= 3) return 2;
-    if (stars >= 1) return 1;
-  }
-  const fromAmount = amountTier(place, override || own);
-  if (fromAmount) return fromAmount;
-  return bahtTier(pick(PRICE[place.category], "en"));
+  return amountTier(place, override || own);
 }
 
 export function placeHours(place, lang) {
