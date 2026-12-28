@@ -182,6 +182,20 @@ export const ATTRACTION_SUBCAT = {
   "jungle-flight-atv-phangan": "adventure",
   "atv-nature-hill-aonang": "adventure",
   "tiger-atv-lanta": "adventure",
+  "kingkong-zipline-chiang-mai": "adventure",
+  "hanuman-world-phuket": "adventure",
+  "asia-scenic-cooking-chiang-mai": "culture",
+  "silom-cooking-bangkok": "culture",
+  "rajadamnern-stadium-bangkok": "culture",
+  "bangla-boxing-phuket": "culture",
+  "tiger-muay-thai-phuket": "adventure",
+  "charn-chai-muay-thai-pai": "adventure",
+  "diamond-muay-thai-phangan": "adventure",
+  "monsoon-gym-koh-tao": "adventure",
+  "john-gray-sea-canoe-phuket": "nature",
+  "seastar-phi-phi-phuket": "nature",
+  "aonang-four-islands-krabi": "nature",
+  "angthong-marine-park-samui": "nature",
 };
 
 // id -> star class (2-5). Absent = unrated/boutique (no verifiable

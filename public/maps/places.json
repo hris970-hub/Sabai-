@@ -2058,5 +2058,109 @@
   "taboon-phangan": {
     "x": 0.34112,
     "y": 0.66896
+  },
+  "burekas-ramla-samui": {
+    "x": 0.35106,
+    "y": 0.68112
+  },
+  "shipudei-babi-samui": {
+    "x": 0.35103,
+    "y": 0.68113
+  },
+  "hummus-shoshana-samui": {
+    "x": 0.35109,
+    "y": 0.6811
+  },
+  "zohara-samui": {
+    "x": 0.35128,
+    "y": 0.68104
+  },
+  "tom-yam-samui": {
+    "x": 0.35127,
+    "y": 0.68104
+  },
+  "arancini-samui": {
+    "x": 0.35128,
+    "y": 0.68104
+  },
+  "four-spices-samui": {
+    "x": 0.34973,
+    "y": 0.68021
+  },
+  "halati-samui": {
+    "x": 0.34775,
+    "y": 0.67958
+  },
+  "genesis-samui": {
+    "x": 0.35065,
+    "y": 0.68154
+  },
+  "oriya-falafel-samui": {
+    "x": 0.35064,
+    "y": 0.68152
+  },
+  "hallelujah-phuket": {
+    "x": 0.16811,
+    "y": 0.767
+  },
+  "shoshana-bangkok": {
+    "x": 0.39609,
+    "y": 0.45729
+  },
+  "kingkong-zipline-chiang-mai": {
+    "x": 0.27796,
+    "y": 0.17706
+  },
+  "hanuman-world-phuket": {
+    "x": 0.17438,
+    "y": 0.76801
+  },
+  "asia-scenic-cooking-chiang-mai": {
+    "x": 0.2403,
+    "y": 0.18577
+  },
+  "silom-cooking-bangkok": {
+    "x": 0.3991,
+    "y": 0.45909
+  },
+  "rajadamnern-stadium-bangkok": {
+    "x": 0.3974,
+    "y": 0.45724
+  },
+  "bangla-boxing-phuket": {
+    "x": 0.1688,
+    "y": 0.76711
+  },
+  "tiger-muay-thai-phuket": {
+    "x": 0.1735,
+    "y": 0.76911
+  },
+  "charn-chai-muay-thai-pai": {
+    "x": 0.18339,
+    "y": 0.15446
+  },
+  "diamond-muay-thai-phangan": {
+    "x": 0.3432,
+    "y": 0.67131
+  },
+  "monsoon-gym-koh-tao": {
+    "x": 0.32692,
+    "y": 0.65171
+  },
+  "john-gray-sea-canoe-phuket": {
+    "x": 0.17759,
+    "y": 0.76549
+  },
+  "seastar-phi-phi-phuket": {
+    "x": 0.18217,
+    "y": 0.76611
+  },
+  "aonang-four-islands-krabi": {
+    "x": 0.22016,
+    "y": 0.75889
+  },
+  "angthong-marine-park-samui": {
+    "x": 0.34777,
+    "y": 0.67957
   }
 }
