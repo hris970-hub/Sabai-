@@ -4,6 +4,7 @@ import { convertPriceText, placeHours, placeOpenStatus, placePriceLevel } from "
 import {
   generateItinerary,
   isBudgetStay,
+  isNightlifePlace,
   localizeTransitHours,
   stayForDestination,
   transitBetween,
@@ -181,6 +182,13 @@ for (const days of TRIP_LENGTHS) {
           }
           const food = dayPlaces.filter((place) => place.category === "restaurants" || place.category === "chabad");
           if (food.length >= 3) failures.push(`3 food stops on ${style}/${days} day ${day.day}`);
+          const nightlife = dayPlaces.filter(isNightlifePlace);
+          if (style === "family" && nightlife.length) {
+            failures.push(`Family trip scheduled nightlife ${nightlife.map((place) => place.id).join(",")} on day ${day.day} (${days}/${kosher}/${month})`);
+          }
+          if (nightlife.length > 1) {
+            failures.push(`More than 1 nightlife stop on ${style}/${days} day ${day.day}: ${nightlife.map((place) => place.id).join(",")}`);
+          }
           if (style === "backpacker" && day.stayId) {
             const hotel = PLACES.find((place) => place.id === day.stayId);
             assert(isBudgetStay(hotel), `Backpacker stay ${hotel?.id} is not a budget/hostel option in ${day.destination}`);

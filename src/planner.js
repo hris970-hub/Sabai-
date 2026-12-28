@@ -455,7 +455,12 @@ export function localizeTransitCost(cost, lang = "en", rates) {
 }
 
 const KOSHER_DESTS = new Set(["bangkok", "chiang-mai", "pai", "phuket", "koh-samui", "koh-phangan", "krabi"]);
-const ACTIVITY_CATEGORIES = new Set(["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving", "bars"]);
+const ACTIVITY_CATEGORIES = new Set(["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving"]);
+const NIGHTLIFE_CATEGORIES = new Set(["clubs", "bars"]);
+
+export function isNightlifePlace(place) {
+  return NIGHTLIFE_CATEGORIES.has(place?.category);
+}
 
 function scoreDestination(id, month, style, kosher) {
   const region = regionForDestination(id);
@@ -605,9 +610,11 @@ export function stayForDestination(places, destination, style = "mix") {
   return ranked[0].place;
 }
 
-function activityPool(places, destination, kosher) {
+function activityPool(places, destination, kosher, style) {
   return (places || []).filter((place) => {
     if (place.destination !== destination || place.category === "hotels") return false;
+    if (!ACTIVITY_CATEGORIES.has(place.category)) return false;
+    if (style === "family" && isNightlifePlace(place)) return false;
     if (!kosher && (place.kosher || place.category === "chabad")) return false;
     return true;
   });
@@ -619,7 +626,7 @@ const RELAXED_DAY_NOTE = {
 };
 
 function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
-  const local = activityPool(places, destination, kosher);
+  const local = activityPool(places, destination, kosher, style);
   if (style === "backpacker" || style === "couples") {
     // Stable sort: within each category, backpackers see cheaper places
     // first and couples see the splurge options first.
