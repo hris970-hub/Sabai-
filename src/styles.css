@@ -168,14 +168,19 @@ button { cursor: pointer; }
 }
 .zoom-controls {
   position: absolute;
-  right: 12px;
-  bottom: calc(92px + env(safe-area-inset-bottom));
-  z-index: 4;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 6;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 246, 205, 0.88);
 }
-html[dir="rtl"] .zoom-controls { right: auto; left: 12px; }
+html[dir="rtl"] .zoom-controls { right: auto; left: 50%; }
 .zoom-controls button {
   width: 36px;
   height: 36px;
@@ -1154,7 +1159,7 @@ html[dir="rtl"] .detail h3 { text-align: right; }
 .season-pill {
   position: absolute;
   left: 12px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  bottom: calc(58px + env(safe-area-inset-bottom));
   z-index: 5;
   border: 0;
   border-radius: 999px;
@@ -1169,7 +1174,7 @@ html[dir="rtl"] .season-pill { left: auto; right: 12px; }
 .dest-pill {
   position: absolute;
   left: 12px;
-  bottom: calc(58px + env(safe-area-inset-bottom));
+  bottom: calc(98px + env(safe-area-inset-bottom));
   z-index: 5;
   border: 0;
   border-radius: 999px;
@@ -1255,6 +1260,7 @@ html[dir="rtl"] .trip-place.leaving { transform: translateX(-28px); }
   margin: 12px 0 4px;
 }
 .stay-card button { border: 0; background: transparent; font: inherit; font-weight: 700; padding: 0; }
+.stay-note { margin: 0; font-size: 13.5px; line-height: 1.35; }
 .stay-card small { display: block; color: var(--muted); margin-top: 4px; }
 .menu-grid {
   display: grid;

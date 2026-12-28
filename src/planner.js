@@ -214,6 +214,26 @@ function formatHourRange(minMinutes, maxMinutes) {
   return minH === maxH ? `${minH}h` : `${minH}–${maxH}h`;
 }
 
+function onwardPhrase(airport) {
+  const hours = String(airport?.onwardHours || "").trim();
+  const mode = String(airport?.onwardMode || "").trim();
+  if (!hours) return mode;
+  if (!mode) return hours;
+  if (hours.toLowerCase().startsWith(mode.toLowerCase())) return hours;
+  return `${mode} ${hours}`;
+}
+
+function cleanTransitHours(text) {
+  let next = String(text || "");
+  const repeated = /\b(van|ferry|train|flight|ואן|מעבורת|רכבת|טיסה)\s+\1\b/gi;
+  let prev = "";
+  while (next !== prev) {
+    prev = next;
+    next = next.replace(repeated, "$1");
+  }
+  return next.replace(/\s{2,}/g, " ").trim();
+}
+
 function honestFlightHours(leg, flightHours) {
   if (!flightHours) return leg.hours;
   const fromAir = airportFor(leg.from);
@@ -229,14 +249,14 @@ function honestFlightHours(leg, flightHours) {
   };
   if (fromAir?.via) {
     const code = fromAir.codes?.[0] || "airport";
-    parts.push(`${fromAir.onwardMode} ${fromAir.onwardHours} to ${code}`);
+    parts.push(`${onwardPhrase(fromAir)} to ${code}`);
     add(fromAir.onwardHours);
   }
   parts.push(`flight ${flightHours}`);
   add(flightHours);
   if (toAir?.via) {
     const code = toAir.codes?.[0] || "airport";
-    parts.push(`${toAir.onwardMode} ${toAir.onwardHours} from ${code}`);
+    parts.push(`${onwardPhrase(toAir)} from ${code}`);
     add(toAir.onwardHours);
   }
   // Check-in, airport transfer, and connection time so the total is never
@@ -290,7 +310,7 @@ function enrichTransit(leg) {
         ? flightDuration(flightFrom, flightTo)
         : ""
       : "";
-  const hours = ensureHonestHours(leg, flightHours);
+  const hours = cleanTransitHours(ensureHonestHours(leg, flightHours));
   return {
     ...leg,
     hours,
@@ -334,11 +354,11 @@ export function transitBetween(fromId, toId) {
           max += duration.max;
         };
         if (fromAir.via) {
-          parts.push(`${fromAir.onwardMode} ${fromAir.onwardHours}`);
+          parts.push(onwardPhrase(fromAir));
           add(fromAir.onwardHours);
         }
         if (toAir.via) {
-          parts.push(`${toAir.onwardMode} ${toAir.onwardHours}`);
+          parts.push(onwardPhrase(toAir));
           add(toAir.onwardHours);
         }
         if (!parts.length) {
@@ -427,7 +447,7 @@ export function localizeTransitHours(hours, lang = "en") {
   for (const [pattern, replacement] of HOURS_I18N[lang] || []) {
     text = text.replace(pattern, replacement);
   }
-  return text;
+  return cleanTransitHours(text);
 }
 
 export function localizeTransitCost(cost, lang = "en", rates) {
@@ -552,16 +572,31 @@ function priceLevel(place) {
   return stars * 1000000 + tier * 100000 + amount;
 }
 
+export function isBudgetStay(place) {
+  if (!place || place.category !== "hotels") return false;
+  const stars = hotelStars(place);
+  if (stars && stars <= 3) return true;
+  if (stars && stars >= 4) return false;
+  const name = `${place.id} ${place.name?.en || ""}`.toLowerCase();
+  return /hostel|guesthouse|guest house|bungalow|raft/.test(name) || placePriceLevel(place) === 1;
+}
+
 export function stayForDestination(places, destination, style = "mix") {
   const hotels = (places || []).filter(
     (place) => place.destination === destination && place.category === "hotels",
   );
   if (!hotels.length) return null;
+  if (style === "backpacker") {
+    const budget = hotels.filter(isBudgetStay);
+    if (!budget.length) return null;
+    return budget
+      .map((place, index) => ({ place, index, level: priceLevel(place), stars: hotelStars(place) || 0 }))
+      .sort((a, b) => a.stars - b.stars || a.level - b.level || a.index - b.index)[0].place;
+  }
   if (style === "mix") return hotels[0];
   const ranked = hotels
     .map((place, index) => ({ place, index, level: priceLevel(place), stars: hotelStars(place) || 0 }))
     .sort((a, b) => {
-      if (style === "backpacker") return a.stars - b.stars || a.level - b.level || a.index - b.index;
       if (style === "couples") return b.stars - a.stars || b.level - a.level || a.index - b.index;
       // family: comfortable mid-range first, luxury last
       const mid = (stars) => (stars >= 5 ? 2 : stars >= 3 ? 0 : 1);
@@ -572,13 +607,16 @@ export function stayForDestination(places, destination, style = "mix") {
 
 function activityPool(places, destination, kosher) {
   return (places || []).filter((place) => {
-    if (place.destination !== destination || place.category === "hotels" || !ACTIVITY_CATEGORIES.has(place.category)) {
-      return false;
-    }
+    if (place.destination !== destination || place.category === "hotels") return false;
     if (!kosher && (place.kosher || place.category === "chabad")) return false;
     return true;
   });
 }
+
+const RELAXED_DAY_NOTE = {
+  en: "Relaxed exploration · neighborhood stroll, local market, or beach time",
+  he: "יום רגוע · שיטוט בשכונה, שוק מקומי או זמן בחוף",
+};
 
 function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
   const local = activityPool(places, destination, kosher);
@@ -621,7 +659,8 @@ function placesForDay(places, destination, style, kosher, usedTrip, usedYesterda
       }
     }
   }
-  return balanceDayPlaces(pick, local, canTake);
+  const balanced = balanceDayPlaces(pick, local, canTake);
+  return balanced;
 }
 
 export function generateItinerary({ days, style, month, kosher, places }) {
@@ -654,6 +693,7 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   let dayNumber = 1;
   nights.forEach((stop, stopIndex) => {
     const stay = stayForDestination(places, stop.destination, style);
+    const stayNote = style === "backpacker" && !stay ? "noBudgetStay" : "";
     for (let i = 0; i < stop.days; i += 1) {
       const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday);
       const nextYesterday = new Set();
@@ -668,8 +708,9 @@ export function generateItinerary({ days, style, month, kosher, places }) {
       itinerary.push({
         day: dayNumber,
         destination: stop.destination,
-        notes: "",
+        notes: dayPlaces.length ? "" : RELAXED_DAY_NOTE.en,
         stayId: i === 0 ? stay?.id || "" : "",
+        stayNote: i === 0 ? stayNote : "",
         placeIds: dayPlaces.map((place) => place.id),
         transit: nextStop ? transitBetween(stop.destination, nextStop.destination) : null,
       });

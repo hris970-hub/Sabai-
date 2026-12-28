@@ -3,6 +3,7 @@ import { DESTINATIONS } from "../src/i18n.js";
 import { convertPriceText, placeHours, placeOpenStatus, placePriceLevel } from "../src/place-meta.js";
 import {
   generateItinerary,
+  isBudgetStay,
   localizeTransitHours,
   stayForDestination,
   transitBetween,
@@ -125,6 +126,8 @@ for (const [label, list] of [
 }
 
 const ids = DESTINATIONS.map((dest) => dest.id);
+const repeatedWord = /\b(\w+)\s+\1\b/i;
+const repeatedToken = /(\S+)\s+\1/;
 for (const from of ids) {
   for (const to of ids) {
     if (from === to) continue;
@@ -140,6 +143,12 @@ for (const from of ids) {
       assert(/CNX|van|Chiang Mai/i.test(`${leg.hours} ${leg.flightHours}`), `${from}->${to} Pai route missing CNX/van: ${leg.hours}`);
     }
     assert(!/plus transfers/i.test(leg.hours || ""), `${from}->${to} still says plus transfers: ${leg.hours}`);
+    for (const lang of ["en", "he"]) {
+      const text = localizeTransitHours(leg.hours, lang);
+      assert(!repeatedWord.test(leg.hours || ""), `${from}->${to} EN hours repeat a word: ${leg.hours}`);
+      assert(!repeatedWord.test(text), `${from}->${to} ${lang} hours repeat a word: ${text}`);
+      assert(!repeatedToken.test(text), `${from}->${to} ${lang} hours repeat a token: ${text}`);
+    }
   }
 }
 
@@ -150,11 +159,15 @@ assert(localizeTransitHours(paiKrabi.hours, "he").includes("CNX"), "Hebrew Pai â
 for (const days of TRIP_LENGTHS) {
   for (const style of TRIP_STYLES) {
     for (const kosher of [false, true]) {
-      for (const month of [1, 7, 12]) {
+      for (const month of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
         const trip = generateItinerary({ days, style, month, kosher, places: PLACES });
         const seen = new Set();
         for (const day of trip.days) {
           const dayPlaces = (day.placeIds || []).map((id) => PLACES.find((place) => place.id === id)).filter(Boolean);
+          assert(
+            dayPlaces.length > 0 || Boolean(day.notes),
+            `Empty day ${day.day} in ${style}/${days}/kosher=${kosher}/month=${month} ${day.destination}`,
+          );
           for (const place of dayPlaces) {
             const key = venueKey(place);
             if (seen.has(place.id) || seen.has(key)) {
@@ -168,16 +181,13 @@ for (const days of TRIP_LENGTHS) {
           }
           const food = dayPlaces.filter((place) => place.category === "restaurants" || place.category === "chabad");
           if (food.length >= 3) failures.push(`3 food stops on ${style}/${days} day ${day.day}`);
-          if (day.stayId) {
+          if (style === "backpacker" && day.stayId) {
             const hotel = PLACES.find((place) => place.id === day.stayId);
-            const stars = hotelStars(hotel) || 0;
-            if (style === "backpacker") {
-              const local = PLACES.filter((place) => place.destination === day.destination && place.category === "hotels");
-              const cheapest = Math.min(...local.map((place) => hotelStars(place) || 9));
-              if (stars && cheapest < 9 && stars > cheapest) {
-                failures.push(`Backpacker stay ${hotel.id} (${stars}*) is not the budget option in ${day.destination}`);
-              }
-            }
+            assert(isBudgetStay(hotel), `Backpacker stay ${hotel?.id} is not a budget/hostel option in ${day.destination}`);
+            assert((hotelStars(hotel) || 0) <= 3 || !hotelStars(hotel), `Backpacker stay ${hotel?.id} is ${hotelStars(hotel)} stars`);
+          }
+          if (style === "backpacker" && !day.stayId && day.stayNote) {
+            assert(day.stayNote === "noBudgetStay", `Unexpected stay note ${day.stayNote}`);
           }
         }
       }
@@ -186,7 +196,9 @@ for (const days of TRIP_LENGTHS) {
 }
 
 const bangkokStay = stayForDestination(PLACES, "bangkok", "backpacker");
-assert(bangkokStay && (hotelStars(bangkokStay) || 9) <= 4, `Backpacker Bangkok stay should not be luxury, got ${bangkokStay?.id}`);
+assert(!bangkokStay, `Backpacker Bangkok should not recommend a 4-5 star hotel, got ${bangkokStay?.id}`);
+const chiangMaiStay = stayForDestination(PLACES, "chiang-mai", "backpacker");
+assert(!chiangMaiStay, `Backpacker Chiang Mai should not recommend a 5 star hotel, got ${chiangMaiStay?.id}`);
 
 const paiPlaces = PLACES.filter((place) => place.destination === "pai" && place.category !== "hotels");
 const seen = new Set();

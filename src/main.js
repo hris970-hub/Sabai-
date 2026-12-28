@@ -176,7 +176,9 @@ let appBooted = false;
 const savedLang = localStorage.getItem(LANG_KEY);
 // Spanish/Russian were removed; migrate a stored choice to English.
 if (savedLang && !LANGS.includes(savedLang)) localStorage.setItem(LANG_KEY, "en");
-const urlLang = new URLSearchParams(window.location.search).get("lang");
+const initialSearch = new URLSearchParams(window.location.search);
+const urlLang = initialSearch.get("lang");
+const initialTripParam = initialSearch.get("trip");
 if (LANGS.includes(urlLang)) localStorage.setItem(LANG_KEY, urlLang);
 
 function browserDefaultLang() {
@@ -239,6 +241,8 @@ const state = {
   fxLive: false,
   sharedTrip: null,
   sharedTripError: "",
+  sharedTripToken: initialTripParam || "",
+  langPinned: LANGS.includes(urlLang),
   openNotes: {},
   profileEditOpen: false,
   profileEmailOpen: false,
@@ -953,7 +957,15 @@ function monthChips(selected, attr) {
 }
 
 function stayCard(day, previousDestination) {
-  if (!day.stayId || day.destination === previousDestination) return "";
+  if (day.destination === previousDestination) return "";
+  if (day.stayNote === "noBudgetStay") {
+    return `<article class="stay-card" data-stay-day="${day.day}">
+    <p class="label">${t("whereToStay")}</p>
+    <p class="stay-note">${escapeHtml(t("noBudgetStay"))}</p>
+    <small>${escapeHtml(destName(day.destination))}</small>
+  </article>`;
+  }
+  if (!day.stayId) return "";
   const stay = PLACES.find((place) => place.id === day.stayId);
   if (!stay) return "";
   return `<article class="stay-card" data-stay-day="${day.day}">
@@ -964,8 +976,10 @@ function stayCard(day, previousDestination) {
 }
 
 function dayNotesBlock(day, readOnly) {
-  const open = Boolean(day.notes) || Boolean(state.openNotes[day.day]);
-  if (readOnly) return day.notes ? `<p class="day-note">${escapeHtml(day.notes)}</p>` : "";
+  const relaxed = !(day.placeIds || []).length;
+  const noteText = relaxed ? t("relaxedDay") : day.notes;
+  const open = Boolean(noteText) || Boolean(state.openNotes[day.day]);
+  if (readOnly) return noteText ? `<p class="day-note">${escapeHtml(noteText)}</p>` : "";
   if (!open) {
     return `<button type="button" class="text-btn add-note" data-open-note="${day.day}">${t("addNote")}</button>`;
   }
@@ -2996,7 +3010,10 @@ function urlForState() {
   if (state.destination) params.set("dest", state.destination);
   if ((state.sheet === "category" || state.sheet === "detail") && state.category) params.set("cat", state.category);
   if (state.sheet === "invite" && state.inviteHandle) params.set("addFriend", state.inviteHandle);
-  params.set("lang", state.lang === "he" ? "he" : "en");
+  if (state.sheet === "shared-trip" && (state.sharedTripToken || initialTripParam)) {
+    params.set("trip", state.sharedTripToken || initialTripParam);
+  }
+  if (LANGS.includes(urlLang) || state.langPinned) params.set("lang", state.lang === "he" ? "he" : "en");
   const query = params.toString();
   return query ? `/?${query}` : "/";
 }
@@ -3471,6 +3488,7 @@ function onClick(event) {
   if (langChoice && LANGS.includes(langChoice.getAttribute("data-lang"))) {
     state.lang = langChoice.getAttribute("data-lang");
     state.langOpen = false;
+    state.langPinned = true;
     localStorage.setItem(LANG_KEY, state.lang);
     const tagline = document.querySelector("#splash-tagline");
     if (tagline) tagline.textContent = t("tagline");
@@ -4098,6 +4116,7 @@ async function openSharedTrip(token) {
   state.sheet = "shared-trip";
   state.sharedTrip = null;
   state.sharedTripError = "";
+  state.sharedTripToken = token;
   render();
   try {
     let trip = null;
@@ -4113,15 +4132,17 @@ async function openSharedTrip(token) {
     if (decoded) state.sharedTrip = decoded;
     else state.sharedTripError = t("sharedTripMissing");
   }
-  const launchLang = new URLSearchParams(window.location.search).get("lang");
-  if (!LANGS.includes(launchLang) && state.sharedTrip) {
+  if (!LANGS.includes(urlLang) && state.sharedTrip) {
     const haystack = `${state.sharedTrip.title || ""} ${(state.sharedTrip.days || []).map((day) => day.notes || "").join(" ")}`;
     if (hasHebrew(haystack) && state.lang !== "he") {
       state.lang = "he";
       localStorage.setItem(LANG_KEY, "he");
     }
   }
-  if (state.sheet === "shared-trip") render();
+  if (state.sheet === "shared-trip") {
+    render();
+    replaceHistory();
+  }
 }
 
 async function onChange(event) {
@@ -4396,7 +4417,7 @@ function applyLaunchParams() {
     state.destination = launch.dest;
   }
   if (launch.cat && CATEGORIES.includes(launch.cat)) state.category = launch.cat;
-  history.replaceState(snapshot(), "", urlForState());
+  if (!launch.trip) history.replaceState(snapshot(), "", urlForState());
   if (launch.place && PLACES.some((place) => place.id === launch.place)) {
     const place = PLACES.find((item) => item.id === launch.place);
     state.detailFrom = "map";
