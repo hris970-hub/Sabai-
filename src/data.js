@@ -2,6 +2,7 @@ import { EXTRA_PLACES } from "./places-extra.js";
 import { PLACE_I18N } from "./place-i18n.js";
 import { V4_PLACES } from "./places-v4.js";
 import { PLACE_I18N_V4 } from "./place-i18n-v4.js";
+import { WAVE1_PLACES } from "./places-wave1.js";
 
 const PLACES_BASE = [
   {
@@ -1146,6 +1147,7 @@ const PLACES_BASE = [
   },
   ...EXTRA_PLACES,
   ...V4_PLACES,
+  ...WAVE1_PLACES,
 ];
 
 const PLACE_FIELDS = ["name", "area", "blurb", "neighborhood", "description", "tips"];

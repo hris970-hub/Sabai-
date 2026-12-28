@@ -58,7 +58,7 @@ for (const action of ["toggle-restaurant-filters", "clear-restaurant-filters", "
 }
 assert(!mainSource.includes("filterChipRow"), "Old always-open chip rows should be gone");
 
-assert(PLACES.length === 492, `Expected 492 places, got ${PLACES.length}`);
+assert(PLACES.length === 515, `Expected 515 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
 
 const huenPhen = { id: "huen-phen", category: "restaurants" };

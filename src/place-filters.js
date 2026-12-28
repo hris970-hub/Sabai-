@@ -170,6 +170,18 @@ export const ATTRACTION_SUBCAT = {
   "ramkhamhaeng-museum": "museums",
   "thailand-burma-railway-centre": "museums",
   "ubon-national-museum": "museums",
+  "8adventures-chiang-mai": "adventure",
+  "red-brick-jeep": "adventure",
+  "atv-buggy-pattaya": "adventure",
+  "x-centre-mae-rim": "adventure",
+  "ssj-atv-pai": "adventure",
+  "kanchanaburi-atv-erawan": "adventure",
+  "mr-ung-jeep-safari-samui": "adventure",
+  "samui-quad-motor": "adventure",
+  "phuket-paradise-atv": "adventure",
+  "jungle-flight-atv-phangan": "adventure",
+  "atv-nature-hill-aonang": "adventure",
+  "tiger-atv-lanta": "adventure",
 };
 
 // id -> star class (2-5). Absent = unrated/boutique (no verifiable
