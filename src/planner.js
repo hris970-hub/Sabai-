@@ -1,4 +1,5 @@
-import { convertPriceText, placePrice } from "./place-meta.js";
+import { convertPriceText, placePrice, placePriceLevel } from "./place-meta.js";
+import { hotelStars } from "./place-filters.js";
 
 export const TRIP_LENGTHS = [5, 7, 10, 14, 21];
 export const TRIP_STYLES = ["couples", "family", "backpacker", "mix"];
@@ -124,6 +125,8 @@ export const AIRPORTS = {
   "ubon-ratchathani": { codes: ["UBP"], name: { en: "Ubon Ratchathani Airport", he: "נמל התעופה אובון", es: "Aeropuerto de Ubon", ru: "Аэропорт Убон" } },
   "hua-hin": { codes: ["HHQ"], name: { en: "Hua Hin Airport", he: "נמל התעופה הואה הין", es: "Aeropuerto de Hua Hin", ru: "Аэропорт Хуахин" } },
   pattaya: { codes: ["UTP"], name: { en: "U-Tapao", he: "או-טפאו", es: "U-Tapao", ru: "Утапао" } },
+  buriram: { codes: ["BFV"], name: { en: "Buriram Airport", he: "נמל התעופה בוריראם", es: "Aeropuerto de Buriram", ru: "Аэропорт Бурирам" } },
+  "nakhon-phanom": { codes: ["KOP"], name: { en: "Nakhon Phanom Airport", he: "נמל התעופה נקהון פאנום", es: "Aeropuerto de Nakhon Phanom", ru: "Аэропорт Накхонпханом" } },
 };
 
 const GATEWAYS = {
@@ -155,6 +158,8 @@ const FLIGHT_TIMES = {
   "bangkok|khon-kaen": "1h 05m",
   "bangkok|ubon-ratchathani": "1h 10m",
   "bangkok|hua-hin": "45m",
+  "bangkok|buriram": "1h 00m",
+  "bangkok|nakhon-phanom": "1h 10m",
   "chiang-mai|phuket": "2h 05m",
   "chiang-mai|krabi": "2h 10m",
   "chiang-mai|koh-samui": "2h 00m",
@@ -187,6 +192,109 @@ function flightDuration(fromId, toId) {
   return FLIGHT_TIMES[pairKey(fromId, toId)] || FLIGHT_TIMES[`${fromId}|${toId}`] || FLIGHT_TIMES[`${toId}|${fromId}`] || "1–2h";
 }
 
+function parseDurationMinutes(text) {
+  const raw = String(text || "").toLowerCase();
+  const rangeH = raw.match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*h/);
+  if (rangeH) return { min: Number(rangeH[1]) * 60, max: Number(rangeH[2]) * 60 };
+  const hm = raw.match(/(\d+)\s*h(?:\s*(\d+)\s*m)?/);
+  if (hm) {
+    const mins = Number(hm[1]) * 60 + Number(hm[2] || 0);
+    return { min: mins, max: mins };
+  }
+  const rangeM = raw.match(/(\d+)\s*[–-]\s*(\d+)\s*m\b/);
+  if (rangeM) return { min: Number(rangeM[1]), max: Number(rangeM[2]) };
+  const onlyM = raw.match(/(\d+)\s*m\b/);
+  if (onlyM) return { min: Number(onlyM[1]), max: Number(onlyM[1]) };
+  return null;
+}
+
+function formatHourRange(minMinutes, maxMinutes) {
+  const minH = Math.max(1, Math.round(minMinutes / 60));
+  const maxH = Math.max(minH, Math.round(maxMinutes / 60));
+  return minH === maxH ? `${minH}h` : `${minH}–${maxH}h`;
+}
+
+function onwardPhrase(airport) {
+  const hours = String(airport?.onwardHours || "").trim();
+  const mode = String(airport?.onwardMode || "").trim();
+  if (!hours) return mode;
+  if (!mode) return hours;
+  if (hours.toLowerCase().startsWith(mode.toLowerCase())) return hours;
+  return `${mode} ${hours}`;
+}
+
+function cleanTransitHours(text) {
+  let next = String(text || "");
+  const repeated = /\b(van|ferry|train|flight|ואן|מעבורת|רכבת|טיסה)\s+\1\b/gi;
+  let prev = "";
+  while (next !== prev) {
+    prev = next;
+    next = next.replace(repeated, "$1");
+  }
+  return next.replace(/\s{2,}/g, " ").trim();
+}
+
+function honestFlightHours(leg, flightHours) {
+  if (!flightHours) return leg.hours;
+  const fromAir = airportFor(leg.from);
+  const toAir = airportFor(leg.to);
+  const parts = [];
+  let min = 0;
+  let max = 0;
+  const add = (text) => {
+    const duration = parseDurationMinutes(text);
+    if (!duration) return;
+    min += duration.min;
+    max += duration.max;
+  };
+  if (fromAir?.via) {
+    const code = fromAir.codes?.[0] || "airport";
+    parts.push(`${onwardPhrase(fromAir)} to ${code}`);
+    add(fromAir.onwardHours);
+  }
+  parts.push(`flight ${flightHours}`);
+  add(flightHours);
+  if (toAir?.via) {
+    const code = toAir.codes?.[0] || "airport";
+    parts.push(`${onwardPhrase(toAir)} from ${code}`);
+    add(toAir.onwardHours);
+  }
+  // Check-in, airport transfer, and connection time so the total is never
+  // shorter than the flight itself.
+  min += 60;
+  max += 90;
+  const total = formatHourRange(min, max);
+  const listed = parseDurationMinutes(leg.hours);
+  const flight = parseDurationMinutes(flightHours);
+  const needsRewrite =
+    Boolean(fromAir?.via || toAir?.via) ||
+    (listed && flight && listed.max + 1 < flight.min) ||
+    /plus transfers/i.test(leg.hours || "");
+  if (!needsRewrite) return leg.hours;
+  if (fromAir?.via || toAir?.via) return `about ${total} · ${parts.join(" + ")}`;
+  return `about ${total} · flight ${flightHours}`;
+}
+
+function ensureHonestHours(leg, flightHours) {
+  if (flightHours) return honestFlightHours(leg, flightHours);
+  if (/plus transfers/i.test(leg.hours || "")) {
+    const fromAir = airportFor(leg.from);
+    const toAir = airportFor(leg.to);
+    let min = 120;
+    let max = 300;
+    const add = (text) => {
+      const duration = parseDurationMinutes(text);
+      if (!duration) return;
+      min += duration.min;
+      max += duration.max;
+    };
+    if (fromAir?.via) add(fromAir.onwardHours);
+    if (toAir?.via) add(toAir.onwardHours);
+    return `about ${formatHourRange(min, max)} · transfers included`;
+  }
+  return leg.hours;
+}
+
 function enrichTransit(leg) {
   if (!leg) return null;
   const fromAir = airportFor(leg.from);
@@ -202,8 +310,10 @@ function enrichTransit(leg) {
         ? flightDuration(flightFrom, flightTo)
         : ""
       : "";
+  const hours = cleanTransitHours(ensureHonestHours(leg, flightHours));
   return {
     ...leg,
+    hours,
     airports,
     flightHours,
     fromAirport: fromAir,
@@ -231,7 +341,43 @@ export function transitBetween(fromId, toId) {
     } else if (fromRegion === toRegion) {
       leg = { from: fromId, to: toId, mode: "van", hours: "2–5h", cost: "150–450 THB" };
     } else {
-      leg = { from: fromId, to: toId, mode: "flight", hours: "1–2h plus transfers", cost: "1,200–3,500 THB" };
+      const fromAir = airportFor(fromId);
+      const toAir = airportFor(toId);
+      if (fromAir && toAir && fromAir.destinationId === toAir.destinationId) {
+        const parts = [];
+        let min = 0;
+        let max = 0;
+        const add = (text) => {
+          const duration = parseDurationMinutes(text);
+          if (!duration) return;
+          min += duration.min;
+          max += duration.max;
+        };
+        if (fromAir.via) {
+          parts.push(onwardPhrase(fromAir));
+          add(fromAir.onwardHours);
+        }
+        if (toAir.via) {
+          parts.push(onwardPhrase(toAir));
+          add(toAir.onwardHours);
+        }
+        if (!parts.length) {
+          parts.push("van 2–5h");
+          add("2–5h");
+        }
+        leg = {
+          from: fromId,
+          to: toId,
+          mode: fromAir.onwardMode || toAir.onwardMode || "van",
+          hours: `about ${formatHourRange(min, max)} · ${parts.join(" + ")}`,
+          cost: "150–800 THB",
+        };
+      } else {
+        leg = { from: fromId, to: toId, mode: "flight", hours: "1–2h plus transfers", cost: "1,200–3,500 THB" };
+      }
+    }
+    if (fromId === "pai" || toId === "pai") {
+      leg.cost = leg.mode === "flight" ? "1,500–3,800 THB" : leg.cost;
     }
   }
   return enrichTransit(leg);
@@ -251,6 +397,16 @@ const HOURS_I18N = {
     [/via Chiang Mai/gi, "דרך צ'יאנג מאי"],
     [/flight 1h 15m \+ van 3h/gi, "טיסה שעה ורבע + ואן 3 שע׳"],
     [/plus transfers/gi, "כולל מעברים"],
+    [/transfers included/gi, "כולל מעברים"],
+    [/\babout\s+/gi, "כ־"],
+    [/\bflight\b/gi, "טיסה"],
+    [/\bvan\b/gi, "ואן"],
+    [/\bferry\b/gi, "מעבורת"],
+    [/\btrain\b/gi, "רכבת"],
+    [/\bto CNX\b/gi, "ל־CNX"],
+    [/\bfrom CNX\b/gi, "מ־CNX"],
+    [/\bto ([A-Z]{3})\b/g, "ל־$1"],
+    [/\bfrom ([A-Z]{3})\b/g, "מ־$1"],
     [/flight \+ ferry/gi, "טיסה ומעבורת"],
     [/ferry \+ van/gi, "מעבורת וואן"],
     [/van \+ ferry/gi, "ואן ומעבורת"],
@@ -291,7 +447,7 @@ export function localizeTransitHours(hours, lang = "en") {
   for (const [pattern, replacement] of HOURS_I18N[lang] || []) {
     text = text.replace(pattern, replacement);
   }
-  return text;
+  return cleanTransitHours(text);
 }
 
 export function localizeTransitCost(cost, lang = "en", rates) {
@@ -299,7 +455,12 @@ export function localizeTransitCost(cost, lang = "en", rates) {
 }
 
 const KOSHER_DESTS = new Set(["bangkok", "chiang-mai", "pai", "phuket", "koh-samui", "koh-phangan", "krabi"]);
-const ACTIVITY_CATEGORIES = new Set(["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving", "bars"]);
+const ACTIVITY_CATEGORIES = new Set(["attractions", "restaurants", "markets", "chabad", "beaches", "spas", "diving"]);
+const NIGHTLIFE_CATEGORIES = new Set(["clubs", "bars"]);
+
+export function isNightlifePlace(place) {
+  return NIGHTLIFE_CATEGORIES.has(place?.category);
+}
 
 function scoreDestination(id, month, style, kosher) {
   const region = regionForDestination(id);
@@ -367,19 +528,62 @@ function pickRoute(days, month, style, kosher) {
   return orderRoute(insertHubs(route)).slice(0, Math.max(stops, 2) + 1);
 }
 
-function venueKey(place) {
-  return String(place.id || "")
+export function venueKey(place) {
+  return String(place?.id || place || "")
     .replace(/^chabad-house-/, "chabad-")
     .replace(/^chabad-/, "chabad-");
+}
+
+const FOOD_CATEGORIES = new Set(["restaurants", "chabad"]);
+
+function isFoodStop(place) {
+  return FOOD_CATEGORIES.has(place?.category);
+}
+
+function isActivityStop(place) {
+  return Boolean(place) && place.category !== "hotels" && !isFoodStop(place);
+}
+
+function balanceDayPlaces(pick, local, canTake) {
+  const next = [...pick];
+  if (!next.some(isActivityStop)) {
+    const activity = local.find((place) => isActivityStop(place) && canTake(place, false) && !next.includes(place));
+    if (activity) {
+      if (next.length >= 3) {
+        const foodIndex = [...next].reverse().findIndex(isFoodStop);
+        if (foodIndex >= 0) next.splice(next.length - 1 - foodIndex, 1);
+        else next.pop();
+      }
+      next.push(activity);
+    }
+  }
+  const activities = next.filter((place) => !isFoodStop(place));
+  const foods = next.filter(isFoodStop);
+  const balanced = [];
+  while (activities.length || foods.length) {
+    if (activities.length) balanced.push(activities.shift());
+    if (foods.length) balanced.push(foods.shift());
+  }
+  return balanced.slice(0, 3);
 }
 
 // Rough price level from the display price ("฿", "฿฿", "฿฿฿" plus the
 // first number), so travel style can steer picks without new data fields.
 function priceLevel(place) {
   const text = placePrice(place, "en", null) || ""; // raw THB: internal parsing only
-  const tier = (text.match(/฿/g) || []).length || 2;
+  const tier = placePriceLevel(place) || (text.match(/฿/g) || []).length || 2;
   const amount = Number((text.replaceAll(",", "").match(/\d+/) || [0])[0]) || 0;
-  return tier * 100000 + amount;
+  const stars = hotelStars(place) || 0;
+  return stars * 1000000 + tier * 100000 + amount;
+}
+
+export function isBudgetStay(place) {
+  if (!place || place.category !== "hotels") return false;
+  const stars = hotelStars(place);
+  if (stars && stars <= 3) return true;
+  if (stars && stars >= 4) return false;
+  const name = `${place.id} ${place.name?.en || ""}`.toLowerCase();
+  return /hostel|guesthouse|guest house|bungalow|raft/.test(name) || placePriceLevel(place) === 1;
 }
 
 export function stayForDestination(places, destination, style = "mix") {
@@ -387,27 +591,58 @@ export function stayForDestination(places, destination, style = "mix") {
     (place) => place.destination === destination && place.category === "hotels",
   );
   if (!hotels.length) return null;
+  if (style === "backpacker") {
+    const budget = hotels.filter(isBudgetStay);
+    if (!budget.length) return null;
+    return budget
+      .map((place, index) => ({ place, index, level: priceLevel(place), stars: hotelStars(place) || 0 }))
+      .sort((a, b) => a.stars - b.stars || a.level - b.level || a.index - b.index)[0].place;
+  }
   if (style === "mix") return hotels[0];
   const ranked = hotels
-    .map((place, index) => ({ place, index, level: priceLevel(place) }))
+    .map((place, index) => ({ place, index, level: priceLevel(place), stars: hotelStars(place) || 0 }))
     .sort((a, b) => {
-      if (style === "backpacker") return a.level - b.level || a.index - b.index;
-      if (style === "couples") return b.level - a.level || a.index - b.index;
+      if (style === "couples") return b.stars - a.stars || b.level - a.level || a.index - b.index;
       // family: comfortable mid-range first, luxury last
-      const mid = (level) => (level >= 300000 ? 2 : level >= 200000 ? 0 : 1);
-      return mid(a.level) - mid(b.level) || a.level - b.level || a.index - b.index;
+      const mid = (stars) => (stars >= 5 ? 2 : stars >= 3 ? 0 : 1);
+      return mid(a.stars) - mid(b.stars) || a.level - b.level || a.index - b.index;
     });
   return ranked[0].place;
 }
 
-function activityPool(places, destination) {
-  return (places || []).filter(
-    (place) => place.destination === destination && place.category !== "hotels" && ACTIVITY_CATEGORIES.has(place.category),
-  );
+function activityPool(places, destination, kosher, style) {
+  return (places || []).filter((place) => {
+    if (place.destination !== destination || place.category === "hotels") return false;
+    if (!ACTIVITY_CATEGORIES.has(place.category)) return false;
+    if (style === "family" && isNightlifePlace(place)) return false;
+    if (!kosher && (place.kosher || place.category === "chabad")) return false;
+    return true;
+  });
 }
 
-function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday) {
-  const local = activityPool(places, destination);
+const RELAXED_DAY_NOTE = {
+  en: "Relaxed exploration · neighborhood stroll, local market, or beach time",
+  he: "יום רגוע · שיטוט בשכונה, שוק מקומי או זמן בחוף",
+};
+
+function dayQuotas(placeCount, dayCount, maxPerDay = 3) {
+  const usable = Math.min(placeCount, dayCount * maxPerDay);
+  const base = Math.floor(usable / dayCount);
+  const extra = usable % dayCount;
+  return Array.from({ length: dayCount }, (_, index) => Math.min(maxPerDay, base + (index < extra ? 1 : 0)));
+}
+
+function nightlifePool(places, destination, kosher) {
+  return (places || []).filter((place) => {
+    if (place.destination !== destination || !isNightlifePlace(place)) return false;
+    if (!kosher && (place.kosher || place.category === "chabad")) return false;
+    return true;
+  });
+}
+
+function placesForDay(places, destination, style, kosher, usedTrip, usedYesterday, maxPlaces = 3) {
+  if (maxPlaces <= 0) return [];
+  const local = activityPool(places, destination, kosher, style);
   if (style === "backpacker" || style === "couples") {
     // Stable sort: within each category, backpackers see cheaper places
     // first and couples see the splurge options first.
@@ -418,12 +653,15 @@ function placesForDay(places, destination, style, kosher, usedTrip, usedYesterda
   const takenVenues = new Set();
   const canTake = (place, allowTripReuse) => {
     if (!place || pick.includes(place)) return false;
+    if (pick.length >= maxPlaces) return false;
     if (takenVenues.has(venueKey(place))) return false;
     if (usedYesterday.has(place.id) || usedYesterday.has(venueKey(place))) return false;
-    if (!allowTripReuse && (usedTrip.has(place.id) || usedTrip.has(venueKey(place)))) return false;
+    if (usedTrip.has(place.id) || usedTrip.has(venueKey(place))) return false;
+    if (isFoodStop(place) && pick.filter(isFoodStop).length >= 2) return false;
     return true;
   };
   const take = (predicate, allowTripReuse = false) => {
+    if (pick.length >= maxPlaces) return;
     const found = local.find((place) => predicate(place) && canTake(place, allowTripReuse));
     if (found) {
       pick.push(found);
@@ -438,20 +676,20 @@ function placesForDay(places, destination, style, kosher, usedTrip, usedYesterda
   take((place) => place.category === "restaurants");
   take((place) => place.category === "markets");
   take((place) => place.category === "attractions" || place.category === "restaurants" || place.category === "markets");
-  if (pick.length < 2) {
-    for (const place of local) {
-      if (pick.length >= 3) break;
-      if (canTake(place, true)) {
-        pick.push(place);
-        takenVenues.add(venueKey(place));
-      }
+  const fillOrder = [...local.filter((place) => !isFoodStop(place)), ...local.filter(isFoodStop)];
+  for (const place of fillOrder) {
+    if (pick.length >= maxPlaces) break;
+    if (canTake(place, false)) {
+      pick.push(place);
+      takenVenues.add(venueKey(place));
     }
   }
-  if (!pick.length && local.length) {
-    const fallback = local.find((place) => !usedYesterday.has(place.id)) || local[0];
-    pick.push(fallback);
+  const balanced = balanceDayPlaces(pick, local, canTake).slice(0, maxPlaces);
+  if (style !== "family" && balanced.length < maxPlaces && !balanced.some(isNightlifePlace)) {
+    const night = nightlifePool(places, destination, kosher).find((place) => canTake(place, false) && !balanced.includes(place));
+    if (night) balanced.push(night);
   }
-  return pick.slice(0, 3);
+  return balanced.slice(0, maxPlaces);
 }
 
 export function generateItinerary({ days, style, month, kosher, places }) {
@@ -484,8 +722,19 @@ export function generateItinerary({ days, style, month, kosher, places }) {
   let dayNumber = 1;
   nights.forEach((stop, stopIndex) => {
     const stay = stayForDestination(places, stop.destination, style);
+    const stayNote = style === "backpacker" && !stay ? "noBudgetStay" : "";
+    const eligible = activityPool(places, stop.destination, kosher, style).filter(
+      (place) => !usedTrip.has(place.id) && !usedTrip.has(venueKey(place)),
+    );
+    const nightlifeCount =
+      style === "family"
+        ? 0
+        : nightlifePool(places, stop.destination, kosher).filter(
+            (place) => !usedTrip.has(place.id) && !usedTrip.has(venueKey(place)),
+          ).length;
+    const quotas = dayQuotas(eligible.length + Math.min(nightlifeCount, stop.days), stop.days);
     for (let i = 0; i < stop.days; i += 1) {
-      const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday);
+      const dayPlaces = placesForDay(places, stop.destination, style, kosher, usedTrip, usedYesterday, quotas[i]);
       const nextYesterday = new Set();
       dayPlaces.forEach((place) => {
         usedTrip.add(place.id);
@@ -498,8 +747,9 @@ export function generateItinerary({ days, style, month, kosher, places }) {
       itinerary.push({
         day: dayNumber,
         destination: stop.destination,
-        notes: "",
+        notes: dayPlaces.length ? "" : RELAXED_DAY_NOTE.en,
         stayId: i === 0 ? stay?.id || "" : "",
+        stayNote: i === 0 ? stayNote : "",
         placeIds: dayPlaces.map((place) => place.id),
         transit: nextStop ? transitBetween(stop.destination, nextStop.destination) : null,
       });

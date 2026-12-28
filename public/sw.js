@@ -1,4 +1,4 @@
-const CACHE = "sabai-shell-v7";
+const CACHE = "sabai-shell-v8";
 const PHOTO_CACHE = "sabai-photos-v1";
 // Cap the photo cache so offline support cannot eat the phone's storage.
 // Oldest entries are trimmed first; place cards use small thumbnails, so

@@ -1,3 +1,5 @@
+import { HOTEL_STARS } from "./place-filters.js";
+
 const PRICE = {
   hotels: { en: "฿฿ · 2,500–6,000 THB / night", he: "฿฿ · 2,500–6,000 ฿ ללילה", es: "฿฿ · 2.500–6.000 THB / noche", ru: "฿฿ · 2 500–6 000 THB / ночь" },
   restaurants: { en: "฿ · 80–250 THB", he: "฿ · 80–250 ฿", es: "฿ · 80–250 THB", ru: "฿ · 80–250 THB" },
@@ -86,7 +88,8 @@ const OVERRIDE = {
   // Verified-hours batch 1 (2026-12-25), from each venue's official site or
   // official social page. Sources and quotes: docs/hours-sources.md.
   // English text must stay parseable by parseHoursText below: one optional
-  // day range (Mon–Fri style), then one HH:MM–HH:MM range.
+  // day range (Mon–Fri style), then one or more HH:MM–HH:MM ranges.
+  // Split daily shifts are joined with and / & / , / (e.g. Huen Phen).
   "err-bangkok": { hours: H("Thu–Tue 11:00–23:00 · closed Wed", "ה׳–ג׳ 11:00–23:00 · סגור בד׳"), hoursVerified: true },
   "route-66": { hours: H("Daily 21:00–04:00", "כל יום 21:00–04:00"), hoursVerified: true },
   "onyx-bangkok": { hours: H("Daily 22:00–04:00", "כל יום 22:00–04:00"), hoursVerified: true },
@@ -834,15 +837,25 @@ export function displayCurrency(lang) {
 
 function formatConverted(thb, rate, symbol) {
   const value = thb * rate;
-  let text;
-  if (value < 1) text = value.toFixed(2);
-  else if (value < 10) text = value.toFixed(1).replace(/\.0$/, "");
-  else if (value < 100) text = String(Math.round(value));
-  else if (value < 1000) text = String(Math.round(value / 5) * 5);
-  else text = String(Math.round(value / 10) * 10);
+  let rounded;
+  // Traveler-friendly: nearest 0.5 under 5 (so $2.4 becomes $2.5, never
+  // $2.4), otherwise whole shekels/dollars. Larger amounts stay grouped.
+  if (value < 5) {
+    rounded = Math.round(value * 2) / 2;
+    if (value > 0 && rounded === 0) rounded = 0.5;
+  } else if (value < 100) rounded = Math.round(value);
+  else if (value < 1000) rounded = Math.round(value / 5) * 5;
+  else rounded = Math.round(value / 10) * 10;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   const [whole, fraction] = text.split(".");
   const grouped = Number(whole).toLocaleString("en-US");
   return symbol + (fraction ? `${grouped}.${fraction}` : grouped);
+}
+
+// Keep converted amounts and ranges in left-to-right order inside Hebrew
+// RTL text, so a range never paints as ₪24–₪8.
+function isolateLtr(text) {
+  return `\u2066${text}\u2069`;
 }
 
 // Convert every THB amount in a display string ("80–250 THB", "15,000+ THB",
@@ -857,12 +870,12 @@ export function convertPriceText(text, lang, rates) {
     .replace(
       /\bTHB\s*(\d[\d,]*(?:\.\d+)?)(\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(\+)?/g,
       (_, first, range, second, plus) =>
-        amount(first) + (range ? `–${amount(second)}` : "") + (plus || ""),
+        isolateLtr(amount(first) + (range ? `–${amount(second)}` : "") + (plus || "")),
     )
     .replace(
       /(\d[\d,]*(?:\.\d+)?)(\s*[–-]\s*(\d[\d,]*(?:\.\d+)?))?(\+)?\s*(?:THB|฿)/g,
       (_, first, range, second, plus) =>
-        amount(first) + (range ? `–${amount(second)}` : "") + (plus || ""),
+        isolateLtr(amount(first) + (range ? `–${amount(second)}` : "") + (plus || "")),
     )
     .replace(/฿+/g, (run) => symbol.repeat(run.length))
     .replace(/\bTHB\b/g, code);
@@ -874,16 +887,48 @@ export function placePrice(place, lang, rates) {
   return rates === null ? raw : convertPriceText(raw, lang, rates);
 }
 
-// Price band for list filters: 1 (cheap) / 2 (mid) / 3 (expensive), taken
-// from the place's own recorded price level (฿ / ฿฿ / ฿฿฿). Places without
-// a recorded price of their own return null (unclassified) — the generic
-// per-category price is an approximation, not this place's band, so it is
-// never used to classify.
+function bahtTier(text) {
+  const raw = String(text || "");
+  const leading = raw.match(/^(฿+)/);
+  if (leading) return Math.min(leading[1].length, 3);
+  const any = raw.match(/฿+/);
+  if (any) return Math.min(any[0].length, 3);
+  return null;
+}
+
+function amountTier(place, text) {
+  const amount = Number((String(text || "").replaceAll(",", "").match(/\d+/) || [])[0]);
+  if (!amount) return null;
+  if (place.category === "hotels") {
+    if (amount < 2000) return 1;
+    if (amount < 7000) return 2;
+    return 3;
+  }
+  if (amount < 200) return 1;
+  if (amount < 600) return 2;
+  return 3;
+}
+
+// Price band for list filters: 1 (cheap) / 2 (mid) / 3 (expensive).
+// Explicit OVERRIDE ฿ tiers always win. Otherwise derive from the place's
+// own price text, hotel star class, THB amounts, then the category default
+// so chip counts add up to All without rewriting recorded tiers.
 export function placePriceLevel(place) {
-  const raw = pick(OVERRIDE[place.id]?.price, "en");
-  const match = raw.match(/^(฿+)/);
-  if (!match) return null;
-  return Math.min(match[1].length, 3);
+  const override = pick(OVERRIDE[place.id]?.price, "en");
+  const explicit = bahtTier(override);
+  if (explicit) return explicit;
+  const own = place?.price?.en || place?.price || "";
+  const ownTier = bahtTier(own);
+  if (ownTier) return ownTier;
+  if (place?.category === "hotels") {
+    const stars = HOTEL_STARS[place.id];
+    if (stars >= 5) return 3;
+    if (stars >= 3) return 2;
+    if (stars >= 1) return 1;
+  }
+  const fromAmount = amountTier(place, override || own);
+  if (fromAmount) return fromAmount;
+  return bahtTier(pick(PRICE[place.category], "en"));
 }
 
 export function placeHours(place, lang) {
@@ -1068,52 +1113,121 @@ function thailandNow(now) {
   };
 }
 
+const toMinutes = (hour, minute) => Number(hour) * 60 + Number(minute);
+
+function normalizeSession(open, close) {
+  let end = close;
+  if (end <= open) end += 24 * 60; // overnight, incl. "–00:00"
+  return { open, close: end };
+}
+
+function expandDayRange(start, end) {
+  const days = new Set();
+  let day = DAY_INDEX[start];
+  for (let i = 0; i < 7; i += 1) {
+    days.add(day);
+    if (day === DAY_INDEX[end]) break;
+    day = (day + 1) % 7;
+  }
+  return days;
+}
+
+function parseSessionsFromClause(clause) {
+  const sessions = [];
+  const firstRange = clause.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+  const late = clause.match(/(\d{1,2}):(\d{2})\s*[–-]\s*late/);
+  const from = clause.match(/(?:from|about)\s*(\d{1,2}):(\d{2})/);
+  if (firstRange) {
+    sessions.push(normalizeSession(toMinutes(firstRange[1], firstRange[2]), toMinutes(firstRange[3], firstRange[4])));
+    let rest = clause.slice(firstRange.index + firstRange[0].length);
+    const splitJoin = /^\s*(?:and|&|,|\/|ו־|ו-)\s*(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/;
+    while (true) {
+      const next = rest.match(splitJoin);
+      if (!next) break;
+      sessions.push(normalizeSession(toMinutes(next[1], next[2]), toMinutes(next[3], next[4])));
+      rest = rest.slice(next[0].length);
+    }
+  } else if (late) {
+    sessions.push(normalizeSession(toMinutes(late[1], late[2]), 2 * 60));
+  } else if (/daylight/.test(clause)) {
+    sessions.push({ open: 6 * 60, close: 18 * 60 + 30 });
+  } else if (from) {
+    sessions.push({ open: toMinutes(from[1], from[2]), close: 23 * 60 });
+  }
+  sessions.sort((a, b) => a.open - b.open);
+  return sessions;
+}
+
+function subtractLunchBreak(sessions, clause) {
+  const lunch = clause.match(/lunch(?:\s+break)?\s*(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+  if (!lunch || !sessions?.length) return sessions;
+  const gapOpen = toMinutes(lunch[1], lunch[2]);
+  const gapClose = toMinutes(lunch[3], lunch[4]);
+  const next = [];
+  for (const session of sessions) {
+    if (gapClose <= session.open || gapOpen >= session.close) {
+      next.push(session);
+      continue;
+    }
+    if (gapOpen > session.open) next.push({ open: session.open, close: gapOpen });
+    if (gapClose < session.close) next.push({ open: gapClose, close: session.close });
+  }
+  return next;
+}
+
 function parseHoursText(text) {
-  const lower = text.toLowerCase();
+  const lower = String(text || "").toLowerCase();
   if (/see local|hours change|confirm before|until the pot|morning until/.test(lower)) return null;
   if (/24 hours|reception 24h|open 24/.test(lower)) return { alwaysOpen: true };
 
-  // Day restrictions: "Wed–Mon ... · closed Tue", "Sat–Sun 09:00–18:00".
   let allowedDays = null;
   const range = lower.match(/\b(sun|mon|tue|wed|thu|fri|sat)\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)\b/);
-  if (range) {
-    allowedDays = new Set();
-    let day = DAY_INDEX[range[1]];
-    for (let i = 0; i < 7; i += 1) {
-      allowedDays.add(day);
-      if (day === DAY_INDEX[range[2]]) break;
-      day = (day + 1) % 7;
-    }
-  }
+  if (range) allowedDays = expandDayRange(range[1], range[2]);
   const closed = lower.match(/closed\s+(sun|mon|tue|wed|thu|fri|sat)\b/);
   if (closed) {
     allowedDays = allowedDays || new Set([0, 1, 2, 3, 4, 5, 6]);
     allowedDays.delete(DAY_INDEX[closed[1]]);
   }
 
-  const toMinutes = (hour, minute) => Number(hour) * 60 + Number(minute);
-  let open = null;
-  let close = null;
-  const times = lower.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
-  const late = lower.match(/(\d{1,2}):(\d{2})\s*[–-]\s*late/);
-  const from = lower.match(/(?:from|about)\s*(\d{1,2}):(\d{2})/);
-  if (times) {
-    open = toMinutes(times[1], times[2]);
-    close = toMinutes(times[3], times[4]);
-  } else if (late) {
-    open = toMinutes(late[1], late[2]);
-    close = 2 * 60; // "22:00–late" — assume 02:00
-  } else if (/daylight/.test(lower)) {
-    open = 6 * 60;
-    close = 18 * 60 + 30;
-  } else if (from) {
-    open = toMinutes(from[1], from[2]);
-    close = 23 * 60; // dinner / evenings, no stated close
-  } else {
-    return null;
+  const byDay = Array.from({ length: 7 }, () => null);
+  let defaultSessions = parseSessionsFromClause(lower);
+  const clauses = lower.split(/\s*·\s*/);
+  for (const clause of clauses) {
+    if (/lunch/.test(clause)) {
+      defaultSessions = subtractLunchBreak(defaultSessions, clause);
+      continue;
+    }
+    if (/^closed\b/.test(clause) && !/\d{1,2}:\d{2}/.test(clause)) continue;
+    const sessions = parseSessionsFromClause(clause);
+    if (!sessions.length) continue;
+    const dayRange = clause.match(/\b(sun|mon|tue|wed|thu|fri|sat)\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)\b/);
+    const singleDay = clause.match(/\b(sun|mon|tue|wed|thu|fri|sat)\b/);
+    if (dayRange) {
+      for (const day of expandDayRange(dayRange[1], dayRange[2])) byDay[day] = sessions;
+    } else if (singleDay && !/^daily\b/.test(clause)) {
+      byDay[DAY_INDEX[singleDay[1]]] = sessions;
+    } else if (!defaultSessions.length) {
+      defaultSessions = sessions;
+    }
   }
-  if (close <= open) close += 24 * 60; // overnight, incl. "–00:00"
-  return { open, close, allowedDays };
+
+  if (!defaultSessions.length && byDay.every((sessions) => !sessions)) return null;
+  for (let day = 0; day < 7; day += 1) {
+    if (byDay[day]) continue;
+    if (allowedDays && !allowedDays.has(day)) {
+      byDay[day] = [];
+      continue;
+    }
+    byDay[day] = defaultSessions;
+  }
+  const firstOpenDay = byDay.find((sessions) => sessions?.length);
+  return {
+    byDay,
+    sessions: firstOpenDay || defaultSessions,
+    allowedDays,
+    open: (firstOpenDay || defaultSessions)[0]?.open ?? null,
+    close: (firstOpenDay || defaultSessions)[0]?.close ?? null,
+  };
 }
 
 function formatMinutes(minutes) {
@@ -1132,30 +1246,34 @@ export function placeOpenStatus(place, now = new Date()) {
   const base = { thailandTime: thai.time, closesAt: null, opensAt: null, opensInDays: null, opensWeekday: null };
   if (parsed.alwaysOpen) return { ...base, state: "open" };
 
-  const { open, close, allowedDays } = parsed;
-  const dayAllowed = (day) => !allowedDays || allowedDays.has(((day % 7) + 7) % 7);
+  const sessionsOn = (day) => parsed.byDay?.[((day % 7) + 7) % 7] || parsed.sessions || [];
   // A session that started yesterday can still be running after midnight.
   for (const offset of [-1, 0]) {
-    if (!dayAllowed(thai.day + offset)) continue;
+    const sessions = sessionsOn(thai.day + offset);
     const nowAbs = thai.minutes - offset * 24 * 60;
-    if (nowAbs >= open && nowAbs < close) {
-      const closesAt = formatMinutes(close);
-      return close - nowAbs <= 60
-        ? { ...base, state: "closing-soon", closesAt }
-        : { ...base, state: "open", closesAt };
+    for (const session of sessions) {
+      if (nowAbs >= session.open && nowAbs < session.close) {
+        const closesAt = formatMinutes(session.close);
+        return session.close - nowAbs <= 60
+          ? { ...base, state: "closing-soon", closesAt }
+          : { ...base, state: "open", closesAt };
+      }
     }
   }
   for (let offset = 0; offset <= 7; offset += 1) {
-    if (!dayAllowed(thai.day + offset)) continue;
-    if (offset * 24 * 60 + open > thai.minutes) {
-      return {
-        ...base,
-        state: "closed",
-        opensAt: formatMinutes(open),
-        opensInDays: offset,
-        opensWeekday: (thai.day + offset) % 7,
-      };
-    }
+    const sessions = sessionsOn(thai.day + offset);
+    const upcoming = sessions
+      .map((session) => session.open)
+      .filter((open) => offset * 24 * 60 + open > thai.minutes)
+      .sort((a, b) => a - b);
+    if (!upcoming.length) continue;
+    return {
+      ...base,
+      state: "closed",
+      opensAt: formatMinutes(upcoming[0]),
+      opensInDays: offset,
+      opensWeekday: (thai.day + offset) % 7,
+    };
   }
   return { ...base, state: "closed" };
 }

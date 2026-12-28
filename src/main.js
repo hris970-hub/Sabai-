@@ -88,6 +88,7 @@ import {
   addEventToTrip,
   addPlaceToTrip,
   airportLabel,
+  venueKey,
   destinationTransit,
   generateItinerary,
   transitBetween,
@@ -175,9 +176,22 @@ let appBooted = false;
 const savedLang = localStorage.getItem(LANG_KEY);
 // Spanish/Russian were removed; migrate a stored choice to English.
 if (savedLang && !LANGS.includes(savedLang)) localStorage.setItem(LANG_KEY, "en");
+const initialSearch = new URLSearchParams(window.location.search);
+const urlLang = initialSearch.get("lang");
+const initialTripParam = initialSearch.get("trip");
+if (LANGS.includes(urlLang)) localStorage.setItem(LANG_KEY, urlLang);
+
+function browserDefaultLang() {
+  const raw = String(navigator.language || navigator.userLanguage || "").toLowerCase();
+  return raw.startsWith("he") || raw.startsWith("iw") ? "he" : "en";
+}
+
+function hasHebrew(text) {
+  return /[\u0590-\u05FF]/.test(String(text || ""));
+}
 
 const state = {
-  lang: LANGS.includes(savedLang) ? savedLang : "en",
+  lang: LANGS.includes(urlLang) ? urlLang : LANGS.includes(savedLang) ? savedLang : browserDefaultLang(),
   langOpen: false,
   screen: "map",
   sheet: null,
@@ -227,6 +241,8 @@ const state = {
   fxLive: false,
   sharedTrip: null,
   sharedTripError: "",
+  sharedTripToken: initialTripParam || "",
+  langPinned: LANGS.includes(urlLang),
   openNotes: {},
   profileEditOpen: false,
   profileEmailOpen: false,
@@ -426,6 +442,14 @@ function placeText(place, field, lang = state.lang) {
   return place[field]?.[lang] || place[field]?.en || "";
 }
 
+function isolated(text) {
+  return `<bdi>${escapeHtml(String(text ?? ""))}</bdi>`;
+}
+
+function placeNameHtml(place) {
+  return isolated(placeText(place, "name"));
+}
+
 // Free text (blurb/description/tips) with any embedded THB amounts converted
 // to the display currency, like the price line.
 function placeDisplayText(place, field) {
@@ -558,7 +582,7 @@ function filterChipRow({ label, options, active, action }) {
       ${visible
         .map(
           (option) =>
-            `<button type="button" class="chip filter-chip ${active === option.value ? "on" : ""}" data-action="${action}" data-filter="${option.value}" aria-pressed="${active === option.value}">${option.label} <small>${option.count}</small></button>`,
+            `<button type="button" class="chip filter-chip ${active === option.value ? "on" : ""}" data-action="${action}" data-filter="${option.value}" aria-pressed="${active === option.value}">${isolated(option.label)} <small>${option.count}</small></button>`,
         )
         .join("")}
     </div>
@@ -665,7 +689,7 @@ function openStatusLabel(status) {
   if (!status.opensAt) return t("probablyClosed");
   const opens =
     status.opensInDays === 0
-      ? tf("opensAt", { time: status.opensAt })
+      ? tf("opensToday", { time: status.opensAt })
       : status.opensInDays === 1
         ? tf("opensTomorrow", { time: status.opensAt })
         : tf("opensOnDay", {
@@ -700,9 +724,10 @@ function placeCard(place) {
   return `<article class="card" data-place="${place.id}">
     <img class="card-photo" src="${escapeAttr(photoSrc(place, 240))}" alt="" loading="lazy" decoding="async" />
     <div>
-      <h3>${placeText(place, "name")}</h3>
+      <h3>${placeNameHtml(place)}</h3>
       ${hotelStarsHtml(place)}
       <p class="area">${placeText(place, "area")}</p>
+      ${areaPhotoTag(place)}
       ${openStatusChip(place)}
       <p class="blurb">${placeDisplayText(place, "blurb")}</p>
       ${place.kosher ? `<p class="kosher-tag">${t("kosher")}</p>` : ""}
@@ -778,7 +803,13 @@ function transitAirportsHtml(leg) {
   const airports = leg.airports || [];
   if (!airports.length) return "";
   return `<p class="transit-airports">${airports
-    .map((airport) => `<bdi>${escapeHtml(airportLabel(airport, state.lang))}</bdi>`)
+    .map((airport) => {
+      const codes = [...(airport.codes || []), ...(airport.altCodes || [])].join("/");
+      const name = airport.name?.[state.lang] || airport.name?.en || "";
+      return `${codes ? `<bdi dir="ltr">${escapeHtml(codes)}</bdi>` : ""}${codes && name ? " · " : ""}${
+        name ? `<bdi>${escapeHtml(name)}</bdi>` : ""
+      }`;
+    })
     .join(" · ")}</p>`;
 }
 
@@ -872,21 +903,21 @@ function pickerSheet() {
         ${visibleCategories()
           .map((cat) => {
             const count = categoryCount(cat);
-            return `<button class="pick-tile" data-cat="${cat}">${icon(cat)}<span>${t(cat)}</span><small>${count}</small></button>`;
+            return `<button class="pick-tile" data-cat="${cat}">${icon(cat)}<span>${isolated(t(cat))}</span><small>${count}</small></button>`;
           })
           .join("")}
-        <button class="pick-tile" data-action="favorites">${icon("heart")}<span>${t("favorites")}</span><small>${state.favorites.length}</small></button>
+        <button class="pick-tile" data-action="favorites">${icon("heart")}<span>${isolated(t("favorites"))}</span><small>${state.favorites.length}</small></button>
       </div>
       <p class="label">${t("planTools")}</p>
       <div class="menu-grid">
-        <button class="pick-tile" data-action="planner">${icon("trip")}<span>${t("tripPlanner")}</span></button>
-        <button class="pick-tile" data-action="seasons">${icon("season")}<span>${t("seasonGuide")}</span></button>
-        <button class="pick-tile" data-action="tools">${icon("tools")}<span>${t("travelTools")}</span></button>
-        <button class="pick-tile" data-action="events">${icon("events")}<span>${t("events")}</span><small>${t("eventsHint")}</small></button>
+        <button class="pick-tile" data-action="planner">${icon("trip")}<span>${isolated(t("tripPlanner"))}</span></button>
+        <button class="pick-tile" data-action="seasons">${icon("season")}<span>${isolated(t("seasonGuide"))}</span></button>
+        <button class="pick-tile" data-action="tools">${icon("tools")}<span>${isolated(t("travelTools"))}</span></button>
+        <button class="pick-tile" data-action="events">${icon("events")}<span>${isolated(t("events"))}</span><small>${t("eventsHint")}</small></button>
         ${
           isStandaloneApp()
             ? ""
-            : `<button class="pick-tile" data-action="install-app">${icon("install")}<span>${t("installSabai")}</span><small>${t("installSabaiHint")}</small></button>`
+            : `<button class="pick-tile install-tile" data-action="install-app">${icon("install")}<span>${isolated(t("installSabai"))}</span><small>${t("installSabaiHint")}</small></button>`
         }
       </div>
       <p class="label">${t("community")}</p>
@@ -926,19 +957,29 @@ function monthChips(selected, attr) {
 }
 
 function stayCard(day, previousDestination) {
-  if (!day.stayId || day.destination === previousDestination) return "";
+  if (day.destination === previousDestination) return "";
+  if (day.stayNote === "noBudgetStay") {
+    return `<article class="stay-card" data-stay-day="${day.day}">
+    <p class="label">${t("whereToStay")}</p>
+    <p class="stay-note">${escapeHtml(t("noBudgetStay"))}</p>
+    <small>${escapeHtml(destName(day.destination))}</small>
+  </article>`;
+  }
+  if (!day.stayId) return "";
   const stay = PLACES.find((place) => place.id === day.stayId);
   if (!stay) return "";
   return `<article class="stay-card" data-stay-day="${day.day}">
     <p class="label">${t("whereToStay")}</p>
-    <button type="button" data-place="${stay.id}">${placeText(stay, "name")}</button>
+    <button type="button" data-place="${stay.id}">${placeNameHtml(stay)}</button>
     <small>${escapeHtml(destName(day.destination))}</small>
   </article>`;
 }
 
 function dayNotesBlock(day, readOnly) {
-  const open = Boolean(day.notes) || Boolean(state.openNotes[day.day]);
-  if (readOnly) return day.notes ? `<p class="day-note">${escapeHtml(day.notes)}</p>` : "";
+  const relaxed = !(day.placeIds || []).length;
+  const noteText = relaxed ? t("relaxedDay") : day.notes;
+  const open = Boolean(noteText) || Boolean(state.openNotes[day.day]);
+  if (readOnly) return noteText ? `<p class="day-note">${escapeHtml(noteText)}</p>` : "";
   if (!open) {
     return `<button type="button" class="text-btn add-note" data-open-note="${day.day}">${t("addNote")}</button>`;
   }
@@ -949,17 +990,25 @@ function tripDaysHtml(trip, { readOnly = false } = {}) {
   let previousDestination = "";
   return (trip.days || [])
     .map((day) => {
-      const unused = PLACES.filter(
-        (place) => place.destination === day.destination && place.category !== "hotels" && !day.placeIds.includes(place.id),
-      ).slice(0, 8);
+      const usedVenues = new Set(
+        (day.placeIds || []).map((id) => venueKey(PLACES.find((place) => place.id === id) || id)),
+      );
+      const unused = [];
+      for (const place of PLACES) {
+        if (place.destination !== day.destination || place.category === "hotels") continue;
+        if (day.placeIds.includes(place.id) || usedVenues.has(venueKey(place))) continue;
+        unused.push(place);
+        usedVenues.add(venueKey(place));
+        if (unused.length >= 8) break;
+      }
       const html = `${stayCard(day, previousDestination)}<article class="day-card" data-trip-day="${day.day}">
-        <h3>${t("day")} ${day.day} · ${destName(day.destination)}</h3>
+        <h3>${t("day")} ${day.day} · ${isolated(destName(day.destination))}</h3>
         ${dayNotesBlock(day, readOnly)}
         ${(day.placeIds || [])
           .map((id) => {
             const place = PLACES.find((item) => item.id === id);
             if (!place) return "";
-            return `<div class="trip-place" data-trip-place="${day.day}:${place.id}"><button type="button" data-place="${place.id}">${placeText(place, "name")}</button>${
+            return `<div class="trip-place" data-trip-place="${day.day}:${place.id}"><button type="button" data-place="${place.id}">${placeNameHtml(place)}</button>${
               readOnly
                 ? ""
                 : `<button type="button" class="remove-place" data-remove-place="${day.day}:${place.id}" aria-label="${escapeAttr(t("removePlace"))}">×</button>`
@@ -969,7 +1018,7 @@ function tripDaysHtml(trip, { readOnly = false } = {}) {
         ${
           !readOnly && unused.length
             ? `<label class="note-label">${t("addPlace")}<select data-add-place="${day.day}"><option value="">${t("addPlace")}</option>${unused
-                .map((place) => `<option value="${place.id}">${placeText(place, "name")}</option>`)
+                .map((place) => `<option value="${place.id}">${escapeHtml(placeText(place, "name"))}</option>`)
                 .join("")}</select></label>`
             : ""
         }
@@ -1301,6 +1350,10 @@ function categorySheet() {
 // Honest caption under the detail photo: "Area photo" when the image shows
 // the surroundings rather than the place itself, plus photographer credit
 // when we have one recorded in photo-credits.json.
+function areaPhotoTag(place) {
+  return PHOTO_CREDITS[place.id]?.kind === "area" ? `<p class="area-photo-tag">${t("areaPhoto")}</p>` : "";
+}
+
 function photoCaption(place) {
   const credit = PHOTO_CREDITS[place.id];
   if (!credit) return "";
@@ -1353,7 +1406,7 @@ function detailSheet() {
       <img class="detail-photo card-photo" src="${escapeAttr(photoSrc(place))}" alt="" decoding="async" />
       ${photoCaption(place)}
       <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
-        <h3>${placeText(place, "name")}</h3>
+        <h3>${placeNameHtml(place)}</h3>
         ${heartButton(place.id)}
       </div>
       <p class="area">${placeText(place, "area")}</p>
@@ -1363,8 +1416,8 @@ function detailSheet() {
         <button type="button" class="action-btn" data-action="share">${t("share")}</button>
         <button type="button" class="action-btn trip-action${inTrip ? " in-trip" : ""}" data-action="add-to-trip" aria-pressed="${inTrip}">${inTrip ? t("inYourTrip") : t("addToTripPlanner")}</button>
       </div>
-      ${price ? `<p class="meta-line"><span>${t("price")}</span>${price}</p>` : ""}
-      ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${hours}</p>` : ""}
+      ${price ? `<p class="meta-line"><span>${t("price")}</span>${ltr(price)}</p>` : ""}
+      ${hours ? `<p class="meta-line"><span>${t("hours")}</span>${ltr(hours)}</p>` : ""}
       ${
         openStatus
           ? `<p class="open-status detail-status ${openStatus.state}"><span class="open-dot" aria-hidden="true"></span>${escapeHtml(openStatusLabel(openStatus))}</p>
@@ -1453,7 +1506,7 @@ function destinationsSheet() {
     </div>
     <div class="sheet-body">
       <button class="dest-item" data-dest="all">${t("allThailand")}<small>${PLACES.length}</small></button>
-      ${DESTINATIONS.map((d) => `<button class="dest-item" data-dest="${d.id}">${destName(d.id)}<small>${destinationCount(d.id)}</small></button>`).join("")}
+      ${DESTINATIONS.map((d) => `<button class="dest-item" data-dest="${d.id}">${isolated(destName(d.id))}<small>${destinationCount(d.id)}</small></button>`).join("")}
     </div>
   </section>`;
 }
@@ -2137,6 +2190,10 @@ function restoreSheetScroll(scrollTop) {
 function render() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "he" ? "rtl" : "ltr";
+  const metaDescription = state.lang === "he" ? "Pin & Fly — מדריך טיולים. סמנו. טוסו לשם." : "Pin & Fly — a curated travel guide. Pin it. Fly there.";
+  document.querySelector('meta[name="description"]')?.setAttribute("content", metaDescription);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", metaDescription);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", "Pin & Fly");
   const previousBody = currentSheetBody();
   const keepSheetScroll = Boolean(previousBody && renderedSheet && renderedSheet === state.sheet);
   const sheetScroll = keepSheetScroll ? previousBody.scrollTop : 0;
@@ -2149,11 +2206,12 @@ function render() {
       ${state.sheet ? "" : `<div class="pins" id="pins"></div>`}
       ${state.sheet ? "" : zoomControls()}
       ${state.sheet ? "" : `<button type="button" class="season-pill" data-action="seasons">${t("seasonGuide")}</button>`}
+      ${state.sheet || state.destination ? "" : `<button type="button" class="dest-pill" data-action="destinations">${t("allDestinations")}</button>`}
       ${!state.sheet && !state.destination && !state.mapHintSeen ? `<div class="map-hint" role="note">${t("mapHint")}</div>` : ""}
       ${
         state.destination && !state.sheet
           ? `<div class="region-bubble">
-              <h2>${destName(state.destination)}</h2>
+              <h2>${isolated(destName(state.destination))}</h2>
               <p>${destTagline(state.destination)}</p>
               ${weatherBlock(state.destination, { compact: true })}
               <div class="bubble-actions">
@@ -2339,6 +2397,12 @@ function positionPinsLive(metrics, left, top) {
       // Hua Hin west over land, so all three names show at whole view.
       pattaya: [point.x + w / 2 + 22, point.y],
       "hua-hin": [point.x - w / 2 - 22, point.y],
+      "chiang-rai": [point.x + w / 2 + 16, point.y - 8],
+      sukhothai: [point.x + w / 2 + 18, point.y],
+      ayutthaya: [point.x + w / 2 + 20, point.y - 10],
+      kanchanaburi: [point.x - w / 2 - 18, point.y],
+      "khao-lak": [point.x - w / 2 - 16, point.y - 8],
+      "khao-sok": [point.x + w / 2 + 16, point.y + 8],
     }[el.dataset.dest];
     // Try the preferred side (if any), then above the point, then
     // below/left/right, before hiding.
@@ -2424,7 +2488,7 @@ function layoutLabels(metrics, left, top) {
   const towns = DESTINATIONS.filter((dest) => {
     if (!dest.pin || !state.rawPins?.[dest.id]) return false;
     if (state.destination && dest.id !== state.destination) return false;
-    if (PRIMARY.has(dest.id) || dest.tier === 1 || EASTERN.has(dest.id)) return true;
+    if (PRIMARY.has(dest.id) || dest.tier === 1 || dest.tier === 2 || EASTERN.has(dest.id)) return true;
     if (dest.tier === 3) return view.scale >= 1.78;
     return view.scale >= SECONDARY_ZOOM;
   }).sort((a, b) => {
@@ -2445,7 +2509,7 @@ function layoutLabels(metrics, left, top) {
     const point = pinScreenPoint(pin, metrics, left, top);
     const active = state.destination === dest.id ? "active" : "";
     html.push(
-      `<button class="pin ${active}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px">${destName(dest.id)}</button>`
+      `<button class="pin ${active}${dest.tier === 2 ? " compact" : ""}" data-dest="${dest.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px">${isolated(destName(dest.id))}</button>`
     );
   }
   if (view.scale >= PLACE_ZOOM) {
@@ -2464,7 +2528,7 @@ function layoutLabels(metrics, left, top) {
       const point = pinScreenPoint(pin, metrics, left, top);
       if (point.x < -40 || point.y < -20 || point.x > metrics.box.width + 40 || point.y > metrics.box.height + 20) continue;
       html.push(
-        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px"><span></span>${placeText(place, "name")}</button>`
+        `<button class="pin place-pin cat-${place.category}" data-place="${place.id}" data-nx="${pin.x}" data-ny="${pin.y}" style="left:${point.x}px;top:${point.y}px"><span></span>${placeNameHtml(place)}</button>`
       );
     }
   }
@@ -2772,7 +2836,7 @@ function bindMapGestures() {
 
   stage.addEventListener("pointerdown", (event) => {
     if (state.sheet) return;
-    if (event.target.closest(".zoom-controls, .region-bubble, .season-pill")) return;
+    if (event.target.closest(".zoom-controls, .region-bubble, .season-pill, .dest-pill")) return;
     viewAnim += 1;
     mapMetrics(true);
     const pin = event.target.closest(".pin");
@@ -2946,6 +3010,10 @@ function urlForState() {
   if (state.destination) params.set("dest", state.destination);
   if ((state.sheet === "category" || state.sheet === "detail") && state.category) params.set("cat", state.category);
   if (state.sheet === "invite" && state.inviteHandle) params.set("addFriend", state.inviteHandle);
+  if (state.sheet === "shared-trip" && (state.sharedTripToken || initialTripParam)) {
+    params.set("trip", state.sharedTripToken || initialTripParam);
+  }
+  if (LANGS.includes(urlLang) || state.langPinned) params.set("lang", state.lang === "he" ? "he" : "en");
   const query = params.toString();
   return query ? `/?${query}` : "/";
 }
@@ -3420,6 +3488,7 @@ function onClick(event) {
   if (langChoice && LANGS.includes(langChoice.getAttribute("data-lang"))) {
     state.lang = langChoice.getAttribute("data-lang");
     state.langOpen = false;
+    state.langPinned = true;
     localStorage.setItem(LANG_KEY, state.lang);
     const tagline = document.querySelector("#splash-tagline");
     if (tagline) tagline.textContent = t("tagline");
@@ -3983,7 +4052,10 @@ async function sendSuggestion() {
 function tripShareUrl(trip) {
   const preferUuid = isSignedIn() && isTripUuid(trip.id);
   const token = shareTokenForTrip(trip, { preferUuid });
-  return `${window.location.origin}/?trip=${encodeURIComponent(token)}`;
+  const params = new URLSearchParams();
+  params.set("trip", token);
+  params.set("lang", state.lang === "he" ? "he" : "en");
+  return `${window.location.origin}/?${params.toString()}`;
 }
 
 async function shareCurrentTrip() {
@@ -4044,6 +4116,7 @@ async function openSharedTrip(token) {
   state.sheet = "shared-trip";
   state.sharedTrip = null;
   state.sharedTripError = "";
+  state.sharedTripToken = token;
   render();
   try {
     let trip = null;
@@ -4059,7 +4132,17 @@ async function openSharedTrip(token) {
     if (decoded) state.sharedTrip = decoded;
     else state.sharedTripError = t("sharedTripMissing");
   }
-  if (state.sheet === "shared-trip") render();
+  if (!LANGS.includes(urlLang) && state.sharedTrip) {
+    const haystack = `${state.sharedTrip.title || ""} ${(state.sharedTrip.days || []).map((day) => day.notes || "").join(" ")}`;
+    if (hasHebrew(haystack) && state.lang !== "he") {
+      state.lang = "he";
+      localStorage.setItem(LANG_KEY, "he");
+    }
+  }
+  if (state.sheet === "shared-trip") {
+    render();
+    replaceHistory();
+  }
 }
 
 async function onChange(event) {
@@ -4320,16 +4403,21 @@ function readLaunchParams() {
     cat: params.get("cat"),
     addFriend: params.get("addFriend"),
     trip: params.get("trip") || hash.get("trip"),
+    lang: params.get("lang"),
   };
 }
 
 function applyLaunchParams() {
   const launch = readLaunchParams();
+  if (LANGS.includes(launch.lang) && state.lang !== launch.lang) {
+    state.lang = launch.lang;
+    localStorage.setItem(LANG_KEY, launch.lang);
+  }
   if (launch.dest && DESTINATIONS.some((dest) => dest.id === launch.dest)) {
     state.destination = launch.dest;
   }
   if (launch.cat && CATEGORIES.includes(launch.cat)) state.category = launch.cat;
-  history.replaceState(snapshot(), "", urlForState());
+  if (!launch.trip) history.replaceState(snapshot(), "", urlForState());
   if (launch.place && PLACES.some((place) => place.id === launch.place)) {
     const place = PLACES.find((item) => item.id === launch.place);
     state.detailFrom = "map";
