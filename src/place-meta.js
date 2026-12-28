@@ -928,6 +928,68 @@ OVERRIDE["maya-bay"] = {
   },
 };
 
+// Uniformity round (2026-12-28): specific hours for places that showed no
+// open/closed chip (markets, Chabad houses, vague placeholders). Sources:
+// docs/uniformity-sources.md. hoursVerified only where an official/operator
+// source states the hours; listing-sourced hours stay hedged ("probably").
+const UNIFORMITY_HOURS = {
+  "chiang-rai-night-bazaar": { hours: H("Daily 18:30–23:00", "כל יום 18:30–23:00") },
+  "sukhothai-night-market": { hours: H("Fri–Sun 16:00–21:00", "שישי–ראשון 16:00–21:00") },
+  "ayutthaya-night-market": { hours: H("Fri–Sun 16:00–22:00", "שישי–ראשון 16:00–22:00") },
+  "kanchanaburi-night-market": { hours: H("Daily 17:00–22:00", "כל יום 17:00–22:00") },
+  "lanta-old-town-market": { hours: H("Sat–Sun 11:00–22:00", "שבת–ראשון 11:00–22:00") },
+  "bang-niang-market": { hours: H("Mon 14:00–22:00 · Wed 14:00–22:00 · Thu 14:00–22:00 · Sat 14:00–22:00", "שני 14:00–22:00 · רביעי 14:00–22:00 · חמישי 14:00–22:00 · שבת 14:00–22:00"), hoursVerified: true },
+  "lipe-walking-street": { hours: H("Daily 18:00–23:00", "כל יום 18:00–23:00") },
+  "fisherman-walking-street": { hours: H("Fri 17:00–23:00", "שישי 17:00–23:00") },
+  "thong-sala-market": { hours: H("Daily 16:00–22:00", "כל יום 16:00–22:00") },
+  "thepprasit-market": { hours: H("Daily 17:00–23:00", "כל יום 17:00–23:00") },
+  "buriram-walking-street": { hours: H("Sat–Sun 16:00–21:30", "שבת–ראשון 16:00–21:30") },
+  "huk-mun-market": { hours: H("Daily 16:00–00:00", "כל יום 16:00–00:00") },
+  "precha-market-udon": { hours: H("Daily 11:30–22:00", "כל יום 11:30–22:00") },
+  "ruen-rom-night-market": { hours: H("Tue–Sun 17:00–02:00 · closed Mon", "שלישי–ראשון 17:00–02:00 · סגור בשני") },
+  "nakhon-phanom-walking-street": { hours: H("Fri–Sun 16:00–22:00", "שישי–ראשון 16:00–22:00") },
+  "indochina-market-np": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00") },
+  "ud-town-market": { hours: H("Daily 10:00–22:00", "כל יום 10:00–22:00"), hoursVerified: true },
+  "ton-tann-market": { hours: H("Daily 16:00–23:00", "כל יום 16:00–23:00"), hoursVerified: true },
+  "chiang-khan-walking": { hours: H("Daily 17:00–22:00", "כל יום 17:00–22:00") },
+  "ohr-menachem": { hours: H("Sun–Thu 09:00–22:00 · Fri 09:00–15:00 · Sat 19:00–23:00", "ראשון–חמישי 09:00–22:00 · שישי 09:00–15:00 · מוצ״ש 19:00–23:00") },
+  "chabad-house-chiang-mai": { hours: H("Sun–Thu 13:00–21:00 · Fri 10:00–14:00", "ראשון–חמישי 13:00–21:00 · שישי 10:00–14:00 · מוצ״ש מצאת השבת") },
+  "chabad-house-phuket": { hours: H("Sun–Thu 12:00–21:00 · Fri 12:00–15:00", "ראשון–חמישי 12:00–21:00 · שישי 12:00–15:00 · מוצ״ש מצאת השבת") },
+  "chabad-house-samui": { hours: H("Sun–Thu 12:00–22:00 · Fri 11:30–14:00 · Sat 20:30–22:00", "ראשון–חמישי 12:00–22:00 · שישי 11:30–14:00 · מוצ״ש 20:30–22:00") },
+  "chabad-house-phangan": { hours: H("Sun–Thu 10:45–21:30 · Fri 10:30–14:00", "ראשון–חמישי 10:45–21:30 · שישי 10:30–14:00 · מוצ״ש עד 22:00") },
+  "rayavadee": { hours: H("Open 24 hours", "פתוח 24 שעות") },
+  "jay-fai": { hours: H("Wed–Sat 09:00–19:30 · closed Sun–Tue", "רביעי–שבת 09:00–19:30 · סגור ראשון–שלישי") },
+  "dining-on-the-rocks": { hours: H("Daily 18:00–22:30", "כל יום 18:00–22:30") },
+  "heka-bangkok": { hours: H("Wed–Sun 19:00–02:00 · closed Mon–Tue", "רביעי–ראשון 19:00–02:00 · סגור שני–שלישי") },
+  "saladan-walking-street": { hours: H("Daily 17:30–23:00", "כל יום 17:30–23:00") },
+  "schnitzel-challah-krabi": { hours: H("Sun–Thu 14:00–22:30 · Fri 11:00–17:00 · Sat 19:00–23:00", "ראשון–חמישי 14:00–22:30 · שישי 11:00–17:00 · מוצ״ש 19:00–23:00"), hoursVerified: true },
+  "john-suwan-viewpoint": { hours: H("Daily 09:00–19:00", "כל יום 09:00–19:00") },
+  "milk-and-honey-tao": { hours: H("Daily 10:00–21:00", "כל יום 10:00–21:00") },
+  "om-garden-pai": { hours: H("Tue–Sun 08:30–17:00 · closed Mon", "שלישי–ראשון 08:30–17:00 · סגור בשני") },
+  "giant-rain-tree-kanchanaburi": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "kai-bae-viewpoint": { hours: H("Open 24 hours", "פתוח 24 שעות") },
+  "than-mayom-waterfall": { hours: H("Daily 09:00–16:30", "כל יום 09:00–16:30") },
+  "sabay-bar-chang": { hours: H("Daily 14:00–23:00", "כל יום 14:00–23:00") },
+  "deck-bar-kood": { hours: H("Daily 11:00–23:00", "כל יום 11:00–23:00") },
+  "tubtim-samet": { hours: H("Daily 06:00–22:00", "כל יום 06:00–22:00") },
+  "naga-bar-samet": { hours: H("Daily 14:00–02:00", "כל יום 14:00–02:00") },
+  "koh-adang": { hours: H("Daily 08:30–16:30 · seasonal closures Jun–Sep", "כל יום 08:30–16:30 · סגירה עונתית יוני–ספטמבר") },
+  "elephant-lipe": { hours: H("Daily 07:00–23:00", "כל יום 07:00–23:00") },
+  "zodiac-bar-lipe": { hours: H("Daily 11:00–23:00", "כל יום 11:00–23:00") },
+  "elephant-nature-park": { hours: H("Daily 07:00–17:00", "כל יום 07:00–17:00") },
+  "abba-shimon-samui": { hours: H("Sun–Thu 12:00–23:30 · Fri 12:00–17:00 · Sat 20:00–23:30", "ראשון–חמישי 12:00–23:30 · שישי 12:00–17:00 · מוצ״ש 20:00–23:30") },
+  "burekas-ramla-samui": { hours: H("Sun–Thu 08:00–17:00 · Fri 08:00–15:00 · closed Sat", "ראשון–חמישי 08:00–17:00 · שישי 08:00–15:00 · סגור בשבת") },
+  "kingkong-zipline-chiang-mai": { hours: H("Daily 08:30–17:30", "כל יום 08:30–17:30") },
+  "monsoon-gym-koh-tao": { hours: H("Daily 08:00–20:00", "כל יום 08:00–20:00") },
+  "john-gray-sea-canoe-phuket": { hours: H("Daily 08:00–19:00", "כל יום 08:00–19:00") },
+  "angthong-marine-park-samui": { hours: H("Daily 08:00–17:00 · closed 1 Nov–15 Dec", "כל יום 08:00–17:00 · סגור 1 בנובמבר–15 בדצמבר") },
+  "bakery-26-samui": { hours: H("Sun–Thu 09:30–17:00 · Fri 09:00–16:30 · closed Sat", "ראשון–חמישי 09:30–17:00 · שישי 09:00–16:30 · סגור בשבת") },
+  "blue-planet-divers-lanta": { hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00"), hoursVerified: true },
+};
+for (const [id, entry] of Object.entries(UNIFORMITY_HOURS)) {
+  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), ...entry };
+}
+
 function pick(map, lang) {
   if (!map) return "";
   return map[lang] || map.en || "";
@@ -1293,6 +1355,8 @@ function parseHoursText(text) {
   const byDay = Array.from({ length: 7 }, () => null);
   let defaultSessions = parseSessionsFromClause(lower);
   const clauses = lower.split(/\s*·\s*/);
+  let hasExplicitDays = false;
+  let hasDefaultClause = false;
   for (const clause of clauses) {
     if (/lunch/.test(clause)) {
       defaultSessions = subtractLunchBreak(defaultSessions, clause);
@@ -1304,11 +1368,14 @@ function parseHoursText(text) {
     const dayRange = clause.match(/\b(sun|mon|tue|wed|thu|fri|sat)\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)\b/);
     const singleDay = clause.match(/\b(sun|mon|tue|wed|thu|fri|sat)\b/);
     if (dayRange) {
+      hasExplicitDays = true;
       for (const day of expandDayRange(dayRange[1], dayRange[2])) byDay[day] = sessions;
     } else if (singleDay && !/^daily\b/.test(clause)) {
+      hasExplicitDays = true;
       byDay[DAY_INDEX[singleDay[1]]] = sessions;
-    } else if (!defaultSessions.length) {
-      defaultSessions = sessions;
+    } else {
+      hasDefaultClause = true;
+      if (!defaultSessions.length) defaultSessions = sessions;
     }
   }
 
@@ -1319,7 +1386,10 @@ function parseHoursText(text) {
       byDay[day] = [];
       continue;
     }
-    byDay[day] = defaultSessions;
+    // Hours stated only for named days (e.g. kosher Sun-Thu + Fri, a Friday
+    // walking street, a market on Mon/Wed/Thu/Sat) mean the other days are
+    // closed; do not fill them with the first clause's sessions.
+    byDay[day] = hasExplicitDays && !hasDefaultClause ? [] : defaultSessions;
   }
   const firstOpenDay = byDay.find((sessions) => sessions?.length);
   return {
