@@ -28,7 +28,71 @@ Golden Triangle (`golden-triangle-chiang-rai`), John-Suwan Viewpoint (`john-suwa
 Baan Dam Museum (Black House) (`baan-dam-museum`), Ban Chiang National Museum (`ban-chiang-museum`), Former Governor's Residence Museum (`governor-residence-museum-np`), Ho Chi Minh's House (`ho-chi-minh-house-np`), Khao Yai Art Museum (`khao-yai-art-museum`), Khon Kaen National Museum (`khon-kaen-national-museum`), Phu Wiang Dinosaur Museum (`phu-wiang-dinosaur-museum`), Ramkhamhaeng National Museum (`ramkhamhaeng-museum`), Thailand–Burma Railway Centre (`thailand-burma-railway-centre`), Ubon Ratchathani National Museum (`ubon-national-museum`)
 
 ## Price bands (hotels + restaurants)
-Band = the place's own recorded price level in `src/place-meta.js` OVERRIDE (฿ = cheap, ฿฿ = mid-range, ฿฿฿ = expensive). Places with only the generic per-category price are unclassified and appear only under All: hotels 98/131 classified (29 cheap / 40 mid / 29 expensive), restaurants 57/99 classified (30 cheap / 22 mid / 5 expensive). The Chocolate Factory Khao Yai has 'Free entry · pay for food' recorded, so no band.
+Band = the place's own recorded price level in `src/place-meta.js` OVERRIDE (฿ = cheap, ฿฿ = mid-range, ฿฿฿ = expensive). Places with only the generic per-category price are unclassified and appear only under All: hotels 128/131 classified (31 cheap / 48 mid / 49 expensive), restaurants 80/99 classified (35 cheap / 38 mid / 7 expensive).
+
+### Price-level completion round (2026-12-26)
+Method, matching the bands already in the data: hotels ฿ = typical entry room/dorm under ~1,500 THB/night, ฿฿ = ~1,500–4,500 THB/night, ฿฿฿ = over ~4,500 THB/night or a clear top premium property (entry ~2,500+ THB) in a low-price city, as with the existing Ad Lib Khon Kaen / Le Meridien Chiang Rai examples. Restaurants ฿ = typical dish mostly under ~250 THB, ฿฿ = mains/person roughly 200–900 THB, ฿฿฿ = fine dining / ~700+ THB per person. USD OTA prices converted at ~32 THB/USD and rounded; displayed ranges are typical, not live quotes, and high season runs higher. Every newly classified place below has a real source; nothing was invented. This round also fixed a duplicate `err-bangkok` OVERRIDE key that had silently dropped its price (and corrected its band from the stale ฿฿฿ 1,500+ to ฿฿ on current Google/menu prices).
+
+| Place id | Band | Source / price signal |
+|---|---|---|
+| `137-pillars` | ฿฿฿ | Booking.com entry suite ~21,100 THB Jun 2027 (via Thailandlux https://thailandlux.com/hotel/137-pillars-house-chiang-mai/); Expedia from $1,283/night Jan 2027 |
+| `anantara-hua-hin` | ฿฿฿ | Expedia $246/night 24–25 Jan 2027 https://www.expedia.com/Hua-Hin-Hotels-Anantara-Hua-Hin-Resort.h186617.Hotel-Information |
+| `ao-prao-samet` | ฿฿฿ | Official Samed Resorts rate checked Dec 2026 from 8,850 THB net/night incl. breakfast/speedboat https://absolutelybangkok.com/koh-samet/hotels/ |
+| `ariyasom` | ฿฿฿ | Expedia from $166/night incl. taxes, 4 Jan 2027 https://www.expedia.com/Bangkok-Hotels-Ariyasomvilla.h3066243.Hotel-Information |
+| `bans-diving-resort` | ฿ | Hostelworld dorms from €16.42, privates €25.32; fan bungalows ~700–750 THB https://thailandaddict.com/en/review-bans-diving-resort-koh-tao-surat-thani — air-con rooms reach ฿฿ |
+| `belle-villa-pai` | ฿฿ | Google Hotels typical $48/night; Expedia $67/night 6–7 Jan 2027 — borderline ฿/฿฿, typical entry just over 1,500 THB |
+| `centara-udon` | ฿฿ | Expedia from $60/night incl. taxes 4 Jan 2027 https://www.expedia.com/Udon-Thani-Hotels-Centara-Hotel-Convention-Centre-Udon-Thani.h2925536.Hotel-Information; Google typical $36–43 is lower — conflict noted, current OTA entry used |
+| `dewa-koh-chang` | ฿฿ | Deluxe ~4,000 THB normal periods, ~6,700+ year-end https://thailandaddict.com/en/review-the-dewa-koh-chang — borderline ฿฿/฿฿฿ by season |
+| `hilton-pattaya` | ฿฿฿ | Google Hotels typical $164–258/night; Expedia from $238 Jan 2027 https://www.expedia.com/Pattaya-Hotels-Hilton-Pattaya.h3909080.Hotel-Information |
+| `hyatt-hua-hin` | ฿฿฿ | Expedia $244/night 10–11 Jan 2027 https://www.expedia.com/Hua-Hin-Hotels-Hyatt-Regency-Hua-Hin.h807460.Hotel-Information |
+| `idyllic-lipe` | ฿฿฿ | Standard room from ~6,500 THB regular season https://thailandaddict.com/en/review-idyllic-concept-resort-koh-lipe; low season much cheaper |
+| `jamahkiri` | ฿฿฿ | Expedia $154/night 23–24 Dec 2026; Deluxe Seaview ~6,500 THB (Booking check) https://thailandlux.com/hotel/jamahkiri-dive-resort-spa/ — low season can dip to ฿฿ |
+| `kirimaya-khao-yai` | ฿฿฿ | Official-site rates read 24 Nov 2026: Plantation View from 9,000 THB/night incl. breakfast/tax https://shalaretreatguide.com/venues/kirimaya-khao-yai/ |
+| `library-samui` | ฿฿฿ | Booking.com-derived Dec 2026: Smart Studio ~10,700 THB Jul / ~13,300 THB Mar 2027 https://thailandlux.com/hotel/the-library-koh-samui/ |
+| `our-jungle-house` | ฿฿ | Agoda-checked guide from ~1,800 THB cool season Dec 2026; treehouses 2,200–3,800 THB https://destinationthailand.io/where-to-stay-in-khao-sok/ |
+| `pai-village` | ฿฿ | Google Hotels typical $81/night (~2,600 THB); Expedia from $100 Jan 2027 https://www.expedia.com/Pai-Hotels-Pai-Village-Boutique-Resort.h9345719.Hotel-Information — same band as Rose of Pai (2,400–3,500 = ฿฿) |
+| `phulay-bay` | ฿฿฿ | Google Hotels typical $878–1,333/night; Expedia from $1,647 Jan 2027 https://www.expedia.com/Krabi-Hotels-Phulay-Bay.h2161536.Hotel-Information |
+| `pimalai-lanta` | ฿฿฿ | Deluxe from ~9,500 THB low season https://wherebest.com/en/review-pimalai-resort-spa-koh-lanta |
+| `pullman-khon-kaen` | ฿฿ | Superior from ~1,900 THB, Deluxe ~2,400 THB https://wherebest.com/en/review-pullman-raja-orchid-khon-kaen — borderline with ฿฿฿ city-premium band; entry price puts it in ฿฿. NOTE: rebranded 1 Mar 2026 as The Heritage Grand Khon Kaen Hotel & Convention; app name outdated |
+| `rachamankha` | ฿฿฿ | Booking.com Superior ~9,900 THB Jun / ~10,400 THB Nov 2027 (via Thailandlux https://thailandlux.com/hotel/rachamankha-chiang-mai/) |
+| `riverie-chiang-rai` | ฿฿฿ | Booking.com Deluxe Garden ~4,600 THB Jan / ~3,200 THB Jul 2027 (via Thailandlux https://thailandlux.com/hotel/the-riverie-chiang-rai/); 5-star premium in Chiang Rai, same band as Le Meridien Chiang Rai (3,000–6,000 = ฿฿฿) |
+| `sala-ayutthaya` | ฿฿฿ | Booking.com entry room ~6,650 THB Jan / ~5,950 THB Jul 2027, checked Dec 2026 (via Thailandlux https://thailandlux.com/hotel/sala-ayutthaya/); Google Hotels typical 3,114–5,894 THB |
+| `sanctuary-phangan` | ฿ | Rooms reported 1,200–8,000 THB/night dorms to private (Nov 2026 guide) https://siamrecharge.com/koh-phangan/retreats; official site lists dorms/budget huts, no published rates — weakest signal, entry level only |
+| `santhiya-chang` | ฿฿฿ | Hotels.com $275/night 12–13 Jan 2027 https://www.hotels.com/ho266695/santhiya-tree-koh-chang-resort-ko-chang-thailand/ |
+| `sarojin-khao-lak` | ฿฿฿ | Booking.com ~7,300 THB Jul 2027 low season, ~24,000 THB Mar (via Thailandlux https://thailandlux.com/best-luxury-resorts-khao-lak/); official summer 2027 from $195/night |
+| `tharaburi-sukhothai` | ฿฿ | Booking.com 3,200 THB/night Jan & Jul 2027 incl. breakfast (via Thailandlux https://thailandlux.com/best-luxury-hotels-sukhothai/); Expedia entry $47–62 — borderline, between Sukhothai Treasure (2,500+ = ฿฿) and Sriwilai (4,100–4,700 = ฿฿฿) |
+| `the-slate` | ฿฿฿ | Entry suite ~8,300 THB Jul / ~14,200 THB Mar (Booking check) https://thailandlux.com/hotel/the-slate-phuket/ |
+| `tohsang-ubon` | ฿฿฿ | Google Hotels typical $88/night (~2,800 THB); Expedia ~$92–94 — clear premium resort in low-price Khong Chiam (Ubon peers ~700–1,200 THB = ฿), Ad Lib Khon Kaen precedent. Now listed as Tohsang Heritage Khongjiam Resort |
+| `trisara` | ฿฿฿ | Google Hotels typical $1,276–2,085/night; Expedia from $1,816 Jan 2027 https://www.expedia.com/Phuket-Hotels-Trisara-Villas-Residences-Phuket.h1096979.Hotel-Information |
+| `u-inchantree` | ฿฿ | Agoda-checked guide from ~2,500 THB (Nov 2026); Expedia from $118/night 28 Dec 2026 https://www.expedia.com/Kanchanaburi-Hotels-U-Inchantree-Kanchanaburi.h3907678.Hotel-Information |
+| `ban-watcharachai` | ฿฿ | ~300–500 THB/person, river prawn ~500 THB each https://thailandaddict.com/en/ayutthaya-river-prawn; Tripadvisor ££–£££ |
+| `barracuda-tao` | ฿฿฿ | Seafood platter 720 THB/person, set menus 700–1,200 THB, price level expensive https://kohtao-live.com/barracudarooftopbar/ — borderline ฿฿/฿฿฿; two branches (Rooftop South Sairee + on the Beach) |
+| `blue-rice-kanchanaburi` | ฿ | Massaman 120 THB, grilled river fish 180 THB https://discoverthailand.info/destinations/kanchanaburi/ — Tripadvisor €€–€€€ symbol conflicts, dish prices used |
+| `chivit-thamma-da` | ฿฿ | 251–500 THB/person, $$ https://thailandaddict.com/en/top10-popular-restaurants-chiang-rai |
+| `chocolate-factory-khao-yai` | ฿฿ | Listed range 200–1,000 THB https://skip.menu/at/66529-the-chocolate-factory-khao-yai; Tripadvisor $$–$$$ |
+| `chopper-sukhothai` | ฿฿ | Google price level ฿฿, ~300 THB/person https://www.visitthailandtoday.com/restaurants/sukhothai/chopper-bar — FLAG: real place appears to be Chopper Bar in New Sukhothai, not Chopper Corner in Old Sukhothai; app name/location may need fixing |
+| `chow-lay-chang` | ฿฿ | ~300–500 THB/person (updated Jun 2026) https://thailandaddict.com/en/koh-chang-seafood |
+| `err-bangkok` | ฿฿ | Google 400–1,200 THB/person, price level ฿฿; mains 220–400 THB https://www.visitthailandtoday.com/restaurants/bangkok/err-bangkok — FLAG: old-city Phra Nakhon site closed, moved to Sukhumvit Soi 32 (reopened Aug 2025); app pin/area outdated, old recorded ฿฿฿ 1,500+ not plausible |
+| `huen-phen` | ฿ | Lunch 80–150 THB, dinner 120–250 THB https://the20lodge.com/best-restaurants-in-chiang-mai-district-a-food-guide/ |
+| `israeli-house-phangan` | ฿฿ | Full meal 200–350 THB https://www.lametayel-thailand.com/israeli-restaurants-in-koh-phangan/ — borderline ฿/฿฿ |
+| `j-cafe-bangkok` | ฿ | Bagel toasts 199/229 THB, bourekas 189 THB (BK Magazine https://www.bkmagazine.com/food/6-best-places-to-get-bagels-bangkok/); Tripadvisor $ — borderline, LINE average spend 251–500 THB could argue ฿฿ |
+| `j-deli-bangkok` | ฿฿ | Chabad Thailand menu Nov 2025: schnitzel/grilled chicken 420, kebab 590, shawarma pita 390 THB https://chabadthailand.co.il/wp-content/uploads/2025/11/J-Deli-Menu-Temporary.pdf |
+| `lets-sea-hua-hin` | ฿฿฿ | Official menu 2025–2026: Thai mains 388–858, pasta 478–688 THB +10% service + VAT https://www.letussea.com/wp-content/uploads/2025/12/Taste-Sensation-2025-2026.pdf; Tripadvisor $$$$ |
+| `mum-aroi` | ฿฿ | Wongnai band 501–1,000 THB/person, mains 250–500 THB https://pattayapointer.com/guides/best-seafood-restaurants-pattaya/ — upper ฿฿, by-weight seafood can exceed |
+| `nas-kitchen` | ฿ | 60–120 THB/dish (Feb 2026) https://paithailand.net/guides/best-restaurants-cafes-pai-local-picks |
+| `one-chun` | ฿฿ | MICHELIN ฿฿; Wongnai 251–500 THB/person; moo hong 265, crab curry 390 THB https://thailandaddict.com/en/michelin-one-chun |
+| `pomodoro-samui` | ฿฿ | Review bill pizza+salad+ravioli+smoothie nearly 1,500 THB https://wanderlog.com/place/details/9146226/pomodoro-samui — single-review signal, weaker; sources describe Chaweng/Bo Put, check app pin |
+| `raya-phuket` | ฿฿ | ~300–600 THB/person https://atsiolevart.com/asia/phuket/venues/raya; Google range 200–1,000 THB |
+| `red-snapper-lanta` | ฿฿ | Mains ~200–400 THB, $$ / moderate https://www.thethailandguides.com/itineraries/thailand-island-hopping/ — FLAG: sources place it at Long Beach/Phra Ae, not Lanta Old Town; app location likely wrong; seasonal closure reports, no permanent closure |
+| `ruen-mai-krabi` | ฿฿ | Google range 200–400 THB, ~400–500 THB/person https://skip.menu/at/19030-ruen-mai-restaurant |
+| `sitra-samui` | ฿฿ | Chabad House listing price level moderate/2; described relatively cheap for kosher https://chabadthailand.co.il/ — borderline ฿/฿฿, dated dish price |
+| `sp-chicken` | ฿ | Whole roast chicken ~140–190 THB, sides 40–80 THB https://www.asiaundiscovered.com/chiang-mai-food-guide/ — sources place it in Old City near Wat Phra Singh; check app pin |
+| `unni-phi-phi` | ฿฿ | Mains 280–450 THB, listed $$ / ฿฿ https://travelguidestip.com/where-to-stay-in-phi-phi-islands/ |
+
+Still unclassified, deliberately (19 restaurants, 3 hotels): generic area entries that are not a single business — `buriram-stay`, `chiang-khan-riverside`, `nakhon-phanom-stay` (hotels) and `buriram-kitchen`, `chiang-khan-kitchen`, `khao-sok-village-kitchen`, `khao-yai-kitchen`, `khon-kaen-kitchen`, `kood-seafood`, `phangan-beach-kitchen`, `samed-pavilion`, `fishermans-samui`, `nakhon-phanom-kitchen`, `ubon-kitchen`, `udon-kitchen` (kitchens); Chabad houses `chabad-khao-san`, `chabad-chiang-mai`, `chabad-pai` (meals by registration, no restaurant price); and kosher restaurants with no published menu prices or price range found — `baracha-samui`, `hillel-krabi`, `kosher-place-phuket`, `zaatar-phuket` (a live Google Maps menu-photo/price-symbol check could resolve these; not guessed).
+
+Flags from this round (not changed here, for Harel's decision): Err's old-city Bangkok site closed and it moved to Sukhumvit Soi 32 — app pin/area outdated. Pullman Khon Kaen rebranded 1 Mar 2026 as The Heritage Grand Khon Kaen — app name outdated. The Red Snapper appears to be at Long Beach/Phra Ae, not Lanta Old Town. Chopper Corner appears to be Chopper Bar in New Sukhothai, not Old Sukhothai. Pomodoro sources describe Chaweng/Bo Put rather than Bophut village, and SP Chicken the Old City near Wat Phra Singh — check pins. Hillel House Krabi open/supervision status is marked "to verify" by KohSher (Dec 2026). No place in this round was found permanently closed.
+
 
 ## Hotel star class
 Star class as listed by Agoda / Booking.com / Expedia / Hotels.com / Google Hotels / Tripadvisor / official hotel sites, checked 2026-12-26. This is the property's listed class, not a guest-review score. Where sources disagree the most common value is used and the disagreement noted; half-star classes (2.5/4.5) rounded to nearest. 124/131 hotels verified; 7 unrated/boutique (no verifiable class — shown without stars, filterable under 'Boutique / unrated').

@@ -893,9 +893,9 @@ export function itineraryText(trip, { destName, placeName, t, lang = "en", fxRat
         .map((airport) => airportLabel(airport, lang))
         .filter(Boolean)
         .join(" · ");
-      const flight = day.transit.flightHours ? ` · ${t("flight")} ${localizeTransitHours(day.transit.flightHours, lang)}` : "";
+      // transit.hours already states the flight time; do not append it again.
       lines.push(
-        `${t("transit")}: ${destName(day.transit.from)} ${arrow} ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${localizeTransitHours(day.transit.hours, lang)}${flight} · ${localizeTransitCost(day.transit.cost, lang, fxRates)}${airports ? ` · ${airports}` : ""}`,
+        `${t("transit")}: ${destName(day.transit.from)} ${arrow} ${destName(day.transit.to)} · ${t(day.transit.mode)} · ${localizeTransitHours(day.transit.hours, lang)} · ${localizeTransitCost(day.transit.cost, lang, fxRates)}${airports ? ` · ${airports}` : ""}`,
       );
     }
     lines.push("");

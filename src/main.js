@@ -529,22 +529,25 @@ function categoryBasePlaces() {
   });
 }
 
+function matchesHotelStars(place, value) {
+  if (value === "all") return true;
+  const stars = hotelStars(place);
+  if (value === "unrated") return !stars;
+  if (value === "2") return Boolean(stars) && stars <= 2;
+  return stars === Number(value);
+}
+
+function matchesHotelPrice(place, value) {
+  return value === "all" || placePriceLevel(place) === Number(value);
+}
+
 function matchesListFilters(place) {
   if (state.category === "attractions" && state.attractionSub !== "all") {
     return ATTRACTION_SUBCAT[place.id] === state.attractionSub;
   }
   if (state.category === "hotels") {
-    if (state.hotelStarsFilter !== "all") {
-      const stars = hotelStars(place);
-      if (state.hotelStarsFilter === "unrated") {
-        if (stars) return false;
-      } else if (state.hotelStarsFilter === "2") {
-        if (!stars || stars > 2) return false;
-      } else if (stars !== Number(state.hotelStarsFilter)) return false;
-    }
-    if (state.hotelPriceFilter !== "all" && placePriceLevel(place) !== Number(state.hotelPriceFilter)) {
-      return false;
-    }
+    if (!matchesHotelStars(place, state.hotelStarsFilter)) return false;
+    if (!matchesHotelPrice(place, state.hotelPriceFilter)) return false;
   }
   if (
     state.category === "restaurants" &&
@@ -631,19 +634,24 @@ function hotelFilterChips(options, active, action) {
 function hotelFiltersHtml(base) {
   const shown = filteredPlaces().length;
   const activeCount = hotelFilterActiveCount();
+  // Cross-filter counts: each row's numbers reflect the other row's active
+  // filter, so picking 5 stars immediately narrows the price counts too
+  // (and picking a price narrows the star counts).
+  const starBase = base.filter((p) => matchesHotelPrice(p, state.hotelPriceFilter));
+  const priceBase = base.filter((p) => matchesHotelStars(p, state.hotelStarsFilter));
   const starOptions = [
-    { value: "all", label: t("filterAllHotel"), count: base.length },
-    { value: "5", label: t("starsChip5"), count: hotelStarCount(base, "5") },
-    { value: "4", label: t("starsChip4"), count: hotelStarCount(base, "4") },
-    { value: "3", label: t("starsChip3"), count: hotelStarCount(base, "3") },
-    { value: "2", label: t("starsChip2"), count: hotelStarCount(base, "2") },
-    { value: "unrated", label: t("starsUnrated"), count: hotelStarCount(base, "unrated") },
+    { value: "all", label: t("filterAllHotel"), count: starBase.length },
+    { value: "5", label: t("starsChip5"), count: hotelStarCount(starBase, "5") },
+    { value: "4", label: t("starsChip4"), count: hotelStarCount(starBase, "4") },
+    { value: "3", label: t("starsChip3"), count: hotelStarCount(starBase, "3") },
+    { value: "2", label: t("starsChip2"), count: hotelStarCount(starBase, "2") },
+    { value: "unrated", label: t("starsUnrated"), count: hotelStarCount(starBase, "unrated") },
   ];
   const priceOptions = [
-    { value: "all", label: t("filterAllHotel"), count: base.length },
-    { value: "1", label: t("priceBudget"), count: base.filter((p) => placePriceLevel(p) === 1).length },
-    { value: "2", label: t("priceMidShort"), count: base.filter((p) => placePriceLevel(p) === 2).length },
-    { value: "3", label: t("priceExpensive"), count: base.filter((p) => placePriceLevel(p) === 3).length },
+    { value: "all", label: t("filterAllHotel"), count: priceBase.length },
+    { value: "1", label: t("priceBudget"), count: priceBase.filter((p) => placePriceLevel(p) === 1).length },
+    { value: "2", label: t("priceMidShort"), count: priceBase.filter((p) => placePriceLevel(p) === 2).length },
+    { value: "3", label: t("priceExpensive"), count: priceBase.filter((p) => placePriceLevel(p) === 3).length },
   ];
   return `<div class="hotel-filters">
     <div class="hotel-filter-bar">
@@ -865,15 +873,14 @@ function transitAirportsHtml(leg) {
 function transitLineHtml(leg) {
   const hours = localizeTransitHours(leg.hours, state.lang);
   const cost = localizeTransitCost(leg.cost, state.lang, state.fxRates);
-  const flight = leg.flightHours
-    ? ` · ${escapeHtml(t("flightTime"))} ${ltr(localizeTransitHours(leg.flightHours, state.lang))}`
-    : "";
+  // leg.hours already states the flight time where there is one; appending
+  // leg.flightHours again showed e.g. "flight 2h 10m" twice on Pai → Krabi.
   return `<p class="transit-line">
     <bdi>${escapeHtml(destName(leg.from))}</bdi>
     <span class="transit-arrow" dir="ltr">${transitArrow()}</span>
     <bdi>${escapeHtml(destName(leg.to))}</bdi>
     · <bdi>${escapeHtml(t(leg.mode))}</bdi>
-    · ${ltr(hours)}${flight}
+    · ${ltr(hours)}
     · ${ltr(cost)}
   </p>${transitAirportsHtml(leg)}`;
 }
