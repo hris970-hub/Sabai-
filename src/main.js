@@ -205,6 +205,8 @@ const state = {
   hotelPriceFilter: "all",
   hotelFiltersOpen: false,
   restaurantPriceFilter: "all",
+  restaurantFiltersOpen: false,
+  attractionFiltersOpen: false,
   favorites: loadFavorites(),
   pins: {},
   regions: {},
@@ -574,25 +576,6 @@ const SUBCAT_LABEL_KEYS = {
   museums: "subMuseums",
 };
 
-// One horizontally scrolling row of filter chips with counts. Chips with
-// no matches in the current view are hidden (except "All"), so a single
-// destination shows only filters that actually narrow its list.
-function filterChipRow({ label, options, active, action }) {
-  const visible = options.filter((option) => option.value === "all" || option.count > 0);
-  if (visible.length < 2) return "";
-  return `<div class="filter-row">
-    ${label ? `<span class="filter-label">${label}</span>` : ""}
-    <div class="filter-chips" role="group" aria-label="${escapeAttr(label || t("filterAll"))}">
-      ${visible
-        .map(
-          (option) =>
-            `<button type="button" class="chip filter-chip ${active === option.value ? "on" : ""}" data-action="${action}" data-filter="${option.value}" aria-pressed="${active === option.value}">${isolated(option.label)} <small>${option.count}</small></button>`,
-        )
-        .join("")}
-    </div>
-  </div>`;
-}
-
 function priceFilterOptions(base) {
   return [
     { value: "all", label: t("filterAll"), count: base.length },
@@ -629,11 +612,40 @@ function hotelFilterChips(options, active, action) {
     .join("");
 }
 
-// Compact hotel filters: one toolbar row by default, with stars and price
-// tucked into a two-section panel so the list stays near the top on mobile.
+// Compact category filters (hotels, restaurants, attractions): one
+// "Filter" toolbar row by default, with the options tucked into a panel
+// that opens on tap, so the list stays near the top on mobile. Counts in
+// each section reflect the other active filters (cross-filter counts).
+function compactFiltersHtml({ open, activeCount, countLabel, toggleAction, clearAction, sections }) {
+  return `<div class="hotel-filters category-filters">
+    <div class="hotel-filter-bar">
+      <button type="button" class="hotel-filter-toggle ${activeCount ? "on" : ""} ${open ? "open" : ""}" data-action="${toggleAction}" aria-expanded="${open}">
+        ${isolated(activeCount ? tf("filterActive", { count: activeCount }) : t("filter"))}
+      </button>
+      ${activeCount ? `<button type="button" class="hotel-filter-clear" data-action="${clearAction}">${isolated(t("clear"))}</button>` : ""}
+      <span class="hotel-filter-count">${isolated(countLabel)}</span>
+    </div>
+    ${
+      open
+        ? `<div class="hotel-filter-panel">
+            ${sections
+              .map(
+                (section) => `<div class="hotel-filter-section">
+              <p class="hotel-filter-heading">${isolated(section.heading)}</p>
+              <div class="hotel-filter-options" role="group" aria-label="${escapeAttr(section.heading)}">
+                ${hotelFilterChips(section.options, section.active, section.action)}
+              </div>
+            </div>`,
+              )
+              .join("")}
+          </div>`
+        : ""
+    }
+  </div>`;
+}
+
 function hotelFiltersHtml(base) {
   const shown = filteredPlaces().length;
-  const activeCount = hotelFilterActiveCount();
   // Cross-filter counts: each row's numbers reflect the other row's active
   // filter, so picking 5 stars immediately narrows the price counts too
   // (and picking a price narrows the star counts).
@@ -653,62 +665,76 @@ function hotelFiltersHtml(base) {
     { value: "2", label: t("priceMidShort"), count: priceBase.filter((p) => placePriceLevel(p) === 2).length },
     { value: "3", label: t("priceExpensive"), count: priceBase.filter((p) => placePriceLevel(p) === 3).length },
   ];
-  return `<div class="hotel-filters">
-    <div class="hotel-filter-bar">
-      <button type="button" class="hotel-filter-toggle ${activeCount ? "on" : ""} ${state.hotelFiltersOpen ? "open" : ""}" data-action="toggle-hotel-filters" aria-expanded="${state.hotelFiltersOpen}">
-        ${isolated(activeCount ? tf("filterActive", { count: activeCount }) : t("filter"))}
-      </button>
-      ${activeCount ? `<button type="button" class="hotel-filter-clear" data-action="clear-hotel-filters">${isolated(t("clear"))}</button>` : ""}
-      <span class="hotel-filter-count">${isolated(hotelCountLabel(shown))}</span>
-    </div>
-    ${
-      state.hotelFiltersOpen
-        ? `<div class="hotel-filter-panel">
-            <div class="hotel-filter-section">
-              <p class="hotel-filter-heading">${isolated(t("starsHeading"))}</p>
-              <div class="hotel-filter-options" role="group" aria-label="${escapeAttr(t("starsHeading"))}">
-                ${hotelFilterChips(starOptions, state.hotelStarsFilter, "filter-hotel-stars")}
-              </div>
-            </div>
-            <div class="hotel-filter-section">
-              <p class="hotel-filter-heading">${isolated(t("priceLevel"))}</p>
-              <div class="hotel-filter-options" role="group" aria-label="${escapeAttr(t("priceLevel"))}">
-                ${hotelFilterChips(priceOptions, state.hotelPriceFilter, "filter-hotel-price")}
-              </div>
-            </div>
-          </div>`
-        : ""
-    }
-  </div>`;
+  return compactFiltersHtml({
+    open: state.hotelFiltersOpen,
+    activeCount: hotelFilterActiveCount(),
+    countLabel: hotelCountLabel(shown),
+    toggleAction: "toggle-hotel-filters",
+    clearAction: "clear-hotel-filters",
+    sections: [
+      { heading: t("starsHeading"), options: starOptions, active: state.hotelStarsFilter, action: "filter-hotel-stars" },
+      { heading: t("priceLevel"), options: priceOptions, active: state.hotelPriceFilter, action: "filter-hotel-price" },
+    ],
+  });
+}
+
+// Restaurants filter by price level only, from real known prices: a
+// restaurant with no known price has no level and is never guessed into
+// one. The base already reflects the kosher toggle, so counts cross-update
+// with it. Hidden entirely when no price level exists in this view and no
+// filter is active, so the button never opens an empty panel.
+function restaurantFiltersHtml(base) {
+  const options = priceFilterOptions(base);
+  const activeCount = state.restaurantPriceFilter !== "all" ? 1 : 0;
+  if (!activeCount && !options.some((option) => option.value !== "all" && option.count > 0)) return "";
+  const shown = filteredPlaces().length;
+  return compactFiltersHtml({
+    open: state.restaurantFiltersOpen,
+    activeCount,
+    countLabel: shown === 1 ? t("restaurantCountOne") : tf("restaurantCountMany", { count: shown }),
+    toggleAction: "toggle-restaurant-filters",
+    clearAction: "clear-restaurant-filters",
+    sections: [
+      { heading: t("priceLevel"), options, active: state.restaurantPriceFilter, action: "filter-restaurant-price" },
+    ],
+  });
+}
+
+// Attractions filter by subcategory/type, same compact panel as hotels.
+function attractionFiltersHtml(base) {
+  const options = [
+    { value: "all", label: t("filterAll"), count: base.length },
+    ...ATTRACTION_SUBCATEGORIES.map((sub) => ({
+      value: sub,
+      label: t(SUBCAT_LABEL_KEYS[sub]),
+      count: base.filter((p) => ATTRACTION_SUBCAT[p.id] === sub).length,
+    })),
+  ];
+  const activeCount = state.attractionSub !== "all" ? 1 : 0;
+  if (!activeCount && options.filter((option) => option.value === "all" || option.count > 0).length < 2) return "";
+  const shown = filteredPlaces().length;
+  return compactFiltersHtml({
+    open: state.attractionFiltersOpen,
+    activeCount,
+    countLabel: shown === 1 ? t("attractionCountOne") : tf("attractionCountMany", { count: shown }),
+    toggleAction: "toggle-attraction-filters",
+    clearAction: "clear-attraction-filters",
+    sections: [
+      { heading: t("typeHeading"), options, active: state.attractionSub, action: "filter-attraction-sub" },
+    ],
+  });
 }
 
 function categoryFiltersHtml() {
   const base = categoryBasePlaces();
   if (state.category === "attractions") {
-    return filterChipRow({
-      label: "",
-      action: "filter-attraction-sub",
-      active: state.attractionSub,
-      options: [
-        { value: "all", label: t("filterAll"), count: base.length },
-        ...ATTRACTION_SUBCATEGORIES.map((sub) => ({
-          value: sub,
-          label: t(SUBCAT_LABEL_KEYS[sub]),
-          count: base.filter((p) => ATTRACTION_SUBCAT[p.id] === sub).length,
-        })),
-      ],
-    });
+    return attractionFiltersHtml(base);
   }
   if (state.category === "hotels") {
     return hotelFiltersHtml(base);
   }
   if (state.category === "restaurants") {
-    return filterChipRow({
-      label: t("priceLevel"),
-      action: "filter-restaurant-price",
-      active: state.restaurantPriceFilter,
-      options: priceFilterOptions(base),
-    });
+    return restaurantFiltersHtml(base);
   }
   return "";
 }
@@ -3173,6 +3199,8 @@ function openCategory(category, destination = state.destination) {
   state.hotelPriceFilter = "all";
   state.hotelFiltersOpen = false;
   state.restaurantPriceFilter = "all";
+  state.restaurantFiltersOpen = false;
+  state.attractionFiltersOpen = false;
   state.destination = destination;
   state.placeId = null;
   render();
@@ -3926,6 +3954,18 @@ function onClick(event) {
   } else if (action === "clear-hotel-filters") {
     state.hotelStarsFilter = "all";
     state.hotelPriceFilter = "all";
+    render();
+  } else if (action === "toggle-restaurant-filters") {
+    state.restaurantFiltersOpen = !state.restaurantFiltersOpen;
+    render();
+  } else if (action === "clear-restaurant-filters") {
+    state.restaurantPriceFilter = "all";
+    render();
+  } else if (action === "toggle-attraction-filters") {
+    state.attractionFiltersOpen = !state.attractionFiltersOpen;
+    render();
+  } else if (action === "clear-attraction-filters") {
+    state.attractionSub = "all";
     render();
   } else if (action.startsWith("filter-")) {
     const value = event.target.closest("[data-filter]")?.getAttribute("data-filter") || "all";
