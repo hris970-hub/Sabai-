@@ -4588,7 +4588,7 @@ async function boot() {
   // from the service-worker + HTTP cache, so the blue highlight stayed an
   // ellipse. A versioned URL misses both caches and forces a fresh copy.
   // Bump MAP_DATA_VERSION whenever public/maps/*.json changes.
-  const MAP_DATA_VERSION = "20261226";
+  const MAP_DATA_VERSION = "20261228";
   try {
     const meta = await fetch(`/maps/meta.json?v=${MAP_DATA_VERSION}`).then((r) => r.json());
     state.rawPins = meta.pins;

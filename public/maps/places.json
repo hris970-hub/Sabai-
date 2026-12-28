@@ -1966,5 +1966,97 @@
   "chiangkhan-cozy-hotel": {
     "x": 0.51695,
     "y": 0.23454
+  },
+  "8adventures-chiang-mai": {
+    "x": 0.2254,
+    "y": 0.16205
+  },
+  "red-brick-jeep": {
+    "x": 0.24064,
+    "y": 0.18634
+  },
+  "atv-buggy-pattaya": {
+    "x": 0.4467,
+    "y": 0.50109
+  },
+  "x-centre-mae-rim": {
+    "x": 0.23317,
+    "y": 0.17843
+  },
+  "ssj-atv-pai": {
+    "x": 0.18319,
+    "y": 0.15567
+  },
+  "kanchanaburi-atv-erawan": {
+    "x": 0.25309,
+    "y": 0.42
+  },
+  "mr-ung-jeep-safari-samui": {
+    "x": 0.34607,
+    "y": 0.68209
+  },
+  "samui-quad-motor": {
+    "x": 0.34531,
+    "y": 0.67971
+  },
+  "phuket-paradise-atv": {
+    "x": 0.17133,
+    "y": 0.76956
+  },
+  "jungle-flight-atv-phangan": {
+    "x": 0.34884,
+    "y": 0.67079
+  },
+  "atv-nature-hill-aonang": {
+    "x": 0.22268,
+    "y": 0.75933
+  },
+  "tiger-atv-lanta": {
+    "x": 0.24681,
+    "y": 0.77839
+  },
+  "abba-shimon-samui": {
+    "x": 0.35065,
+    "y": 0.68148
+  },
+  "japanico-samui": {
+    "x": 0.3507,
+    "y": 0.68148
+  },
+  "mahane-yehuda-samui": {
+    "x": 0.35136,
+    "y": 0.68106
+  },
+  "mama-mazal-samui": {
+    "x": 0.35088,
+    "y": 0.68115
+  },
+  "j-cafe-phuket": {
+    "x": 0.16861,
+    "y": 0.76637
+  },
+  "japanico-phuket": {
+    "x": 0.16806,
+    "y": 0.76681
+  },
+  "pistuk-house-phuket": {
+    "x": 0.16858,
+    "y": 0.76635
+  },
+  "medijungle-krabi": {
+    "x": 0.22038,
+    "y": 0.75751
+  },
+  "shnitzel-chala-krabi": {
+    "x": 0.22151,
+    "y": 0.75911
+  },
+  "sababa-chiang-mai": {
+    "x": 0.2394,
+    "y": 0.18631
+  },
+  "taboon-phangan": {
+    "x": 0.34112,
+    "y": 0.66896
   }
 }

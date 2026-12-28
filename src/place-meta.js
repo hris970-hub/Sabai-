@@ -813,6 +813,32 @@ const OVERRIDE = {
   "raya-phuket": { price: { en: "฿฿ · about 300–600 THB / person", he: "฿฿ · כ־300–600 ฿ לאדם", es: "฿฿ · about 300–600 THB / person", ru: "฿฿ · about 300–600 THB / person" } },
   "chopper-sukhothai": { price: { en: "฿฿ · about 300 THB / person", he: "฿฿ · כ־300 ฿ לאדם", es: "฿฿ · about 300 THB / person", ru: "฿฿ · about 300 THB / person" } },
 
+
+  // Wave 1 (2026-12-28): prices/hours only where sourced; see docs/wave1-sources.md.
+  // No price = "check" text with no amount, so no price level is guessed.
+  "abba-shimon-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Hours change · call before you go", "השעות משתנות · התקשרו לפני שמגיעים") },
+  "japanico-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Sun–Thu 12:00–00:00 · Fri 11:00–15:00", "א׳–ה׳ 12:00–00:00 · שישי 11:00–15:00") },
+  "mahane-yehuda-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Sun–Thu 12:00–02:00 · Fri 12:00–16:00", "א׳–ה׳ 12:00–02:00 · שישי 12:00–16:00") },
+  "mama-mazal-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Hours change · check before you go", "השעות משתנות · בדקו לפני שמגיעים") },
+  "j-cafe-phuket": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Sun–Thu 09:00–22:30 · Fri 10:00–14:30 · closed Sat", "א׳–ה׳ 09:00–22:30 · שישי 10:00–14:30 · סגור בשבת") },
+  "japanico-phuket": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Sun–Thu 12:00–00:00 · Fri 12:00–15:30", "א׳–ה׳ 12:00–00:00 · שישי 12:00–15:30") },
+  "pistuk-house-phuket": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Sun–Thu 11:00–23:45 · Fri 10:00–16:00 · Sat 19:45–23:45", "א׳–ה׳ 11:00–23:45 · שישי 10:00–16:00 · שבת 19:45–23:45") },
+  "medijungle-krabi": { price: { en: "฿฿ · about 200–400 THB / person", he: "฿฿ · כ־200–400 ฿ לאדם", es: "฿฿ · about 200–400 THB / person", ru: "฿฿ · about 200–400 THB / person" }, hours: H("Sun–Thu 09:00–18:00 · Fri 09:00–16:00 · closed Sat", "א׳–ה׳ 09:00–18:00 · שישי 09:00–16:00 · סגור בשבת"), hoursVerified: true },
+  "shnitzel-chala-krabi": { price: { en: "฿฿ · about 400–600 THB", he: "฿฿ · כ־400–600 ฿", es: "฿฿ · about 400–600 THB", ru: "฿฿ · about 400–600 THB" }, hours: H("Sun–Thu 14:00–21:30 · Fri 11:00–17:30 · Sat 19:00–23:00", "א׳–ה׳ 14:00–21:30 · שישי 11:00–17:30 · שבת 19:00–23:00") },
+  "sababa-chiang-mai": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Daily 11:00–22:00", "כל יום 11:00–22:00") },
+  "taboon-phangan": { price: { en: "฿฿ · combo plates 290–370 THB", he: "฿฿ · מנות קומבו 290–370 ฿", es: "฿฿ · combo plates 290–370 THB", ru: "฿฿ · combo plates 290–370 THB" }, hours: H("Daily 11:00–03:00", "כל יום 11:00–03:00") },
+  "8adventures-chiang-mai": { price: { en: "฿฿฿ · 3,500 THB · 3 hours", he: "฿฿฿ · 3,500 ฿ · 3 שעות", es: "฿฿฿ · 3,500 THB · 3 hours", ru: "฿฿฿ · 3,500 THB · 3 hours" }, hours: H("Daily 09:00–17:30", "כל יום 09:00–17:30") },
+  "red-brick-jeep": { price: { en: "฿฿฿ · about 6,900 THB · 3 days", he: "฿฿฿ · כ־6,900 ฿ · 3 ימים", es: "฿฿฿ · about 6,900 THB · 3 days", ru: "฿฿฿ · about 6,900 THB · 3 days" }, hours: H("3-day tour · confirm departure days", "טיול 3 ימים · אשרו ימי יציאה") },
+  "atv-buggy-pattaya": { price: { en: "฿฿฿ · 2,990–3,500 THB", he: "฿฿฿ · 2,990–3,500 ฿", es: "฿฿฿ · 2,990–3,500 THB", ru: "฿฿฿ · 2,990–3,500 THB" }, hours: H("Daily 08:30–18:30 · book ahead", "כל יום 08:30–18:30 · הזמינו מראש") },
+  "x-centre-mae-rim": { price: { en: "฿฿฿ · ATV from 1,600 THB", he: "฿฿฿ · טרקטורון מ־1,600 ฿", es: "฿฿฿ · ATV from 1,600 THB", ru: "฿฿฿ · ATV from 1,600 THB" }, hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00") },
+  "ssj-atv-pai": { price: { en: "฿฿฿ · from 800 THB", he: "฿฿฿ · מ־800 ฿", es: "฿฿฿ · from 800 THB", ru: "฿฿฿ · from 800 THB" }, hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "kanchanaburi-atv-erawan": { price: { en: "Check price before booking", he: "בדקו מחיר לפני הזמנה", es: "Check price before booking", ru: "Check price before booking" }, hours: H("Daily 09:00–17:30", "כל יום 09:00–17:30") },
+  "mr-ung-jeep-safari-samui": { price: { en: "Check price before booking", he: "בדקו מחיר לפני הזמנה", es: "Check price before booking", ru: "Check price before booking" }, hours: H("About 6 hours · hotel pickup", "כ־6 שעות · איסוף מהמלון") },
+  "samui-quad-motor": { price: { en: "฿฿฿ · 1,800 THB · 1 hour", he: "฿฿฿ · 1,800 ฿ · שעה", es: "฿฿฿ · 1,800 THB · 1 hour", ru: "฿฿฿ · 1,800 THB · 1 hour" }, hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00") },
+  "phuket-paradise-atv": { price: { en: "฿฿฿ · from 790 THB · 30 min", he: "฿฿฿ · מ־790 ฿ · 30 דקות", es: "฿฿฿ · from 790 THB · 30 min", ru: "฿฿฿ · from 790 THB · 30 min" }, hours: H("Daily 08:00–17:30", "כל יום 08:00–17:30") },
+  "jungle-flight-atv-phangan": { price: { en: "Check price before booking", he: "בדקו מחיר לפני הזמנה", es: "Check price before booking", ru: "Check price before booking" }, hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00") },
+  "atv-nature-hill-aonang": { price: { en: "Check price before booking", he: "בדקו מחיר לפני הזמנה", es: "Check price before booking", ru: "Check price before booking" }, hours: H("Rides 30–60 min · confirm times", "רכיבות 30–60 דקות · אשרו שעות") },
+  "tiger-atv-lanta": { price: { en: "฿฿฿ · from 1,195 THB · 30 min", he: "฿฿฿ · מ־1,195 ฿ · 30 דקות", es: "฿฿฿ · from 1,195 THB · 30 min", ru: "฿฿฿ · from 1,195 THB · 30 min" }, hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00") },
 };
 
 const BEACH_PRICE = {
