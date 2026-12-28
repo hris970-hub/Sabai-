@@ -1,8 +1,8 @@
 # Wave 2 sources (2026-12-28)
 
 Approved by Harel ("יאללה צא לדרך"): more kosher/Israeli restaurants +
-zipline, cooking classes, Muay Thai and island tours. 26 new places
-(515 -> 541). Already in app and not duplicated: Pomodoro and Baracha
+zipline, cooking classes, Muay Thai and island tours. 30 new places
+(515 -> 545). Already in app and not duplicated: Pomodoro and Baracha
 Samui, J Cafe/J Deli Bangkok, The Kosher Place and Za'atar Phuket,
 The Israeli House Koh Phangan, Ogen Hua Hin. Prices/hours/kosher flags
 only where a source states them; conflicts noted in place text, never
@@ -34,3 +34,5 @@ no sourced coordinates exist (noted in the place text).
 - Seastar Phi Phi: phiphitours.com listing naming Seastar; Maya Bay closure noted
 - Krabi 4 Islands: thaipedia.asia operator pages; park fee excluded, amount conflicts
 - Ang Thong: angthongmarinepark.com + FAQ (operator, TAT licence, seasonal closure)
+- Mexicano, Al HaNahar, Bakery 26 Samui: kohsher.com Samui list (Igud HaRabbanim, area pins)
+- Fairtex Pattaya: worldmuaythaimagazine.com/gym/fairtex-pattaya/

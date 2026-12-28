@@ -196,6 +196,7 @@ export const ATTRACTION_SUBCAT = {
   "seastar-phi-phi-phuket": "nature",
   "aonang-four-islands-krabi": "nature",
   "angthong-marine-park-samui": "nature",
+  "fairtex-pattaya": "adventure",
 };
 
 // id -> star class (2-5). Absent = unrated/boutique (no verifiable

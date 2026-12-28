@@ -4326,5 +4326,37 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%2C_Koh-Samui%2C_Chaweng_beach_-_Monkey_bay%2C_2011_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand,_Koh-Samui,_Chaweng_beach_-_Monkey_bay,_2011_-_panoramio.jpg",
     "title": "Thailand, Koh-Samui, Chaweng beach - Monkey bay, 2011 - panoramio.jpg"
+  },
+  "mexicano-samui": {
+    "author": "ivanich",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%2C_Koh-Samui%2C_Chaweng_beach_-_Monkey_bay%2C_2011_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand,_Koh-Samui,_Chaweng_beach_-_Monkey_bay,_2011_-_panoramio.jpg",
+    "title": "Thailand, Koh-Samui, Chaweng beach - Monkey bay, 2011 - panoramio.jpg"
+  },
+  "al-hanahar-samui": {
+    "author": "ivanich",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%2C_Koh-Samui%2C_Chaweng_beach_-_Monkey_bay%2C_2011_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand,_Koh-Samui,_Chaweng_beach_-_Monkey_bay,_2011_-_panoramio.jpg",
+    "title": "Thailand, Koh-Samui, Chaweng beach - Monkey bay, 2011 - panoramio.jpg"
+  },
+  "bakery-26-samui": {
+    "author": "ivanich",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand%2C_Koh-Samui%2C_Chaweng_beach_-_Monkey_bay%2C_2011_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand,_Koh-Samui,_Chaweng_beach_-_Monkey_bay,_2011_-_panoramio.jpg",
+    "title": "Thailand, Koh-Samui, Chaweng beach - Monkey bay, 2011 - panoramio.jpg"
+  },
+  "fairtex-pattaya": {
+    "author": "Pescov",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jomtien_Beach_1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jomtien_Beach_1.jpg",
+    "title": "Jomtien Beach 1.jpg"
   }
 }

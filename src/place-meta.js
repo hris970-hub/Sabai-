@@ -867,6 +867,10 @@ const OVERRIDE = {
   "seastar-phi-phi-phuket": { price: { en: "฿฿฿ · 2,300 THB / adult", he: "฿฿฿ · 2,300 ฿ למבוגר", es: "฿฿฿ · 2,300 THB / adult", ru: "฿฿฿ · 2,300 THB / adult" }, hours: H("09:00–17:00 · hotel pickup included", "09:00–17:00 · כולל איסוף מהמלון") },
   "aonang-four-islands-krabi": { price: { en: "฿฿ · 1,300 THB / adult + park fee", he: "฿฿ · 1,300 ฿ למבוגר + דמי פארק", es: "฿฿ · 1,300 THB / adult + park fee", ru: "฿฿ · 1,300 THB / adult + park fee" }, hours: H("Pickup 08:15 · back about 15:00", "איסוף 08:15 · חזרה כ־15:00") },
   "angthong-marine-park-samui": { price: { en: "฿฿ · from 1,600 THB + 300 THB park fee", he: "฿฿ · מ־1,600 ฿ + 300 ฿ דמי פארק", es: "฿฿ · from 1,600 THB + 300 THB park fee", ru: "฿฿ · from 1,600 THB + 300 THB park fee" }, hours: H("Full day · closed 1 Nov–15 Dec", "יום מלא · סגור 1 בנובמבר–15 בדצמבר") },
+  "mexicano-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("12:00–02:00 · verify Fri hours", "12:00–02:00 · ודאו שעות שישי") },
+  "al-hanahar-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("16:00–02:00 · verify Fri hours", "16:00–02:00 · ודאו שעות שישי") },
+  "bakery-26-samui": { price: { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" }, hours: H("Hours change · check before you go", "השעות משתנות · בדקו לפני שמגיעים") },
+  "fairtex-pattaya": { price: { en: "฿฿ · 800 THB / session", he: "฿฿ · 800 ฿ לאימון", es: "฿฿ · 800 THB / session", ru: "฿฿ · 800 THB / session" }, hours: H("Mon–Sat 07:30–10:00 · 14:30–17:00", "שני–שבת 07:30–10:00 · 14:30–17:00") },
 };
 
 const BEACH_PRICE = {
