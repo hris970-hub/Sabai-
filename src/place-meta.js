@@ -1,19 +1,10 @@
 // V5.6: no generic category price table. A place without its own
 // recorded price shows no price line at all (never a category range
 // that looks like the place's real price).
+// V5.7: same for hours. No generic category hours table: a place
+// without its own recorded hours shows no hours line and no
+// open/closed chip (never category hours presented as its own).
 
-const HOURS = {
-  hotels: { en: "Check-in from 14:00 · reception 24h", he: "כניסה מ־14:00 · קבלה 24 שעות", es: "Entrada desde las 14:00 · recepción 24 h", ru: "Заезд с 14:00 · стойка 24 часа" },
-  restaurants: { en: "Typically 11:00–22:00", he: "בדרך כלל 11:00–22:00", es: "Suele abrir 11:00–22:00", ru: "Обычно 11:00–22:00" },
-  bars: { en: "Typically 17:00–01:00", he: "בדרך כלל 17:00–01:00", es: "Suele abrir 17:00–01:00", ru: "Обычно 17:00–01:00" },
-  clubs: { en: "Typically 22:00–late", he: "בדרך כלל 22:00 עד מאוחר", es: "Suele abrir 22:00 hasta tarde", ru: "Обычно с 22:00 допоздна" },
-  diving: { en: "Boats usually 07:30–16:00", he: "הסירות בדרך כלל 07:30–16:00", es: "Barcas normalmente 07:30–16:00", ru: "Лодки обычно 07:30–16:00" },
-  beaches: { en: "Open daylight hours", he: "פתוח בשעות האור", es: "Abierto de día", ru: "Открыт в светлое время" },
-  spas: { en: "Typically 10:00–21:00", he: "בדרך כלל 10:00–21:00", es: "Suele abrir 10:00–21:00", ru: "Обычно 10:00–21:00" },
-  markets: { en: "See local market hours", he: "ראו שעות שוק מקומיות", es: "Consulta el horario local", ru: "Смотрите местные часы рынка" },
-  chabad: { en: "Hours change · confirm before Shabbat", he: "השעות משתנות · אשרו לפני שבת", es: "El horario cambia · confirma antes de Shabat", ru: "Часы меняются · уточните до Шаббата" },
-  attractions: { en: "Typically 08:00–17:00", he: "בדרך כלל 08:00–17:00", es: "Suele abrir 08:00–17:00", ru: "Обычно 08:00–17:00" },
-};
 
 // Hours helper for the verified-hours batch (2026-12-25): EN + HE are the
 // live languages; es/ru mirror EN. Sources: docs/hours-sources.md.
@@ -1070,12 +1061,6 @@ const BEACH_PRICE = {
   es: "Gratis",
   ru: "Бесплатно",
 };
-const BEACH_HOURS = {
-  en: "Open 24 hours · swim in daylight",
-  he: "פתוח 24 שעות · רחצה בשעות האור",
-  es: "Abierto 24 horas · baño de día",
-  ru: "Открыт круглосуточно · купание днём",
-};
 const PUBLIC_BEACHES = [
   "kata-beach",
   "sai-kaew-beach",
@@ -1100,7 +1085,7 @@ const PUBLIC_BEACHES = [
   "phra-nang-cave-beach",
 ];
 for (const id of PUBLIC_BEACHES) {
-  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), price: BEACH_PRICE, hours: BEACH_HOURS };
+  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), price: BEACH_PRICE };
 }
 OVERRIDE["maya-bay"] = {
   price: {
@@ -1112,10 +1097,10 @@ OVERRIDE["maya-bay"] = {
   hours: {
     // Daily hours are not published by the park; the 1 Aug–30 Sep seasonal
     // closure is official (see docs/hours-sources.md).
-    en: "Typically 07:00–16:00 · closed 1 Aug–30 Sep each year",
-    he: "בדרך כלל 07:00–16:00 · סגור בכל שנה מ־1 באוגוסט עד 30 בספטמבר",
-    es: "Suele abrir 07:00–16:00 · cerrado del 1 ago al 30 sep",
-    ru: "Обычно 07:00–16:00 · закрыт с 1 авг по 30 сен",
+    en: "Closed 1 Aug–30 Sep each year",
+    he: "סגור בכל שנה מ־1 באוגוסט עד 30 בספטמבר",
+    es: "Cerrado del 1 ago al 30 sep",
+    ru: "Закрыт с 1 авг по 30 сен",
   },
 };
 // Audit prices win over beach/maya defaults above.
@@ -1270,6 +1255,345 @@ const HOTELS_V56_META = {
 for (const [id, entry] of Object.entries(HOTELS_V56_META)) {
   OVERRIDE[id] = { ...(OVERRIDE[id] || {}), ...entry };
 }
+// V5.7 hours audit (2026-12-29): all 621 places checked against real
+// sources; fills/corrections below at medium+ confidence, sources in
+// docs/hours-v57-sources.md. hoursVerified only for official/operator
+// sources. Places listed in HOURS_REMOVED_V57 had vague/unverifiable
+// hours and now show no hours line and no open/closed chip.
+const HOURS_V57 = {
+  "137-pillars": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "8adventures-chiang-mai": { hours: H("Daily 09:00–17:30", "כל יום 09:00–17:30"), hoursVerified: true },
+  "ad-lib-khon-kaen": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "akira-lipe": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "amari-koh-samui": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "amari-phuket": { hours: H("Check-in from 15:00 · check-out by 12:00", "כניסה מ־15:00 · יציאה עד 12:00") },
+  "amsterdam-bar": { hours: H("Daily 12:00–01:00", "כל יום 12:00–01:00") },
+  "anantara-bophut-koh-samui": { hours: H("Check-in from 15:00 · check-out by 12:00", "כניסה מ־15:00 · יציאה עד 12:00") },
+  "anantara-chiang-mai-resort": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "anantara-hua-hin": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "anantara-rasananda": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "ao-nang-landmark-night-market": { hours: H("Daily 17:00–23:00", "מדי יום 17:00–23:00") },
+  "ao-prao-samet": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות") },
+  "ariyasom": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "asia-scenic-cooking-chiang-mai": { hours: H("Daily 09:00–20:30", "כל יום 09:00–20:30") },
+  "atv-buggy-pattaya": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00") },
+  "avani-khon-kaen": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "baan-dam-museum": { hours: H("Daily 09:00–17:00 · lunch break 12:00–13:00", "כל יום 09:00–17:00 · הפסקת צהריים 12:00–13:00") },
+  "baan-ploy-samed": { hours: H("Daily 11:00–22:00", "כל יום 11:00–22:00"), hoursVerified: true },
+  "baan-tye-wang-ayutthaya": { hours: H("Check-in from 14:00 · reception 08:00–20:00", "כניסה מ־14:00 · קבלה 08:00–20:00") },
+  "bamboo-bar": { hours: H("Sun–Thu 17:00–01:00 · Fri–Sat 17:00–02:00", "א׳–ה׳ 17:00–01:00 · ו׳–שבת 17:00–02:00"), hoursVerified: true },
+  "bamboo-bridge-pai": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00") },
+  "ban-chiang-museum": { hours: H("Wed–Sun 09:00–16:00 · closed Mon–Tue", "ד׳–א׳ 09:00–16:00 · סגור ב׳–ג׳"), hoursVerified: true },
+  "ban-watcharachai": { hours: H("Daily 09:00–21:00", "כל יום 09:00–21:00") },
+  "bang-niang-market": { hours: H("Mon 14:00–22:00 · Wed 14:00–22:00 · Thu 14:00–22:00 · Sat 14:00–22:00", "ב׳ 14:00–22:00 · ד׳ 14:00–22:00 · ה׳ 14:00–22:00 · שבת 14:00–22:00") },
+  "bang-pa-in-palace": { hours: H("Daily 08:00–16:00", "כל יום 08:00–16:00") },
+  "bangla-boxing-phuket": { hours: H("Daily 20:00–00:00", "כל יום 20:00–00:00"), hoursVerified: true },
+  "bans-diving-resort": { hours: H("Check-in from 14:00 · reception 07:00–20:00", "כניסה מ־14:00 · קבלה 07:00–20:00") },
+  "baracha-samui": { hours: H("Sun–Thu 12:30–23:00 · Fri 12:30–15:00 · Sat 21:00–23:00", "א׳–ה׳ 12:30–23:00 · ו׳ 12:30–15:00 · שבת 21:00–23:00") },
+  "barakuda-diving-phi-phi": { hours: H("Daily 09:00–21:00", "כל יום 09:00–21:00") },
+  "barrab-chiang-rai": { hours: H("Mon–Tue 11:00–20:00 · Thu–Sun 11:00–20:00 · closed Wed", "ב׳–ג׳ 11:00–20:00 · ה׳–א׳ 11:00–20:00 · סגור ד׳") },
+  "barracuda-tao": { hours: H("Daily 16:00–23:00", "כל יום 16:00–23:00") },
+  "bb-divers-chang": { hours: H("Daily 08:00–19:00", "כל יום 08:00–19:00") },
+  "bb-divers-kood": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00") },
+  "belle-villa-pai": { hours: H("Check-in from 14:00 · reception 06:00–21:00", "כניסה מ־14:00 · קבלה 06:00–21:00") },
+  "big-blue-diving-tao": { hours: H("Daily 07:00–18:00", "כל יום 07:00–18:00"), hoursVerified: true },
+  "birkat-eliyahu": { hours: H("Sun–Thu 08:00–21:30 · Fri 08:00–15:00 · closed Sat", "א׳–ה׳ 08:00–21:30 · ו׳ 08:00–15:00 · סגור שבת") },
+  "blanco-beach-bar-hostel": { hours: H("Check-in from 14:00 · reception 08:00–20:00", "כניסה מ־ 14:00 · קבלה 08:00–20:00") },
+  "blanco-hideout-railay": { hours: H("Check-in from 14:00 · reception 08:00–21:00", "כניסה מ־14:00 · קבלה 08:00–21:00") },
+  "blanco-hostel-lanta": { hours: H("Check-in from 14:00 · reception 07:00–20:00", "כניסה מ־14:00 · קבלה 07:00–20:00") },
+  "bloom-hostel-lipe": { hours: H("Check-in from 14:00 · reception 07:30–20:30", "כניסה מ־14:00 · קבלה 07:30–20:30") },
+  "blu-hotel-np": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "bridge-river-kwai": { hours: H("Daily 00:00–24:00", "כל יום 00:00–24:00") },
+  "brown-house-udon": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "bubbas-coffee-phangan": { hours: H("Daily 07:00–17:00", "כל יום 07:00–17:00"), hoursVerified: true },
+  "cabana-lipe": { hours: H("Check-in from 14:00 · check-out by 11:30", "כניסה מ־14:00 · יציאה עד 11:30") },
+  "capella-bangkok": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "castaway-lipe": { hours: H("Check-in from 15:00 · reception 07:00–23:00", "כניסה מ־ 15:00 · קבלה 07:00–23:00") },
+  "centara-ao-nang": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות") },
+  "centara-ayutthaya": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "centara-grand-mirage": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "centara-karon-resort-phuket": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "centara-udon": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "chabad-chiang-mai": { hours: H("Sun–Thu 11:00–21:00 · Fri 10:00–14:30 · Sat 18:30–21:00", "א׳–ה׳ 11:00–21:00 · ו׳ 10:00–14:30 · שבת 18:30–21:00"), hoursVerified: true },
+  "chabad-house-pai": { hours: H("Sun–Thu 10:00–21:30 · Fri 10:00–23:00 · Sat 08:30–22:00", "א׳–ה׳ 10:00–21:30 · ו׳ 10:00–23:00 · שבת 08:30–22:00") },
+  "chabad-house-samui": { hours: H("Sun–Thu 11:30–22:00 · Fri 11:00–15:00 · Sat 20:30–23:00", "א׳–ה׳ 11:30–22:00 · ו׳ 11:00–15:00 · שבת 20:30–23:00"), hoursVerified: true },
+  "chabad-khao-san": { hours: H("Sun–Thu 13:00–22:00 · Fri 10:00–15:00 · Sat 19:00–23:00", "א׳–ה׳ 13:00–22:00 · ו׳ 10:00–15:00 · שבת 19:00–23:00") },
+  "chang-arena": { hours: H("Daily 09:30–17:00", "מדי יום 09:30–17:00"), hoursVerified: true },
+  "chang-international-circuit": { hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00") },
+  "chao-lay-seafood": { hours: H("Daily 10:00–21:30", "כל יום 10:00–21:30") },
+  "charlie-and-lek-pai": { hours: H("Mon–Sat 10:30–20:30 · closed Sun", "ב׳–שבת 10:30–20:30 · סגור ביום א׳") },
+  "charn-chai-muay-thai-pai": { hours: H("Mon–Fri 08:00–10:00 & 15:00–17:00 · Sat 08:00–10:00 & 14:00–16:00 · closed Sun", "ב׳–ו׳ 08:00–10:00 & 15:00–17:00 · שבת 08:00–10:00 & 14:00–16:00 · סגור א׳") },
+  "chiang-khan-morning-alms": { hours: H("Daily 05:30–06:30", "מדי יום 05:30–06:30"), hoursVerified: true },
+  "chiang-khan-skywalk": { hours: H("Daily 07:00–18:00", "כל יום 07:00–18:00"), hoursVerified: true },
+  "chiang-rai-clock-tower": { hours: H("Light show 19:00, 20:00, 21:00", "מופע אור 19:00, 20:00, 21:00") },
+  "chic-chiangkhan-hotel": { hours: H("Check-in from 14:00 · reception 06:00–01:00", "כניסה מ־14:00 · קבלה 06:00–01:00") },
+  "chillax-khaosok-hostel": { hours: H("Check-in from 14:00 · reception 07:30–20:00", "כניסה מ־14:00 · קבלה 07:30–20:00") },
+  "chocolate-factory-khao-yai": { hours: H("Sun–Thu 10:30–21:00 · Fri–Sat 10:30–21:30", "א׳–ה׳ 10:30–21:00 · ו׳–שבת 10:30–21:30") },
+  "chopper-sukhothai": { hours: H("Daily 10:00–23:30", "כל יום 10:00–23:30") },
+  "choui-fong-tea": { hours: H("Daily 08:30–17:30", "כל יום 08:30–17:30") },
+  "chow-lay-chang": { hours: H("Daily 09:00–22:00", "כל יום 09:00–22:00") },
+  "cicada-market": { hours: H("Fri–Sun 16:00–23:00", "ו׳–א׳ 16:00–23:00") },
+  "classic-kameo-ayutthaya": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "coco-tams": { hours: H("Daily 13:00–00:00", "כל יום 13:00–00:00") },
+  "cocohut-phangan": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "columbo-craft-village": { hours: H("Wed–Mon 11:00–18:00 · closed Tue", "ד׳–ב׳ 11:00–18:00 · סגור בג׳"), hoursVerified: true },
+  "common-grounds-pai": { hours: H("Check-in from 14:00 · reception 09:00–21:00", "כניסה מ־14:00 · קבלה 09:00–21:00") },
+  "cosmic-restaurant-phi-phi": { hours: H("Daily 09:00–22:30", "כל יום 09:00–22:30"), hoursVerified: true },
+  "crystal-dive-tao": { hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00"), hoursVerified: true },
+  "deck-bar-kood": { hours: H("Daily 11:00–23:00", "כל יום 11:00–23:00"), hoursVerified: true },
+  "dewa-koh-chang": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־ 14:00 · קבלה 24 שעות") },
+  "dheva-mantra-resort-kanchanaburi": { hours: H("Check-in from 15:00 · reception 06:00–22:00", "כניסה מ־15:00 · קבלה 06:00–22:00") },
+  "diamond-muay-thai-phangan": { hours: H("Mon–Sat 08:00–10:00 & 16:00–18:00 · closed Sun", "ב׳–שבת 08:00–10:00 & 16:00–18:00 · סגור א׳"), hoursVerified: true },
+  "dining-on-the-rocks": { hours: H("Daily 17:30–22:30", "כל יום 17:30–22:30"), hoursVerified: true },
+  "dinso-koh-chang": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "divana-bangkok": { hours: H("Sat–Mon 10:00–23:00 · Tue–Fri 11:00–23:00", "שבת–ב׳ 10:00–23:00 · ג׳–ו׳ 11:00–23:00"), hoursVerified: true },
+  "doi-tung-chiang-rai": { hours: H("Daily 08:00–17:00", "מדי יום 08:00–17:00"), hoursVerified: true },
+  "efe-mediterranean-phi-phi": { hours: H("Daily 11:30–22:00", "כל יום 11:30–22:00") },
+  "elephant-nature-park": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "elephantsworld-kanchanaburi": { hours: H("Daily 09:00–12:00 & 13:00–16:00", "מדי יום 09:00–12:00 & 13:00–16:00") },
+  "emerald-pool-krabi": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "erawan-falls": { hours: H("Daily 08:00–16:30", "כל יום 08:00–16:30") },
+  "err-bangkok": { hours: H("Thu–Tue 11:00–23:00 · closed Wed", "ה׳–ג׳ 11:00–23:00 · סגור ד׳") },
+  "explorar-phangan": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "felix-river-kwai": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־ 14:00 · קבלה 24 שעות") },
+  "fishbowl-beach-bar": { hours: H("Daily 15:00–02:00", "כל יום 15:00–02:00"), hoursVerified: true },
+  "floathouse-river-kwai": { hours: H("Check-in from 14:00 · reception 06:00–20:00", "כניסה מ־14:00 · קבלה 06:00–20:00") },
+  "forra-diving-lipe": { hours: H("Daily 08:00–21:00", "כל יום 08:00–21:00"), hoursVerified: true },
+  "four-seasons-samui": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "g-hua-hin": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "garlic-1992-phi-phi": { hours: H("Daily 10:30–23:00", "כל יום 10:30–23:00") },
+  "good-times-kanchanaburi": { hours: H("Check-in from 14:00 · reception 06:00–22:00", "כניסה מ־14:00 · קבלה 06:00–22:00") },
+  "grande-centre-point-terminal-21-bangkok": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "granmonte": { hours: H("Daily 08:00–21:00", "כל יום 08:00–21:00") },
+  "haadtien-beach-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "haew-suwat": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "hallelujah-phuket": { hours: H("Sun–Thu 10:00–23:00 · Fri 09:00–18:00 · closed Sat", "א׳–ה׳ 10:00–23:00 · ו׳ 09:00–18:00 · סגור בשבת") },
+  "hanuman-world-phuket": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00") },
+  "hellfire-pass": { hours: H("Daily 09:00–16:00", "כל יום 09:00–16:00"), hoursVerified: true },
+  "heuan-luang-prabang": { hours: H("Daily 11:00–15:00 & 17:00–22:00", "כל יום 11:00–15:00 & 17:00–22:00") },
+  "hilltop-aonang": { hours: H("Daily 11:00–23:00", "כל יום 11:00–23:00") },
+  "hilton-hua-hin-resort-spa": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "hilton-pattaya": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "hintok-river-camp": { hours: H("Check-in from 14:00 · reception 06:00–22:00", "כניסה מ־14:00 · קבלה 06:00–22:00") },
+  "ho-chi-minh-house-np": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "holiday-inn-vana-nava": { hours: H("Check-in from 15:00 · check-out by 12:00", "כניסה מ־15:00 · יציאה עד 12:00"), hoursVerified: true },
+  "hong-island-krabi": { hours: H("Daily 08:00–16:00", "כל יום 08:00–16:00") },
+  "hop-inn-buriram": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות"), hoursVerified: true },
+  "hop-inn-udon": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות"), hoursVerified: true },
+  "hotel-labaris-khao-yai": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "hua-hin-night-market": { hours: H("Daily 18:00–00:00", "מדי יום 18:00–00:00") },
+  "huen-phen": { hours: H("Daily 08:30–16:30 & 17:00–22:00", "מדי יום 08:30–16:30 & 17:00–22:00") },
+  "hummus-shoshana-samui": { hours: H("Sun–Thu 09:00–20:00 · Fri 09:00–16:00 · closed Sat", "א׳–ה׳ 09:00–20:00 · ו׳ 09:00–16:00 · סגור בשבת") },
+  "hyatt-hua-hin": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "ibis-phuket-patong": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות"), hoursVerified: true },
+  "idyllic-lipe": { hours: H("Check-in from 14:00 · reception 08:00–22:00", "כניסה מ־14:00 · קבלה 08:00–22:00") },
+  "illuzion-phuket": { hours: H("Daily 21:00–04:00", "מדי יום 21:00–04:00") },
+  "indochine-ubon": { hours: H("Daily 09:00–20:00", "כל יום 09:00–20:00"), hoursVerified: true },
+  "intercontinental-pattaya-resort": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "israeli-house-phangan": { hours: H("Sun–Thu 11:00–22:30 · Fri 11:00–15:00 · Sat 19:30–22:30", "א׳–ה׳ 11:00–22:30 · ו׳ 11:00–15:00 · שבת 19:30–22:30") },
+  "j-cafe-bangkok": { hours: H("Sun–Thu 09:00–21:00 · Fri 08:00–17:00 · Sat 19:00–22:00", "א׳–ה׳ 09:00–21:00 · ו׳ 08:00–17:00 · שבת 19:00–22:00") },
+  "j-cafe-phuket": { hours: H("Sun–Thu 09:00–22:30 · Fri 10:00–14:30 · Sat 19:30–22:30", "א׳–ה׳ 09:00–22:30 · ו׳ 10:00–14:30 · שבת 19:30–22:30") },
+  "jamahkiri": { hours: H("Check-in from 14:00 · reception 07:00–23:00", "כניסה מ־14:00 · קבלה 07:00–23:00") },
+  "japanico-phuket": { hours: H("Sun–Thu 12:00–00:00 · Fri 12:00–15:30 · closed Sat", "א׳–ה׳ 12:00–00:00 · ו׳ 12:00–15:30 · סגור בשבת") },
+  "jeps-restaurant-samet": { hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00"), hoursVerified: true },
+  "john-gray-sea-canoe-phuket": { hours: H("Daily 08:00–20:00", "כל יום 08:00–20:00") },
+  "jw-marriott-khao-lak": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "kacha-koh-chang": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "kantary-hotel-ayutthaya": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "katathani-phuket-beach-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "kc-grande-koh-chang": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "kham-chanot": { hours: H("Daily 08:00–16:30", "כל יום 08:00–16:30") },
+  "khao-soi-khun-yai": { hours: H("Mon–Sat 10:00–14:00 · closed Sun", "ב׳–שבת 10:00–14:00 · סגור ביום ראשון") },
+  "khao-takiab": { hours: H("Daily 09:00–17:30", "כל יום 09:00–17:30") },
+  "khao-yai-park": { hours: H("Daily 08:00–18:00", "מדי יום 08:00–18:00") },
+  "khon-kaen-national-museum": { hours: H("Wed–Sun 09:00–16:00 · closed Mon–Tue", "ד׳–א׳ 09:00–16:00 · סגור ב׳–ג׳") },
+  "kingkong-zipline-chiang-mai": { hours: H("Daily 08:30–17:30", "כל יום 08:30–17:30"), hoursVerified: true },
+  "kirimaya-khao-yai": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "klim-hotel-buriram": { hours: H("Check-in from 14:00 · reception 07:00–22:00", "כניסה מ־14:00 · קבלה 07:00–22:00") },
+  "klong-plu-waterfall": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "ko-mark-huahin": { hours: H("Daily 11:00–16:00 & 17:00–21:00", "כל יום 11:00–16:00 & 17:00–21:00") },
+  "kodam-kitchen-aonang": { hours: H("Daily 11:00–22:30", "כל יום 11:00–22:30"), hoursVerified: true },
+  "koh-kood-resort": { hours: H("Check-in from 14:00 · reception 07:00–22:00", "כניסה מ־14:00 · קבלה 07:00–22:00") },
+  "koh-nang-yuan": { hours: H("Daily 10:00–15:00", "כל יום 10:00–15:00"), hoursVerified: true },
+  "kokotel-khao-lak": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "kosher-place-phuket": { hours: H("Sun–Thu 12:00–21:30 · Fri 10:00–14:30 · Sat from 19:00", "א׳–ה׳ 12:00–21:30 · שישי 10:00–14:30 · שבת מ־19:00") },
+  "krabi-seabass-hotel": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "la-flora-khao-lak": { hours: H("Check-in from 14:00", "כניסה מ־14:00") },
+  "laithong-hotel-ubon": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "lan-pho-market": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "layana-lanta": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "le-meridien-chiang-rai": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "le-vimarn-samet": { hours: H("Check-in from 15:00 · reception 09:00–20:00", "כניסה מ־15:00 · קבלה 09:00–20:00") },
+  "legendha-spa": { hours: H("Daily 10:00–22:00", "כל יום 10:00–22:00") },
+  "legendha-sukhothai-resort": { hours: H("Check-in from 14:00 · reception 06:00–22:00", "כניסה מ־14:00 · קבלה 06:00–22:00") },
+  "lets-sea-hua-hin": { hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00") },
+  "library-samui": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "litera-hostel-huahin": { hours: H("Check-in from 14:00 · reception 09:00–18:00", "כניסה מ־14:00 · קבלה 09:00–18:00") },
+  "loro-loco-lanta": { hours: H("Mon–Sat 17:00–20:30 · closed Sun", "ב׳–שבת 17:00–20:30 · סגור א׳") },
+  "luk-phochana-chiang-khan": { hours: H("Daily 06:00–14:00", "כל יום 06:00–14:00"), hoursVerified: true },
+  "lung-lek-boat-noodles": { hours: H("Daily 08:00–16:00", "כל יום 08:00–16:00") },
+  "mae-numphorn-np": { hours: H("Daily 11:00–23:00", "מדי יום 11:00–23:00"), hoursVerified: true },
+  "mallika-city": { hours: H("Daily 09:00–17:00", "כל יום 09:00–17:00"), hoursVerified: true },
+  "mamas-schnitzel": { hours: H("Daily 13:00–01:00", "כל יום 13:00–01:00"), hoursVerified: true },
+  "mark-house-kood": { hours: H("Check-in from 14:00", "כניסה מ־14:00") },
+  "maya-bar-lipe": { hours: H("Daily 18:00–02:15", "כל יום 18:00–02:15") },
+  "mercy-hostel-chiang-rai": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "mexicano-samui": { hours: H("Sun–Thu 12:00–02:00 · Fri 12:00–16:00 · closed Sat", "א׳–ה׳ 12:00–02:00 · ו׳ 12:00–16:00 · סגור בשבת") },
+  "midwinter-khao-yai": { hours: H("Daily 10:00–23:00", "מדי יום 10:00–23:00") },
+  "milky-bay-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "monsoon-gym-koh-tao": { hours: H("Daily 08:00–20:00", "כל יום 08:00–20:00"), hoursVerified: true },
+  "mu-ko-lanta-national-park": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "mum-aroi": { hours: H("Daily 10:30–23:00", "כל יום 10:30–23:00") },
+  "naga-bar-samet": { hours: H("Daily 14:00–00:00", "כל יום 14:00–00:00"), hoursVerified: true },
+  "nak-nakara-chiang-rai": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "naka-market": { hours: H("Fri–Sun 16:00–22:00", "שישי–ראשון 16:00–22:00"), hoursVerified: true },
+  "nas-kitchen": { hours: H("Tue–Sat 17:00–23:00 · closed Sun–Mon", "ג׳–שבת 17:00–23:00 · סגור א׳–ב׳") },
+  "niras-home-bakery": { hours: H("Daily 07:00–17:00", "מדי יום 07:00–17:00"), hoursVerified: true },
+  "nong-bua-seafood": { hours: H("Daily 10:00–22:00", "כל יום 10:00–22:00"), hoursVerified: true },
+  "nong-prajak-park": { hours: H("Daily 04:00–20:00", "כל יום 04:00–20:00") },
+  "north-gate-jazz": { hours: H("Daily 19:00–00:00", "מדי יום 19:00–00:00"), hoursVerified: true },
+  "ogen-hua-hin": { hours: H("Daily 12:00–23:00", "מדי יום 12:00–23:00"), hoursVerified: true },
+  "one-chun": { hours: H("Daily 10:00–22:00 · Tue until 21:00", "כל יום 10:00–22:00 · ג׳ עד 21:00") },
+  "ons-thai-issan": { hours: H("Daily 10:00–21:00", "כל יום 10:00–21:00"), hoursVerified: true },
+  "our-jungle-house": { hours: H("Check-in from 14:00 · reception 07:30–20:30", "כניסה מ־14:00 · קבלה 07:30–20:30") },
+  "pai-canyon": { hours: H("Daily 06:00–19:00", "כל יום 06:00–19:00") },
+  "pai-hotspring-spa": { hours: H("Daily 08:00–18:00", "מדי יום 08:00–18:00"), hoursVerified: true },
+  "pai-village": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות"), hoursVerified: true },
+  "pai-walking-street": { hours: H("Daily 18:00–22:00", "כל יום 18:00–22:00") },
+  "pajamas-koh-chang": { hours: H("Check-in from 14:00 · reception 08:00–22:00", "כניסה מ־14:00 · קבלה 08:00–22:00") },
+  "pakasai-resort-krabi": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "panvaree-the-greenery": { hours: H("Check-in from 12:30 · reception 06:00–21:00", "כניסה מ־12:30 · קבלה 06:00–21:00") },
+  "paradee-samet": { hours: H("Check-in from 15:00 · reception 09:00–20:00", "כניסה מ־15:00 · קבלה 09:00–20:00") },
+  "pavilion-samui-villas-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "peppers-ubon": { hours: H("Wed–Mon 11:00–22:00 · closed Tue", "ד׳–ב׳ 11:00–22:00 · סגור בג׳"), hoursVerified: true },
+  "pha-taem": { hours: H("Daily 05:00–18:00", "מדי יום 05:00–18:00"), hoursVerified: true },
+  "phaeng-waterfall": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "phanom-rung": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "phi-phi-holiday-resort": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "phi-phi-natural-resort": { hours: H("Check-in from 14:00 · reception 06:00–22:00", "כניסה מ־14:00 · קבלה 06:00–22:00") },
+  "phi-phi-the-beach-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "phi-phi-viewpoint": { hours: H("Daily 05:30–20:00", "מדי יום 05:30–20:00"), hoursVerified: true },
+  "phu-wiang-dinosaur-museum": { hours: H("Tue–Sun 09:30–16:30 · closed Mon", "ג׳–א׳ 09:30–16:30 · סגור ב׳") },
+  "phulay-bay": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "pimalai-lanta": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "ploy-talay-samet": { hours: H("Daily 07:00–22:00", "מדי יום 07:00–22:00") },
+  "police-boat-813": { hours: H("Daily 08:30–18:00", "כל יום 08:30–18:00") },
+  "pomodoro-samui": { hours: H("Sun–Thu 12:00–23:00 · Fri 12:00–16:00 · closed Sat", "א׳–ה׳ 12:00–23:00 · ו׳ 12:00–16:00 · סגור בשבת") },
+  "poo-restaurant-sukhothai": { hours: H("Daily 11:00–22:00", "כל יום 11:00–22:00") },
+  "pp-charlie-beach-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "pp-princess-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "prasat-muang-tam": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "pratumnak-big-buddha": { hours: H("Daily 07:00–22:00", "כל יום 07:00–22:00") },
+  "puripai-villa-pai": { hours: H("Check-in from 14:00 · check-out by 12:00", "כניסה מ־14:00 · יציאה עד 12:00") },
+  "rachamankha": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "railay-bay-resort": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "rambuttri-village-hotel-bangkok": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "ramkhamhaeng-museum": { hours: H("Daily 09:00–16:00", "כל יום 09:00–16:00"), hoursVerified: true },
+  "raya-phuket": { hours: H("Daily 10:30–22:00", "מדי יום 10:30–22:00") },
+  "rayavadee": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "reverie-siam-pai": { hours: H("Check-in from 14:00 · reception 14:00–22:00", "כניסה מ־ 14:00 · קבלה 14:00–22:00") },
+  "ribs-mannn-khao-yai": { hours: H("Sun–Thu 10:30–22:00 · Fri–Sat 10:30–22:30", "א׳–ה׳ 10:30–22:00 · ו׳–שבת 10:30–22:30") },
+  "riverie-chiang-rai": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־ 14:00 · קבלה 24 שעות") },
+  "riverie-spa": { hours: H("Daily 11:00–21:00", "כל יום 11:00–21:00") },
+  "rock-and-treehouse-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "roctopus-dive-tao": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
+  "rose-of-pai": { hours: H("Check-in from 14:00 · reception 07:30–21:00", "כניסה מ־14:00 · קבלה 07:30–21:00") },
+  "route-66": { hours: H("Daily 21:00–04:00", "כל יום 21:00–04:00") },
+  "royal-lanta-resort-spa": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "ruen-mai-krabi": { hours: H("Daily 10:30–15:00 & 17:00–21:00", "כל יום 10:30–15:00 & 17:00–21:00"), hoursVerified: true },
+  "sabay-bar-chang": { hours: H("Daily 14:00–23:00", "מדי יום 14:00–23:00"), hoursVerified: true },
+  "sai-daeng-resort-koh-tao": { hours: H("Check-in 14:00–21:00 · check-out by 11:00", "כניסה 14:00–21:00 · יציאה עד 11:00") },
+  "sai-kaew-beach-resort": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות"), hoursVerified: true },
+  "sai-rung-waterfall": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "sai-yok-noi-waterfall": { hours: H("Daily 08:00–16:30", "כל יום 08:00–16:30") },
+  "saii-phi-phi-island-village": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "saint-anna-nong-saeng": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00"), hoursVerified: true },
+  "sairee-cottage-resort": { hours: H("Check-in from 14:00 · check-out by 11:00", "כניסה מ־14:00 · יציאה עד 11:00") },
+  "sala-ayutthaya": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות") },
+  "sala-spa-ayutthaya": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00"), hoursVerified: true },
+  "sam-phan-bok": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "sanctuary-of-truth": { hours: H("Daily 08:00–18:00 & 18:30–20:30", "כל יום 08:00–18:00 ו־18:30–20:30") },
+  "sanctuary-phangan": { hours: H("Check-in from 14:00 · check-out by 11:00", "כניסה מ־14:00 · יציאה עד 11:00") },
+  "santhiya-chang": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־ 15:00 · קבלה 24 שעות") },
+  "sarojin-khao-lak": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־ 14:00 · קבלה 24 שעות") },
+  "sea-dragon-khao-lak": { hours: H("Daily 07:00–18:00", "מדי יום 07:00–18:00") },
+  "seaflower-bungalows": { hours: H("Check-in from 14:00 · reception 08:00–21:30", "כניסה מ־14:00 · קבלה 08:00–21:30") },
+  "sensi-paradise-beach-resort": { hours: H("Check-in from 12:00 · reception 07:00–22:00", "כניסה מ־12:00 · קבלה 07:00–22:00") },
+  "shambalooloo": { hours: H("Sun–Fri 11:00–23:00 · closed Sat", "א׳–ו׳ 11:00–23:00 · סגור בשבת"), hoursVerified: true },
+  "shantaa-koh-kood": { hours: H("Check-in from 14:00 · reception 07:30–22:00", "כניסה מ־14:00 · קבלה 07:30–22:00"), hoursVerified: true },
+  "shiralea-phangan": { hours: H("Check-in from 14:00 · reception 08:00–23:30", "כניסה מ־14:00 · קבלה 08:00–23:30") },
+  "shish-kebab-srithanu": { hours: H("Sun–Fri 12:00–23:00 · closed Sat", "א׳–ו׳ 12:00–23:00 · סגור בשבת") },
+  "siam-at-siam-pattaya": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "singha-park-chiang-rai": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00") },
+  "sitra-samui": { hours: H("Sun–Thu 12:00–22:00 · Fri 11:30–14:00 · Sat 20:30–22:00", "א׳–ה׳ 12:00–22:00 · ו׳ 11:30–14:00 · שבת 20:30–22:00"), hoursVerified: true },
+  "slinky-beach-bar-phi-phi": { hours: H("Daily 09:00–02:00", "כל יום 09:00–02:00") },
+  "sp-chicken": { hours: H("Daily 10:00–17:00", "כל יום 10:00–17:00") },
+  "spirit-bar-pai": { hours: H("Daily 17:00–00:00", "כל יום 17:00–00:00") },
+  "stay-samed": { hours: H("Check-in 14:00–18:00 · check-out by 11:00", "כניסה 14:00–18:00 · יציאה עד 11:00") },
+  "stockhome-hostel-ayutthaya": { hours: H("Check-in from 15:00 · reception 08:00–22:00", "כניסה מ־15:00 · קבלה 08:00–22:00") },
+  "sukhothai-park": { hours: H("Sun–Fri 06:30–19:30 · Sat 06:30–21:00", "א׳–ו׳ 06:30–19:30 · שבת 06:30–21:00") },
+  "sukhothai-treasure-resort": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "sunee-grand-ubon": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "suneta-hostel-chiangkhan": { hours: H("Check-in from 14:00 · reception 06:00–21:00", "כניסה מ־14:00 · קבלה 06:00–21:00") },
+  "tamarind-market": { hours: H("Thu–Sun 17:00–23:00", "ה׳–ראשון 17:00–23:00"), hoursVerified: true },
+  "tamarind-springs": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00"), hoursVerified: true },
+  "tarna-align-resort": { hours: H("Check-in from 14:00 · reception 06:00–23:00", "כניסה מ־14:00 · קבלה 06:00–23:00") },
+  "teens-of-thailand": { hours: H("Daily 12:00–01:00", "כל יום 12:00–01:00"), hoursVerified: true },
+  "thailand-burma-railway-centre": { hours: H("Daily 09:00–16:00", "כל יום 09:00–16:00"), hoursVerified: true },
+  "thames-valley-khao-yai": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "tharaburi-sukhothai": { hours: H("Check-in from 14:00 · reception 06:30–22:00", "כניסה מ־14:00 · קבלה 06:30–22:00") },
+  "the-pannarai-hotel-udon": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "the-river-hotel-np": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "the-siam": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "the-slate": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "the-standard-hua-hin": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "theppahrak-hostel-khaolak": { hours: H("Check-in from 14:00 · reception 09:00–21:00", "כניסה מ־14:00 · קבלה 09:00–21:00") },
+  "tiger-cave-temple-krabi": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "tiger-muay-thai-phuket": { hours: H("Mon–Fri 06:00–20:00 · Sat 07:00–18:00 · closed Sun", "ב׳–ו׳ 06:00–20:00 · שבת 07:00–18:00 · סגור א׳"), hoursVerified: true },
+  "ting-tong": { hours: H("Daily 00:00–24:00", "כל יום 00:00–24:00") },
+  "tohsang-ubon": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "tolani-koh-kood": { hours: H("Check-in from 15:00 · reception 07:00–00:00", "כניסה מ־15:00 · קבלה 07:00–00:00") },
+  "ton-chong-fa-waterfall": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "tree-house-khao-sok": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "trisara": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "tubtim-samet": { hours: H("Check-in from 15:00 · reception 06:00–22:00", "כניסה מ־15:00 · קבלה 06:00–22:00") },
+  "twin-lotus-lanta": { hours: H("Check-in from 15:00 · reception 24h", "כניסה מ־15:00 · קבלה 24 שעות") },
+  "u-inchantree": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "ubolratana-dam": { hours: H("Daily 07:00–18:00", "כל יום 07:00–18:00") },
+  "unni-phi-phi": { hours: H("Mon–Sat 08:00–02:00 · Sun 08:00–22:30", "ב׳–שבת 08:00–02:00 · א׳ 08:00–22:30") },
+  "vana-nava": { hours: H("Daily 11:00–17:00", "כל יום 11:00–17:00") },
+  "vela-dhi-udon-thani": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "vt-nam-nueng-udon": { hours: H("Daily 06:00–20:30", "כל יום 06:00–20:30") },
+  "walking-street-pattaya": { hours: H("Daily 19:00–03:00", "מדי יום 19:00–03:00") },
+  "warm-up-cafe": { hours: H("Daily 19:00–03:00", "כל יום 19:00–03:00") },
+  "warorot-market": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "wat-chaiwatthanaram": { hours: H("Daily 08:00–18:30", "כל יום 08:00–18:30") },
+  "wat-huay-pla-kang": { hours: H("Daily 07:00–21:00 · lift 07:00–18:00", "כל יום 07:00–21:00 · מעלית 07:00–18:00") },
+  "wat-mahathat-ayutthaya": { hours: H("Daily 08:00–18:00", "כל יום 08:00–18:00") },
+  "wat-nong-wang": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00"), hoursVerified: true },
+  "wat-phanan-choeng": { hours: H("Mon–Fri 08:00–17:00 · Sat–Sun 07:00–17:30", "ב׳–ו׳ 08:00–17:00 · שבת–א׳ 07:00–17:30") },
+  "wat-phra-kaew": { hours: H("Daily 08:30–16:30", "כל יום 08:30–16:30") },
+  "wat-phra-that-nong-bua": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "wat-rong-khun": { hours: H("Mon–Fri 08:00–17:00 · Sat–Sun 08:00–17:30", "ב׳–ו׳ 08:00–17:00 · שבת–א׳ 08:00–17:30") },
+  "wat-rong-suea-ten": { hours: H("Daily 07:00–20:00", "כל יום 07:00–20:00") },
+  "wat-sirindhorn": { hours: H("Daily 06:00–21:00", "כל יום 06:00–21:00") },
+  "wat-tham-sua-kanchanaburi": { hours: H("Daily 08:00–17:00", "כל יום 08:00–17:00") },
+  "white-buddha-pai": { hours: H("Daily 06:00–18:00", "כל יום 06:00–18:00") },
+  "whitening-sairee": { hours: H("Daily 11:15–00:00", "כל יום 11:15–00:00") },
+  "why-not-bar-lanta": { hours: H("Daily 11:00–02:00", "כל יום 11:00–02:00") },
+  "x-centre-mae-rim": { hours: H("Daily 09:00–18:00", "כל יום 09:00–18:00"), hoursVerified: true },
+  "yang-garden-lanta": { hours: H("Tue–Sun 17:30–22:00 · closed Mon", "ג׳–א׳ 17:30–22:00 · סגור ב׳") },
+  "zaatar-phuket": { hours: H("Sun–Thu 12:00–00:00 · Fri 09:00–16:00 · closed Sat", "א׳–ה׳ 12:00–00:00 · ו׳ 09:00–16:00 · סגור שבת") },
+  "zeavola-phi-phi": { hours: H("Check-in from 14:00 · reception 24h", "כניסה מ־14:00 · קבלה 24 שעות") },
+  "zodiac-bar-lipe": { hours: H("Daily 11:00–23:00", "מדי יום 11:00–23:00"), hoursVerified: true },
+};
+for (const [id, entry] of Object.entries(HOURS_V57)) {
+  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), hours: entry.hours, hoursVerified: Boolean(entry.hoursVerified) };
+}
+const HOURS_REMOVED_V57 = ["ao-phrao-kood", "bang-bao-beach-kood", "bottle-beach", "haad-rin-full-moon", "haad-yao-beach", "half-moon-festival", "hua-hin-beach", "jomtien-beach", "kai-bae-viewpoint", "kantiang-bay", "karma-beach-lipe", "kata-beach", "klong-chao-beach", "long-beach-lanta", "long-beach-phi-phi", "makka-tree-kood", "nang-thong-beach", "pattaya-beach-lipe", "phra-nang-cave-beach", "railay-west", "red-brick-jeep", "sai-kaew-beach", "samet-snorkel-trips", "samet-southern-tip", "silver-sand-samet", "sunrise-beach-lipe", "sunset-beach-lipe", "tanote-bay", "thong-nai-pan", "tinkerbell-koh-kood", "zen-beach", "wong-amat-beach", "mama-mazal-samui", "al-hanahar-samui"];
+for (const id of HOURS_REMOVED_V57) {
+  if (OVERRIDE[id]) { delete OVERRIDE[id].hours; delete OVERRIDE[id].hoursVerified; }
+}
 function pick(map, lang) {
   if (!map) return "";
   return map[lang] || map.en || "";
@@ -1380,7 +1704,7 @@ export function placePriceLevel(place) {
 }
 
 export function placeHours(place, lang) {
-  return pick(OVERRIDE[place.id]?.hours, lang) || pick(HOURS[place.category], lang);
+  return pick(OVERRIDE[place.id]?.hours, lang) || "";
 }
 
 // True when this place's hours came from the venue itself (official site or
@@ -1627,9 +1951,17 @@ function parseHoursText(text) {
   const lower = String(text || "").toLowerCase();
   if (/see local|hours change|confirm before|until the pot|morning until/.test(lower)) return null;
   if (/24 hours|reception 24h|open 24/.test(lower)) return { alwaysOpen: true };
-  // A hotel stating check-in/check-out times is operating around the clock
-  // for guests; the chip must not read closed between check-out and check-in.
-  if (/^check-in\b/.test(lower)) return { alwaysOpen: true };
+  // Hotel reception with stated hours: the chip follows reception hours,
+  // not check-in time. Check-in alone says nothing about being open now.
+  const reception = lower.match(/reception\s+(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})/);
+  if (reception) {
+    const sessions = parseSessionsFromClause(reception[1]);
+    if (sessions.length) {
+      return { byDay: Array.from({ length: 7 }, () => sessions), sessions, allowedDays: null, open: sessions[0].open, close: sessions[0].close };
+    }
+    return null;
+  }
+  if (/^check-in\b/.test(lower)) return null;
 
   let allowedDays = null;
   const range = lower.match(/\b(sun|mon|tue|wed|thu|fri|sat)\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)\b/);
@@ -1698,7 +2030,7 @@ function formatMinutes(minutes) {
 // { state: "open" | "closing-soon" | "closed", closesAt, opensAt,
 //   opensInDays, opensWeekday, thailandTime }.
 export function placeOpenStatus(place, now = new Date()) {
-  const text = pick(OVERRIDE[place.id]?.hours, "en") || pick(HOURS[place.category], "en");
+  const text = pick(OVERRIDE[place.id]?.hours, "en");
   const parsed = parseHoursText(text);
   if (!parsed) return null;
   const thai = thailandNow(now);
