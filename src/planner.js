@@ -570,11 +570,14 @@ function balanceDayPlaces(pick, local, canTake) {
 // Rough price level from the display price ("฿", "฿฿", "฿฿฿" plus the
 // first number), so travel style can steer picks without new data fields.
 function priceLevel(place) {
+  // Only the place's own recorded price counts. Unknown price is neutral
+  // (mid), never a category guess, so backpacker/couples ranking is not
+  // steered by invented cheapness.
   const text = placePrice(place, "en", null) || ""; // raw THB: internal parsing only
-  const tier = placePriceLevel(place) || (text.match(/฿/g) || []).length || 2;
-  const amount = Number((text.replaceAll(",", "").match(/\d+/) || [0])[0]) || 0;
+  const tier = placePriceLevel(place);
+  const amount = tier ? Number((text.replaceAll(",", "").match(/\d+/) || [0])[0]) || 0 : 0;
   const stars = hotelStars(place) || 0;
-  return stars * 1000000 + tier * 100000 + amount;
+  return stars * 1000000 + (tier || 2) * 100000 + amount;
 }
 
 export function isBudgetStay(place) {
