@@ -72,7 +72,7 @@ const stylesSource = readFileSync(new URL("../src/styles.css", import.meta.url),
 assert(stylesSource.includes("filter-shutter-down") && stylesSource.includes("filter-shutter-up"), "Filter panel shutter animation missing");
 assert(stylesSource.includes("prefers-reduced-motion"), "Filter panel reduced-motion guard missing");
 
-assert(PLACES.length === 545, `Expected 545 places, got ${PLACES.length}`);
+assert(PLACES.length === 621, `Expected 621 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
 
 const huenPhen = { id: "huen-phen", category: "restaurants" };
@@ -273,7 +273,7 @@ for (const days of TRIP_LENGTHS) {
 }
 
 const bangkokStay = stayForDestination(PLACES, "bangkok", "backpacker");
-assert(!bangkokStay, `Backpacker Bangkok should not recommend a 4-5 star hotel, got ${bangkokStay?.id}`);
+assert(!bangkokStay || (hotelStars(bangkokStay) || 0) <= 3, `Backpacker Bangkok should not recommend a 4-5 star hotel, got ${bangkokStay?.id}`);
 const chiangMaiStay = stayForDestination(PLACES, "chiang-mai", "backpacker");
 assert(!chiangMaiStay, `Backpacker Chiang Mai should not recommend a 5 star hotel, got ${chiangMaiStay?.id}`);
 
