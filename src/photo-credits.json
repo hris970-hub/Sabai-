@@ -7,6 +7,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
     "title": "0020-วัดพระสิงห์วรมหาวิหาร.jpg"
   },
+  "500-rai-floating-resort-khao-sok": {
+    "author": "Wanjak Atikomchakorn",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/1022-khao-sok-national-park-01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1022-khao-sok-national-park-01.jpg",
+    "title": "1022-khao-sok-national-park-01.jpg"
+  },
   "8adventures-chiang-mai": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -30,6 +38,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A1%20%E0%B8%A1%E0%B8%B8%E0%B8%A1%E0%B8%AA%E0%B8%B9%E0%B8%87.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A1%E0%B8%B8%E0%B8%A1%E0%B8%AA%E0%B8%B9%E0%B8%87.jpg",
     "title": "โรงพยาบาลขอนแก่นราม มุมสูง.jpg"
+  },
+  "adang-sea-divers-lipe": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh%20Lipe%20%28island%29%2C%20Tropical%20beach%202%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lipe_(island),_Tropical_beach_2,_Thailand.jpg",
+    "title": "Koh Lipe (island), Tropical beach 2, Thailand.jpg"
   },
   "akira-lipe": {
     "author": "Vyacheslav Argenberg",
@@ -55,6 +71,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_0857_A_bustling_outdoor_market_with_colorful_pink-and-black_vendor_tents_set_up_in_front_of_the_Terminal_21_shopping_complex_beneath_a_dramatic_full-size_airplane_display_suspended_above_the_plaza.jpg",
     "title": "DFC 0857 A bustling outdoor market with colorful pink-and-black vendor tents set up in front of the Terminal 21 shopping complex beneath a dramatic full-size airplane display suspended above the plaza.jpg"
   },
+  "alina-grande-koh-chang": {
+    "author": "steste",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Chang_roads_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Chang_roads_-_panoramio.jpg",
+    "title": "Ko Chang roads - panoramio.jpg"
+  },
   "amari-buriram-united": {
     "author": "Pudt",
     "kind": "area",
@@ -63,6 +87,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chang_Arena_A.jpg",
     "title": "Chang Arena A.jpg"
   },
+  "amari-koh-samui": {
+    "author": "fisher0528",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samui_-_panoramio_-_fisher0528.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui_-_panoramio_-_fisher0528.jpg",
+    "title": "Koh Samui - panoramio - fisher0528.jpg"
+  },
+  "amari-phuket": {
+    "author": "Roma Neus",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D1%82%D0%BE%D0%BD%D0%B3%2C_%D0%9F%D1%85%D1%83%D0%BA%D0%B5%D1%82_%D0%BC%D0%B0%D1%80%D1%82_2013_-_panoramio_%282%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%82%D0%BE%D0%BD%D0%B3,_%D0%9F%D1%85%D1%83%D0%BA%D0%B5%D1%82_%D0%BC%D0%B0%D1%80%D1%82_2013_-_panoramio_(2).jpg",
+    "title": "Патонг, Пхукет март 2013 - panoramio (2).jpg"
+  },
   "amsterdam-bar": {
     "author": "kaaist",
     "kind": "area",
@@ -70,6 +110,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Bottle_Beach%2C_Koh_Phangan.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_to_Bottle_Beach%2C_Koh_Phangan.jpg",
     "title": "View_to_Bottle_Beach,_Koh_Phangan.jpg"
+  },
+  "anantara-bophut-koh-samui": {
+    "author": "Thajsko",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg",
+    "title": "Port of Bo Phut - Přístav Bo Phut - panoramio.jpg"
+  },
+  "anantara-chiang-mai-resort": {
+    "author": "康非字典 at Wu Wikipedia",
+    "kind": "area",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gate_for_a_chinese_Temple_in_Chiang_Mai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_for_a_chinese_Temple_in_Chiang_Mai.jpg",
+    "title": "Gate for a chinese Temple in Chiang Mai.jpg"
   },
   "anantara-hua-hin": {
     "author": "Ahoerstemeier",
@@ -86,6 +142,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thong_Nai_Pan_beach_Ko_Phangan.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thong_Nai_Pan_beach_Ko_Phangan.jpg",
     "title": "Thong_Nai_Pan_beach_Ko_Phangan.jpg"
+  },
+  "ananya-lipe": {
+    "author": "Espen Skibbuvollen",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Art_Garden_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Art_Garden_-_panoramio.jpg",
+    "title": "Art Garden - panoramio.jpg"
+  },
+  "andamanda-phuket": {
+    "author": "กิตติ เลขะกุล",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kathu%2C%20Kathu%20District%2C%20Phuket%2C%20Thailand%20-%20panoramio%20%285%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathu,_Kathu_District,_Phuket,_Thailand_-_panoramio_(5).jpg",
+    "title": "Kathu, Kathu District, Phuket, Thailand - panoramio (5).jpg"
   },
   "angthong-marine-park-samui": {
     "author": "Vyacheslav Argenberg",
@@ -127,6 +199,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_beach_on_Koh_Samet_on_a_sunny_day.jpg",
     "title": "A beach on Koh Samet on a sunny day.jpg"
   },
+  "ao-salad-village-koh-kood": {
+    "author": "josef knecht",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko%20Kut%2C%20Ban%20Aosalad%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Kut,_Ban_Aosalad_-_panoramio.jpg",
+    "title": "Ko Kut, Ban Aosalad - panoramio.jpg"
+  },
   "ao-tapao-kood": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -134,6 +214,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Kut%2C_Thailand%2C_Palm_trees%2C_Lagoon.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Kut,_Thailand,_Palm_trees,_Lagoon.jpg",
     "title": "Koh Kut, Thailand, Palm trees, Lagoon.jpg"
+  },
+  "ao-thalane-kayaking-krabi": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kayaking%20in%20Ao%20Thalane.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kayaking_in_Ao_Thalane.jpg",
+    "title": "Kayaking in Ao Thalane.jpg"
   },
   "ao-wong-duean": {
     "author": "easy4444",
@@ -159,6 +247,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railay,_Krabi,_Boat,_Thailand.jpg",
     "title": "Railay, Krabi, Boat, Thailand.jpg"
   },
+  "aow-leuk-tao": {
+    "author": "Fabio Achilli from Milano, Italy",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aow%20Leuk%20Bay%2C%20Koh%20Tao%20%2848114015458%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aow_Leuk_Bay,_Koh_Tao_(48114015458).jpg",
+    "title": "Aow Leuk Bay, Koh Tao (48114015458).jpg"
+  },
   "arancini-samui": {
     "author": "Dirk Enthoven",
     "kind": "area",
@@ -182,6 +278,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg",
     "title": "Chaweng Beach, Koh Samui (27953535942).jpg"
+  },
+  "art-mai-gallery-nimman-chiang-mai": {
+    "author": "Daibo Taku",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Su_Thep%2C_Mueang_Chiang_Mai_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%2815%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Su_Thep,_Mueang_Chiang_Mai_District,_Chiang_Mai,_Thailand_-_panoramio_(15).jpg",
+    "title": "Su Thep, Mueang Chiang Mai District, Chiang Mai, Thailand - panoramio (15).jpg"
   },
   "asia-scenic-cooking-chiang-mai": {
     "author": "Thai Secret Cooking School",
@@ -207,6 +311,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang,_Mueang_Krabi_District,_Krabi_81180,_Thailand_-_panoramio_(8).jpg",
     "title": "Ao Nang, Mueang Krabi District, Krabi 81180, Thailand - panoramio (8).jpg"
   },
+  "avani-khon-kaen": {
+    "author": "NaruponOat",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Night_%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Night_%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg",
+    "title": "Night ขอนแก่น - panoramio.jpg"
+  },
   "ayutthaya-boat-tour": {
     "author": "Radosław Botev",
     "kind": "area",
@@ -230,6 +342,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_082_Kwangmo%27s_iPhone.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_082_Kwangmo%27s_iPhone.jpg",
     "title": "2010년 8월 태국 082 Kwangmo's iPhone.jpg"
+  },
+  "b2-khon-kaen-premier": {
+    "author": "CHAMRAT CHAROENKHET",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg",
+    "title": "จังหวัดขอนแก่น - panoramio.jpg"
+  },
+  "b2-pai-premier-resort": {
+    "author": "Boonchai C",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Action_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Action_-_panoramio.jpg",
+    "title": "Action - panoramio.jpg"
   },
   "baan-dam-museum": {
     "author": "Szwendam się",
@@ -270,6 +398,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koyao_Island_Resort_pool_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koyao_Island_Resort_pool_-_panoramio.jpg",
     "title": "Koyao Island Resort pool - panoramio.jpg"
+  },
+  "baba-shuk-bangkok": {
+    "author": "Aimaimyi",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sukhumvit%20Road%20-01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sukhumvit_Road_-01.jpg",
+    "title": "Sukhumvit Road -01.jpg"
   },
   "bakery-26-samui": {
     "author": "Roma Neus",
@@ -415,6 +551,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Sairee_Beach.jpg",
     "title": "Koh Tao Sairee Beach.jpg"
   },
+  "basilicom-samui": {
+    "author": "Fabio Achilli from Milano, Italy",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng%20Noi%20Beach%2C%20Koh%20Samui%20%2848107256306%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaweng_Noi_Beach,_Koh_Samui_(48107256306).jpg",
+    "title": "Chaweng Noi Beach, Koh Samui (48107256306).jpg"
+  },
   "bb-divers-chang": {
     "author": "DolphinNews",
     "kind": "area",
@@ -439,6 +583,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Pai_3.jpg",
     "title": "View of Pai 3.jpg"
   },
+  "best-western-royal-buriram": {
+    "author": "Thanapas.som",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Romburi_park_in_the_evening_2018.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romburi_park_in_the_evening_2018.jpg",
+    "title": "Romburi park in the evening 2018.jpg"
+  },
   "big-blue-diving-tao": {
     "author": "Amada44",
     "kind": "area",
@@ -446,6 +598,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Diving_boat_at_Koh_Tao%2C_Thailand_1075.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diving_boat_at_Koh_Tao%2C_Thailand_1075.jpg",
     "title": "Diving_boat_at_Koh_Tao,_Thailand_1075.jpg"
+  },
+  "big-buddha-phuket": {
+    "author": "Subhrajyoti07",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Big%20Buddha%2C%20Phuket.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg",
+    "title": "The Big Buddha, Phuket.jpg"
+  },
+  "big-buddha-samui": {
+    "author": "Abrget47j",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Budda%20kuju.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Budda_kuju.jpg",
+    "title": "Budda kuju.jpg"
   },
   "birkat-eliyahu": {
     "author": "Supanut Arunoprayote",
@@ -511,6 +679,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_mountains,_hut,_green_rice_sheaves_scattered_in_a_paddy_field_and_clouds_with_blue_sky_in_Vang_Vieng,_Laos.jpg",
     "title": "Water reflection of mountains, hut, green rice sheaves scattered in a paddy field and clouds with blue sky in Vang Vieng, Laos.jpg"
   },
+  "blue-view-divers-phi-phi": {
+    "author": "Naikhumklao",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Viewpoint%20at%20Phiphi%20Don.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Viewpoint_at_Phiphi_Don.jpg",
+    "title": "Viewpoint at Phiphi Don.jpg"
+  },
   "bottle-beach": {
     "author": "Fabio Achilli from Milano, Italy",
     "kind": "exact",
@@ -534,6 +710,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon%20Thani%20-%20Fountain%20at%20the%20Roundabaout%20Pho%20Si%20Road%20and%20Udon%20Dutsadi%20Road%20-%200001.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Fountain_at_the_Roundabaout_Pho_Si_Road_and_Udon_Dutsadi_Road_-_0001.jpg",
     "title": "Udon Thani - Fountain at the Roundabaout Pho Si Road and Udon Dutsadi Road - 0001.jpg"
+  },
+  "bua-tong-sticky-waterfall": {
+    "author": "chootrong",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87%20Buatong%20Waterfall%20Thailand%20-%20panoramio%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_(1).jpg",
+    "title": "น้ำตกบัวตอง Buatong Waterfall Thailand - panoramio (1).jpg"
   },
   "bubbas-coffee-phangan": {
     "author": "Christophe95",
@@ -567,6 +751,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bophut_Beach.jpg",
     "title": "Bophut Beach.jpg"
   },
+  "buri-rasa-village-phangan": {
+    "author": "ElGrafitto",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pla%C5%BCa_Baan_Thong.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pla%C5%BCa_Baan_Thong.jpg",
+    "title": "Plaża Baan Thong.jpg"
+  },
+  "buriram-castle": {
+    "author": "Mr.buriram",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Buriram%20in%20The%20Morning%20View%2001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buriram_in_The_Morning_View_01.jpg",
+    "title": "Buriram in The Morning View 01.jpg"
+  },
   "buriram-kitchen": {
     "author": "Mr.BuriramCN",
     "kind": "area",
@@ -591,6 +791,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romburi_Park,_New_Year_2019.jpg",
     "title": "Romburi Park, New Year 2019.jpg"
   },
+  "cabana-lipe": {
+    "author": "Dirk Enthoven",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Unnamed_Road%2C_Tambon_Ko_Tarutao%2C_Amphoe_Mueang_Satun%2C_Chang_Wat_Satun_91000%2C_Thailand_-_panoramio_%282%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unnamed_Road,_Tambon_Ko_Tarutao,_Amphoe_Mueang_Satun,_Chang_Wat_Satun_91000,_Thailand_-_panoramio_(2).jpg",
+    "title": "Unnamed Road, Tambon Ko Tarutao, Amphoe Mueang Satun, Chang Wat Satun 91000, Thailand - panoramio (2).jpg"
+  },
   "capella-bangkok": {
     "author": "Supanut Arunoprayote",
     "kind": "area",
@@ -598,6 +806,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chao_Praya_River_view_%28II%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chao_Praya_River_view_(II).jpg",
     "title": "Chao Praya River view (II).jpg"
+  },
+  "carlitos-bar-phi-phi": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20from%20Tonsai%20Pier.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Tonsai_Pier.jpg",
+    "title": "View from Tonsai Pier.jpg"
   },
   "castaway-lipe": {
     "author": "Koh Lipe Thailand: Koh Lipe Beach Resort",
@@ -623,6 +839,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_1.jpg",
     "title": "Ao_Nang_beach_panorama_1.jpg"
   },
+  "centara-ayutthaya": {
+    "author": "Disapong Deeprom",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Yaichaimongkol_04.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Yaichaimongkol_04.jpg",
+    "title": "Wat Yaichaimongkol 04.jpg"
+  },
   "centara-grand-mirage": {
     "author": "Георгий Долгопский",
     "kind": "area",
@@ -630,6 +854,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wong%20Amat%20Beach%20%282%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wong_Amat_Beach_(2).jpg",
     "title": "Wong Amat Beach (2).jpg"
+  },
+  "centara-karon-resort-phuket": {
+    "author": "Mikhail Deynekin",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Karon_Beach_Sunset_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karon_Beach_Sunset_-_panoramio.jpg",
+    "title": "Karon Beach Sunset - panoramio.jpg"
+  },
+  "centara-ubon": {
+    "author": "JAMRAT",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_ningth_Zaap_Soi_9_Ubonratchathani_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_ningth_Zaap_Soi_9_Ubonratchathani_-_panoramio.jpg",
+    "title": "View ningth Zaap Soi 9 Ubonratchathani - panoramio.jpg"
   },
   "centara-udon": {
     "author": "Stefan Fussan",
@@ -743,6 +983,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish-Harbour_Hua_Hin_-_panoramio.jpg",
     "title": "Fish-Harbour Hua Hin - panoramio.jpg"
   },
+  "chao-sam-phraya-museum-ayutthaya": {
+    "author": "Iudexvivorum",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chao%20Sam%20Phraya%20Museum%20-%202017-02-13%20%28026%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chao_Sam_Phraya_Museum_-_2017-02-13_(026).jpg",
+    "title": "Chao Sam Phraya Museum - 2017-02-13 (026).jpg"
+  },
   "charlie-and-lek-pai": {
     "author": "Chen Zhi",
     "kind": "area",
@@ -782,6 +1030,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nice%20View%20Rachaprapha%20Dam%20-%20panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nice_View_Rachaprapha_Dam_-_panoramio.jpg",
     "title": "Nice View Rachaprapha Dam - panoramio.jpg"
+  },
+  "chewa-khong-nakhon-phanom": {
+    "author": "::::=UT=::::",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Saint_Anna_Nong_Saeng_%2C_%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96%E0%B9%8C%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B2_%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%AA%E0%B8%87_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anna_Nong_Saeng_,_%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96%E0%B9%8C%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B2_%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%AA%E0%B8%87_-_panoramio.jpg",
+    "title": "Church of Saint Anna Nong Saeng , โบสถ์นักบุญอันนา หนองแสง - panoramio.jpg"
   },
   "chiang-khan-kitchen": {
     "author": "Christophe95",
@@ -846,6 +1102,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%A2%E0%B9%8C%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99%20%2C%20Home%20stay%20by%20Mae%20khong%20river%40Chiang%20Khan%20-%20panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%82%E0%B8%AE%E0%B8%A1%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%A2%E0%B9%8C%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99_,_Home_stay_by_Mae_khong_river@Chiang_Khan_-_panoramio.jpg",
     "title": "โฮมสเตย์ริมแม่น้ำโขงที่เชียงคาน , Home stay by Mae khong river@Chiang Khan - panoramio.jpg"
+  },
+  "chic-chiangkhan-hotel": {
+    "author": "::::=UT=::::",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87_-Public_Park_%40Chiang_Khan_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87_-Public_Park_@Chiang_Khan_-_panoramio.jpg",
+    "title": "เชียงคานที่สวนริมแม่น้ำโขง -Public Park @Chiang Khan - panoramio.jpg"
   },
   "chillax-khaosok-hostel": {
     "author": "Christophe95",
@@ -983,6 +1247,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_@_Koh_Tao_Crystal_Dive_Resort_-_panoramio.jpg",
     "title": "Sunset @ Koh Tao Crystal Dive Resort - panoramio.jpg"
   },
+  "d-varee-jomtien-beach-pattaya": {
+    "author": "Jonathanfv",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_Thunderstorm.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_Thunderstorm.jpg",
+    "title": "Beach Thunderstorm.jpg"
+  },
+  "de-lanna-hotel-chiang-mai": {
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hor_Trai%2C_Wat_Phra_Singh_-_Chiang_Ma.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hor_Trai,_Wat_Phra_Singh_-_Chiang_Ma.jpg",
+    "title": "Hor Trai, Wat Phra Singh - Chiang Ma.jpg"
+  },
   "deck-bar-kood": {
     "author": "Stéphane Bidouze",
     "kind": "area",
@@ -998,6 +1278,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Infinity_pools_at_Klong_Prao_Beach%2C_Ko_Chang%2C_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Infinity_pools_at_Klong_Prao_Beach,_Ko_Chang,_Thailand.jpg",
     "title": "Infinity pools at Klong Prao Beach, Ko Chang, Thailand.jpg"
+  },
+  "dheva-mantra-resort-kanchanaburi": {
+    "author": "Photo taken by User:Mjanich in mid 2004 with a Sony DSC-707. See EXIF record for details.",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_River_Kwai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_over_River_Kwai.jpg",
+    "title": "Bridge over River Kwai.jpg"
+  },
+  "diamond-cave-khao-sok": {
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) \n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pra%20Kai%20Petch%20Cave%2020240520.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pra_Kai_Petch_Cave_20240520.jpg",
+    "title": "Pra Kai Petch Cave 20240520.jpg"
   },
   "diamond-muay-thai-phangan": {
     "author": "kallerna",
@@ -1055,6 +1351,30 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bungalow_in_Pai,_Thailand.JPG",
     "title": "Bungalow in Pai, Thailand.JPG"
   },
+  "dragon-crest-krabi": {
+    "author": "Stefan Fussan",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ngon%20Nak%20Nature%20Trail%20SF0001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngon_Nak_Nature_Trail_SF0001.jpg",
+    "title": "Ngon Nak Nature Trail SF0001.jpg"
+  },
+  "dusit-thani-krabi-beach-resort": {
+    "author": "Альберт Исмаилов",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B4%D0%B6%D1%83%D0%BD%D0%B3%D0%BB%D0%B8%28%D0%98%D1%81%D0%BC.%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82%29_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B4%D0%B6%D1%83%D0%BD%D0%B3%D0%BB%D0%B8(%D0%98%D1%81%D0%BC.%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82)_-_panoramio.jpg",
+    "title": "Вид на джунгли(Исм.Альберт) - panoramio.jpg"
+  },
+  "dusit-thani-laguna-phuket": {
+    "author": "F.J.OGALLAR",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Techo_de_hotel_Dusit_Thani_Laguna%2CPhuket_2009_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Techo_de_hotel_Dusit_Thani_Laguna,Phuket_2009_-_panoramio.jpg",
+    "title": "Techo de hotel Dusit Thani Laguna,Phuket 2009 - panoramio.jpg"
+  },
   "earth-tone-pai": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -1062,6 +1382,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%20near%20Mae%20Hong%20Son%2C%20Bridge%2C%20Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%20near%20Mae%20Hong%20Son%2C%20Bridge%2C%20Thailand.jpg",
     "title": "Pai River near Mae Hong Son, Bridge, Thailand.jpg"
+  },
+  "eco-inn-ubon-ratchathani": {
+    "author": "Ilya Plekhanov",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon_-_panoramio_%283%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubon_-_panoramio_(3).jpg",
+    "title": "Ubon - panoramio (3).jpg"
   },
   "efe-mediterranean-phi-phi": {
     "author": "Christophe95",
@@ -1247,6 +1575,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Lamai_Beach_(6217346513).jpg",
     "title": "Koh Samui, Lamai Beach (6217346513).jpg"
   },
+  "freedom-beach-tao": {
+    "author": "Fabio Achilli from Milano, Italy",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Freedom%20Beach%2C%20Koh%20Tao%20%2848109308363%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Freedom_Beach,_Koh_Tao_(48109308363).jpg",
+    "title": "Freedom Beach, Koh Tao (48109308363).jpg"
+  },
   "g-hua-hin": {
     "author": "Ahoerstemeier",
     "kind": "area",
@@ -1302,6 +1638,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nai%20Mueang%2C%20Mueang%20Nakhon%20Phanom%20District%2C%20Nakhon%20Phanom%2C%20Thailand%20-%20panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nai_Mueang,_Mueang_Nakhon_Phanom_District,_Nakhon_Phanom,_Thailand_-_panoramio.jpg",
     "title": "Nai Mueang, Mueang Nakhon Phanom District, Nakhon Phanom, Thailand - panoramio.jpg"
+  },
+  "grande-centre-point-terminal-21-bangkok": {
+    "author": "Wolfgang Weber",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Interieur_Terminal_21_In_Bangkok_%28211845895%29.jpeg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interieur_Terminal_21_In_Bangkok_(211845895).jpeg",
+    "title": "Interieur Terminal 21 In Bangkok (211845895).jpeg"
   },
   "granmonte": {
     "author": "Phong  Phat G",
@@ -1431,6 +1775,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_Koh_Rok_Yai_Thailand_Strand_(125164961).jpeg",
     "title": "Beach Koh Rok Yai Thailand Strand (125164961).jpeg"
   },
+  "hilton-hua-hin-resort-spa": {
+    "author": "Andreas Hörstemeier",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_hotels_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_hotels_-_panoramio.jpg",
+    "title": "Hua Hin hotels - panoramio.jpg"
+  },
   "hilton-pattaya": {
     "author": "Skaterlight2013",
     "kind": "exact",
@@ -1454,6 +1806,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Clock%20tower%20at%20Nakhon%20Phanom%20-%20panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_tower_at_Nakhon_Phanom_-_panoramio.jpg",
     "title": "Clock tower at Nakhon Phanom - panoramio.jpg"
+  },
+  "holiday-inn-resort-krabi-ao-nang": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_panorama_1.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_1.jpg",
+    "title": "Ao Nang beach panorama 1.jpg"
   },
   "holiday-inn-vana-nava": {
     "author": "Joe Desousa",
@@ -1503,6 +1863,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5189_Rooftop_bar_glowing_at_night_overlooking_the_glittering_cityscape_of_Pattaya.jpg",
     "title": "DFC 5189 Rooftop bar glowing at night overlooking the glittering cityscape of Pattaya.jpg"
   },
+  "hotel-indigo-bangkok-wireless-road": {
+    "author": "Hans-Jürgen Neubert",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Prada_Tower_View_to_Lumpini_BKK_001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prada_Tower_View_to_Lumpini_BKK_001.jpg",
+    "title": "Prada Tower View to Lumpini BKK 001.jpg"
+  },
   "hotel-labaris-khao-yai": {
     "author": "Phong  Phat G",
     "kind": "area",
@@ -1535,6 +1903,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Night_Market_01.jpg",
     "title": "Hua Hin Night Market 01.jpg"
   },
+  "hua-hin-railway-station": {
+    "author": "Iudexvivorum",
+    "kind": "exact",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua%20Hin%20Station%20-%202017-04-14%20%28028%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Station_-_2017-04-14_(028).jpg",
+    "title": "Hua Hin Station - 2017-04-14 (028).jpg"
+  },
   "huen-phen": {
     "author": "2ndoct",
     "kind": "area",
@@ -1566,6 +1942,38 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Asara_Hotel_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asara_Hotel_-_panoramio.jpg",
     "title": "Asara Hotel - panoramio.jpg"
+  },
+  "ibis-bangkok-siam": {
+    "author": "Masahiro Awatani",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%82%B5%E3%82%A4%E3%82%A2%E3%83%A0%E9%A7%85_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%82%B5%E3%82%A4%E3%82%A2%E3%83%A0%E9%A7%85_-_panoramio.jpg",
+    "title": "サイアム駅 - panoramio.jpg"
+  },
+  "ibis-hua-hin": {
+    "author": "Supercarwaar",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_of_Hua_Hin.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_of_Hua_Hin.JPG",
+    "title": "Beach of Hua Hin.JPG"
+  },
+  "ibis-phuket-patong": {
+    "author": "Dvanderven",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/PatongBeach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PatongBeach.jpg",
+    "title": "PatongBeach.jpg"
+  },
+  "ibis-samui-bophut": {
+    "author": "Harald Hoyer from Schwerin, Germany",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Waves_%282454644779%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waves_(2454644779).jpg",
+    "title": "Waves (2454644779).jpg"
   },
   "idyllic-lipe": {
     "author": "Philipp Schäufele - User: (WT-shared) Flip666 at wts wikivoyage",
@@ -1607,6 +2015,30 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nem_chua_nuong.JPG",
     "title": "Nem chua nuong.JPG"
   },
+  "intercontinental-khao-yai": {
+    "author": "mohigan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pong_Ta_Long%2C_Pak_Chong_District%2C_Nakhon_Ratchasima_30130%2C_Thailand_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pong_Ta_Long,_Pak_Chong_District,_Nakhon_Ratchasima_30130,_Thailand_-_panoramio.jpg",
+    "title": "Pong Ta Long, Pak Chong District, Nakhon Ratchasima 30130, Thailand - panoramio.jpg"
+  },
+  "intercontinental-pattaya-resort": {
+    "author": "baloun",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Na_Kluea%2C_Bang_Lamung_District%2C_Chon_Buri%2C_Thailand_-_panoramio_%2873%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Na_Kluea,_Bang_Lamung_District,_Chon_Buri,_Thailand_-_panoramio_(73).jpg",
+    "title": "Na Kluea, Bang Lamung District, Chon Buri, Thailand - panoramio (73).jpg"
+  },
+  "intercontinental-phuket-resort": {
+    "author": "Максим Улитин",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kammala%2C_Kathu_District%2C_Phuket%2C_Thailand_-_panoramio_%283%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kammala,_Kathu_District,_Phuket,_Thailand_-_panoramio_(3).jpg",
+    "title": "Kammala, Kathu District, Phuket, Thailand - panoramio (3).jpg"
+  },
   "israeli-house-phangan": {
     "author": "Per Meistrup",
     "kind": "area",
@@ -1646,6 +2078,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/KO_JABANG_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKO_JABANG_-_panoramio.jpg",
     "title": "KO JABANG - panoramio.jpg"
+  },
+  "jaffa-hummus-phangan": {
+    "author": "Nick Steemans",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/146-9%20Moo%206%20Tambon%20Ban%20Tai%2C%20Amphoe%20Ko%20Pha-ngan%2C%20Chang%20Wat%20Surat%20Thani%2084280%2C%20Thailand%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:146-9_Moo_6_Tambon_Ban_Tai,_Amphoe_Ko_Pha-ngan,_Chang_Wat_Surat_Thani_84280,_Thailand_-_panoramio.jpg",
+    "title": "146-9 Moo 6 Tambon Ban Tai, Amphoe Ko Pha-ngan, Chang Wat Surat Thani 84280, Thailand - panoramio.jpg"
   },
   "jamahkiri": {
     "author": "easy4444",
@@ -1719,6 +2159,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_road_between_the_rainforest.jpg",
     "title": "A road between the rainforest.jpg"
   },
+  "jw-marriott-khao-lak": {
+    "author": "Dirk Enthoven",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_sand_beach_khao_lak_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_sand_beach_khao_lak_-_panoramio.jpg",
+    "title": "White sand beach khao lak - panoramio.jpg"
+  },
+  "kacha-koh-chang": {
+    "author": "steste",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach_AT_LOW_WATER._JUNE_2008_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Sand_Beach_AT_LOW_WATER._JUNE_2008_-_panoramio.jpg",
+    "title": "White Sand Beach AT LOW WATER. JUNE 2008 - panoramio.jpg"
+  },
   "kaen-restaurant-khon-kaen": {
     "author": "Pinplaybloxorwiki",
     "kind": "area",
@@ -1734,6 +2190,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mekong%20near%20Kaeng%20Khut%20Khu.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mekong_near_Kaeng_Khut_Khu.jpg",
     "title": "Mekong near Kaeng Khut Khu.jpg"
+  },
+  "kaeng-tana-national-park": {
+    "author": "Donjiy",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DPP%200015-2.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DPP_0015-2.JPG",
+    "title": "DPP 0015-2.JPG"
   },
   "kai-bae-viewpoint": {
     "author": "kallerna",
@@ -1767,6 +2231,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_2094_Evening_buzz_at_a_busy_night_market_-_food_stalls_colorful_lights_and_people_strolling_through_the_crowded_aisle.jpg",
     "title": "DFC 2094 Evening buzz at a busy night market - food stalls colorful lights and people strolling through the crowded aisle.jpg"
   },
+  "kanchanaburi-war-cemetery": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kanchanaburi%20War%20Cemetery%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanchanaburi_War_Cemetery,_Thailand.jpg",
+    "title": "Kanchanaburi War Cemetery, Thailand.jpg"
+  },
+  "kantary-hotel-ayutthaya": {
+    "author": "Disapong Deeprom",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Yaichaimongkol_02.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Yaichaimongkol_02.jpg",
+    "title": "Wat Yaichaimongkol 02.jpg"
+  },
   "kantiang-bay": {
     "author": "Stefan Fussan",
     "kind": "exact",
@@ -1791,6 +2271,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kata_Beach.jpg",
     "title": "Kata Beach.jpg"
   },
+  "katathani-phuket-beach-resort": {
+    "author": "Tuderna",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kata_Noi_beach_%28%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%81%E0%B8%B0%E0%B8%95%E0%B8%B0%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2%29_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kata_Noi_beach_(%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%81%E0%B8%B0%E0%B8%95%E0%B8%B0%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2)_-_panoramio.jpg",
+    "title": "Kata Noi beach (หาดกะตะน้อย) - panoramio.jpg"
+  },
   "kc-grande-koh-chang": {
     "author": "Slyronit",
     "kind": "area",
@@ -1814,6 +2302,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Road%20behind%20Buriram%20train%20station%20in%20the%20morning.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_behind_Buriram_train_station_in_the_morning.jpg",
     "title": "Road behind Buriram train station in the morning.jpg"
+  },
+  "khao-lak-lam-ru-national-park": {
+    "author": "Sirapa Atikomchakorn",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/1066-khao-lak-lam-ru-national-park-01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1066-khao-lak-lam-ru-national-park-01.jpg",
+    "title": "1066-khao-lak-lam-ru-national-park-01.jpg"
   },
   "khao-soi-khun-yai": {
     "author": "Chainwit.",
@@ -1959,6 +2455,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lanta_Island_resort_-_panoramio.jpg",
     "title": "Lanta_Island_resort_-_panoramio.jpg"
   },
+  "klong-kloi-beach-koh-chang": {
+    "author": "MintJazzMania",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/ID%201045%20Klong%20Kloi%20Beach%2C%20Mu%20Ko%20Chang%20National%20Park%2C%20%E0%B8%AD%E0%B8%8A.%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87%20YMD%2020200212%20120252.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ID_1045_Klong_Kloi_Beach,_Mu_Ko_Chang_National_Park,_%E0%B8%AD%E0%B8%8A.%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87_YMD_20200212_120252.jpg",
+    "title": "ID 1045 Klong Kloi Beach, Mu Ko Chang National Park, อช.หมู่เกาะช้าง YMD 20200212 120252.jpg"
+  },
   "klong-plu-waterfall": {
     "author": "Serj Kras",
     "kind": "exact",
@@ -2007,6 +2511,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Night_techno_party,_dancing,_Koh_Chang,_Thailand.jpg",
     "title": "Night techno party, dancing, Koh Chang, Thailand.jpg"
   },
+  "koh-hin-ngam-lipe": {
+    "author": "tehjs",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/WELCOME%20TO%20KO%20HIN%20NGAM%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WELCOME_TO_KO_HIN_NGAM_-_panoramio.jpg",
+    "title": "WELCOME TO KO HIN NGAM - panoramio.jpg"
+  },
   "koh-kood-resort": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -2030,6 +2542,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_sand_of_koh_nang_yuan_island_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_sand_of_koh_nang_yuan_island_-_panoramio.jpg",
     "title": "White_sand_of_koh_nang_yuan_island_-_panoramio.jpg"
+  },
+  "koh-rok-koh-haa-lanta": {
+    "author": "dronepicr",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach%20koh%20rok%20yai%2C%20Thailand%20-%20Strand%20%2820102055926%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_koh_rok_yai,_Thailand_-_Strand_(20102055926).jpg",
+    "title": "Beach koh rok yai, Thailand - Strand (20102055926).jpg"
+  },
+  "koh-tao-montra-resort": {
+    "author": "Wikimedia Commons",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Tao_Mae_Haad_boats.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_boats.jpg",
+    "title": "Koh Tao Mae Haad boats.jpg"
+  },
+  "kokotel-khao-lak": {
+    "author": "Jmex",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khukkhak_beach_Khao_Lak.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khukkhak_beach_Khao_Lak.jpg",
+    "title": "Khukkhak beach Khao Lak.jpg"
   },
   "kood-divers": {
     "author": "Vyacheslav Argenberg",
@@ -2103,6 +2639,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:NAKLUA_BEACH_-_panoramio.jpg",
     "title": "NAKLUA BEACH - panoramio.jpg"
   },
+  "lanta-animal-welfare": {
+    "author": "Lamacchiacosta",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Klong%20khong%20beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klong_khong_beach.jpg",
+    "title": "Klong khong beach.jpg"
+  },
   "lanta-castaway": {
     "author": "Luděk Chmurovský",
     "kind": "area",
@@ -2118,6 +2662,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Andaman_Sea_from_Ko_Lanta_%2810%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andaman_Sea_from_Ko_Lanta_(10).jpg",
     "title": "Andaman Sea from Ko Lanta (10).jpg"
+  },
+  "lanta-miami-resort": {
+    "author": "Dronepicr",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_Thailand-7.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_Thailand-7.jpg",
+    "title": "Ko Lanta Thailand-7.jpg"
   },
   "lanta-old-town": {
     "author": "Stefan Fussan",
@@ -2135,6 +2687,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Lanta_Old_Town_-_Stadtansicht_-_0020.jpg",
     "title": "Ko Lanta - Lanta Old Town - Stadtansicht - 0020.jpg"
   },
+  "lard-yai-sunday-market-phuket": {
+    "author": "Slleong",
+    "kind": "area",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thalang%20Road%203.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thalang_Road_3.jpg",
+    "title": "Thalang Road 3.jpg"
+  },
   "layana-lanta": {
     "author": "Владимир Е",
     "kind": "area",
@@ -2142,6 +2702,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg",
     "title": "Long_Beach_-_Had_Phra_Ae_-_panoramio.jpg"
+  },
+  "le-charme-sukhothai-resort": {
+    "author": "Andromeda Oscar",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A7%E0%B8%B2%E0%B8%A2.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A7%E0%B8%B2%E0%B8%A2.JPG",
+    "title": "ปรางค์วัดศรีสวาย.JPG"
   },
   "le-meridien-chiang-rai": {
     "author": "cloud.shepherd",
@@ -2166,6 +2734,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mae_Lampan_canal_%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%A5%E0%B8%B3%E0%B8%9E%E0%B8%B1%E0%B8%99_%E0%B8%AA%E0%B8%B8%E0%B9%82%E0%B8%82%E0%B8%97%E0%B8%B1%E0%B8%A2_%282025%29_-_img_03.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae_Lampan_canal_%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%A5%E0%B8%B3%E0%B8%9E%E0%B8%B1%E0%B8%99_%E0%B8%AA%E0%B8%B8%E0%B9%82%E0%B8%82%E0%B8%97%E0%B8%B1%E0%B8%A2_(2025)_-_img_03.jpg",
     "title": "Mae Lampan canal แม่ลำพัน สุโขทัย (2025) - img 03.jpg"
+  },
+  "legendha-sukhothai-resort": {
+    "author": "Chaiyathat",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1_001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1_001.jpg",
+    "title": "วัดช้างล้อม 001.jpg"
   },
   "lets-relax-bar": {
     "author": "Kroisenbrunner",
@@ -2231,6 +2807,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacardifeeling-Koh_Chang.jpg",
     "title": "Bacardifeeling-Koh Chang.jpg"
   },
+  "long-beach-garden-hotel-pattaya": {
+    "author": "7777777kz",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Soi_Pho_Samphan%2C_Muang_Pattaya%2C_Amphoe_Bang_Lamung%2C_Chang_Wat_Chon_Buri_20150%2C_Thailand_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soi_Pho_Samphan,_Muang_Pattaya,_Amphoe_Bang_Lamung,_Chang_Wat_Chon_Buri_20150,_Thailand_-_panoramio.jpg",
+    "title": "Soi Pho Samphan, Muang Pattaya, Amphoe Bang Lamung, Chang Wat Chon Buri 20150, Thailand - panoramio.jpg"
+  },
   "long-beach-lanta": {
     "author": "Neitram",
     "kind": "area",
@@ -2279,6 +2863,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat%20noodles.jpg",
     "title": "Boat noodles.jpg"
   },
+  "mae-haad-koh-ma-phangan": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mae%20Haad%20Beach%20and%20Ko%20Ma.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae_Haad_Beach_and_Ko_Ma.jpg",
+    "title": "Mae Haad Beach and Ko Ma.jpg"
+  },
   "mae-haad-market": {
     "author": "Unknown",
     "kind": "area",
@@ -2294,6 +2886,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nai%20Mueang%2C%20Mueang%20Nakhon%20Phanom%20District%2C%20Nakhon%20Phanom%2C%20Thailand%20-%20panoramio%20%285%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nai_Mueang,_Mueang_Nakhon_Phanom_District,_Nakhon_Phanom,_Thailand_-_panoramio_(5).jpg",
     "title": "Nai Mueang, Mueang Nakhon Phanom District, Nakhon Phanom, Thailand - panoramio (5).jpg"
+  },
+  "mahanakhon-skywalk-bangkok": {
+    "author": "Tris_T7",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahanakhon%20Building%20%E0%B8%95%E0%B8%B6%E0%B8%81%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%20Photographed%20by%20Trisorn%20Triboon.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahanakhon_Building_%E0%B8%95%E0%B8%B6%E0%B8%81%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_Photographed_by_Trisorn_Triboon.JPG",
+    "title": "Mahanakhon Building ตึกมหานคร Photographed by Trisorn Triboon.JPG"
   },
   "mahane-yehuda-samui": {
     "author": "Fabio Achilli",
@@ -2343,6 +2943,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan_Faehre1.jpg",
     "title": "Koh_Phangan_Faehre1.jpg"
   },
+  "mandarin-oriental-bangkok": {
+    "author": "josef knecht",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/One_night_in_Bangkok_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:One_night_in_Bangkok_-_panoramio.jpg",
+    "title": "One night in Bangkok - panoramio.jpg"
+  },
+  "mango-bay-tao": {
+    "author": "ferda",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko%20Tao%2C%20Mango%20bay%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Mango_bay_-_panoramio.jpg",
+    "title": "Ko Tao, Mango bay - panoramio.jpg"
+  },
   "mark-house-kood": {
     "author": "josef knecht",
     "kind": "area",
@@ -2366,6 +2982,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Maya_Bay%2C_Thailand_by_Mike_Clegg_Photography.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maya_Bay%2C_Thailand_by_Mike_Clegg_Photography.jpg",
     "title": "Maya Bay, Thailand by Mike Clegg Photography.jpg"
+  },
+  "medee-koh-kood": {
+    "author": "Stéphane Bidouze",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khlong_Chao_Waterfall.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khlong_Chao_Waterfall.jpg",
+    "title": "Khlong Chao Waterfall.jpg"
   },
   "medijungle-krabi": {
     "author": "Vyacheslav Argenberg",
@@ -2391,6 +3015,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mae%20Kok%20River%20%2818805747125%29.jpg",
     "title": "Mae Kok River (18805747125).jpg"
   },
+  "memories-beach-bar-khao-lak": {
+    "author": "Abe Khao Lak",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Abraham%20bogerd%20-%20khao%20lak%20holiday%20-%20pakarang%20cape.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abraham_bogerd_-_khao_lak_holiday_-_pakarang_cape.jpg",
+    "title": "Abraham bogerd - khao lak holiday - pakarang cape.jpg"
+  },
   "mercy-hostel-chiang-rai": {
     "author": "Stefan Fussan",
     "kind": "area",
@@ -2406,6 +3038,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Night_Samui_Chaweng_2013_may_-_panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Night_Samui_Chaweng_2013_may_-_panoramio.jpg",
     "title": "Night Samui Chaweng 2013 may - panoramio.jpg"
+  },
+  "mida-resort-kanchanaburi": {
+    "author": "최광모 (Choe Kwangmo)",
+    "kind": "area",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_%EC%A0%9C16%EA%B8%B0_%EC%86%8C%EB%B0%A9%EA%B0%84%EB%B6%80%ED%9B%84%EB%B3%B4%EC%83%9D_%EC%9C%A4%EC%84%9D%EB%AF%BC%2C_%EA%B9%80%EC%98%81%EC%A7%84%2C_%EC%B5%9C%EA%B4%91%EB%AA%A8_%ED%95%98%EA%B3%84%ED%9C%B4%EA%B0%80_%EC%82%AC%EC%A7%84_224_Kwangmo%27s_iPhone.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_%EC%A0%9C16%EA%B8%B0_%EC%86%8C%EB%B0%A9%EA%B0%84%EB%B6%80%ED%9B%84%EB%B3%B4%EC%83%9D_%EC%9C%A4%EC%84%9D%EB%AF%BC,_%EA%B9%80%EC%98%81%EC%A7%84,_%EC%B5%9C%EA%B4%91%EB%AA%A8_%ED%95%98%EA%B3%84%ED%9C%B4%EA%B0%80_%EC%82%AC%EC%A7%84_224_Kwangmo%27s_iPhone.jpg",
+    "title": "2010년 8월 태국 제16기 소방간부후보생 윤석민, 김영진, 최광모 하계휴가 사진 224 Kwangmo's iPhone.jpg"
   },
   "midwinter-khao-yai": {
     "author": "Phong  Phat G",
@@ -2431,6 +3071,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg",
     "title": "Ban_Tai_Beach_Ko_Pha_Ngan_6.jpg"
   },
+  "mo-paeng-waterfall-pai": {
+    "author": "-1g",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mo%20Paeng%20waterfall%2C%20Pai%2C%20Mae%20Hong%20Son%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_waterfall,_Pai,_Mae_Hong_Son,_Thailand.jpg",
+    "title": "Mo Paeng waterfall, Pai, Mae Hong Son, Thailand.jpg"
+  },
+  "modena-by-fraser-buriram": {
+    "author": "Warawut Srisopark",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%82%E0%B8%94%E0%B8%87.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%82%E0%B8%94%E0%B8%87.JPG",
+    "title": "ปราสาทเขากระโดง.JPG"
+  },
   "monkey-beach-phi-phi": {
     "author": "Alexey Komarov",
     "kind": "exact",
@@ -2446,6 +3102,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_south_end_of_Sairee_beach,_Koh_Tao,_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_south_end_of_Sairee_beach,_Koh_Tao,_Thailand.jpg",
     "title": "The south end of Sairee beach, Koh Tao, Thailand.jpg"
+  },
+  "monsoon-valley-vineyard-hua-hin": {
+    "author": "josef knecht",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua%20Hin%20Hills%20Monsoon%20Valley%20Vineyard%20-%20panoramio%20-%20josef%20knecht.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Hills_Monsoon_Valley_Vineyard_-_panoramio_-_josef_knecht.jpg",
+    "title": "Hua Hin Hills Monsoon Valley Vineyard - panoramio - josef knecht.jpg"
+  },
+  "mora-boutique-hotel-chiang-rai": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Wat_Klang_Wiang_-_0005.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Klang_Wiang_-_0005.jpg",
+    "title": "Chiang Rai - Wat Klang Wiang - 0005.jpg"
+  },
+  "movenpick-siam-na-jomtien-pattaya": {
+    "author": "Drainmaster*",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya.A_View_From_Ambassador_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya.A_View_From_Ambassador_-_panoramio.jpg",
+    "title": "Pattaya.A View From Ambassador - panoramio.jpg"
   },
   "mr-ung-jeep-safari-samui": {
     "author": "yuichiro anazawa",
@@ -2478,6 +3158,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok_nightlife_at_Soi_Si_Lom_4_%282026%29_02.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_nightlife_at_Soi_Si_Lom_4_(2026)_02.jpg",
     "title": "Bangkok nightlife at Soi Si Lom 4 (2026) 02.jpg"
+  },
+  "na-muang-waterfall-samui": {
+    "author": "yeowatzup",
+    "kind": "exact",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nam%20Tok%20Na%20Muang%2C%20Ko%20Samui%2C%20Thailand%20%284570914278%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nam_Tok_Na_Muang,_Ko_Samui,_Thailand_(4570914278).jpg",
+    "title": "Nam Tok Na Muang, Ko Samui, Thailand (4570914278).jpg"
   },
   "naga-bar-samet": {
     "author": "Tomas Jancovic",
@@ -2591,6 +3279,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:201703291151b_P_Chiang_Mai,_City_Wall,_Chang_Phuak_Gate.jpg",
     "title": "201703291151b P Chiang Mai, City Wall, Chang Phuak Gate.jpg"
   },
+  "novotel-bangkok-platinum-pratunam": {
+    "author": "Mark Fischer",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/SaenSaepRiverBoat.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaenSaepRiverBoat.jpg",
+    "title": "SaenSaepRiverBoat.jpg"
+  },
   "ogen-hua-hin": {
     "author": "Orenrosenfeld",
     "kind": "area",
@@ -2622,6 +3318,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20River%20in%20Mae%20Hong%20Son%20District.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai%20River%20in%20Mae%20Hong%20Son%20District.jpg",
     "title": "Pai River in Mae Hong Son District.jpg"
+  },
+  "on-the-rocks-lipe": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh%20Lipe%20%28island%29%2C%20Tropical%20lagoon%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Lipe_(island),_Tropical_lagoon,_Thailand.jpg",
+    "title": "Koh Lipe (island), Tropical lagoon, Thailand.jpg"
   },
   "one-chun": {
     "author": "Vano111ru",
@@ -2662,6 +3366,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/1022_KhaoSokNationalPark_2.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:1022_KhaoSokNationalPark_2.jpg",
     "title": "1022 KhaoSokNationalPark 2.jpg"
+  },
+  "ozo-chaweng-samui": {
+    "author": "Wikimedia Commons",
+    "kind": "area",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaweng.jpg",
+    "title": "Chaweng.jpg"
   },
   "pai-canyon": {
     "author": "Sgroey",
@@ -2711,6 +3423,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADusk_at_Khlong_Phao_Beach%2C_Koh_Chang.jpg",
     "title": "Dusk at Khlong Phao Beach, Koh Chang.jpg"
   },
+  "pakasai-resort-krabi": {
+    "author": "kallerna",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_street_view.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_street_view.JPG",
+    "title": "Ao Nang street view.JPG"
+  },
   "panvaree-the-greenery": {
     "author": "Vyacheslav Argenberg",
     "kind": "exact",
@@ -2718,6 +3438,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheow%20Lan%20Lake%2C%20Floating%20house%2C%20Khao%20Sok%2C%20Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheow_Lan_Lake,_Floating_house,_Khao_Sok,_Thailand.jpg",
     "title": "Cheow Lan Lake, Floating house, Khao Sok, Thailand.jpg"
+  },
+  "panviman-resort-koh-phangan": {
+    "author": "kaaist",
+    "kind": "area",
+    "license": "CC0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Bottle_Beach%2C_Koh_Phangan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_to_Bottle_Beach,_Koh_Phangan.jpg",
+    "title": "View to Bottle Beach, Koh Phangan.jpg"
   },
   "papaya-mom-lipe": {
     "author": "Espen Skibbuvollen",
@@ -2751,6 +3479,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Thailand_Koh_Phi_Phi_%26_Lanta_scuba_diving3.jpg",
     "title": "2010 Thailand Koh Phi Phi & Lanta scuba diving3.jpg"
   },
+  "pattaya-floating-market": {
+    "author": "Jonashtand",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/202307%20Pattaya%20Floating%20Market%2001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:202307_Pattaya_Floating_Market_01.jpg",
+    "title": "202307 Pattaya Floating Market 01.jpg"
+  },
+  "pavilion-samui-villas-resort": {
+    "author": "Roma Neus",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Samui_2016%2C_march_-_panoramio_-_Roma_Neus_%285%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samui_2016,_march_-_panoramio_-_Roma_Neus_(5).jpg",
+    "title": "Samui 2016, march - panoramio - Roma Neus (5).jpg"
+  },
   "pawns-restaurant-khao-sok": {
     "author": "Roma Neus",
     "kind": "area",
@@ -2774,6 +3518,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Maha%20Wanaram%203.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Maha_Wanaram_3.jpg",
     "title": "Wat Maha Wanaram 3.jpg"
+  },
+  "pete-maze-khao-yai": {
+    "author": "Phong  Phat G",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khanong%20Phra%2C%20Pak%20Chong%20District%2C%20Nakhon%20Ratchasima%2030130%2C%20Thailand%20-%20panoramio%20%282%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khanong_Phra,_Pak_Chong_District,_Nakhon_Ratchasima_30130,_Thailand_-_panoramio_(2).jpg",
+    "title": "Khanong Phra, Pak Chong District, Nakhon Ratchasima 30130, Thailand - panoramio (2).jpg"
   },
   "pha-taem": {
     "author": "Henry_Flower (talk) (Uploads)",
@@ -2823,6 +3575,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suntonvijit_road_-_panoramio.jpg",
     "title": "Suntonvijit road - panoramio.jpg"
   },
+  "phi-phi-holiday-resort": {
+    "author": "天赋神韵",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E7%9A%AE%E7%9A%AE%E5%B2%9B%E7%9C%8B%E6%97%A5%E5%87%BA_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%9A%AE%E7%9A%AE%E5%B2%9B%E7%9C%8B%E6%97%A5%E5%87%BA_-_panoramio.jpg",
+    "title": "皮皮岛看日出 - panoramio.jpg"
+  },
   "phi-phi-natural-resort": {
     "author": "Christophe95",
     "kind": "area",
@@ -2870,6 +3630,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phraya%20Nakhon%20Cave%20Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phraya_Nakhon_Cave_Thailand.jpg",
     "title": "Phraya Nakhon Cave Thailand.jpg"
+  },
+  "phu-pha-man-national-park": {
+    "author": "Samornthip",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%A0%E0%B8%B9%E0%B8%9C%E0%B8%B2%E0%B8%A1%E0%B9%88%E0%B8%B2%E0%B8%99.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%A0%E0%B8%B9%E0%B8%9C%E0%B8%B2%E0%B8%A1%E0%B9%88%E0%B8%B2%E0%B8%99.jpg",
+    "title": "ภูผาม่าน.jpg"
   },
   "phu-phra-bat": {
     "author": "Paul Cornelis",
@@ -2967,6 +3735,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DZ3_0986_Night_market_scene_in_Pattaya_a_street_food_vendor_under_a_colorful_umbrella_serves_noodles_while_a_relaxed_customer_leans_back_in_a_plastic_chair_surrounded_by_low_tables_and_stools.jpg",
     "title": "DZ3 0986 Night market scene in Pattaya a street food vendor under a colorful umbrella serves noodles while a relaxed customer leans back in a plastic chair surrounded by low tables and stools.jpg"
   },
+  "pp-charlie-beach-resort": {
+    "author": "Tuderna",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_Bay_%28%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7_%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A1%29_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay_(%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7_%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A1)_-_panoramio.jpg",
+    "title": "Loh Dalum Bay (อ่าว โล๊ะดาลัม) - panoramio.jpg"
+  },
   "pp-princess-resort": {
     "author": "Krzysztof Golik",
     "kind": "area",
@@ -3015,6 +3791,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Krom_Luang_Prachaksinlapakhom_Monument_-_0006.jpg",
     "title": "Udon Thani - Krom Luang Prachaksinlapakhom Monument - 0006.jpg"
   },
+  "primo-piazza-khao-yai": {
+    "author": "Kleinhev",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao%20Yai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khao_Yai.jpg",
+    "title": "Khao Yai.jpg"
+  },
   "pullman-khon-kaen": {
     "author": "Rawipad C.KKU from Khon Kaen, Thailand",
     "kind": "area",
@@ -3022,6 +3806,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khon_Kaen_Skyline_%2825406353543%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khon_Kaen_Skyline_(25406353543).jpg",
     "title": "Khon Kaen Skyline (25406353543).jpg"
+  },
+  "puripai-villa-pai": {
+    "author": "::::=UT=::::",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%A2_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%A2_-_panoramio.jpg",
+    "title": "แม่น้ำปาย - panoramio.jpg"
   },
   "rachamankha": {
     "author": "Ong-ard architects",
@@ -3047,6 +3839,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railay_Beach_Limestone_Cliffs.jpg",
     "title": "Railay Beach Limestone Cliffs.jpg"
   },
+  "rajabhakti-park-hua-hin": {
+    "author": "josef knecht",
+    "kind": "exact",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rajabhakti%20Park%20Hua%20Hin%20-%20panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rajabhakti_Park_Hua_Hin_-_panoramio.jpg",
+    "title": "Rajabhakti Park Hua Hin - panoramio.jpg"
+  },
   "rajadamnern-stadium-bangkok": {
     "author": "DiverDave",
     "kind": "exact",
@@ -3062,6 +3862,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%205141%20Twilight%20on%20Pattaya%20Beach%20evening%20lights%20begin%20to%20glow%20as%20locals%20and%20visitors%20stroll%20the%20shoreline%20with%20the%20city%20skyline%20rising%20in%20the%20distance.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5141_Twilight_on_Pattaya_Beach_evening_lights_begin_to_glow_as_locals_and_visitors_stroll_the_shoreline_with_the_city_skyline_rising_in_the_distance.jpg",
     "title": "DFC 5141 Twilight on Pattaya Beach evening lights begin to glow as locals and visitors stroll the shoreline with the city skyline rising in the distance.jpg"
+  },
+  "rambuttri-village-hotel-bangkok": {
+    "author": "Ian Gratton from Sutton-n-Craven, North Yorkshire, England",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/River_boat_landing_stage_%288278412795%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:River_boat_landing_stage_(8278412795).jpg",
+    "title": "River boat landing stage (8278412795).jpg"
   },
   "ramkhamhaeng-museum": {
     "author": "Chainwit.",
@@ -3086,6 +3894,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Railay_Beach_5.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg",
     "title": "Railay Beach 5.jpg"
+  },
+  "real-rocks-climbing-railay": {
+    "author": "Krzysztof Golik",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Boats%20at%20Rai%20Leh.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boats_at_Rai_Leh.jpg",
+    "title": "Boats at Rai Leh.jpg"
   },
   "red-brick-jeep": {
     "author": "Vyacheslav Argenberg",
@@ -3143,6 +3959,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:201303311401a_Andaman_Princess_Resort_%26_Spa.jpg",
     "title": "201303311401a Andaman Princess Resort & Spa.jpg"
   },
+  "riverside-cottages-khao-sok": {
+    "author": "Roma Neus",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Sok%2C_2014_December_-_panoramio_%2822%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khao_Sok,_2014_December_-_panoramio_(22).jpg",
+    "title": "Khao Sok, 2014 December - panoramio (22).jpg"
+  },
   "rock-and-treehouse-resort": {
     "author": "Roma Neus",
     "kind": "area",
@@ -3183,6 +4007,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_people_at_808_Nightclub,_Bangkok,_Thailand.jpg",
     "title": "Beautiful people at 808 Nightclub, Bangkok, Thailand.jpg"
   },
+  "royal-lanta-resort-spa": {
+    "author": "Rushen",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Roof_-_Ko_Lanta_-_Thailand_%2812221615415%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roof_-_Ko_Lanta_-_Thailand_(12221615415).jpg",
+    "title": "Roof - Ko Lanta - Thailand (12221615415).jpg"
+  },
   "ruen-mai-krabi": {
     "author": "Luděk Chmurovský",
     "kind": "area",
@@ -3215,6 +4047,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKoh_Chang_%28White_Sand_Beach%29_-_panoramio.jpg",
     "title": "Koh Chang (White Sand Beach) - panoramio.jpg"
   },
+  "sai-daeng-resort-koh-tao": {
+    "author": "Dirk Enthoven",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Tao%2C_Ko_Pha-ngan_District%2C_Surat_Thani%2C_Thailand_-_panoramio_%2812%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Ko_Pha-ngan_District,_Surat_Thani,_Thailand_-_panoramio_(12).jpg",
+    "title": "Ko Tao, Ko Pha-ngan District, Surat Thani, Thailand - panoramio (12).jpg"
+  },
   "sai-kaew-beach": {
     "author": "Jtorquy",
     "kind": "exact",
@@ -3246,6 +4086,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sai%20Yok%20Noi%20Waterfall%20-%20Sai%20Yok%20National%20Park.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sai%20Yok%20Noi%20Waterfall%20-%20Sai%20Yok%20National%20Park.jpg",
     "title": "Sai Yok Noi Waterfall - Sai Yok National Park.jpg"
+  },
+  "sai-yok-yai-waterfall-kanchanaburi": {
+    "author": "Ananda",
+    "kind": "area",
+    "license": "Public domain",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sai%20Yok%20Yai%20Lek%20Waterfall%20-%20Sai%20Yok%20National%20Park.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sai_Yok_Yai_Lek_Waterfall_-_Sai_Yok_National_Park.jpg",
+    "title": "Sai Yok Yai Lek Waterfall - Sai Yok National Park.jpg"
   },
   "saii-phi-phi-island-village": {
     "author": "Christophe95",
@@ -3303,6 +4151,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand_koh_lanta_ban_saladan.jpg",
     "title": "Thailand_koh_lanta_ban_saladan.jpg"
   },
+  "salak-khok-gondola-koh-chang": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh%20Wai%2C%20Thailand%2C%20Mu%20Ko%20Chang%20National%20Park.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Wai,_Thailand,_Mu_Ko_Chang_National_Park.jpg",
+    "title": "Koh Wai, Thailand, Mu Ko Chang National Park.jpg"
+  },
   "sam-phan-bok": {
     "author": "Iamnexstep",
     "kind": "exact",
@@ -3318,6 +4174,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Samet_Beach,_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Samet_Beach,_Thailand.jpg",
     "title": "Ko Samet Beach, Thailand.jpg"
+  },
+  "samed-tamarind-samet": {
+    "author": "harryhenri",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samet_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samet_-_panoramio.jpg",
+    "title": "Koh Samet - panoramio.jpg"
+  },
+  "samed-villa-samet": {
+    "author": "Pinochet68",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phe%2C_Mueang_Rayong_District%2C_Rayong%2C_Thailand_-_panoramio_-_Pinochet68.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phe,_Mueang_Rayong_District,_Rayong,_Thailand_-_panoramio_-_Pinochet68.jpg",
+    "title": "Phe, Mueang Rayong District, Rayong, Thailand - panoramio - Pinochet68.jpg"
   },
   "samet-divers": {
     "author": "Bjørn Erik Pedersen",
@@ -3374,6 +4246,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Champon_-_panoramio_-_fisher0528_%281%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Champon_-_panoramio_-_fisher0528_(1).jpg",
     "title": "Champon - panoramio - fisher0528 (1).jpg"
+  },
+  "sangkhalok-museum-sukhothai": {
+    "author": "Chainwit.",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangkok%20NatMu%20-%20Siamese%20ceramics%20%282022%29%20-%20si%20satchanalai%20sangkhalok.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangkok_NatMu_-_Siamese_ceramics_(2022)_-_si_satchanalai_sangkhalok.jpg",
+    "title": "Bangkok NatMu - Siamese ceramics (2022) - si satchanalai sangkhalok.jpg"
   },
   "santhiya-chang": {
     "author": "Slyronit",
@@ -3439,6 +4319,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_0884_Crispy_fries_and_golden_schnitzel_served_with_tangy_coleslaw_a_lemon_wedge_and_savory_gravy_on_the_side.jpg",
     "title": "DFC 0884 Crispy fries and golden schnitzel served with tangy coleslaw a lemon wedge and savory gravy on the side.jpg"
   },
+  "shangri-la-chiang-mai": {
+    "author": "MikSed",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Si_Don_Chai_%2820260428193926%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Si_Don_Chai_(20260428193926).jpg",
+    "title": "Wat Si Don Chai (20260428193926).jpg"
+  },
   "shantaa-koh-kood": {
     "author": "Stéphane Bidouze",
     "kind": "area",
@@ -3462,6 +4350,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%205160%20Night%20markets%20come%20alive%20along%20Pattaya%20beachfront%20-%20food%20stalls%20shoppers%20and%20neon%20lights%20lining%20the%20promenade%20in%20Nong%20Pla%20Lai.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5160_Night_markets_come_alive_along_Pattaya_beachfront_-_food_stalls_shoppers_and_neon_lights_lining_the_promenade_in_Nong_Pla_Lai.jpg",
     "title": "DFC 5160 Night markets come alive along Pattaya beachfront - food stalls shoppers and neon lights lining the promenade in Nong Pla Lai.jpg"
+  },
+  "shilat-avenue-pattaya": {
+    "author": "PattayaPatrol",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DFC%205497%20Strolling%20along%20Pattaya%20Beach%20as%20palms%20frame%20the%20skyline%20and%20the%20PATTAYA%20sign%20on%20the%20distant%20hill.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_5497_Strolling_along_Pattaya_Beach_as_palms_frame_the_skyline_and_the_PATTAYA_sign_on_the_distant_hill.jpg",
+    "title": "DFC 5497 Strolling along Pattaya Beach as palms frame the skyline and the PATTAYA sign on the distant hill.jpg"
+  },
+  "shipudei-babi-phangan": {
+    "author": "Robert Nyman",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh%20Phangan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Phangan.jpg",
+    "title": "Koh Phangan.jpg"
   },
   "shipudei-babi-samui": {
     "author": "Per Meistrup",
@@ -3679,6 +4583,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayutthaya%20Wat%20Chaiwatthanaram%201.jpg",
     "title": "Ayutthaya Wat Chaiwatthanaram 1.jpg"
   },
+  "sunday-walking-street-chiang-mai": {
+    "author": "Chainwit.",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Mai%20-%20Tha%20Phae%20Gate%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%81%E0%B8%9E%20%282026%29%20-%20IMG%2004.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Tha_Phae_Gate_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%81%E0%B8%9E_(2026)_-_IMG_04.jpg",
+    "title": "Chiang Mai - Tha Phae Gate ประตูท่าแพ (2026) - IMG 04.jpg"
+  },
   "sunee-grand-ubon": {
     "author": "JAMRAT",
     "kind": "area",
@@ -3686,6 +4598,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5%20Ubonratchathani%20By%20HS3CMI%20-%20panoramio%20-%20JAMRAT.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5_Ubonratchathani_By_HS3CMI_-_panoramio_-_JAMRAT.jpg",
     "title": "เทศบาลนครอุบลราชธานี Ubonratchathani By HS3CMI - panoramio - JAMRAT.jpg"
+  },
+  "suneta-hostel-chiangkhan": {
+    "author": "::::=UT=::::",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/THE_ROYAL_CHIANGKHAN_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:THE_ROYAL_CHIANGKHAN_-_panoramio.jpg",
+    "title": "THE ROYAL CHIANGKHAN - panoramio.jpg"
   },
   "sunrise-beach-lipe": {
     "author": "WIL",
@@ -3710,6 +4630,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_at_Koh_Lipe%2C_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASunset_at_Koh_Lipe%2C_Thailand.jpg",
     "title": "Sunset at Koh Lipe, Thailand.jpg"
+  },
+  "surin-islands-khao-lak": {
+    "author": "The Cosmonaut",
+    "kind": "exact",
+    "license": "CC BY-SA 2.5 ca",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Moken%20Village.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moken_Village.jpg",
+    "title": "Moken Village.jpg"
   },
   "taboon-phangan": {
     "author": "Christian Fernandez Gamio",
@@ -3775,6 +4703,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand-Burma%20Railway%20Centre%20mosaic.jpg",
     "title": "Thailand-Burma Railway Centre mosaic.jpg"
   },
+  "tham-luang-cave-chiang-rai": {
+    "author": "Taweetham",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tham%20Luang%20-%20inside%20%28cropped%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tham_Luang_-_inside_(cropped).jpg",
+    "title": "Tham Luang - inside (cropped).jpg"
+  },
   "thames-valley-khao-yai": {
     "author": "Piyatad",
     "kind": "area",
@@ -3791,6 +4727,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKo_Chang%2C_Ko_Chang_District%2C_Trat%2C_Thailand_-_panoramio_%2860%29.jpg",
     "title": "Ko Chang, Ko Chang District, Trat, Thailand - panoramio (60).jpg"
   },
+  "than-sadet-waterfall-phangan": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Than%20Sadet%20Waterfall.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Than_Sadet_Waterfall.jpg",
+    "title": "Than Sadet Waterfall.jpg"
+  },
   "tharaburi-sukhothai": {
     "author": "Adam Jones from Kelowna, BC, Canada",
     "kind": "area",
@@ -3806,6 +4750,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20Ubonratchathani%20By%20HS3CMI%20-%20panoramio%20-%20JAMRAT.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_Ubonratchathani_By_HS3CMI_-_panoramio_-_JAMRAT.jpg",
     "title": "View Ubonratchathani By HS3CMI - panoramio - JAMRAT.jpg"
+  },
+  "the-legend-chiang-rai": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Wat_Klang_Wiang_-_0008.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Klang_Wiang_-_0008.jpg",
+    "title": "Chiang Rai - Wat Klang Wiang - 0008.jpg"
+  },
+  "the-pannarai-hotel-udon": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_Krom_Luang_Prachaksinlapakhom_Monument_-_0002.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Krom_Luang_Prachaksinlapakhom_Monument_-_0002.jpg",
+    "title": "Udon Thani - Krom Luang Prachaksinlapakhom Monument - 0002.jpg"
   },
   "the-river-hotel-np": {
     "author": "Vyacheslav Argenberg",
@@ -3847,6 +4807,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centara_Villas_Phuket_Hotel_-_panoramio.jpg",
     "title": "Centara Villas Phuket Hotel - panoramio.jpg"
   },
+  "the-standard-hua-hin": {
+    "author": "Michael Coghlan from Adelaide, Australia",
+    "kind": "area",
+    "license": "CC BY-SA 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HTMS_Chik_%28YO_842%29_Hua_Hin_Thailand_%2818155925029%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HTMS_Chik_(YO_842)_Hua_Hin_Thailand_(18155925029).jpg",
+    "title": "HTMS Chik (YO 842) Hua Hin Thailand (18155925029).jpg"
+  },
   "theppahrak-hostel-khaolak": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -3887,6 +4855,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_in_Thong_Sala.jpg",
     "title": "Road in Thong Sala.jpg"
   },
+  "thung-si-mueang-night-market-ubon": {
+    "author": "Christophe95",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon%20Ratchathani%20night%20market.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubon_Ratchathani_night_market.jpg",
+    "title": "Ubon Ratchathani night market.jpg"
+  },
   "thung-si-mueang-park": {
     "author": "PhiPhiUbon",
     "kind": "exact",
@@ -3894,6 +4870,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Closeup%20of%20Wat%20Phra%20That%20Nong%20Bua%20in%20Ubon%20Ratchathani%20Candle%20Festival%20-%20July%202026.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Closeup_of_Wat_Phra_That_Nong_Bua_in_Ubon_Ratchathani_Candle_Festival_-_July_2026.jpg",
     "title": "Closeup of Wat Phra That Nong Bua in Ubon Ratchathani Candle Festival - July 2026.jpg"
+  },
+  "tiffanys-show-pattaya": {
+    "author": "Joachim Lutz",
+    "kind": "area",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/20190404%20Pattaya%20%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190404_Pattaya_(1).jpg",
+    "title": "20190404 Pattaya (1).jpg"
   },
   "tiger-atv-lanta": {
     "author": "Krzysztof Golik",
@@ -3919,6 +4903,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muay_Thai_high_kick.jpg",
     "title": "Muay Thai high kick.jpg"
   },
+  "time-for-lime-lanta": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko%20Lanta%20-%20Klong%20Khong%20Beach%20-%200019.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Klong_Khong_Beach_-_0019.jpg",
+    "title": "Ko Lanta - Klong Khong Beach - 0019.jpg"
+  },
   "ting-tong": {
     "author": "Vyacheslav Argenberg",
     "kind": "area",
@@ -3926,6 +4918,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DJ_party_at_night%2C_Koh_Chang%2C_Thailand.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DJ_party_at_night,_Koh_Chang,_Thailand.jpg",
     "title": "DJ party at night, Koh Chang, Thailand.jpg"
+  },
+  "tinkerbell-koh-kood": {
+    "author": "josef knecht",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Kut%2C_Klong_Chao_Waterfall_-_panoramio_%281%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Kut,_Klong_Chao_Waterfall_-_panoramio_(1).jpg",
+    "title": "Ko Kut, Klong Chao Waterfall - panoramio (1).jpg"
   },
   "tohsang-ubon": {
     "author": "Oatz",
@@ -3967,6 +4967,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:DFC_2592_Crowded_indoor_night_market_with_rows_of_food_stalls_and_diners_under_a_high_green_roof_illuminated_sign_reading_TON_TANN_above_the_scene.jpg",
     "title": "DFC 2592 Crowded indoor night market with rows of food stalls and diners under a high green roof illuminated sign reading TON TANN above the scene.jpg"
   },
+  "tree-house-khao-sok": {
+    "author": "Roma Neus",
+    "kind": "area",
+    "license": "CC BY 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Surat_Thani%2C_December_2014_-_panoramio_%284%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surat_Thani,_December_2014_-_panoramio_(4).jpg",
+    "title": "Surat Thani, December 2014 - panoramio (4).jpg"
+  },
+  "tree-top-adventure-koh-chang": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh%20Chang%2C%20Thailand%2C%20Sunset%20at%20Lonely%20Beach.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_Sunset_at_Lonely_Beach.jpg",
+    "title": "Koh Chang, Thailand, Sunset at Lonely Beach.jpg"
+  },
   "trisara": {
     "author": "Phong Phat G",
     "kind": "area",
@@ -3991,6 +5007,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi,_Ko_Lanta_Yai,_Pla%C5%BCa_Klong_Khong_(16).jpg",
     "title": "2016 Prowincja Krabi, Ko Lanta Yai, Plaża Klong Khong (16).jpg"
   },
+  "two-huts-pai": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pai%20countryside%202%2C%20Thailand.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pai_countryside_2,_Thailand.jpg",
+    "title": "Pai countryside 2, Thailand.jpg"
+  },
+  "u-chiang-mai": {
+    "author": "Takeaway",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010_1128_Wat_Phantao.JPG?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_1128_Wat_Phantao.JPG",
+    "title": "2010 1128 Wat Phantao.JPG"
+  },
   "u-inchantree": {
     "author": "PumpkinSky",
     "kind": "area",
@@ -3998,6 +5030,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_on_the_River_Kwai_-_tourist_plaza.JPG?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_on_the_River_Kwai_-_tourist_plaza.JPG",
     "title": "Bridge on the River Kwai - tourist plaza.JPG"
+  },
+  "u-khao-yai": {
+    "author": "Piyatad",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Khaoyai%2C_resort_-_panoramio.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Khaoyai,_resort_-_panoramio.jpg",
+    "title": "Chateau de Khaoyai, resort - panoramio.jpg"
   },
   "ubolratana-dam": {
     "author": "Sahapat Su",
@@ -4039,6 +5079,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lap_mu_isan.JPG",
     "title": "Lap mu isan.JPG"
   },
+  "udon-thani-city-museum": {
+    "author": "Don Ramey Logan",
+    "kind": "area",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Muang%20Udon%20Thani%20Museum%20by%20Don%20Ramey%20Logan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muang_Udon_Thani_Museum_by_Don_Ramey_Logan.jpg",
+    "title": "Muang Udon Thani Museum by Don Ramey Logan.jpg"
+  },
   "unni-phi-phi": {
     "author": "Diego Delso",
     "kind": "area",
@@ -4054,6 +5102,22 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach-Boheme%20-%20panoramio.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach-Boheme_-_panoramio.jpg",
     "title": "Beach-Boheme - panoramio.jpg"
+  },
+  "vela-dhi-nakhon-phanom": {
+    "author": "Rak-Tai",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Mahathat_%28%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Mahathat_(%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8).jpg",
+    "title": "Wat Mahathat (วัดมหาธาตุ).jpg"
+  },
+  "vela-dhi-udon-thani": {
+    "author": "Stefan Fussan",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_Clock_Roundabout_-_0002.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Clock_Roundabout_-_0002.jpg",
+    "title": "Udon Thani - Clock Roundabout - 0002.jpg"
   },
   "vt-nam-nueng-udon": {
     "author": "Stefan Fussan",
@@ -4103,6 +5167,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:02f-Wat%20Chaiwatthanaram%20%28NgnL%29-08789.jpg",
     "title": "02f-Wat Chaiwatthanaram (NgnL)-08789.jpg"
   },
+  "wat-chalong-phuket": {
+    "author": "CEphoto, Uwe Aranas",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phuket%20Thailand%20Wat-Chalong-01.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phuket_Thailand_Wat-Chalong-01.jpg",
+    "title": "Phuket Thailand Wat-Chalong-01.jpg"
+  },
+  "wat-chedi-luang-chiang-mai": {
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) \n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Chedi%20Luang%20stupa%20%28I%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang_stupa_(I).jpg",
+    "title": "Wat Chedi Luang stupa (I).jpg"
+  },
   "wat-huay-pla-kang": {
     "author": "Chainwit.",
     "kind": "exact",
@@ -4111,6 +5191,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang%20Rai%20-%20Wat%20Huay%20Pla%20Kang%20%282026%29%20-%20img%2005.jpg",
     "title": "Chiang Rai - Wat Huay Pla Kang (2026) - img 05.jpg"
   },
+  "wat-maha-that-chiang-khan": {
+    "author": "Wikimedia Commons",
+    "kind": "area",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang%20Khan.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Khan.jpg",
+    "title": "Chiang Khan.jpg"
+  },
   "wat-mahathat-ayutthaya": {
     "author": "Diego Delso",
     "kind": "exact",
@@ -4118,6 +5206,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20Mahathat%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2006.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo%20Mahathat%2C%20Ayutthaya%2C%20Tailandia%2C%202013-08-23%2C%20DD%2006.jpg",
     "title": "Templo Mahathat, Ayutthaya, Tailandia, 2013-08-23, DD 06.jpg"
+  },
+  "wat-mahathat-sukhothai": {
+    "author": "Douglas Perkins",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Mahathat%2001.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Mahathat_01.jpg",
+    "title": "Wat Mahathat 01.jpg"
   },
   "wat-nong-wang": {
     "author": "View2545",
@@ -4143,6 +5239,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat%20Phanan%20Choeng%202019-01-15.jpg",
     "title": "Wat Phanan Choeng 2019-01-15.jpg"
   },
+  "wat-pho-bangkok": {
+    "author": "Wolfgang Holzem / https://ehalal.io/",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Reclining%20Buddha%20statue%20of%20Wat%20Pho2.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reclining_Buddha_statue_of_Wat_Pho2.jpg",
+    "title": "Reclining Buddha statue of Wat Pho2.jpg"
+  },
+  "wat-phothisomphon-udon": {
+    "author": "Stefan Fussan",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon%20Thani%20-%20Wat%20Pothisompon%20-%200010.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Wat_Pothisompon_-_0010.jpg",
+    "title": "Udon Thani - Wat Pothisompon - 0010.jpg"
+  },
   "wat-phra-kaew": {
     "author": "D.Alyoshin",
     "kind": "exact",
@@ -4150,6 +5262,30 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Palace_Bangkok.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Palace_Bangkok.jpg",
     "title": "Grand Palace Bangkok.jpg"
+  },
+  "wat-phra-kaew-chiang-rai": {
+    "author": "User: (WT-shared) Robertpba at  wts wikivoyage",
+    "kind": "exact",
+    "license": "CC BY-SA 1.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Phra%20Kaeo%20Chiang%20Rai.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Kaeo_Chiang_Rai.jpg",
+    "title": "Wat Phra Kaeo Chiang Rai.jpg"
+  },
+  "wat-phra-si-sanphet-ayutthaya": {
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) \n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Three%20Chedi%28s%29%20of%20Wat%20Phra%20Si%20Sanphet.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_Chedi(s)_of_Wat_Phra_Si_Sanphet.jpg",
+    "title": "Three Chedi(s) of Wat Phra Si Sanphet.jpg"
+  },
+  "wat-phra-singh-chiang-mai": {
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) \n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Phra%20Sing%2C%20Chiang%20Mai%20%28I%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Sing,_Chiang_Mai_(I).jpg",
+    "title": "Wat Phra Sing, Chiang Mai (I).jpg"
   },
   "wat-phra-that-nong-bua": {
     "author": "Tontan.monthakan",
@@ -4167,6 +5303,22 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phra_That_Phanom_01.jpg",
     "title": "Phra That Phanom 01.jpg"
   },
+  "wat-plai-laem-samui": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Plai%20Laem%2008.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Plai_Laem_08.jpg",
+    "title": "Wat Plai Laem 08.jpg"
+  },
+  "wat-ratchaburana-ayutthaya": {
+    "author": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author and may send me a message.  (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) \n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "kind": "exact",
+    "license": "CC BY 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phra%20Prang%20of%20Wat%20Ratchaburana%20%28Ayutthaya%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phra_Prang_of_Wat_Ratchaburana_(Ayutthaya).jpg",
+    "title": "Phra Prang of Wat Ratchaburana (Ayutthaya).jpg"
+  },
   "wat-rong-khun": {
     "author": "JJ Harrison (https://www.jjharrison.com.au/)",
     "kind": "exact",
@@ -4182,6 +5334,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20bleu%20Wat%20Rong%20Suea%20Ten%202.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple%20bleu%20Wat%20Rong%20Suea%20Ten%202.jpg",
     "title": "Temple bleu Wat Rong Suea Ten 2.jpg"
+  },
+  "wat-sa-si-sukhothai": {
+    "author": "Rennboot",
+    "kind": "exact",
+    "license": "CC BY-SA 3.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Sa%20Si%20EastView.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Sa_Si_EastView.jpg",
+    "title": "Wat Sa Si EastView.jpg"
   },
   "wat-saphan-hin": {
     "author": "Chaiyathat",
@@ -4214,6 +5374,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sinrinthorn_temple.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinrinthorn_temple.jpg",
     "title": "Sinrinthorn temple.jpg"
+  },
+  "wat-tha-khok-chiang-khan": {
+    "author": "Christophe95",
+    "kind": "exact",
+    "license": "CC BY-SA 4.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat%20Tha%20Khrok.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Tha_Khrok.jpg",
+    "title": "Wat Tha Khrok.jpg"
   },
   "wat-tham-sua-kanchanaburi": {
     "author": "กสิณธร ราชโอรส",
@@ -4279,6 +5447,14 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Why_not_bar%2C_Ko_Lanta_Yai%2C_April%2C_2018.jpg",
     "title": "Why_not_bar,_Ko_Lanta_Yai,_April,_2018.jpg"
   },
+  "winkks-beach-club-koh-samet": {
+    "author": "Adam",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise%20on%20Hat%20Saikaew%2C%20Koh%20Samet.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_on_Hat_Saikaew,_Koh_Samet.jpg",
+    "title": "Sunrise on Hat Saikaew, Koh Samet.jpg"
+  },
   "with-a-view-chiang-khan": {
     "author": "Charin ninsu",
     "kind": "area",
@@ -4310,6 +5486,14 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2815%29.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan%2C_Ko_Lanta_District%2C_Krabi%2C_Thailand_-_panoramio_%2815%29.jpg",
     "title": "Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(15).jpg"
+  },
+  "yun-lai-viewpoint-pai": {
+    "author": "Visions of Domino",
+    "kind": "area",
+    "license": "CC BY 2.0",
+    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun%20Lai%20Viewpoint%2C%20Pai%20%2823300293593%29.jpg?width=720",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yun_Lai_Viewpoint,_Pai_(23300293593).jpg",
+    "title": "Yun Lai Viewpoint, Pai (23300293593).jpg"
   },
   "zaatar-phuket": {
     "author": "Mohammad Shad Siddiqui",
@@ -4358,613 +5542,5 @@
     "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Thailand-Leo-Beer.jpg?width=720",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thailand-Leo-Beer.jpg",
     "title": "Thailand-Leo-Beer.jpg"
-  },
-  "mandarin-oriental-bangkok": {
-    "author": "josef knecht",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/One_night_in_Bangkok_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:One_night_in_Bangkok_-_panoramio.jpg",
-    "title": "One night in Bangkok - panoramio.jpg"
-  },
-  "novotel-bangkok-platinum-pratunam": {
-    "author": "Mark Fischer",
-    "kind": "area",
-    "license": "CC BY-SA 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/SaenSaepRiverBoat.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaenSaepRiverBoat.jpg",
-    "title": "SaenSaepRiverBoat.jpg"
-  },
-  "ibis-bangkok-siam": {
-    "author": "Masahiro Awatani",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%82%B5%E3%82%A4%E3%82%A2%E3%83%A0%E9%A7%85_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%82%B5%E3%82%A4%E3%82%A2%E3%83%A0%E9%A7%85_-_panoramio.jpg",
-    "title": "サイアム駅 - panoramio.jpg"
-  },
-  "hotel-indigo-bangkok-wireless-road": {
-    "author": "Hans-Jürgen Neubert",
-    "kind": "area",
-    "license": "CC BY 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Prada_Tower_View_to_Lumpini_BKK_001.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prada_Tower_View_to_Lumpini_BKK_001.jpg",
-    "title": "Prada Tower View to Lumpini BKK 001.jpg"
-  },
-  "rambuttri-village-hotel-bangkok": {
-    "author": "Ian Gratton from Sutton-n-Craven, North Yorkshire, England",
-    "kind": "area",
-    "license": "CC BY 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/River_boat_landing_stage_%288278412795%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:River_boat_landing_stage_(8278412795).jpg",
-    "title": "River boat landing stage (8278412795).jpg"
-  },
-  "grande-centre-point-terminal-21-bangkok": {
-    "author": "Wolfgang Weber",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Interieur_Terminal_21_In_Bangkok_%28211845895%29.jpeg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interieur_Terminal_21_In_Bangkok_(211845895).jpeg",
-    "title": "Interieur Terminal 21 In Bangkok (211845895).jpeg"
-  },
-  "anantara-chiang-mai-resort": {
-    "author": "康非字典 at Wu Wikipedia",
-    "kind": "area",
-    "license": "Public domain",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gate_for_a_chinese_Temple_in_Chiang_Mai.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_for_a_chinese_Temple_in_Chiang_Mai.jpg",
-    "title": "Gate for a chinese Temple in Chiang Mai.jpg"
-  },
-  "shangri-la-chiang-mai": {
-    "author": "MikSed",
-    "kind": "area",
-    "license": "CC BY-SA 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Si_Don_Chai_%2820260428193926%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Si_Don_Chai_(20260428193926).jpg",
-    "title": "Wat Si Don Chai (20260428193926).jpg"
-  },
-  "u-chiang-mai": {
-    "author": "Takeaway",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010_1128_Wat_Phantao.JPG?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_1128_Wat_Phantao.JPG",
-    "title": "2010 1128 Wat Phantao.JPG"
-  },
-  "de-lanna-hotel-chiang-mai": {
-    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hor_Trai%2C_Wat_Phra_Singh_-_Chiang_Ma.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hor_Trai,_Wat_Phra_Singh_-_Chiang_Ma.jpg",
-    "title": "Hor Trai, Wat Phra Singh - Chiang Ma.jpg"
-  },
-  "art-mai-gallery-nimman-chiang-mai": {
-    "author": "Daibo Taku",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Su_Thep%2C_Mueang_Chiang_Mai_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%2815%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Su_Thep,_Mueang_Chiang_Mai_District,_Chiang_Mai,_Thailand_-_panoramio_(15).jpg",
-    "title": "Su Thep, Mueang Chiang Mai District, Chiang Mai, Thailand - panoramio (15).jpg"
-  },
-  "amari-phuket": {
-    "author": "Roma Neus",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D1%82%D0%BE%D0%BD%D0%B3%2C_%D0%9F%D1%85%D1%83%D0%BA%D0%B5%D1%82_%D0%BC%D0%B0%D1%80%D1%82_2013_-_panoramio_%282%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%82%D0%BE%D0%BD%D0%B3,_%D0%9F%D1%85%D1%83%D0%BA%D0%B5%D1%82_%D0%BC%D0%B0%D1%80%D1%82_2013_-_panoramio_(2).jpg",
-    "title": "Патонг, Пхукет март 2013 - panoramio (2).jpg"
-  },
-  "ibis-phuket-patong": {
-    "author": "Dvanderven",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/PatongBeach.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PatongBeach.jpg",
-    "title": "PatongBeach.jpg"
-  },
-  "katathani-phuket-beach-resort": {
-    "author": "Tuderna",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kata_Noi_beach_%28%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%81%E0%B8%B0%E0%B8%95%E0%B8%B0%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2%29_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kata_Noi_beach_(%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%81%E0%B8%B0%E0%B8%95%E0%B8%B0%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2)_-_panoramio.jpg",
-    "title": "Kata Noi beach (หาดกะตะน้อย) - panoramio.jpg"
-  },
-  "centara-karon-resort-phuket": {
-    "author": "Mikhail Deynekin",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Karon_Beach_Sunset_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karon_Beach_Sunset_-_panoramio.jpg",
-    "title": "Karon Beach Sunset - panoramio.jpg"
-  },
-  "intercontinental-phuket-resort": {
-    "author": "Максим Улитин",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kammala%2C_Kathu_District%2C_Phuket%2C_Thailand_-_panoramio_%283%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kammala,_Kathu_District,_Phuket,_Thailand_-_panoramio_(3).jpg",
-    "title": "Kammala, Kathu District, Phuket, Thailand - panoramio (3).jpg"
-  },
-  "dusit-thani-laguna-phuket": {
-    "author": "F.J.OGALLAR",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Techo_de_hotel_Dusit_Thani_Laguna%2CPhuket_2009_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Techo_de_hotel_Dusit_Thani_Laguna,Phuket_2009_-_panoramio.jpg",
-    "title": "Techo de hotel Dusit Thani Laguna,Phuket 2009 - panoramio.jpg"
-  },
-  "ozo-chaweng-samui": {
-    "author": "Wikimedia Commons",
-    "kind": "area",
-    "license": "Public domain",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaweng.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaweng.jpg",
-    "title": "Chaweng.jpg"
-  },
-  "ibis-samui-bophut": {
-    "author": "Harald Hoyer from Schwerin, Germany",
-    "kind": "area",
-    "license": "CC BY-SA 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Waves_%282454644779%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waves_(2454644779).jpg",
-    "title": "Waves (2454644779).jpg"
-  },
-  "anantara-bophut-koh-samui": {
-    "author": "Thajsko",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Bo_Phut_-_P%C5%99%C3%ADstav_Bo_Phut_-_panoramio.jpg",
-    "title": "Port of Bo Phut - Přístav Bo Phut - panoramio.jpg"
-  },
-  "pavilion-samui-villas-resort": {
-    "author": "Roma Neus",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Samui_2016%2C_march_-_panoramio_-_Roma_Neus_%285%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samui_2016,_march_-_panoramio_-_Roma_Neus_(5).jpg",
-    "title": "Samui 2016, march - panoramio - Roma Neus (5).jpg"
-  },
-  "amari-koh-samui": {
-    "author": "fisher0528",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samui_-_panoramio_-_fisher0528.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui_-_panoramio_-_fisher0528.jpg",
-    "title": "Koh Samui - panoramio - fisher0528.jpg"
-  },
-  "intercontinental-pattaya-resort": {
-    "author": "baloun",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Na_Kluea%2C_Bang_Lamung_District%2C_Chon_Buri%2C_Thailand_-_panoramio_%2873%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Na_Kluea,_Bang_Lamung_District,_Chon_Buri,_Thailand_-_panoramio_(73).jpg",
-    "title": "Na Kluea, Bang Lamung District, Chon Buri, Thailand - panoramio (73).jpg"
-  },
-  "movenpick-siam-na-jomtien-pattaya": {
-    "author": "Drainmaster*",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pattaya.A_View_From_Ambassador_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya.A_View_From_Ambassador_-_panoramio.jpg",
-    "title": "Pattaya.A View From Ambassador - panoramio.jpg"
-  },
-  "long-beach-garden-hotel-pattaya": {
-    "author": "7777777kz",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Soi_Pho_Samphan%2C_Muang_Pattaya%2C_Amphoe_Bang_Lamung%2C_Chang_Wat_Chon_Buri_20150%2C_Thailand_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soi_Pho_Samphan,_Muang_Pattaya,_Amphoe_Bang_Lamung,_Chang_Wat_Chon_Buri_20150,_Thailand_-_panoramio.jpg",
-    "title": "Soi Pho Samphan, Muang Pattaya, Amphoe Bang Lamung, Chang Wat Chon Buri 20150, Thailand - panoramio.jpg"
-  },
-  "d-varee-jomtien-beach-pattaya": {
-    "author": "Jonathanfv",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_Thunderstorm.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_Thunderstorm.jpg",
-    "title": "Beach Thunderstorm.jpg"
-  },
-  "dusit-thani-krabi-beach-resort": {
-    "author": "Альберт Исмаилов",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B4%D0%B6%D1%83%D0%BD%D0%B3%D0%BB%D0%B8%28%D0%98%D1%81%D0%BC.%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82%29_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B4%D0%B6%D1%83%D0%BD%D0%B3%D0%BB%D0%B8(%D0%98%D1%81%D0%BC.%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82)_-_panoramio.jpg",
-    "title": "Вид на джунгли(Исм.Альберт) - panoramio.jpg"
-  },
-  "holiday-inn-resort-krabi-ao-nang": {
-    "author": "kallerna",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_beach_panorama_1.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_beach_panorama_1.jpg",
-    "title": "Ao Nang beach panorama 1.jpg"
-  },
-  "pakasai-resort-krabi": {
-    "author": "kallerna",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ao_Nang_street_view.JPG?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ao_Nang_street_view.JPG",
-    "title": "Ao Nang street view.JPG"
-  },
-  "hilton-hua-hin-resort-spa": {
-    "author": "Andreas Hörstemeier",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hua_Hin_hotels_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hua_Hin_hotels_-_panoramio.jpg",
-    "title": "Hua Hin hotels - panoramio.jpg"
-  },
-  "the-standard-hua-hin": {
-    "author": "Michael Coghlan from Adelaide, Australia",
-    "kind": "area",
-    "license": "CC BY-SA 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/HTMS_Chik_%28YO_842%29_Hua_Hin_Thailand_%2818155925029%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HTMS_Chik_(YO_842)_Hua_Hin_Thailand_(18155925029).jpg",
-    "title": "HTMS Chik (YO 842) Hua Hin Thailand (18155925029).jpg"
-  },
-  "ibis-hua-hin": {
-    "author": "Supercarwaar",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach_of_Hua_Hin.JPG?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_of_Hua_Hin.JPG",
-    "title": "Beach of Hua Hin.JPG"
-  },
-  "panviman-resort-koh-phangan": {
-    "author": "kaaist",
-    "kind": "area",
-    "license": "CC0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Bottle_Beach%2C_Koh_Phangan.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_to_Bottle_Beach,_Koh_Phangan.jpg",
-    "title": "View to Bottle Beach, Koh Phangan.jpg"
-  },
-  "buri-rasa-village-phangan": {
-    "author": "ElGrafitto",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pla%C5%BCa_Baan_Thong.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pla%C5%BCa_Baan_Thong.jpg",
-    "title": "Plaża Baan Thong.jpg"
-  },
-  "koh-tao-montra-resort": {
-    "author": "Wikimedia Commons",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Tao_Mae_Haad_boats.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Tao_Mae_Haad_boats.jpg",
-    "title": "Koh Tao Mae Haad boats.jpg"
-  },
-  "sai-daeng-resort-koh-tao": {
-    "author": "Dirk Enthoven",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Tao%2C_Ko_Pha-ngan_District%2C_Surat_Thani%2C_Thailand_-_panoramio_%2812%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Ko_Pha-ngan_District,_Surat_Thani,_Thailand_-_panoramio_(12).jpg",
-    "title": "Ko Tao, Ko Pha-ngan District, Surat Thani, Thailand - panoramio (12).jpg"
-  },
-  "phi-phi-holiday-resort": {
-    "author": "天赋神韵",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E7%9A%AE%E7%9A%AE%E5%B2%9B%E7%9C%8B%E6%97%A5%E5%87%BA_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%9A%AE%E7%9A%AE%E5%B2%9B%E7%9C%8B%E6%97%A5%E5%87%BA_-_panoramio.jpg",
-    "title": "皮皮岛看日出 - panoramio.jpg"
-  },
-  "pp-charlie-beach-resort": {
-    "author": "Tuderna",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Loh_Dalum_Bay_%28%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7_%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A1%29_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loh_Dalum_Bay_(%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7_%E0%B9%82%E0%B8%A5%E0%B9%8A%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A1)_-_panoramio.jpg",
-    "title": "Loh Dalum Bay (อ่าว โล๊ะดาลัม) - panoramio.jpg"
-  },
-  "royal-lanta-resort-spa": {
-    "author": "Rushen",
-    "kind": "area",
-    "license": "CC BY-SA 2.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Roof_-_Ko_Lanta_-_Thailand_%2812221615415%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roof_-_Ko_Lanta_-_Thailand_(12221615415).jpg",
-    "title": "Roof - Ko Lanta - Thailand (12221615415).jpg"
-  },
-  "lanta-miami-resort": {
-    "author": "Dronepicr",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Lanta_Thailand-7.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_Thailand-7.jpg",
-    "title": "Ko Lanta Thailand-7.jpg"
-  },
-  "mora-boutique-hotel-chiang-rai": {
-    "author": "Stefan Fussan",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Wat_Klang_Wiang_-_0005.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Klang_Wiang_-_0005.jpg",
-    "title": "Chiang Rai - Wat Klang Wiang - 0005.jpg"
-  },
-  "the-legend-chiang-rai": {
-    "author": "Stefan Fussan",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiang_Rai_-_Wat_Klang_Wiang_-_0008.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Klang_Wiang_-_0008.jpg",
-    "title": "Chiang Rai - Wat Klang Wiang - 0008.jpg"
-  },
-  "b2-pai-premier-resort": {
-    "author": "Boonchai C",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Action_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Action_-_panoramio.jpg",
-    "title": "Action - panoramio.jpg"
-  },
-  "puripai-villa-pai": {
-    "author": "::::=UT=::::",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%A2_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%A2_-_panoramio.jpg",
-    "title": "แม่น้ำปาย - panoramio.jpg"
-  },
-  "kantary-hotel-ayutthaya": {
-    "author": "Disapong Deeprom",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Yaichaimongkol_02.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Yaichaimongkol_02.jpg",
-    "title": "Wat Yaichaimongkol 02.jpg"
-  },
-  "centara-ayutthaya": {
-    "author": "Disapong Deeprom",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Yaichaimongkol_04.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Yaichaimongkol_04.jpg",
-    "title": "Wat Yaichaimongkol 04.jpg"
-  },
-  "dheva-mantra-resort-kanchanaburi": {
-    "author": "Photo taken by User:Mjanich in mid 2004 with a Sony DSC-707. See EXIF record for details.",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_River_Kwai.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_over_River_Kwai.jpg",
-    "title": "Bridge over River Kwai.jpg"
-  },
-  "mida-resort-kanchanaburi": {
-    "author": "최광모 (Choe Kwangmo)",
-    "kind": "area",
-    "license": "CC0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_%EC%A0%9C16%EA%B8%B0_%EC%86%8C%EB%B0%A9%EA%B0%84%EB%B6%80%ED%9B%84%EB%B3%B4%EC%83%9D_%EC%9C%A4%EC%84%9D%EB%AF%BC%2C_%EA%B9%80%EC%98%81%EC%A7%84%2C_%EC%B5%9C%EA%B4%91%EB%AA%A8_%ED%95%98%EA%B3%84%ED%9C%B4%EA%B0%80_%EC%82%AC%EC%A7%84_224_Kwangmo%27s_iPhone.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010%EB%85%84_8%EC%9B%94_%ED%83%9C%EA%B5%AD_%EC%A0%9C16%EA%B8%B0_%EC%86%8C%EB%B0%A9%EA%B0%84%EB%B6%80%ED%9B%84%EB%B3%B4%EC%83%9D_%EC%9C%A4%EC%84%9D%EB%AF%BC,_%EA%B9%80%EC%98%81%EC%A7%84,_%EC%B5%9C%EA%B4%91%EB%AA%A8_%ED%95%98%EA%B3%84%ED%9C%B4%EA%B0%80_%EC%82%AC%EC%A7%84_224_Kwangmo%27s_iPhone.jpg",
-    "title": "2010년 8월 태국 제16기 소방간부후보생 윤석민, 김영진, 최광모 하계휴가 사진 224 Kwangmo's iPhone.jpg"
-  },
-  "intercontinental-khao-yai": {
-    "author": "mohigan",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pong_Ta_Long%2C_Pak_Chong_District%2C_Nakhon_Ratchasima_30130%2C_Thailand_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pong_Ta_Long,_Pak_Chong_District,_Nakhon_Ratchasima_30130,_Thailand_-_panoramio.jpg",
-    "title": "Pong Ta Long, Pak Chong District, Nakhon Ratchasima 30130, Thailand - panoramio.jpg"
-  },
-  "u-khao-yai": {
-    "author": "Piyatad",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Khaoyai%2C_resort_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Khaoyai,_resort_-_panoramio.jpg",
-    "title": "Chateau de Khaoyai, resort - panoramio.jpg"
-  },
-  "legendha-sukhothai-resort": {
-    "author": "Chaiyathat",
-    "kind": "area",
-    "license": "CC BY-SA 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1_001.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%8A%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1_001.jpg",
-    "title": "วัดช้างล้อม 001.jpg"
-  },
-  "le-charme-sukhothai-resort": {
-    "author": "Andromeda Oscar",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A7%E0%B8%B2%E0%B8%A2.JPG?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%A7%E0%B8%B2%E0%B8%A2.JPG",
-    "title": "ปรางค์วัดศรีสวาย.JPG"
-  },
-  "kacha-koh-chang": {
-    "author": "steste",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Sand_Beach_AT_LOW_WATER._JUNE_2008_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Sand_Beach_AT_LOW_WATER._JUNE_2008_-_panoramio.jpg",
-    "title": "White Sand Beach AT LOW WATER. JUNE 2008 - panoramio.jpg"
-  },
-  "alina-grande-koh-chang": {
-    "author": "steste",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Chang_roads_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Chang_roads_-_panoramio.jpg",
-    "title": "Ko Chang roads - panoramio.jpg"
-  },
-  "tinkerbell-koh-kood": {
-    "author": "josef knecht",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Kut%2C_Klong_Chao_Waterfall_-_panoramio_%281%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko_Kut,_Klong_Chao_Waterfall_-_panoramio_(1).jpg",
-    "title": "Ko Kut, Klong Chao Waterfall - panoramio (1).jpg"
-  },
-  "medee-koh-kood": {
-    "author": "Stéphane Bidouze",
-    "kind": "area",
-    "license": "CC BY-SA 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khlong_Chao_Waterfall.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khlong_Chao_Waterfall.jpg",
-    "title": "Khlong Chao Waterfall.jpg"
-  },
-  "samed-villa-samet": {
-    "author": "Pinochet68",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Phe%2C_Mueang_Rayong_District%2C_Rayong%2C_Thailand_-_panoramio_-_Pinochet68.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phe,_Mueang_Rayong_District,_Rayong,_Thailand_-_panoramio_-_Pinochet68.jpg",
-    "title": "Phe, Mueang Rayong District, Rayong, Thailand - panoramio - Pinochet68.jpg"
-  },
-  "samed-tamarind-samet": {
-    "author": "harryhenri",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Koh_Samet_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samet_-_panoramio.jpg",
-    "title": "Koh Samet - panoramio.jpg"
-  },
-  "ananya-lipe": {
-    "author": "Espen Skibbuvollen",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Art_Garden_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Art_Garden_-_panoramio.jpg",
-    "title": "Art Garden - panoramio.jpg"
-  },
-  "cabana-lipe": {
-    "author": "Dirk Enthoven",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Unnamed_Road%2C_Tambon_Ko_Tarutao%2C_Amphoe_Mueang_Satun%2C_Chang_Wat_Satun_91000%2C_Thailand_-_panoramio_%282%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unnamed_Road,_Tambon_Ko_Tarutao,_Amphoe_Mueang_Satun,_Chang_Wat_Satun_91000,_Thailand_-_panoramio_(2).jpg",
-    "title": "Unnamed Road, Tambon Ko Tarutao, Amphoe Mueang Satun, Chang Wat Satun 91000, Thailand - panoramio (2).jpg"
-  },
-  "jw-marriott-khao-lak": {
-    "author": "Dirk Enthoven",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/White_sand_beach_khao_lak_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_sand_beach_khao_lak_-_panoramio.jpg",
-    "title": "White sand beach khao lak - panoramio.jpg"
-  },
-  "kokotel-khao-lak": {
-    "author": "Jmex",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khukkhak_beach_Khao_Lak.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khukkhak_beach_Khao_Lak.jpg",
-    "title": "Khukkhak beach Khao Lak.jpg"
-  },
-  "tree-house-khao-sok": {
-    "author": "Roma Neus",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Surat_Thani%2C_December_2014_-_panoramio_%284%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surat_Thani,_December_2014_-_panoramio_(4).jpg",
-    "title": "Surat Thani, December 2014 - panoramio (4).jpg"
-  },
-  "riverside-cottages-khao-sok": {
-    "author": "Roma Neus",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Sok%2C_2014_December_-_panoramio_%2822%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khao_Sok,_2014_December_-_panoramio_(22).jpg",
-    "title": "Khao Sok, 2014 December - panoramio (22).jpg"
-  },
-  "modena-by-fraser-buriram": {
-    "author": "Warawut Srisopark",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%82%E0%B8%94%E0%B8%87.JPG?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%97%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%82%E0%B8%94%E0%B8%87.JPG",
-    "title": "ปราสาทเขากระโดง.JPG"
-  },
-  "best-western-royal-buriram": {
-    "author": "Thanapas.som",
-    "kind": "area",
-    "license": "CC BY-SA 4.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Romburi_park_in_the_evening_2018.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romburi_park_in_the_evening_2018.jpg",
-    "title": "Romburi park in the evening 2018.jpg"
-  },
-  "centara-ubon": {
-    "author": "JAMRAT",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View_ningth_Zaap_Soi_9_Ubonratchathani_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_ningth_Zaap_Soi_9_Ubonratchathani_-_panoramio.jpg",
-    "title": "View ningth Zaap Soi 9 Ubonratchathani - panoramio.jpg"
-  },
-  "eco-inn-ubon-ratchathani": {
-    "author": "Ilya Plekhanov",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubon_-_panoramio_%283%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubon_-_panoramio_(3).jpg",
-    "title": "Ubon - panoramio (3).jpg"
-  },
-  "the-pannarai-hotel-udon": {
-    "author": "Stefan Fussan",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_Krom_Luang_Prachaksinlapakhom_Monument_-_0002.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Krom_Luang_Prachaksinlapakhom_Monument_-_0002.jpg",
-    "title": "Udon Thani - Krom Luang Prachaksinlapakhom Monument - 0002.jpg"
-  },
-  "vela-dhi-udon-thani": {
-    "author": "Stefan Fussan",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Udon_Thani_-_Clock_Roundabout_-_0002.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udon_Thani_-_Clock_Roundabout_-_0002.jpg",
-    "title": "Udon Thani - Clock Roundabout - 0002.jpg"
-  },
-  "avani-khon-kaen": {
-    "author": "NaruponOat",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Night_%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Night_%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg",
-    "title": "Night ขอนแก่น - panoramio.jpg"
-  },
-  "b2-khon-kaen-premier": {
-    "author": "CHAMRAT CHAROENKHET",
-    "kind": "area",
-    "license": "CC BY 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99_-_panoramio.jpg",
-    "title": "จังหวัดขอนแก่น - panoramio.jpg"
-  },
-  "vela-dhi-nakhon-phanom": {
-    "author": "Rak-Tai",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wat_Mahathat_%28%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%29.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Mahathat_(%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8).jpg",
-    "title": "Wat Mahathat (วัดมหาธาตุ).jpg"
-  },
-  "chewa-khong-nakhon-phanom": {
-    "author": "::::=UT=::::",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Saint_Anna_Nong_Saeng_%2C_%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96%E0%B9%8C%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B2_%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%AA%E0%B8%87_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anna_Nong_Saeng_,_%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96%E0%B9%8C%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%9A%E0%B8%B8%E0%B8%8D%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B2_%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%AA%E0%B8%87_-_panoramio.jpg",
-    "title": "Church of Saint Anna Nong Saeng , โบสถ์นักบุญอันนา หนองแสง - panoramio.jpg"
-  },
-  "suneta-hostel-chiangkhan": {
-    "author": "::::=UT=::::",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/THE_ROYAL_CHIANGKHAN_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:THE_ROYAL_CHIANGKHAN_-_panoramio.jpg",
-    "title": "THE ROYAL CHIANGKHAN - panoramio.jpg"
-  },
-  "chic-chiangkhan-hotel": {
-    "author": "::::=UT=::::",
-    "kind": "area",
-    "license": "CC BY-SA 3.0",
-    "remoteUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87_-Public_Park_%40Chiang_Khan_-_panoramio.jpg?width=720",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87_-Public_Park_@Chiang_Khan_-_panoramio.jpg",
-    "title": "เชียงคานที่สวนริมแม่น้ำโขง -Public Park @Chiang Khan - panoramio.jpg"
   }
 }

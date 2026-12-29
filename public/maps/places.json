@@ -1,2486 +1,2774 @@
 {
-  "anantara-hua-hin": {
-    "x": 0.34028,
-    "y": 0.52158
-  },
-  "bans-diving-resort": {
-    "x": 0.32683,
-    "y": 0.65126
-  },
-  "belle-villa-pai": {
-    "x": 0.18302,
-    "y": 0.15417
-  },
-  "dewa-koh-chang": {
-    "x": 0.58215,
-    "y": 0.54723
-  },
-  "hilton-pattaya": {
-    "x": 0.4356,
-    "y": 0.50156
-  },
-  "137-pillars": {
-    "x": 0.24156,
-    "y": 0.18567
-  },
-  "rachamankha": {
-    "x": 0.23943,
-    "y": 0.18583
-  },
-  "pai-village": {
-    "x": 0.18316,
-    "y": 0.15457
-  },
-  "capella-bangkok": {
-    "x": 0.39798,
-    "y": 0.45932
-  },
-  "the-siam": {
-    "x": 0.39721,
-    "y": 0.45631
-  },
-  "ariyasom": {
-    "x": 0.40071,
-    "y": 0.4581
-  },
-  "four-seasons-samui": {
-    "x": 0.33645,
-    "y": 0.67929
-  },
-  "library-samui": {
-    "x": 0.35099,
-    "y": 0.68088
-  },
-  "trisara": {
-    "x": 0.16641,
-    "y": 0.75956
-  },
-  "the-slate": {
-    "x": 0.1682,
-    "y": 0.75656
-  },
-  "rayavadee": {
-    "x": 0.22422,
-    "y": 0.76075
-  },
-  "phulay-bay": {
-    "x": 0.22279,
-    "y": 0.75915
-  },
-  "hyatt-hua-hin": {
-    "x": 0.34047,
-    "y": 0.52067
-  },
-  "jamahkiri": {
-    "x": 0.32965,
-    "y": 0.65196
-  },
-  "santhiya-chang": {
-    "x": 0.58042,
-    "y": 0.54532
-  },
-  "khao-soi-khun-yai": {
-    "x": 0.23966,
-    "y": 0.1854
-  },
-  "huen-phen": {
-    "x": 0.23978,
-    "y": 0.18578
-  },
-  "sp-chicken": {
-    "x": 0.23955,
-    "y": 0.1862
-  },
-  "nas-kitchen": {
-    "x": 0.18306,
-    "y": 0.15452
-  },
-  "jay-fai": {
-    "x": 0.39698,
-    "y": 0.45769
-  },
-  "thipsamai": {
-    "x": 0.397,
-    "y": 0.45767
-  },
-  "err-bangkok": {
-    "x": 0.39632,
-    "y": 0.45784
-  },
-  "dining-on-the-rocks": {
-    "x": 0.34764,
-    "y": 0.67962
-  },
-  "fishermans-samui": {
-    "x": 0.34776,
-    "y": 0.67969
-  },
-  "raya-phuket": {
-    "x": 0.17769,
-    "y": 0.76739
-  },
-  "one-chun": {
-    "x": 0.17777,
-    "y": 0.76736
-  },
-  "ruen-mai-krabi": {
-    "x": 0.2227,
-    "y": 0.75964
-  },
-  "lets-sea-hua-hin": {
-    "x": 0.34032,
-    "y": 0.52143
-  },
-  "barracuda-tao": {
-    "x": 0.32666,
-    "y": 0.65198
-  },
-  "chow-lay-chang": {
-    "x": 0.58144,
-    "y": 0.55207
-  },
-  "mum-aroi": {
-    "x": 0.43645,
-    "y": 0.50017
-  },
-  "chabad-khao-san": {
-    "x": 0.39622,
-    "y": 0.45721
-  },
-  "j-cafe-bangkok": {
-    "x": 0.40322,
-    "y": 0.45891
-  },
-  "j-deli-bangkok": {
-    "x": 0.40331,
-    "y": 0.45894
-  },
-  "chabad-chiang-mai": {
-    "x": 0.241,
-    "y": 0.18614
-  },
-  "chabad-pai": {
-    "x": 0.18279,
-    "y": 0.15442
-  },
-  "kosher-place-phuket": {
-    "x": 0.16816,
-    "y": 0.76692
-  },
-  "zaatar-phuket": {
-    "x": 0.16824,
-    "y": 0.76689
-  },
-  "sitra-samui": {
-    "x": 0.35108,
-    "y": 0.6811
-  },
-  "baracha-samui": {
-    "x": 0.34762,
-    "y": 0.67971
-  },
-  "pomodoro-samui": {
-    "x": 0.34795,
-    "y": 0.67977
-  },
-  "israeli-house-phangan": {
-    "x": 0.35141,
-    "y": 0.67352
-  },
-  "hillel-krabi": {
-    "x": 0.22289,
-    "y": 0.75951
-  },
-  "sanctuary-phangan": {
-    "x": 0.34973,
-    "y": 0.67262
-  },
-  "phangan-beach-kitchen": {
-    "x": 0.34422,
-    "y": 0.67165
-  },
-  "teens-of-thailand": {
-    "x": 0.3975,
-    "y": 0.45836
-  },
-  "bamboo-bar": {
-    "x": 0.39804,
-    "y": 0.45923
-  },
-  "north-gate-jazz": {
-    "x": 0.2397,
-    "y": 0.18539
-  },
-  "zoe-in-yellow": {
-    "x": 0.2403,
-    "y": 0.18573
-  },
-  "dont-cry-pai": {
-    "x": 0.18312,
-    "y": 0.15459
-  },
-  "coco-tams": {
-    "x": 0.34735,
-    "y": 0.67955
-  },
-  "ark-bar": {
-    "x": 0.35104,
-    "y": 0.6812
-  },
-  "baba-nest": {
-    "x": 0.17943,
-    "y": 0.77154
-  },
-  "catch-beach": {
-    "x": 0.16797,
-    "y": 0.7616
-  },
-  "hilltop-aonang": {
-    "x": 0.22246,
-    "y": 0.75984
-  },
-  "choppers-tao": {
-    "x": 0.32685,
-    "y": 0.65135
-  },
-  "ting-tong": {
-    "x": 0.58092,
-    "y": 0.55034
-  },
-  "horizon-pattaya": {
-    "x": 0.43615,
-    "y": 0.50123
-  },
-  "lets-relax-bar": {
-    "x": 0.34036,
-    "y": 0.52112
-  },
-  "route-66": {
-    "x": 0.40426,
-    "y": 0.45754
-  },
-  "onyx-bangkok": {
-    "x": 0.4042,
-    "y": 0.45759
-  },
-  "warm-up-cafe": {
-    "x": 0.23771,
-    "y": 0.18516
-  },
-  "illuzion-phuket": {
-    "x": 0.16828,
-    "y": 0.76699
-  },
-  "green-mango": {
-    "x": 0.35093,
-    "y": 0.681
-  },
-  "pai-circus": {
-    "x": 0.1832,
-    "y": 0.15463
-  },
-  "chang-club-krabi": {
-    "x": 0.2226,
-    "y": 0.75975
-  },
-  "lotus-tao": {
-    "x": 0.32679,
-    "y": 0.65129
-  },
-  "koh-chang-late": {
-    "x": 0.58084,
-    "y": 0.5504
-  },
-  "riverie-chiang-rai": {
-    "x": 0.3267,
-    "y": 0.12557
-  },
-  "chivit-thamma-da": {
-    "x": 0.32685,
-    "y": 0.12422
-  },
-  "chiang-rai-night-bazaar": {
-    "x": 0.32723,
-    "y": 0.12425
-  },
-  "riverie-spa": {
-    "x": 0.32667,
-    "y": 0.12558
-  },
-  "tharaburi-sukhothai": {
-    "x": 0.31398,
-    "y": 0.28224
-  },
-  "chopper-sukhothai": {
-    "x": 0.32636,
-    "y": 0.28275
-  },
-  "sukhothai-night-market": {
-    "x": 0.32643,
-    "y": 0.28281
-  },
-  "legendha-spa": {
-    "x": 0.32621,
-    "y": 0.28248
-  },
-  "sala-ayutthaya": {
-    "x": 0.4043,
-    "y": 0.42569
-  },
-  "ban-watcharachai": {
-    "x": 0.40476,
-    "y": 0.42474
-  },
-  "ayutthaya-night-market": {
-    "x": 0.40453,
-    "y": 0.42546
-  },
-  "sala-spa-ayutthaya": {
-    "x": 0.40428,
-    "y": 0.4257
-  },
-  "u-inchantree": {
-    "x": 0.29462,
-    "y": 0.44236
-  },
-  "blue-rice-kanchanaburi": {
-    "x": 0.29611,
-    "y": 0.44315
-  },
-  "kanchanaburi-night-market": {
-    "x": 0.29647,
-    "y": 0.44329
-  },
-  "inchantree-spa": {
-    "x": 0.2946,
-    "y": 0.44237
-  },
-  "ao-prao-samet": {
-    "x": 0.49441,
-    "y": 0.52053
-  },
-  "sai-kaew-beach": {
-    "x": 0.4956,
-    "y": 0.52067
-  },
-  "samet-divers": {
-    "x": 0.49535,
-    "y": 0.52101
-  },
-  "samed-pavilion": {
-    "x": 0.49551,
-    "y": 0.52076
-  },
-  "klong-chao-beach": {
-    "x": 0.60753,
-    "y": 0.56941
-  },
-  "kood-divers": {
-    "x": 0.60809,
-    "y": 0.56871
-  },
-  "kood-seafood": {
-    "x": 0.60778,
-    "y": 0.56912
-  },
-  "zeavola-phi-phi": {
-    "x": 0.21686,
-    "y": 0.77432
-  },
-  "long-beach-phi-phi": {
-    "x": 0.21736,
-    "y": 0.7751
-  },
-  "phi-phi-scuba": {
-    "x": 0.21808,
-    "y": 0.7749
-  },
-  "unni-phi-phi": {
-    "x": 0.21794,
-    "y": 0.77487
-  },
-  "pimalai-lanta": {
-    "x": 0.25056,
-    "y": 0.78911
-  },
-  "long-beach-lanta": {
-    "x": 0.24484,
-    "y": 0.78137
-  },
-  "lanta-diver": {
-    "x": 0.2454,
-    "y": 0.78015
-  },
-  "red-snapper-lanta": {
-    "x": 0.24903,
-    "y": 0.78567
-  },
-  "lanta-old-town-market": {
-    "x": 0.24917,
-    "y": 0.78571
-  },
-  "sarojin-khao-lak": {
-    "x": 0.1632,
-    "y": 0.72757
-  },
-  "nang-thong-beach": {
-    "x": 0.16312,
-    "y": 0.72776
-  },
-  "sea-dragon-khao-lak": {
-    "x": 0.16347,
-    "y": 0.72633
-  },
-  "bang-niang-market": {
-    "x": 0.1636,
-    "y": 0.7258
-  },
-  "our-jungle-house": {
-    "x": 0.1922,
-    "y": 0.71342
-  },
-  "khao-sok-village-kitchen": {
-    "x": 0.19249,
-    "y": 0.71346
-  },
-  "khao-sok-spa": {
-    "x": 0.19203,
-    "y": 0.71354
-  },
-  "idyllic-lipe": {
-    "x": 0.27265,
-    "y": 0.8404
-  },
-  "pattaya-beach-lipe": {
-    "x": 0.27228,
-    "y": 0.84048
-  },
-  "lipe-diving": {
-    "x": 0.27253,
-    "y": 0.84029
-  },
-  "lipe-walking-street": {
-    "x": 0.27245,
-    "y": 0.84033
-  },
-  "chatuchak-market": {
-    "x": 0.40173,
-    "y": 0.45516
-  },
-  "divana-bangkok": {
-    "x": 0.40492,
-    "y": 0.4588
-  },
-  "ohr-menachem": {
-    "x": 0.39624,
-    "y": 0.45719
-  },
-  "fah-lanna-spa": {
-    "x": 0.2404,
-    "y": 0.18584
-  },
-  "warorot-market": {
-    "x": 0.24119,
-    "y": 0.18565
-  },
-  "chabad-house-chiang-mai": {
-    "x": 0.241,
-    "y": 0.18614
-  },
-  "pai-walking-street": {
-    "x": 0.18308,
-    "y": 0.15453
-  },
-  "pai-hotspring-spa": {
-    "x": 0.18357,
-    "y": 0.15599
-  },
-  "chabad-house-pai": {
-    "x": 0.18279,
-    "y": 0.15442
-  },
-  "kata-beach": {
-    "x": 0.16834,
-    "y": 0.77073
-  },
-  "sunrise-divers-phuket": {
-    "x": 0.16816,
-    "y": 0.76676
-  },
-  "naka-market": {
-    "x": 0.17694,
-    "y": 0.76768
-  },
-  "lets-relax-phuket": {
-    "x": 0.1684,
-    "y": 0.76689
-  },
-  "chabad-house-phuket": {
-    "x": 0.16813,
-    "y": 0.76691
-  },
-  "railay-west": {
-    "x": 0.22411,
-    "y": 0.76072
-  },
-  "krabi-diving": {
-    "x": 0.22266,
-    "y": 0.75947
-  },
-  "krabi-town-market": {
-    "x": 0.23245,
-    "y": 0.75802
-  },
-  "tamarind-springs": {
-    "x": 0.34612,
-    "y": 0.68203
-  },
-  "chaweng-beach": {
-    "x": 0.35106,
-    "y": 0.68106
-  },
-  "samui-diving": {
-    "x": 0.34917,
-    "y": 0.68433
-  },
-  "fisherman-walking-street": {
-    "x": 0.34768,
-    "y": 0.67968
-  },
-  "chabad-house-samui": {
-    "x": 0.35093,
-    "y": 0.6809
-  },
-  "bottle-beach": {
-    "x": 0.346,
-    "y": 0.66764
-  },
-  "phangan-divers": {
-    "x": 0.34328,
-    "y": 0.66807
-  },
-  "thong-sala-market": {
-    "x": 0.34424,
-    "y": 0.67162
-  },
-  "chabad-house-phangan": {
-    "x": 0.34326,
-    "y": 0.67089
-  },
-  "sairee-beach": {
-    "x": 0.32679,
-    "y": 0.65134
-  },
-  "crystal-dive-tao": {
-    "x": 0.32691,
-    "y": 0.6514
-  },
-  "mae-haad-market": {
-    "x": 0.32813,
-    "y": 0.65184
-  },
-  "hua-hin-beach": {
-    "x": 0.34026,
-    "y": 0.52123
-  },
-  "hua-hin-divers": {
-    "x": 0.34042,
-    "y": 0.5206
-  },
-  "hua-hin-night-market": {
-    "x": 0.34001,
-    "y": 0.52053
-  },
-  "chivasom-hua-hin": {
-    "x": 0.34098,
-    "y": 0.52237
-  },
-  "jomtien-beach": {
-    "x": 0.43528,
-    "y": 0.50369
-  },
-  "pattaya-diving": {
-    "x": 0.43448,
-    "y": 0.50208
-  },
-  "thepprasit-market": {
-    "x": 0.43709,
-    "y": 0.50242
-  },
-  "white-sand-chang": {
-    "x": 0.58042,
-    "y": 0.54508
-  },
-  "bb-divers-chang": {
-    "x": 0.58161,
-    "y": 0.54891
-  },
-  "chang-spa": {
-    "x": 0.58212,
-    "y": 0.54712
-  },
-  "wat-arun": {
-    "x": 0.39535,
-    "y": 0.45816
-  },
-  "wat-phra-kaew": {
-    "x": 0.39575,
-    "y": 0.45774
-  },
-  "doi-suthep": {
-    "x": 0.23294,
-    "y": 0.18487
-  },
-  "elephant-nature-park": {
-    "x": 0.22639,
-    "y": 0.16235
-  },
-  "wat-rong-khun": {
-    "x": 0.32014,
-    "y": 0.1289
-  },
-  "erawan-falls": {
-    "x": 0.25599,
-    "y": 0.42478
-  },
-  "maya-bay": {
-    "x": 0.21681,
-    "y": 0.77815
-  },
-  "khao-sok-park": {
-    "x": 0.19222,
-    "y": 0.71342
-  },
-  "ayutthaya-park": {
-    "x": 0.40258,
-    "y": 0.42541
-  },
-  "sukhothai-park": {
-    "x": 0.31392,
-    "y": 0.28223
-  },
-  "khao-yai-park": {
-    "x": 0.48692,
-    "y": 0.421
-  },
-  "haew-suwat": {
-    "x": 0.48986,
-    "y": 0.42133
-  },
-  "granmonte": {
-    "x": 0.477,
-    "y": 0.41413
-  },
-  "kirimaya-khao-yai": {
-    "x": 0.49493,
-    "y": 0.41345
-  },
-  "khao-yai-kitchen": {
-    "x": 0.48687,
-    "y": 0.41625
-  },
-  "red-lotus-sea": {
-    "x": 0.65019,
-    "y": 0.25673
-  },
-  "wat-pa-phu-kon": {
-    "x": 0.59518,
-    "y": 0.23697
-  },
-  "ud-town-market": {
-    "x": 0.6352,
-    "y": 0.26106
-  },
-  "centara-udon": {
-    "x": 0.6335,
-    "y": 0.26071
-  },
-  "udon-kitchen": {
-    "x": 0.63332,
-    "y": 0.26061
-  },
-  "wat-nong-wang": {
-    "x": 0.6388,
-    "y": 0.31314
-  },
-  "ton-tann-market": {
-    "x": 0.6373,
-    "y": 0.31386
-  },
-  "bueng-kaen-nakhon": {
-    "x": 0.63887,
-    "y": 0.31405
-  },
-  "pullman-khon-kaen": {
-    "x": 0.6379,
-    "y": 0.31384
-  },
-  "khon-kaen-kitchen": {
-    "x": 0.63848,
-    "y": 0.31392
-  },
-  "sam-phan-bok": {
-    "x": 0.90916,
-    "y": 0.34774
-  },
-  "pha-taem": {
-    "x": 0.91539,
-    "y": 0.36952
-  },
-  "wat-sirindhorn": {
-    "x": 0.90443,
-    "y": 0.3803
-  },
-  "tohsang-ubon": {
-    "x": 0.91384,
-    "y": 0.37385
-  },
-  "ubon-kitchen": {
-    "x": 0.84795,
-    "y": 0.37782
-  },
-  "chiang-khan-walking": {
-    "x": 0.51688,
-    "y": 0.23462
-  },
-  "phu-thok-chiang-khan": {
-    "x": 0.50482,
-    "y": 0.2221
-  },
-  "chiang-khan-riverside": {
-    "x": 0.51659,
-    "y": 0.23455
-  },
-  "chiang-khan-kitchen": {
-    "x": 0.51707,
-    "y": 0.23464
-  },
-  "lonely-beach-chang": {
-    "x": 0.58115,
-    "y": 0.54944
-  },
-  "klong-plu-waterfall": {
-    "x": 0.58494,
-    "y": 0.54788
-  },
-  "klong-chao-waterfall": {
-    "x": 0.60838,
-    "y": 0.56911
-  },
-  "ao-tapao-kood": {
-    "x": 0.60871,
-    "y": 0.56787
-  },
-  "sanctuary-of-truth": {
-    "x": 0.43677,
-    "y": 0.49921
-  },
-  "koh-larn": {
-    "x": 0.42533,
-    "y": 0.5021
-  },
-  "nong-nooch": {
-    "x": 0.44142,
-    "y": 0.50927
-  },
-  "phanom-rung": {
-    "x": 0.64936,
-    "y": 0.41604
-  },
-  "chang-arena": {
-    "x": 0.66548,
-    "y": 0.39285
-  },
-  "buriram-stay": {
-    "x": 0.66619,
-    "y": 0.39127
-  },
-  "buriram-kitchen": {
-    "x": 0.66685,
-    "y": 0.39141
-  },
-  "mekong-promenade-np": {
-    "x": 0.84016,
-    "y": 0.26099
-  },
-  "wat-phra-that-phanom": {
-    "x": 0.83334,
-    "y": 0.28634
-  },
-  "nakhon-phanom-stay": {
-    "x": 0.83999,
-    "y": 0.26105
-  },
-  "nakhon-phanom-kitchen": {
-    "x": 0.84007,
-    "y": 0.26096
-  },
-  "heka-bangkok": {
-    "x": 0.39999,
-    "y": 0.459
-  },
-  "mustache-bangkok": {
-    "x": 0.4006,
-    "y": 0.4594
-  },
-  "anantara-rasananda": {
-    "x": 0.35043,
-    "y": 0.66801
-  },
-  "explorar-phangan": {
-    "x": 0.35097,
-    "y": 0.67322
-  },
-  "cocohut-phangan": {
-    "x": 0.35169,
-    "y": 0.67364
-  },
-  "milky-bay-resort": {
-    "x": 0.34645,
-    "y": 0.6721
-  },
-  "seaflower-bungalows": {
-    "x": 0.34082,
-    "y": 0.66885
-  },
-  "shiralea-phangan": {
-    "x": 0.34142,
-    "y": 0.66804
-  },
-  "haad-rin-full-moon": {
-    "x": 0.35175,
-    "y": 0.6734
-  },
-  "zen-beach": {
-    "x": 0.34066,
-    "y": 0.66915
-  },
-  "haad-yao-beach": {
-    "x": 0.3411,
-    "y": 0.66822
-  },
-  "thong-nai-pan": {
-    "x": 0.35051,
-    "y": 0.66798
-  },
-  "phaeng-waterfall": {
-    "x": 0.34603,
-    "y": 0.67033
-  },
-  "amsterdam-bar": {
-    "x": 0.3425,
-    "y": 0.67088
-  },
-  "half-moon-festival": {
-    "x": 0.3478,
-    "y": 0.67166
-  },
-  "mamas-schnitzel": {
-    "x": 0.35166,
-    "y": 0.67346
-  },
-  "shish-kebab-srithanu": {
-    "x": 0.34121,
-    "y": 0.66939
-  },
-  "fishermans-phangan": {
-    "x": 0.3468,
-    "y": 0.67217
-  },
-  "niras-home-bakery": {
-    "x": 0.34328,
-    "y": 0.67165
-  },
-  "bubbas-coffee-phangan": {
-    "x": 0.34096,
-    "y": 0.6684
-  },
-  "ao-nang-landmark-night-market": {
-    "x": 0.22152,
-    "y": 0.7591
-  },
-  "bamboo-island-phi-phi": {
-    "x": 0.21987,
-    "y": 0.77092
-  },
-  "barakuda-diving-phi-phi": {
-    "x": 0.21759,
-    "y": 0.77491
-  },
-  "big-blue-diving-tao": {
-    "x": 0.32696,
-    "y": 0.65118
-  },
-  "blanco-beach-bar-hostel": {
-    "x": 0.21763,
-    "y": 0.77478
-  },
-  "blanco-hideout-railay": {
-    "x": 0.22488,
-    "y": 0.76065
-  },
-  "blanco-hostel-lanta": {
-    "x": 0.24472,
-    "y": 0.78192
-  },
-  "blue-planet-divers-lanta": {
-    "x": 0.24524,
-    "y": 0.77971
-  },
-  "centara-ao-nang": {
-    "x": 0.22301,
-    "y": 0.75979
-  },
-  "cosmic-restaurant-phi-phi": {
-    "x": 0.21755,
-    "y": 0.77496
-  },
-  "efe-mediterranean-phi-phi": {
-    "x": 0.21749,
-    "y": 0.77499
-  },
-  "emerald-pool-krabi": {
-    "x": 0.26886,
-    "y": 0.76525
-  },
-  "fishbowl-beach-bar": {
-    "x": 0.32683,
-    "y": 0.65149
-  },
-  "garlic-1992-phi-phi": {
-    "x": 0.21767,
-    "y": 0.77487
-  },
-  "haadtien-beach-resort": {
-    "x": 0.3273,
-    "y": 0.65295
-  },
-  "hong-island-krabi": {
-    "x": 0.20771,
-    "y": 0.75722
-  },
-  "john-suwan-viewpoint": {
-    "x": 0.32702,
-    "y": 0.65325
-  },
-  "kantiang-bay": {
-    "x": 0.24884,
-    "y": 0.78774
-  },
-  "klong-dao-beach": {
-    "x": 0.24411,
-    "y": 0.78047
-  },
-  "kodam-kitchen-aonang": {
-    "x": 0.22238,
-    "y": 0.75932
-  },
-  "koh-nang-yuan": {
-    "x": 0.32547,
-    "y": 0.65029
-  },
-  "krabi-seabass-hotel": {
-    "x": 0.23228,
-    "y": 0.75766
-  },
-  "lanta-castaway": {
-    "x": 0.24468,
-    "y": 0.78226
-  },
-  "lanta-old-town": {
-    "x": 0.25084,
-    "y": 0.78586
-  },
-  "layana-lanta": {
-    "x": 0.24446,
-    "y": 0.78169
-  },
-  "loro-loco-lanta": {
-    "x": 0.24485,
-    "y": 0.7818
-  },
-  "milk-and-honey-tao": {
-    "x": 0.32689,
-    "y": 0.65267
-  },
-  "monkey-beach-phi-phi": {
-    "x": 0.21645,
-    "y": 0.77474
-  },
-  "mu-ko-lanta-national-park": {
-    "x": 0.25126,
-    "y": 0.78917
-  },
-  "phi-phi-natural-resort": {
-    "x": 0.21639,
-    "y": 0.77279
-  },
-  "phi-phi-the-beach-resort": {
-    "x": 0.2191,
-    "y": 0.77553
-  },
-  "phi-phi-viewpoint": {
-    "x": 0.21807,
-    "y": 0.77462
-  },
-  "phra-nang-cave-beach": {
-    "x": 0.22434,
-    "y": 0.76103
-  },
-  "pileh-lagoon": {
-    "x": 0.21698,
-    "y": 0.77788
-  },
-  "pp-princess-resort": {
-    "x": 0.21752,
-    "y": 0.77489
-  },
-  "railay-bay-resort": {
-    "x": 0.22432,
-    "y": 0.7608
-  },
-  "roctopus-dive-tao": {
-    "x": 0.32695,
-    "y": 0.65116
-  },
-  "saii-phi-phi-island-village": {
-    "x": 0.2175,
-    "y": 0.77382
-  },
-  "sairee-cottage-resort": {
-    "x": 0.32687,
-    "y": 0.65129
-  },
-  "saladan-walking-street": {
-    "x": 0.24492,
-    "y": 0.77974
-  },
-  "schnitzel-challah-krabi": {
-    "x": 0.22155,
-    "y": 0.75907
-  },
-  "sensi-paradise-beach-resort": {
-    "x": 0.32612,
-    "y": 0.65215
-  },
-  "shark-bay-thian-og": {
-    "x": 0.32731,
-    "y": 0.65296
-  },
-  "slinky-beach-bar-phi-phi": {
-    "x": 0.21753,
-    "y": 0.77484
-  },
-  "srilanta-resort": {
-    "x": 0.24635,
-    "y": 0.78575
-  },
-  "tanote-bay": {
-    "x": 0.32895,
-    "y": 0.65195
-  },
-  "tarna-align-resort": {
-    "x": 0.32785,
-    "y": 0.6513
-  },
-  "tiger-cave-temple-krabi": {
-    "x": 0.23332,
-    "y": 0.75484
-  },
-  "twin-lotus-lanta": {
-    "x": 0.24397,
-    "y": 0.78006
-  },
-  "whitening-sairee": {
-    "x": 0.32685,
-    "y": 0.65147
-  },
-  "why-not-bar-lanta": {
-    "x": 0.24853,
-    "y": 0.78757
-  },
-  "yang-garden-lanta": {
-    "x": 0.24477,
-    "y": 0.7827
-  },
-  "reverie-siam-pai": {
-    "x": 0.18386,
-    "y": 0.15487
-  },
-  "rose-of-pai": {
-    "x": 0.18355,
-    "y": 0.15454
-  },
-  "common-grounds-pai": {
-    "x": 0.18324,
-    "y": 0.15449
-  },
-  "pai-canyon": {
-    "x": 0.18438,
-    "y": 0.15756
-  },
-  "white-buddha-pai": {
-    "x": 0.18449,
-    "y": 0.15498
-  },
-  "bamboo-bridge-pai": {
-    "x": 0.18096,
-    "y": 0.15828
-  },
-  "om-garden-pai": {
-    "x": 0.18314,
-    "y": 0.1546
-  },
-  "earth-tone-pai": {
-    "x": 0.18414,
-    "y": 0.15493
-  },
-  "charlie-and-lek-pai": {
-    "x": 0.18304,
-    "y": 0.15454
-  },
-  "spirit-bar-pai": {
-    "x": 0.18329,
-    "y": 0.15447
-  },
-  "le-meridien-chiang-rai": {
-    "x": 0.32905,
-    "y": 0.12341
-  },
-  "nak-nakara-chiang-rai": {
-    "x": 0.3277,
-    "y": 0.12429
-  },
-  "mercy-hostel-chiang-rai": {
-    "x": 0.32708,
-    "y": 0.12434
-  },
-  "wat-rong-suea-ten": {
-    "x": 0.32822,
-    "y": 0.12346
-  },
-  "baan-dam-museum": {
-    "x": 0.33008,
-    "y": 0.11977
-  },
-  "wat-huay-pla-kang": {
-    "x": 0.32324,
-    "y": 0.12203
-  },
-  "singha-park-chiang-rai": {
-    "x": 0.31806,
-    "y": 0.12732
-  },
-  "golden-triangle-chiang-rai": {
-    "x": 0.35309,
-    "y": 0.09968
-  },
-  "doi-tung-chiang-rai": {
-    "x": 0.3248,
-    "y": 0.10332
-  },
-  "choui-fong-tea": {
-    "x": 0.32594,
-    "y": 0.10818
-  },
-  "chiang-rai-clock-tower": {
-    "x": 0.32718,
-    "y": 0.12433
-  },
-  "barrab-chiang-rai": {
-    "x": 0.32734,
-    "y": 0.12455
-  },
-  "melt-in-your-mouth-chiang-rai": {
-    "x": 0.32765,
-    "y": 0.12376
-  },
-  "floathouse-river-kwai": {
-    "x": 0.24314,
-    "y": 0.42898
-  },
-  "felix-river-kwai": {
-    "x": 0.29288,
-    "y": 0.44234
-  },
-  "good-times-kanchanaburi": {
-    "x": 0.29412,
-    "y": 0.44261
-  },
-  "hintok-river-camp": {
-    "x": 0.23692,
-    "y": 0.42684
-  },
-  "bridge-river-kwai": {
-    "x": 0.29325,
-    "y": 0.44229
-  },
-  "thailand-burma-railway-centre": {
-    "x": 0.29545,
-    "y": 0.44275
-  },
-  "hellfire-pass": {
-    "x": 0.23638,
-    "y": 0.42563
-  },
-  "wat-tham-sua-kanchanaburi": {
-    "x": 0.30324,
-    "y": 0.44715
-  },
-  "sai-yok-noi-waterfall": {
-    "x": 0.24728,
-    "y": 0.43166
-  },
-  "mallika-city": {
-    "x": 0.28044,
-    "y": 0.44074
-  },
-  "giant-rain-tree-kanchanaburi": {
-    "x": 0.29703,
-    "y": 0.44501
-  },
-  "elephantsworld-kanchanaburi": {
-    "x": 0.27453,
-    "y": 0.43727
-  },
-  "ons-thai-issan": {
-    "x": 0.29493,
-    "y": 0.44267
-  },
-  "classic-kameo-ayutthaya": {
-    "x": 0.40666,
-    "y": 0.42588
-  },
-  "baan-tye-wang-ayutthaya": {
-    "x": 0.40324,
-    "y": 0.42567
-  },
-  "stockhome-hostel-ayutthaya": {
-    "x": 0.4041,
-    "y": 0.4253
-  },
-  "wat-mahathat-ayutthaya": {
-    "x": 0.40351,
-    "y": 0.42541
-  },
-  "wat-chaiwatthanaram": {
-    "x": 0.40079,
-    "y": 0.42618
-  },
-  "wat-phanan-choeng": {
-    "x": 0.40468,
-    "y": 0.42608
-  },
-  "wat-yai-chai-mongkhon": {
-    "x": 0.40614,
-    "y": 0.42604
-  },
-  "bang-pa-in-palace": {
-    "x": 0.40459,
-    "y": 0.4321
-  },
-  "ayutthaya-boat-tour": {
-    "x": 0.40449,
-    "y": 0.42508
-  },
-  "roti-sai-mai-mae-pom": {
-    "x": 0.40485,
-    "y": 0.42559
-  },
-  "lung-lek-boat-noodles": {
-    "x": 0.40362,
-    "y": 0.42522
-  },
-  "malakor-ayutthaya": {
-    "x": 0.40362,
-    "y": 0.42526
-  },
-  "summer-house-ayutthaya": {
-    "x": 0.40433,
-    "y": 0.42713
-  },
-  "kc-grande-koh-chang": {
-    "x": 0.57988,
-    "y": 0.54498
-  },
-  "dinso-koh-chang": {
-    "x": 0.58249,
-    "y": 0.54869
-  },
-  "pajamas-koh-chang": {
-    "x": 0.58161,
-    "y": 0.54741
-  },
-  "kai-bae-viewpoint": {
-    "x": 0.58221,
-    "y": 0.54975
-  },
-  "bang-bao-village": {
-    "x": 0.58435,
-    "y": 0.5523
-  },
-  "klong-prao-beach": {
-    "x": 0.58227,
-    "y": 0.54831
-  },
-  "than-mayom-waterfall": {
-    "x": 0.59001,
-    "y": 0.54679
-  },
-  "nong-bua-seafood": {
-    "x": 0.58162,
-    "y": 0.54742
-  },
-  "el-greco-koh-chang": {
-    "x": 0.58231,
-    "y": 0.54913
-  },
-  "sabay-bar-chang": {
-    "x": 0.58002,
-    "y": 0.54511
-  },
-  "koh-kood-resort": {
-    "x": 0.60749,
-    "y": 0.57116
-  },
-  "tolani-koh-kood": {
-    "x": 0.60822,
-    "y": 0.56995
-  },
-  "shantaa-koh-kood": {
-    "x": 0.60706,
-    "y": 0.56909
-  },
-  "high-season-koh-kood": {
-    "x": 0.60851,
-    "y": 0.57026
-  },
-  "mark-house-kood": {
-    "x": 0.60894,
-    "y": 0.56989
-  },
-  "bang-bao-beach-kood": {
-    "x": 0.60739,
-    "y": 0.57143
-  },
-  "ao-phrao-kood": {
-    "x": 0.61081,
-    "y": 0.57243
-  },
-  "makka-tree-kood": {
-    "x": 0.60998,
-    "y": 0.56831
-  },
-  "ao-yai-kood": {
-    "x": 0.6135,
-    "y": 0.57164
-  },
-  "deck-bar-kood": {
-    "x": 0.60747,
-    "y": 0.57117
-  },
-  "fisherman-hut-kood": {
-    "x": 0.60791,
-    "y": 0.56936
-  },
-  "bb-divers-kood": {
-    "x": 0.60863,
-    "y": 0.57016
-  },
-  "klong-chao-kayak": {
-    "x": 0.60853,
-    "y": 0.57016
-  },
-  "sai-kaew-beach-resort": {
-    "x": 0.49669,
-    "y": 0.5207
-  },
-  "paradee-samet": {
-    "x": 0.49447,
-    "y": 0.52268
-  },
-  "le-vimarn-samet": {
-    "x": 0.4949,
-    "y": 0.52067
-  },
-  "tubtim-samet": {
-    "x": 0.49552,
-    "y": 0.52107
-  },
-  "silver-sand-samet": {
-    "x": 0.49578,
-    "y": 0.52093
-  },
-  "stay-samed": {
-    "x": 0.4962,
-    "y": 0.52061
-  },
-  "ao-wong-duean": {
-    "x": 0.49517,
-    "y": 0.5215
-  },
-  "ao-hin-khok": {
-    "x": 0.49609,
-    "y": 0.52082
-  },
-  "samet-southern-tip": {
-    "x": 0.49455,
-    "y": 0.52299
-  },
-  "samet-snorkel-trips": {
-    "x": 0.49651,
-    "y": 0.52077
-  },
-  "ploy-talay-samet": {
-    "x": 0.4963,
-    "y": 0.52088
-  },
-  "jeps-restaurant-samet": {
-    "x": 0.49602,
-    "y": 0.52084
-  },
-  "baan-ploy-samed": {
-    "x": 0.49571,
-    "y": 0.52033
-  },
-  "naga-bar-samet": {
-    "x": 0.49578,
-    "y": 0.52093
-  },
-  "bundhaya-lipe": {
-    "x": 0.27272,
-    "y": 0.84043
-  },
-  "akira-lipe": {
-    "x": 0.27242,
-    "y": 0.84034
-  },
-  "castaway-lipe": {
-    "x": 0.27321,
-    "y": 0.84036
-  },
-  "bloom-hostel-lipe": {
-    "x": 0.27288,
-    "y": 0.84031
-  },
-  "sunrise-beach-lipe": {
-    "x": 0.27299,
-    "y": 0.84022
-  },
-  "sunset-beach-lipe": {
-    "x": 0.27216,
-    "y": 0.84008
-  },
-  "karma-beach-lipe": {
-    "x": 0.27278,
-    "y": 0.83994
-  },
-  "koh-adang": {
-    "x": 0.27227,
-    "y": 0.83747
-  },
-  "jabang-snorkeling": {
-    "x": 0.26815,
-    "y": 0.83896
-  },
-  "elephant-lipe": {
-    "x": 0.2727,
-    "y": 0.84035
-  },
-  "papaya-mom-lipe": {
-    "x": 0.27276,
-    "y": 0.84033
-  },
-  "maya-bar-lipe": {
-    "x": 0.27265,
-    "y": 0.8402
-  },
-  "zodiac-bar-lipe": {
-    "x": 0.27286,
-    "y": 0.83991
-  },
-  "forra-diving-lipe": {
-    "x": 0.2731,
-    "y": 0.84007
-  },
-  "litera-hostel-huahin": {
-    "x": 0.3406,
-    "y": 0.52125
-  },
-  "g-hua-hin": {
-    "x": 0.3405,
-    "y": 0.52189
-  },
-  "holiday-inn-vana-nava": {
-    "x": 0.34081,
-    "y": 0.52274
-  },
-  "khao-takiab": {
-    "x": 0.34226,
-    "y": 0.52365
-  },
-  "phraya-nakhon-cave": {
-    "x": 0.33946,
-    "y": 0.54015
-  },
-  "vana-nava": {
-    "x": 0.3407,
-    "y": 0.52274
-  },
-  "ogen-hua-hin": {
-    "x": 0.34039,
-    "y": 0.52195
-  },
-  "ko-mark-huahin": {
-    "x": 0.33925,
-    "y": 0.51918
-  },
-  "chao-lay-seafood": {
-    "x": 0.34029,
-    "y": 0.52056
-  },
-  "cicada-market": {
-    "x": 0.34101,
-    "y": 0.52258
-  },
-  "tamarind-market": {
-    "x": 0.34091,
-    "y": 0.52242
-  },
-  "the-sky-huahin": {
-    "x": 0.34081,
-    "y": 0.52274
-  },
-  "nonze-hostel-pattaya": {
-    "x": 0.43546,
-    "y": 0.50174
-  },
-  "siam-at-siam-pattaya": {
-    "x": 0.43681,
-    "y": 0.50068
-  },
-  "centara-grand-mirage": {
-    "x": 0.4365,
-    "y": 0.49999
-  },
-  "pratumnak-big-buddha": {
-    "x": 0.43464,
-    "y": 0.50238
-  },
-  "wong-amat-beach": {
-    "x": 0.4365,
-    "y": 0.50009
-  },
-  "ramayana-water-park": {
-    "x": 0.44407,
-    "y": 0.51009
-  },
-  "alcazar-cabaret": {
-    "x": 0.43671,
-    "y": 0.50084
-  },
-  "birkat-eliyahu": {
-    "x": 0.4365,
-    "y": 0.50148
-  },
-  "shawarma-factory-pattaya": {
-    "x": 0.43609,
-    "y": 0.50158
-  },
-  "shambalooloo": {
-    "x": 0.43608,
-    "y": 0.50196
-  },
-  "walking-street-pattaya": {
-    "x": 0.43515,
-    "y": 0.5019
-  },
-  "lan-pho-market": {
-    "x": 0.43847,
-    "y": 0.4993
-  },
-  "prasat-muang-tam": {
-    "x": 0.6537,
-    "y": 0.418
-  },
-  "khao-kradong-forest-park": {
-    "x": 0.66656,
-    "y": 0.39451
-  },
-  "chang-international-circuit": {
-    "x": 0.66449,
-    "y": 0.39328
-  },
-  "buriram-walking-street": {
-    "x": 0.66615,
-    "y": 0.39129
-  },
-  "amari-buriram-united": {
-    "x": 0.66527,
-    "y": 0.39271
-  },
-  "klim-hotel-buriram": {
-    "x": 0.66625,
-    "y": 0.39135
-  },
-  "hop-inn-buriram": {
-    "x": 0.66635,
-    "y": 0.39172
-  },
-  "kai-yang-sida": {
-    "x": 0.66604,
-    "y": 0.39194
-  },
-  "tawandang-buriram": {
-    "x": 0.66594,
-    "y": 0.39129
-  },
-  "wat-phra-that-nong-bua": {
-    "x": 0.84841,
-    "y": 0.37733
-  },
-  "wat-thung-si-mueang": {
-    "x": 0.84789,
-    "y": 0.37867
-  },
-  "ubon-national-museum": {
-    "x": 0.84768,
-    "y": 0.37878
-  },
-  "thung-si-mueang-park": {
-    "x": 0.84768,
-    "y": 0.37872
-  },
-  "huk-mun-market": {
-    "x": 0.84758,
-    "y": 0.37915
-  },
-  "sunee-grand-ubon": {
-    "x": 0.84851,
-    "y": 0.3777
-  },
-  "the-bliss-ubon": {
-    "x": 0.84924,
-    "y": 0.37765
-  },
-  "laithong-hotel-ubon": {
-    "x": 0.84924,
-    "y": 0.37842
-  },
-  "indochine-ubon": {
-    "x": 0.84822,
-    "y": 0.37831
-  },
-  "peppers-ubon": {
-    "x": 0.85021,
-    "y": 0.37783
-  },
-  "pb-valley-khao-yai": {
-    "x": 0.47258,
-    "y": 0.41376
-  },
-  "khao-yai-art-museum": {
-    "x": 0.49315,
-    "y": 0.41493
-  },
-  "chocolate-factory-khao-yai": {
-    "x": 0.4899,
-    "y": 0.41532
-  },
-  "midwinter-khao-yai": {
-    "x": 0.48834,
-    "y": 0.41205
-  },
-  "ribs-mannn-khao-yai": {
-    "x": 0.49088,
-    "y": 0.41058
-  },
-  "thames-valley-khao-yai": {
-    "x": 0.4928,
-    "y": 0.41569
-  },
-  "hotel-labaris-khao-yai": {
-    "x": 0.49197,
-    "y": 0.41575
-  },
-  "khao-yai-garden-lodge": {
-    "x": 0.4901,
-    "y": 0.41307
-  },
-  "wat-si-chum": {
-    "x": 0.31271,
-    "y": 0.28167
-  },
-  "si-satchanalai-park": {
-    "x": 0.32277,
-    "y": 0.25968
-  },
-  "ramkhamhaeng-museum": {
-    "x": 0.31427,
-    "y": 0.28232
-  },
-  "wat-saphan-hin": {
-    "x": 0.31136,
-    "y": 0.28243
-  },
-  "sriwilai-sukhothai": {
-    "x": 0.31594,
-    "y": 0.28221
-  },
-  "sukhothai-treasure-resort": {
-    "x": 0.3181,
-    "y": 0.28253
-  },
-  "sila-resort-sukhothai": {
-    "x": 0.32575,
-    "y": 0.28208
-  },
-  "poo-restaurant-sukhothai": {
-    "x": 0.32538,
-    "y": 0.28263
-  },
-  "ban-na-ton-chan-homestay": {
-    "x": 0.32588,
-    "y": 0.25375
-  },
-  "the-sands-khao-lak": {
-    "x": 0.16305,
-    "y": 0.7276
-  },
-  "la-flora-khao-lak": {
-    "x": 0.16265,
-    "y": 0.72689
-  },
-  "theppahrak-hostel-khaolak": {
-    "x": 0.16331,
-    "y": 0.72642
-  },
-  "white-sand-beach-khao-lak": {
-    "x": 0.16207,
-    "y": 0.72364
-  },
-  "ton-chong-fa-waterfall": {
-    "x": 0.16696,
-    "y": 0.72724
-  },
-  "sai-rung-waterfall": {
-    "x": 0.16609,
-    "y": 0.7228
-  },
-  "police-boat-813": {
-    "x": 0.1636,
-    "y": 0.7267
-  },
-  "similan-islands": {
-    "x": 0.09994,
-    "y": 0.72744
-  },
-  "spinach-restaurant-khao-lak": {
-    "x": 0.16352,
-    "y": 0.72799
-  },
-  "cheow-lan-lake": {
-    "x": 0.22013,
-    "y": 0.7113
-  },
-  "panvaree-the-greenery": {
-    "x": 0.20147,
-    "y": 0.71288
-  },
-  "praiwan-raft-house": {
-    "x": 0.19732,
-    "y": 0.7134
-  },
-  "chillax-khaosok-hostel": {
-    "x": 0.19234,
-    "y": 0.71382
-  },
-  "rock-and-treehouse-resort": {
-    "x": 0.1911,
-    "y": 0.71419
-  },
-  "elephant-hills-khao-sok": {
-    "x": 0.19213,
-    "y": 0.71498
-  },
-  "pawns-restaurant-khao-sok": {
-    "x": 0.19213,
-    "y": 0.71377
-  },
-  "coco-khao-sok-restaurant": {
-    "x": 0.19203,
-    "y": 0.71372
-  },
-  "sok-river-canoe": {
-    "x": 0.19162,
-    "y": 0.71367
-  },
-  "ban-chiang-museum": {
-    "x": 0.68025,
-    "y": 0.26104
-  },
-  "phu-phra-bat": {
-    "x": 0.58932,
-    "y": 0.24303
-  },
-  "kham-chanot": {
-    "x": 0.68253,
-    "y": 0.24396
-  },
-  "nong-prajak-park": {
-    "x": 0.63349,
-    "y": 0.26039
-  },
-  "vt-nam-nueng-udon": {
-    "x": 0.63245,
-    "y": 0.26061
-  },
-  "precha-market-udon": {
-    "x": 0.63432,
-    "y": 0.26109
-  },
-  "prajaktra-design-hotel": {
-    "x": 0.63266,
-    "y": 0.26049
-  },
-  "brown-house-udon": {
-    "x": 0.63712,
-    "y": 0.2612
-  },
-  "hop-inn-udon": {
-    "x": 0.63297,
-    "y": 0.26164
-  },
-  "khon-kaen-national-museum": {
-    "x": 0.63836,
-    "y": 0.3128
-  },
-  "phu-wiang-dinosaur-museum": {
-    "x": 0.57947,
-    "y": 0.30047
-  },
-  "ubolratana-dam": {
-    "x": 0.61617,
-    "y": 0.29527
-  },
-  "columbo-craft-village": {
-    "x": 0.63712,
-    "y": 0.31167
-  },
-  "kaen-restaurant-khon-kaen": {
-    "x": 0.63857,
-    "y": 0.31378
-  },
-  "baan-heng-khon-kaen": {
-    "x": 0.63857,
-    "y": 0.31383
-  },
-  "ruen-rom-night-market": {
-    "x": 0.63846,
-    "y": 0.31421
-  },
-  "ad-lib-khon-kaen": {
-    "x": 0.63712,
-    "y": 0.31388
-  },
-  "hop-inn-khon-kaen": {
-    "x": 0.63639,
-    "y": 0.31378
-  },
-  "phaya-si-sattanakharat": {
-    "x": 0.84032,
-    "y": 0.26093
-  },
-  "ho-chi-minh-house-np": {
-    "x": 0.83576,
-    "y": 0.26104
-  },
-  "saint-anna-nong-saeng": {
-    "x": 0.84063,
-    "y": 0.26022
-  },
-  "governor-residence-museum-np": {
-    "x": 0.84043,
-    "y": 0.26055
-  },
-  "nakhon-phanom-walking-street": {
-    "x": 0.84022,
-    "y": 0.26082
-  },
-  "indochina-market-np": {
-    "x": 0.84012,
-    "y": 0.26098
-  },
-  "mae-numphorn-np": {
-    "x": 0.8396,
-    "y": 0.26158
-  },
-  "fortune-river-view-np": {
-    "x": 0.8397,
-    "y": 0.26153
-  },
-  "blu-hotel-np": {
-    "x": 0.84001,
-    "y": 0.26115
-  },
-  "the-river-hotel-np": {
-    "x": 0.84167,
-    "y": 0.25854
-  },
-  "chiang-khan-skywalk": {
-    "x": 0.50679,
-    "y": 0.23116
-  },
-  "kaeng-khut-khu": {
-    "x": 0.52038,
-    "y": 0.23394
-  },
-  "wat-si-khun-mueang": {
-    "x": 0.51664,
-    "y": 0.23448
-  },
-  "ban-na-pa-nat-tai-dam": {
-    "x": 0.52214,
-    "y": 0.23781
-  },
-  "chiang-khan-morning-alms": {
-    "x": 0.51685,
-    "y": 0.23448
-  },
-  "heuan-luang-prabang": {
-    "x": 0.51675,
-    "y": 0.23448
-  },
-  "luk-phochana-chiang-khan": {
-    "x": 0.51706,
-    "y": 0.23443
-  },
-  "with-a-view-chiang-khan": {
-    "x": 0.51654,
-    "y": 0.23448
-  },
-  "old-chiangkhan-boutique": {
-    "x": 0.51644,
-    "y": 0.23443
-  },
-  "chiangkhan-cozy-hotel": {
-    "x": 0.51695,
-    "y": 0.23454
-  },
-  "8adventures-chiang-mai": {
-    "x": 0.2254,
-    "y": 0.16205
-  },
-  "red-brick-jeep": {
-    "x": 0.24064,
-    "y": 0.18634
-  },
-  "atv-buggy-pattaya": {
-    "x": 0.4467,
-    "y": 0.50109
-  },
-  "x-centre-mae-rim": {
-    "x": 0.23317,
-    "y": 0.17843
-  },
-  "ssj-atv-pai": {
-    "x": 0.18319,
-    "y": 0.15567
-  },
-  "kanchanaburi-atv-erawan": {
-    "x": 0.25309,
-    "y": 0.42
-  },
-  "mr-ung-jeep-safari-samui": {
-    "x": 0.34607,
-    "y": 0.68209
-  },
-  "samui-quad-motor": {
-    "x": 0.34531,
-    "y": 0.67971
-  },
-  "phuket-paradise-atv": {
-    "x": 0.17133,
-    "y": 0.76956
-  },
-  "jungle-flight-atv-phangan": {
-    "x": 0.34884,
-    "y": 0.67079
-  },
-  "atv-nature-hill-aonang": {
-    "x": 0.22268,
-    "y": 0.75933
-  },
-  "tiger-atv-lanta": {
-    "x": 0.24681,
-    "y": 0.77839
-  },
-  "abba-shimon-samui": {
-    "x": 0.35065,
-    "y": 0.68148
-  },
-  "japanico-samui": {
-    "x": 0.3507,
-    "y": 0.68148
-  },
-  "mahane-yehuda-samui": {
-    "x": 0.35136,
-    "y": 0.68106
-  },
-  "mama-mazal-samui": {
-    "x": 0.35088,
-    "y": 0.68115
-  },
-  "j-cafe-phuket": {
-    "x": 0.16861,
-    "y": 0.76637
-  },
-  "japanico-phuket": {
-    "x": 0.16806,
-    "y": 0.76681
-  },
-  "pistuk-house-phuket": {
-    "x": 0.16858,
-    "y": 0.76635
-  },
-  "medijungle-krabi": {
-    "x": 0.22038,
-    "y": 0.75751
-  },
-  "shnitzel-chala-krabi": {
-    "x": 0.22151,
-    "y": 0.75911
-  },
-  "sababa-chiang-mai": {
-    "x": 0.2394,
-    "y": 0.18631
-  },
-  "taboon-phangan": {
-    "x": 0.34112,
-    "y": 0.66896
-  },
-  "burekas-ramla-samui": {
-    "x": 0.35106,
-    "y": 0.68112
-  },
-  "shipudei-babi-samui": {
-    "x": 0.35103,
-    "y": 0.68113
-  },
-  "hummus-shoshana-samui": {
-    "x": 0.35109,
-    "y": 0.6811
-  },
-  "zohara-samui": {
-    "x": 0.35128,
-    "y": 0.68104
-  },
-  "tom-yam-samui": {
-    "x": 0.35127,
-    "y": 0.68104
-  },
-  "arancini-samui": {
-    "x": 0.35128,
-    "y": 0.68104
-  },
-  "four-spices-samui": {
-    "x": 0.34973,
-    "y": 0.68021
-  },
-  "halati-samui": {
-    "x": 0.34775,
-    "y": 0.67958
-  },
-  "genesis-samui": {
-    "x": 0.35065,
-    "y": 0.68154
-  },
-  "oriya-falafel-samui": {
-    "x": 0.35064,
-    "y": 0.68152
-  },
-  "hallelujah-phuket": {
-    "x": 0.16811,
-    "y": 0.767
-  },
-  "shoshana-bangkok": {
-    "x": 0.39609,
-    "y": 0.45729
-  },
-  "kingkong-zipline-chiang-mai": {
-    "x": 0.27796,
-    "y": 0.17706
-  },
-  "hanuman-world-phuket": {
-    "x": 0.17438,
-    "y": 0.76801
-  },
-  "asia-scenic-cooking-chiang-mai": {
-    "x": 0.2403,
-    "y": 0.18577
-  },
-  "silom-cooking-bangkok": {
-    "x": 0.3991,
-    "y": 0.45909
-  },
-  "rajadamnern-stadium-bangkok": {
-    "x": 0.3974,
-    "y": 0.45724
-  },
-  "bangla-boxing-phuket": {
-    "x": 0.1688,
-    "y": 0.76711
-  },
-  "tiger-muay-thai-phuket": {
-    "x": 0.1735,
-    "y": 0.76911
-  },
-  "charn-chai-muay-thai-pai": {
-    "x": 0.18339,
-    "y": 0.15446
-  },
-  "diamond-muay-thai-phangan": {
-    "x": 0.3432,
-    "y": 0.67131
-  },
-  "monsoon-gym-koh-tao": {
-    "x": 0.32692,
-    "y": 0.65171
-  },
-  "john-gray-sea-canoe-phuket": {
-    "x": 0.17759,
-    "y": 0.76549
-  },
-  "seastar-phi-phi-phuket": {
-    "x": 0.18217,
-    "y": 0.76611
-  },
-  "aonang-four-islands-krabi": {
-    "x": 0.22016,
-    "y": 0.75889
-  },
-  "angthong-marine-park-samui": {
-    "x": 0.34777,
-    "y": 0.67957
-  },
-  "mexicano-samui": {
-    "x": 0.35114,
-    "y": 0.6811
-  },
-  "al-hanahar-samui": {
-    "x": 0.34798,
-    "y": 0.67968
-  },
-  "bakery-26-samui": {
-    "x": 0.35111,
-    "y": 0.68109
-  },
-  "fairtex-pattaya": {
-    "x": 0.4369,
-    "y": 0.50043
-  },
-  "mandarin-oriental-bangkok": {
-    "x": 0.39797,
-    "y": 0.45923
-  },
-  "novotel-bangkok-platinum-pratunam": {
-    "x": 0.40068,
-    "y": 0.45784
-  },
-  "ibis-bangkok-siam": {
-    "x": 0.39948,
-    "y": 0.45799
-  },
-  "hotel-indigo-bangkok-wireless-road": {
-    "x": 0.40139,
-    "y": 0.45836
-  },
-  "rambuttri-village-hotel-bangkok": {
-    "x": 0.39608,
-    "y": 0.45721
-  },
-  "grande-centre-point-terminal-21-bangkok": {
-    "x": 0.40277,
-    "y": 0.45846
-  },
-  "anantara-chiang-mai-resort": {
-    "x": 0.24141,
-    "y": 0.18612
-  },
-  "shangri-la-chiang-mai": {
-    "x": 0.24105,
-    "y": 0.1863
-  },
-  "u-chiang-mai": {
-    "x": 0.23969,
-    "y": 0.18575
-  },
-  "de-lanna-hotel-chiang-mai": {
-    "x": 0.23927,
-    "y": 0.18568
-  },
-  "art-mai-gallery-nimman-chiang-mai": {
-    "x": 0.23779,
-    "y": 0.18516
-  },
-  "amari-phuket": {
-    "x": 0.16699,
-    "y": 0.7673
-  },
-  "ibis-phuket-patong": {
-    "x": 0.16845,
-    "y": 0.76649
-  },
-  "katathani-phuket-beach-resort": {
-    "x": 0.1684,
-    "y": 0.77143
-  },
-  "centara-karon-resort-phuket": {
-    "x": 0.16806,
-    "y": 0.76926
-  },
-  "intercontinental-phuket-resort": {
-    "x": 0.16693,
-    "y": 0.76334
-  },
-  "dusit-thani-laguna-phuket": {
-    "x": 0.16786,
-    "y": 0.76128
-  },
-  "ozo-chaweng-samui": {
-    "x": 0.35082,
-    "y": 0.68142
-  },
-  "ibis-samui-bophut": {
-    "x": 0.34658,
-    "y": 0.67933
-  },
-  "anantara-bophut-koh-samui": {
-    "x": 0.34727,
-    "y": 0.67947
-  },
-  "pavilion-samui-villas-resort": {
-    "x": 0.34964,
-    "y": 0.68441
-  },
-  "amari-koh-samui": {
-    "x": 0.35184,
-    "y": 0.68078
-  },
-  "intercontinental-pattaya-resort": {
-    "x": 0.435,
-    "y": 0.50195
-  },
-  "movenpick-siam-na-jomtien-pattaya": {
-    "x": 0.43888,
-    "y": 0.50664
-  },
-  "long-beach-garden-hotel-pattaya": {
-    "x": 0.43651,
-    "y": 0.49968
-  },
-  "d-varee-jomtien-beach-pattaya": {
-    "x": 0.43631,
-    "y": 0.50413
-  },
-  "dusit-thani-krabi-beach-resort": {
-    "x": 0.21577,
-    "y": 0.75856
-  },
-  "holiday-inn-resort-krabi-ao-nang": {
-    "x": 0.22303,
-    "y": 0.75963
-  },
-  "pakasai-resort-krabi": {
-    "x": 0.22231,
-    "y": 0.75939
-  },
-  "hilton-hua-hin-resort-spa": {
-    "x": 0.34055,
-    "y": 0.52058
-  },
-  "the-standard-hua-hin": {
-    "x": 0.34052,
-    "y": 0.52084
-  },
-  "ibis-hua-hin": {
-    "x": 0.34103,
-    "y": 0.52228
-  },
-  "panviman-resort-koh-phangan": {
-    "x": 0.35048,
-    "y": 0.66818
-  },
-  "buri-rasa-village-phangan": {
-    "x": 0.35041,
-    "y": 0.66809
-  },
-  "koh-tao-montra-resort": {
-    "x": 0.32658,
-    "y": 0.65189
-  },
-  "sai-daeng-resort-koh-tao": {
-    "x": 0.32808,
-    "y": 0.65297
-  },
-  "phi-phi-holiday-resort": {
-    "x": 0.21651,
-    "y": 0.7731
-  },
-  "pp-charlie-beach-resort": {
-    "x": 0.21751,
-    "y": 0.77493
-  },
-  "royal-lanta-resort-spa": {
-    "x": 0.24427,
-    "y": 0.78029
-  },
-  "lanta-miami-resort": {
-    "x": 0.24622,
-    "y": 0.78573
-  },
-  "mora-boutique-hotel-chiang-rai": {
-    "x": 0.32775,
-    "y": 0.12411
-  },
-  "the-legend-chiang-rai": {
-    "x": 0.32813,
-    "y": 0.12373
-  },
-  "b2-pai-premier-resort": {
-    "x": 0.18259,
-    "y": 0.15437
-  },
-  "puripai-villa-pai": {
-    "x": 0.18232,
-    "y": 0.15286
-  },
-  "kantary-hotel-ayutthaya": {
-    "x": 0.40758,
-    "y": 0.426
-  },
-  "centara-ayutthaya": {
-    "x": 0.40789,
-    "y": 0.4267
-  },
-  "dheva-mantra-resort-kanchanaburi": {
-    "x": 0.29143,
-    "y": 0.44248
-  },
-  "mida-resort-kanchanaburi": {
-    "x": 0.26915,
-    "y": 0.43491
-  },
-  "intercontinental-khao-yai": {
-    "x": 0.50376,
-    "y": 0.41713
-  },
-  "u-khao-yai": {
-    "x": 0.49726,
-    "y": 0.41493
-  },
-  "legendha-sukhothai-resort": {
-    "x": 0.31565,
-    "y": 0.28212
-  },
-  "le-charme-sukhothai-resort": {
-    "x": 0.31511,
-    "y": 0.28251
-  },
-  "kacha-koh-chang": {
-    "x": 0.58025,
-    "y": 0.54529
-  },
-  "alina-grande-koh-chang": {
-    "x": 0.58034,
-    "y": 0.54539
-  },
-  "tinkerbell-koh-kood": {
-    "x": 0.60848,
-    "y": 0.57035
-  },
-  "medee-koh-kood": {
-    "x": 0.60742,
-    "y": 0.56935
-  },
-  "samed-villa-samet": {
-    "x": 0.49564,
-    "y": 0.52097
-  },
-  "samed-tamarind-samet": {
-    "x": 0.4956,
-    "y": 0.52105
-  },
-  "ananya-lipe": {
-    "x": 0.27261,
-    "y": 0.84044
-  },
-  "cabana-lipe": {
-    "x": 0.27318,
-    "y": 0.84044
-  },
-  "jw-marriott-khao-lak": {
-    "x": 0.16231,
-    "y": 0.72462
-  },
-  "kokotel-khao-lak": {
-    "x": 0.16304,
-    "y": 0.72775
-  },
-  "tree-house-khao-sok": {
-    "x": 0.19152,
-    "y": 0.71398
-  },
-  "riverside-cottages-khao-sok": {
-    "x": 0.19358,
-    "y": 0.71362
-  },
-  "modena-by-fraser-buriram": {
-    "x": 0.66527,
-    "y": 0.39293
-  },
-  "best-western-royal-buriram": {
-    "x": 0.6654,
-    "y": 0.39141
-  },
-  "centara-ubon": {
-    "x": 0.84452,
-    "y": 0.37794
-  },
-  "eco-inn-ubon-ratchathani": {
-    "x": 0.84859,
-    "y": 0.37867
-  },
-  "the-pannarai-hotel-udon": {
-    "x": 0.63508,
-    "y": 0.2611
-  },
-  "vela-dhi-udon-thani": {
-    "x": 0.63485,
-    "y": 0.26053
-  },
-  "avani-khon-kaen": {
-    "x": 0.63966,
-    "y": 0.31358
-  },
-  "b2-khon-kaen-premier": {
-    "x": 0.6379,
-    "y": 0.31406
-  },
-  "vela-dhi-nakhon-phanom": {
-    "x": 0.84151,
-    "y": 0.2626
-  },
-  "chewa-khong-nakhon-phanom": {
-    "x": 0.83815,
-    "y": 0.25962
-  },
-  "suneta-hostel-chiangkhan": {
-    "x": 0.51629,
-    "y": 0.23446
-  },
-  "chic-chiangkhan-hotel": {
-    "x": 0.5167,
-    "y": 0.2344
-  }
+ "anantara-hua-hin": {
+  "x": 0.34028,
+  "y": 0.52158
+ },
+ "bans-diving-resort": {
+  "x": 0.32683,
+  "y": 0.65126
+ },
+ "belle-villa-pai": {
+  "x": 0.18302,
+  "y": 0.15417
+ },
+ "dewa-koh-chang": {
+  "x": 0.58215,
+  "y": 0.54723
+ },
+ "hilton-pattaya": {
+  "x": 0.4356,
+  "y": 0.50156
+ },
+ "137-pillars": {
+  "x": 0.24156,
+  "y": 0.18567
+ },
+ "rachamankha": {
+  "x": 0.23943,
+  "y": 0.18583
+ },
+ "pai-village": {
+  "x": 0.18316,
+  "y": 0.15457
+ },
+ "capella-bangkok": {
+  "x": 0.39798,
+  "y": 0.45932
+ },
+ "the-siam": {
+  "x": 0.39721,
+  "y": 0.45631
+ },
+ "ariyasom": {
+  "x": 0.40071,
+  "y": 0.4581
+ },
+ "four-seasons-samui": {
+  "x": 0.33645,
+  "y": 0.67929
+ },
+ "library-samui": {
+  "x": 0.35099,
+  "y": 0.68088
+ },
+ "trisara": {
+  "x": 0.16641,
+  "y": 0.75956
+ },
+ "the-slate": {
+  "x": 0.1682,
+  "y": 0.75656
+ },
+ "rayavadee": {
+  "x": 0.22422,
+  "y": 0.76075
+ },
+ "phulay-bay": {
+  "x": 0.22279,
+  "y": 0.75915
+ },
+ "hyatt-hua-hin": {
+  "x": 0.34047,
+  "y": 0.52067
+ },
+ "jamahkiri": {
+  "x": 0.32965,
+  "y": 0.65196
+ },
+ "santhiya-chang": {
+  "x": 0.58042,
+  "y": 0.54532
+ },
+ "khao-soi-khun-yai": {
+  "x": 0.23966,
+  "y": 0.1854
+ },
+ "huen-phen": {
+  "x": 0.23978,
+  "y": 0.18578
+ },
+ "sp-chicken": {
+  "x": 0.23955,
+  "y": 0.1862
+ },
+ "nas-kitchen": {
+  "x": 0.18306,
+  "y": 0.15452
+ },
+ "jay-fai": {
+  "x": 0.39698,
+  "y": 0.45769
+ },
+ "thipsamai": {
+  "x": 0.397,
+  "y": 0.45767
+ },
+ "err-bangkok": {
+  "x": 0.39632,
+  "y": 0.45784
+ },
+ "dining-on-the-rocks": {
+  "x": 0.34764,
+  "y": 0.67962
+ },
+ "fishermans-samui": {
+  "x": 0.34776,
+  "y": 0.67969
+ },
+ "raya-phuket": {
+  "x": 0.17769,
+  "y": 0.76739
+ },
+ "one-chun": {
+  "x": 0.17777,
+  "y": 0.76736
+ },
+ "ruen-mai-krabi": {
+  "x": 0.2227,
+  "y": 0.75964
+ },
+ "lets-sea-hua-hin": {
+  "x": 0.34032,
+  "y": 0.52143
+ },
+ "barracuda-tao": {
+  "x": 0.32666,
+  "y": 0.65198
+ },
+ "chow-lay-chang": {
+  "x": 0.58144,
+  "y": 0.55207
+ },
+ "mum-aroi": {
+  "x": 0.43645,
+  "y": 0.50017
+ },
+ "chabad-khao-san": {
+  "x": 0.39622,
+  "y": 0.45721
+ },
+ "j-cafe-bangkok": {
+  "x": 0.40322,
+  "y": 0.45891
+ },
+ "j-deli-bangkok": {
+  "x": 0.40331,
+  "y": 0.45894
+ },
+ "chabad-chiang-mai": {
+  "x": 0.241,
+  "y": 0.18614
+ },
+ "chabad-pai": {
+  "x": 0.18279,
+  "y": 0.15442
+ },
+ "kosher-place-phuket": {
+  "x": 0.16816,
+  "y": 0.76692
+ },
+ "zaatar-phuket": {
+  "x": 0.16824,
+  "y": 0.76689
+ },
+ "sitra-samui": {
+  "x": 0.35108,
+  "y": 0.6811
+ },
+ "baracha-samui": {
+  "x": 0.34762,
+  "y": 0.67971
+ },
+ "pomodoro-samui": {
+  "x": 0.34795,
+  "y": 0.67977
+ },
+ "israeli-house-phangan": {
+  "x": 0.35141,
+  "y": 0.67352
+ },
+ "hillel-krabi": {
+  "x": 0.22289,
+  "y": 0.75951
+ },
+ "sanctuary-phangan": {
+  "x": 0.34973,
+  "y": 0.67262
+ },
+ "phangan-beach-kitchen": {
+  "x": 0.34422,
+  "y": 0.67165
+ },
+ "teens-of-thailand": {
+  "x": 0.3975,
+  "y": 0.45836
+ },
+ "bamboo-bar": {
+  "x": 0.39804,
+  "y": 0.45923
+ },
+ "north-gate-jazz": {
+  "x": 0.2397,
+  "y": 0.18539
+ },
+ "zoe-in-yellow": {
+  "x": 0.2403,
+  "y": 0.18573
+ },
+ "dont-cry-pai": {
+  "x": 0.18312,
+  "y": 0.15459
+ },
+ "coco-tams": {
+  "x": 0.34735,
+  "y": 0.67955
+ },
+ "ark-bar": {
+  "x": 0.35104,
+  "y": 0.6812
+ },
+ "baba-nest": {
+  "x": 0.17943,
+  "y": 0.77154
+ },
+ "catch-beach": {
+  "x": 0.16797,
+  "y": 0.7616
+ },
+ "hilltop-aonang": {
+  "x": 0.22246,
+  "y": 0.75984
+ },
+ "choppers-tao": {
+  "x": 0.32685,
+  "y": 0.65135
+ },
+ "ting-tong": {
+  "x": 0.58092,
+  "y": 0.55034
+ },
+ "horizon-pattaya": {
+  "x": 0.43615,
+  "y": 0.50123
+ },
+ "lets-relax-bar": {
+  "x": 0.34036,
+  "y": 0.52112
+ },
+ "route-66": {
+  "x": 0.40426,
+  "y": 0.45754
+ },
+ "onyx-bangkok": {
+  "x": 0.4042,
+  "y": 0.45759
+ },
+ "warm-up-cafe": {
+  "x": 0.23771,
+  "y": 0.18516
+ },
+ "illuzion-phuket": {
+  "x": 0.16828,
+  "y": 0.76699
+ },
+ "green-mango": {
+  "x": 0.35093,
+  "y": 0.681
+ },
+ "pai-circus": {
+  "x": 0.1832,
+  "y": 0.15463
+ },
+ "chang-club-krabi": {
+  "x": 0.2226,
+  "y": 0.75975
+ },
+ "lotus-tao": {
+  "x": 0.32679,
+  "y": 0.65129
+ },
+ "koh-chang-late": {
+  "x": 0.58084,
+  "y": 0.5504
+ },
+ "riverie-chiang-rai": {
+  "x": 0.3267,
+  "y": 0.12557
+ },
+ "chivit-thamma-da": {
+  "x": 0.32685,
+  "y": 0.12422
+ },
+ "chiang-rai-night-bazaar": {
+  "x": 0.32723,
+  "y": 0.12425
+ },
+ "riverie-spa": {
+  "x": 0.32667,
+  "y": 0.12558
+ },
+ "tharaburi-sukhothai": {
+  "x": 0.31398,
+  "y": 0.28224
+ },
+ "chopper-sukhothai": {
+  "x": 0.32636,
+  "y": 0.28275
+ },
+ "sukhothai-night-market": {
+  "x": 0.32643,
+  "y": 0.28281
+ },
+ "legendha-spa": {
+  "x": 0.31565,
+  "y": 0.28212
+ },
+ "sala-ayutthaya": {
+  "x": 0.4043,
+  "y": 0.42569
+ },
+ "ban-watcharachai": {
+  "x": 0.40476,
+  "y": 0.42474
+ },
+ "ayutthaya-night-market": {
+  "x": 0.40453,
+  "y": 0.42546
+ },
+ "sala-spa-ayutthaya": {
+  "x": 0.40428,
+  "y": 0.4257
+ },
+ "u-inchantree": {
+  "x": 0.29462,
+  "y": 0.44236
+ },
+ "blue-rice-kanchanaburi": {
+  "x": 0.29611,
+  "y": 0.44315
+ },
+ "kanchanaburi-night-market": {
+  "x": 0.29647,
+  "y": 0.44329
+ },
+ "inchantree-spa": {
+  "x": 0.2946,
+  "y": 0.44237
+ },
+ "ao-prao-samet": {
+  "x": 0.49441,
+  "y": 0.52053
+ },
+ "sai-kaew-beach": {
+  "x": 0.4956,
+  "y": 0.52067
+ },
+ "samet-divers": {
+  "x": 0.49535,
+  "y": 0.52101
+ },
+ "samed-pavilion": {
+  "x": 0.49551,
+  "y": 0.52076
+ },
+ "klong-chao-beach": {
+  "x": 0.60753,
+  "y": 0.56941
+ },
+ "kood-divers": {
+  "x": 0.60809,
+  "y": 0.56871
+ },
+ "kood-seafood": {
+  "x": 0.60778,
+  "y": 0.56912
+ },
+ "zeavola-phi-phi": {
+  "x": 0.21686,
+  "y": 0.77432
+ },
+ "long-beach-phi-phi": {
+  "x": 0.21736,
+  "y": 0.7751
+ },
+ "phi-phi-scuba": {
+  "x": 0.21808,
+  "y": 0.7749
+ },
+ "unni-phi-phi": {
+  "x": 0.21794,
+  "y": 0.77487
+ },
+ "pimalai-lanta": {
+  "x": 0.25056,
+  "y": 0.78911
+ },
+ "long-beach-lanta": {
+  "x": 0.24484,
+  "y": 0.78137
+ },
+ "lanta-diver": {
+  "x": 0.2454,
+  "y": 0.78015
+ },
+ "red-snapper-lanta": {
+  "x": 0.24903,
+  "y": 0.78567
+ },
+ "lanta-old-town-market": {
+  "x": 0.24917,
+  "y": 0.78571
+ },
+ "sarojin-khao-lak": {
+  "x": 0.1632,
+  "y": 0.72757
+ },
+ "nang-thong-beach": {
+  "x": 0.16312,
+  "y": 0.72776
+ },
+ "sea-dragon-khao-lak": {
+  "x": 0.16347,
+  "y": 0.72633
+ },
+ "bang-niang-market": {
+  "x": 0.1636,
+  "y": 0.7258
+ },
+ "our-jungle-house": {
+  "x": 0.1922,
+  "y": 0.71342
+ },
+ "khao-sok-village-kitchen": {
+  "x": 0.19249,
+  "y": 0.71346
+ },
+ "khao-sok-spa": {
+  "x": 0.19203,
+  "y": 0.71354
+ },
+ "idyllic-lipe": {
+  "x": 0.27265,
+  "y": 0.8404
+ },
+ "pattaya-beach-lipe": {
+  "x": 0.27228,
+  "y": 0.84048
+ },
+ "lipe-diving": {
+  "x": 0.27253,
+  "y": 0.84029
+ },
+ "lipe-walking-street": {
+  "x": 0.27245,
+  "y": 0.84033
+ },
+ "chatuchak-market": {
+  "x": 0.40173,
+  "y": 0.45516
+ },
+ "divana-bangkok": {
+  "x": 0.40492,
+  "y": 0.4588
+ },
+ "ohr-menachem": {
+  "x": 0.39624,
+  "y": 0.45719
+ },
+ "fah-lanna-spa": {
+  "x": 0.2404,
+  "y": 0.18584
+ },
+ "warorot-market": {
+  "x": 0.24119,
+  "y": 0.18565
+ },
+ "chabad-house-chiang-mai": {
+  "x": 0.241,
+  "y": 0.18614
+ },
+ "pai-walking-street": {
+  "x": 0.18308,
+  "y": 0.15453
+ },
+ "pai-hotspring-spa": {
+  "x": 0.18357,
+  "y": 0.15599
+ },
+ "chabad-house-pai": {
+  "x": 0.18279,
+  "y": 0.15442
+ },
+ "kata-beach": {
+  "x": 0.16834,
+  "y": 0.77073
+ },
+ "sunrise-divers-phuket": {
+  "x": 0.16816,
+  "y": 0.76676
+ },
+ "naka-market": {
+  "x": 0.17694,
+  "y": 0.76768
+ },
+ "lets-relax-phuket": {
+  "x": 0.1684,
+  "y": 0.76689
+ },
+ "chabad-house-phuket": {
+  "x": 0.16813,
+  "y": 0.76691
+ },
+ "railay-west": {
+  "x": 0.22411,
+  "y": 0.76072
+ },
+ "krabi-diving": {
+  "x": 0.22266,
+  "y": 0.75947
+ },
+ "krabi-town-market": {
+  "x": 0.23245,
+  "y": 0.75802
+ },
+ "tamarind-springs": {
+  "x": 0.34612,
+  "y": 0.68203
+ },
+ "chaweng-beach": {
+  "x": 0.35106,
+  "y": 0.68106
+ },
+ "samui-diving": {
+  "x": 0.34917,
+  "y": 0.68433
+ },
+ "fisherman-walking-street": {
+  "x": 0.34768,
+  "y": 0.67968
+ },
+ "chabad-house-samui": {
+  "x": 0.35093,
+  "y": 0.6809
+ },
+ "bottle-beach": {
+  "x": 0.346,
+  "y": 0.66764
+ },
+ "phangan-divers": {
+  "x": 0.34328,
+  "y": 0.66807
+ },
+ "thong-sala-market": {
+  "x": 0.34424,
+  "y": 0.67162
+ },
+ "chabad-house-phangan": {
+  "x": 0.34326,
+  "y": 0.67089
+ },
+ "sairee-beach": {
+  "x": 0.32679,
+  "y": 0.65134
+ },
+ "crystal-dive-tao": {
+  "x": 0.32691,
+  "y": 0.6514
+ },
+ "mae-haad-market": {
+  "x": 0.32813,
+  "y": 0.65184
+ },
+ "hua-hin-beach": {
+  "x": 0.34026,
+  "y": 0.52123
+ },
+ "hua-hin-divers": {
+  "x": 0.34042,
+  "y": 0.5206
+ },
+ "hua-hin-night-market": {
+  "x": 0.34001,
+  "y": 0.52053
+ },
+ "chivasom-hua-hin": {
+  "x": 0.34098,
+  "y": 0.52237
+ },
+ "jomtien-beach": {
+  "x": 0.43528,
+  "y": 0.50369
+ },
+ "pattaya-diving": {
+  "x": 0.43448,
+  "y": 0.50208
+ },
+ "thepprasit-market": {
+  "x": 0.43709,
+  "y": 0.50242
+ },
+ "white-sand-chang": {
+  "x": 0.58042,
+  "y": 0.54508
+ },
+ "bb-divers-chang": {
+  "x": 0.58161,
+  "y": 0.54891
+ },
+ "chang-spa": {
+  "x": 0.58212,
+  "y": 0.54712
+ },
+ "wat-arun": {
+  "x": 0.39535,
+  "y": 0.45816
+ },
+ "wat-phra-kaew": {
+  "x": 0.39575,
+  "y": 0.45774
+ },
+ "doi-suthep": {
+  "x": 0.23294,
+  "y": 0.18487
+ },
+ "elephant-nature-park": {
+  "x": 0.22639,
+  "y": 0.16235
+ },
+ "wat-rong-khun": {
+  "x": 0.32014,
+  "y": 0.1289
+ },
+ "erawan-falls": {
+  "x": 0.25599,
+  "y": 0.42478
+ },
+ "maya-bay": {
+  "x": 0.21681,
+  "y": 0.77815
+ },
+ "khao-sok-park": {
+  "x": 0.19222,
+  "y": 0.71342
+ },
+ "ayutthaya-park": {
+  "x": 0.40258,
+  "y": 0.42541
+ },
+ "sukhothai-park": {
+  "x": 0.31392,
+  "y": 0.28223
+ },
+ "khao-yai-park": {
+  "x": 0.48692,
+  "y": 0.421
+ },
+ "haew-suwat": {
+  "x": 0.48986,
+  "y": 0.42133
+ },
+ "granmonte": {
+  "x": 0.477,
+  "y": 0.41413
+ },
+ "kirimaya-khao-yai": {
+  "x": 0.49493,
+  "y": 0.41345
+ },
+ "khao-yai-kitchen": {
+  "x": 0.48687,
+  "y": 0.41625
+ },
+ "red-lotus-sea": {
+  "x": 0.65019,
+  "y": 0.25673
+ },
+ "wat-pa-phu-kon": {
+  "x": 0.59518,
+  "y": 0.23697
+ },
+ "ud-town-market": {
+  "x": 0.6352,
+  "y": 0.26106
+ },
+ "centara-udon": {
+  "x": 0.6335,
+  "y": 0.26071
+ },
+ "udon-kitchen": {
+  "x": 0.63332,
+  "y": 0.26061
+ },
+ "wat-nong-wang": {
+  "x": 0.6388,
+  "y": 0.31314
+ },
+ "ton-tann-market": {
+  "x": 0.6373,
+  "y": 0.31386
+ },
+ "bueng-kaen-nakhon": {
+  "x": 0.63887,
+  "y": 0.31405
+ },
+ "pullman-khon-kaen": {
+  "x": 0.6379,
+  "y": 0.31384
+ },
+ "khon-kaen-kitchen": {
+  "x": 0.63848,
+  "y": 0.31392
+ },
+ "sam-phan-bok": {
+  "x": 0.90916,
+  "y": 0.34774
+ },
+ "pha-taem": {
+  "x": 0.91539,
+  "y": 0.36952
+ },
+ "wat-sirindhorn": {
+  "x": 0.90443,
+  "y": 0.3803
+ },
+ "tohsang-ubon": {
+  "x": 0.91384,
+  "y": 0.37385
+ },
+ "ubon-kitchen": {
+  "x": 0.84795,
+  "y": 0.37782
+ },
+ "chiang-khan-walking": {
+  "x": 0.51688,
+  "y": 0.23462
+ },
+ "phu-thok-chiang-khan": {
+  "x": 0.50482,
+  "y": 0.2221
+ },
+ "chiang-khan-riverside": {
+  "x": 0.51659,
+  "y": 0.23455
+ },
+ "chiang-khan-kitchen": {
+  "x": 0.51707,
+  "y": 0.23464
+ },
+ "lonely-beach-chang": {
+  "x": 0.58115,
+  "y": 0.54944
+ },
+ "klong-plu-waterfall": {
+  "x": 0.58494,
+  "y": 0.54788
+ },
+ "klong-chao-waterfall": {
+  "x": 0.60838,
+  "y": 0.56911
+ },
+ "ao-tapao-kood": {
+  "x": 0.60871,
+  "y": 0.56787
+ },
+ "sanctuary-of-truth": {
+  "x": 0.43677,
+  "y": 0.49921
+ },
+ "koh-larn": {
+  "x": 0.42533,
+  "y": 0.5021
+ },
+ "nong-nooch": {
+  "x": 0.44142,
+  "y": 0.50927
+ },
+ "phanom-rung": {
+  "x": 0.64936,
+  "y": 0.41604
+ },
+ "chang-arena": {
+  "x": 0.66548,
+  "y": 0.39285
+ },
+ "buriram-stay": {
+  "x": 0.66619,
+  "y": 0.39127
+ },
+ "buriram-kitchen": {
+  "x": 0.66685,
+  "y": 0.39141
+ },
+ "mekong-promenade-np": {
+  "x": 0.84016,
+  "y": 0.26099
+ },
+ "wat-phra-that-phanom": {
+  "x": 0.83334,
+  "y": 0.28634
+ },
+ "nakhon-phanom-stay": {
+  "x": 0.83999,
+  "y": 0.26105
+ },
+ "nakhon-phanom-kitchen": {
+  "x": 0.84007,
+  "y": 0.26096
+ },
+ "heka-bangkok": {
+  "x": 0.39999,
+  "y": 0.459
+ },
+ "mustache-bangkok": {
+  "x": 0.4006,
+  "y": 0.4594
+ },
+ "anantara-rasananda": {
+  "x": 0.35043,
+  "y": 0.66801
+ },
+ "explorar-phangan": {
+  "x": 0.35097,
+  "y": 0.67322
+ },
+ "cocohut-phangan": {
+  "x": 0.35169,
+  "y": 0.67364
+ },
+ "milky-bay-resort": {
+  "x": 0.34645,
+  "y": 0.6721
+ },
+ "seaflower-bungalows": {
+  "x": 0.34082,
+  "y": 0.66885
+ },
+ "shiralea-phangan": {
+  "x": 0.34142,
+  "y": 0.66804
+ },
+ "haad-rin-full-moon": {
+  "x": 0.35175,
+  "y": 0.6734
+ },
+ "zen-beach": {
+  "x": 0.34066,
+  "y": 0.66915
+ },
+ "haad-yao-beach": {
+  "x": 0.3411,
+  "y": 0.66822
+ },
+ "thong-nai-pan": {
+  "x": 0.35051,
+  "y": 0.66798
+ },
+ "phaeng-waterfall": {
+  "x": 0.34603,
+  "y": 0.67033
+ },
+ "amsterdam-bar": {
+  "x": 0.3425,
+  "y": 0.67088
+ },
+ "half-moon-festival": {
+  "x": 0.3478,
+  "y": 0.67166
+ },
+ "mamas-schnitzel": {
+  "x": 0.35166,
+  "y": 0.67346
+ },
+ "shish-kebab-srithanu": {
+  "x": 0.34121,
+  "y": 0.66939
+ },
+ "fishermans-phangan": {
+  "x": 0.3468,
+  "y": 0.67217
+ },
+ "niras-home-bakery": {
+  "x": 0.34328,
+  "y": 0.67165
+ },
+ "bubbas-coffee-phangan": {
+  "x": 0.34096,
+  "y": 0.6684
+ },
+ "ao-nang-landmark-night-market": {
+  "x": 0.22152,
+  "y": 0.7591
+ },
+ "bamboo-island-phi-phi": {
+  "x": 0.21987,
+  "y": 0.77092
+ },
+ "barakuda-diving-phi-phi": {
+  "x": 0.21759,
+  "y": 0.77491
+ },
+ "big-blue-diving-tao": {
+  "x": 0.32696,
+  "y": 0.65118
+ },
+ "blanco-beach-bar-hostel": {
+  "x": 0.21763,
+  "y": 0.77478
+ },
+ "blanco-hideout-railay": {
+  "x": 0.22488,
+  "y": 0.76065
+ },
+ "blanco-hostel-lanta": {
+  "x": 0.24472,
+  "y": 0.78192
+ },
+ "blue-planet-divers-lanta": {
+  "x": 0.24524,
+  "y": 0.77971
+ },
+ "centara-ao-nang": {
+  "x": 0.22301,
+  "y": 0.75979
+ },
+ "cosmic-restaurant-phi-phi": {
+  "x": 0.21755,
+  "y": 0.77496
+ },
+ "efe-mediterranean-phi-phi": {
+  "x": 0.21749,
+  "y": 0.77499
+ },
+ "emerald-pool-krabi": {
+  "x": 0.26886,
+  "y": 0.76525
+ },
+ "fishbowl-beach-bar": {
+  "x": 0.32683,
+  "y": 0.65149
+ },
+ "garlic-1992-phi-phi": {
+  "x": 0.21767,
+  "y": 0.77487
+ },
+ "haadtien-beach-resort": {
+  "x": 0.3273,
+  "y": 0.65295
+ },
+ "hong-island-krabi": {
+  "x": 0.20771,
+  "y": 0.75722
+ },
+ "john-suwan-viewpoint": {
+  "x": 0.32702,
+  "y": 0.65325
+ },
+ "kantiang-bay": {
+  "x": 0.24884,
+  "y": 0.78774
+ },
+ "klong-dao-beach": {
+  "x": 0.24411,
+  "y": 0.78047
+ },
+ "kodam-kitchen-aonang": {
+  "x": 0.22238,
+  "y": 0.75932
+ },
+ "koh-nang-yuan": {
+  "x": 0.32547,
+  "y": 0.65029
+ },
+ "krabi-seabass-hotel": {
+  "x": 0.23228,
+  "y": 0.75766
+ },
+ "lanta-castaway": {
+  "x": 0.24468,
+  "y": 0.78226
+ },
+ "lanta-old-town": {
+  "x": 0.25084,
+  "y": 0.78586
+ },
+ "layana-lanta": {
+  "x": 0.24446,
+  "y": 0.78169
+ },
+ "loro-loco-lanta": {
+  "x": 0.24485,
+  "y": 0.7818
+ },
+ "milk-and-honey-tao": {
+  "x": 0.32689,
+  "y": 0.65267
+ },
+ "monkey-beach-phi-phi": {
+  "x": 0.21645,
+  "y": 0.77474
+ },
+ "mu-ko-lanta-national-park": {
+  "x": 0.25126,
+  "y": 0.78917
+ },
+ "phi-phi-natural-resort": {
+  "x": 0.21639,
+  "y": 0.77279
+ },
+ "phi-phi-the-beach-resort": {
+  "x": 0.2191,
+  "y": 0.77553
+ },
+ "phi-phi-viewpoint": {
+  "x": 0.21807,
+  "y": 0.77462
+ },
+ "phra-nang-cave-beach": {
+  "x": 0.22434,
+  "y": 0.76103
+ },
+ "pileh-lagoon": {
+  "x": 0.21698,
+  "y": 0.77788
+ },
+ "pp-princess-resort": {
+  "x": 0.21752,
+  "y": 0.77489
+ },
+ "railay-bay-resort": {
+  "x": 0.22432,
+  "y": 0.7608
+ },
+ "roctopus-dive-tao": {
+  "x": 0.32695,
+  "y": 0.65116
+ },
+ "saii-phi-phi-island-village": {
+  "x": 0.2175,
+  "y": 0.77382
+ },
+ "sairee-cottage-resort": {
+  "x": 0.32687,
+  "y": 0.65129
+ },
+ "saladan-walking-street": {
+  "x": 0.24492,
+  "y": 0.77974
+ },
+ "schnitzel-challah-krabi": {
+  "x": 0.22155,
+  "y": 0.75907
+ },
+ "sensi-paradise-beach-resort": {
+  "x": 0.32612,
+  "y": 0.65215
+ },
+ "shark-bay-thian-og": {
+  "x": 0.32731,
+  "y": 0.65296
+ },
+ "slinky-beach-bar-phi-phi": {
+  "x": 0.21753,
+  "y": 0.77484
+ },
+ "srilanta-resort": {
+  "x": 0.24635,
+  "y": 0.78575
+ },
+ "tanote-bay": {
+  "x": 0.32895,
+  "y": 0.65195
+ },
+ "tarna-align-resort": {
+  "x": 0.32785,
+  "y": 0.6513
+ },
+ "tiger-cave-temple-krabi": {
+  "x": 0.23332,
+  "y": 0.75484
+ },
+ "twin-lotus-lanta": {
+  "x": 0.24397,
+  "y": 0.78006
+ },
+ "whitening-sairee": {
+  "x": 0.32685,
+  "y": 0.65147
+ },
+ "why-not-bar-lanta": {
+  "x": 0.24853,
+  "y": 0.78757
+ },
+ "yang-garden-lanta": {
+  "x": 0.24477,
+  "y": 0.7827
+ },
+ "reverie-siam-pai": {
+  "x": 0.18386,
+  "y": 0.15487
+ },
+ "rose-of-pai": {
+  "x": 0.18355,
+  "y": 0.15454
+ },
+ "common-grounds-pai": {
+  "x": 0.18324,
+  "y": 0.15449
+ },
+ "pai-canyon": {
+  "x": 0.18438,
+  "y": 0.15756
+ },
+ "white-buddha-pai": {
+  "x": 0.18449,
+  "y": 0.15498
+ },
+ "bamboo-bridge-pai": {
+  "x": 0.18096,
+  "y": 0.15828
+ },
+ "om-garden-pai": {
+  "x": 0.18314,
+  "y": 0.1546
+ },
+ "earth-tone-pai": {
+  "x": 0.18414,
+  "y": 0.15493
+ },
+ "charlie-and-lek-pai": {
+  "x": 0.18304,
+  "y": 0.15454
+ },
+ "spirit-bar-pai": {
+  "x": 0.18329,
+  "y": 0.15447
+ },
+ "le-meridien-chiang-rai": {
+  "x": 0.32905,
+  "y": 0.12341
+ },
+ "nak-nakara-chiang-rai": {
+  "x": 0.3277,
+  "y": 0.12429
+ },
+ "mercy-hostel-chiang-rai": {
+  "x": 0.32708,
+  "y": 0.12434
+ },
+ "wat-rong-suea-ten": {
+  "x": 0.32822,
+  "y": 0.12346
+ },
+ "baan-dam-museum": {
+  "x": 0.33008,
+  "y": 0.11977
+ },
+ "wat-huay-pla-kang": {
+  "x": 0.32324,
+  "y": 0.12203
+ },
+ "singha-park-chiang-rai": {
+  "x": 0.31806,
+  "y": 0.12732
+ },
+ "golden-triangle-chiang-rai": {
+  "x": 0.35309,
+  "y": 0.09968
+ },
+ "doi-tung-chiang-rai": {
+  "x": 0.3248,
+  "y": 0.10332
+ },
+ "choui-fong-tea": {
+  "x": 0.32594,
+  "y": 0.10818
+ },
+ "chiang-rai-clock-tower": {
+  "x": 0.32718,
+  "y": 0.12433
+ },
+ "barrab-chiang-rai": {
+  "x": 0.32734,
+  "y": 0.12455
+ },
+ "melt-in-your-mouth-chiang-rai": {
+  "x": 0.32765,
+  "y": 0.12376
+ },
+ "floathouse-river-kwai": {
+  "x": 0.24314,
+  "y": 0.42898
+ },
+ "felix-river-kwai": {
+  "x": 0.29288,
+  "y": 0.44234
+ },
+ "good-times-kanchanaburi": {
+  "x": 0.29412,
+  "y": 0.44261
+ },
+ "hintok-river-camp": {
+  "x": 0.23692,
+  "y": 0.42684
+ },
+ "bridge-river-kwai": {
+  "x": 0.29325,
+  "y": 0.44229
+ },
+ "thailand-burma-railway-centre": {
+  "x": 0.29545,
+  "y": 0.44275
+ },
+ "hellfire-pass": {
+  "x": 0.23638,
+  "y": 0.42563
+ },
+ "wat-tham-sua-kanchanaburi": {
+  "x": 0.30324,
+  "y": 0.44715
+ },
+ "sai-yok-noi-waterfall": {
+  "x": 0.24728,
+  "y": 0.43166
+ },
+ "mallika-city": {
+  "x": 0.28044,
+  "y": 0.44074
+ },
+ "giant-rain-tree-kanchanaburi": {
+  "x": 0.29703,
+  "y": 0.44501
+ },
+ "elephantsworld-kanchanaburi": {
+  "x": 0.27453,
+  "y": 0.43727
+ },
+ "ons-thai-issan": {
+  "x": 0.29493,
+  "y": 0.44267
+ },
+ "classic-kameo-ayutthaya": {
+  "x": 0.40666,
+  "y": 0.42588
+ },
+ "baan-tye-wang-ayutthaya": {
+  "x": 0.40324,
+  "y": 0.42567
+ },
+ "stockhome-hostel-ayutthaya": {
+  "x": 0.4041,
+  "y": 0.4253
+ },
+ "wat-mahathat-ayutthaya": {
+  "x": 0.40351,
+  "y": 0.42541
+ },
+ "wat-chaiwatthanaram": {
+  "x": 0.40079,
+  "y": 0.42618
+ },
+ "wat-phanan-choeng": {
+  "x": 0.40468,
+  "y": 0.42608
+ },
+ "wat-yai-chai-mongkhon": {
+  "x": 0.40614,
+  "y": 0.42604
+ },
+ "bang-pa-in-palace": {
+  "x": 0.40459,
+  "y": 0.4321
+ },
+ "ayutthaya-boat-tour": {
+  "x": 0.40449,
+  "y": 0.42508
+ },
+ "roti-sai-mai-mae-pom": {
+  "x": 0.40485,
+  "y": 0.42559
+ },
+ "lung-lek-boat-noodles": {
+  "x": 0.40362,
+  "y": 0.42522
+ },
+ "malakor-ayutthaya": {
+  "x": 0.40362,
+  "y": 0.42526
+ },
+ "summer-house-ayutthaya": {
+  "x": 0.40433,
+  "y": 0.42713
+ },
+ "kc-grande-koh-chang": {
+  "x": 0.57988,
+  "y": 0.54498
+ },
+ "dinso-koh-chang": {
+  "x": 0.58249,
+  "y": 0.54869
+ },
+ "pajamas-koh-chang": {
+  "x": 0.58161,
+  "y": 0.54741
+ },
+ "kai-bae-viewpoint": {
+  "x": 0.58221,
+  "y": 0.54975
+ },
+ "bang-bao-village": {
+  "x": 0.58435,
+  "y": 0.5523
+ },
+ "klong-prao-beach": {
+  "x": 0.58227,
+  "y": 0.54831
+ },
+ "than-mayom-waterfall": {
+  "x": 0.59001,
+  "y": 0.54679
+ },
+ "nong-bua-seafood": {
+  "x": 0.58162,
+  "y": 0.54742
+ },
+ "el-greco-koh-chang": {
+  "x": 0.58231,
+  "y": 0.54913
+ },
+ "sabay-bar-chang": {
+  "x": 0.58002,
+  "y": 0.54511
+ },
+ "koh-kood-resort": {
+  "x": 0.60749,
+  "y": 0.57116
+ },
+ "tolani-koh-kood": {
+  "x": 0.60822,
+  "y": 0.56995
+ },
+ "shantaa-koh-kood": {
+  "x": 0.60706,
+  "y": 0.56909
+ },
+ "high-season-koh-kood": {
+  "x": 0.60851,
+  "y": 0.57026
+ },
+ "mark-house-kood": {
+  "x": 0.60894,
+  "y": 0.56989
+ },
+ "bang-bao-beach-kood": {
+  "x": 0.60739,
+  "y": 0.57143
+ },
+ "ao-phrao-kood": {
+  "x": 0.61081,
+  "y": 0.57243
+ },
+ "makka-tree-kood": {
+  "x": 0.60998,
+  "y": 0.56831
+ },
+ "ao-yai-kood": {
+  "x": 0.6135,
+  "y": 0.57164
+ },
+ "deck-bar-kood": {
+  "x": 0.60747,
+  "y": 0.57117
+ },
+ "fisherman-hut-kood": {
+  "x": 0.60791,
+  "y": 0.56936
+ },
+ "bb-divers-kood": {
+  "x": 0.60863,
+  "y": 0.57016
+ },
+ "klong-chao-kayak": {
+  "x": 0.60853,
+  "y": 0.57016
+ },
+ "sai-kaew-beach-resort": {
+  "x": 0.49669,
+  "y": 0.5207
+ },
+ "paradee-samet": {
+  "x": 0.49447,
+  "y": 0.52268
+ },
+ "le-vimarn-samet": {
+  "x": 0.4949,
+  "y": 0.52067
+ },
+ "tubtim-samet": {
+  "x": 0.49552,
+  "y": 0.52107
+ },
+ "silver-sand-samet": {
+  "x": 0.49578,
+  "y": 0.52093
+ },
+ "stay-samed": {
+  "x": 0.4962,
+  "y": 0.52061
+ },
+ "ao-wong-duean": {
+  "x": 0.49517,
+  "y": 0.5215
+ },
+ "ao-hin-khok": {
+  "x": 0.49609,
+  "y": 0.52082
+ },
+ "samet-southern-tip": {
+  "x": 0.49455,
+  "y": 0.52299
+ },
+ "samet-snorkel-trips": {
+  "x": 0.49651,
+  "y": 0.52077
+ },
+ "ploy-talay-samet": {
+  "x": 0.4963,
+  "y": 0.52088
+ },
+ "jeps-restaurant-samet": {
+  "x": 0.49602,
+  "y": 0.52084
+ },
+ "baan-ploy-samed": {
+  "x": 0.49571,
+  "y": 0.52033
+ },
+ "naga-bar-samet": {
+  "x": 0.49578,
+  "y": 0.52093
+ },
+ "bundhaya-lipe": {
+  "x": 0.27272,
+  "y": 0.84043
+ },
+ "akira-lipe": {
+  "x": 0.27242,
+  "y": 0.84034
+ },
+ "castaway-lipe": {
+  "x": 0.27321,
+  "y": 0.84036
+ },
+ "bloom-hostel-lipe": {
+  "x": 0.27288,
+  "y": 0.84031
+ },
+ "sunrise-beach-lipe": {
+  "x": 0.27299,
+  "y": 0.84022
+ },
+ "sunset-beach-lipe": {
+  "x": 0.27216,
+  "y": 0.84008
+ },
+ "karma-beach-lipe": {
+  "x": 0.27278,
+  "y": 0.83994
+ },
+ "koh-adang": {
+  "x": 0.27227,
+  "y": 0.83747
+ },
+ "jabang-snorkeling": {
+  "x": 0.26815,
+  "y": 0.83896
+ },
+ "elephant-lipe": {
+  "x": 0.2727,
+  "y": 0.84035
+ },
+ "papaya-mom-lipe": {
+  "x": 0.27276,
+  "y": 0.84033
+ },
+ "maya-bar-lipe": {
+  "x": 0.27265,
+  "y": 0.8402
+ },
+ "zodiac-bar-lipe": {
+  "x": 0.27286,
+  "y": 0.83991
+ },
+ "forra-diving-lipe": {
+  "x": 0.2731,
+  "y": 0.84007
+ },
+ "litera-hostel-huahin": {
+  "x": 0.3406,
+  "y": 0.52125
+ },
+ "g-hua-hin": {
+  "x": 0.3405,
+  "y": 0.52189
+ },
+ "holiday-inn-vana-nava": {
+  "x": 0.34081,
+  "y": 0.52274
+ },
+ "khao-takiab": {
+  "x": 0.34226,
+  "y": 0.52365
+ },
+ "phraya-nakhon-cave": {
+  "x": 0.33946,
+  "y": 0.54015
+ },
+ "vana-nava": {
+  "x": 0.3407,
+  "y": 0.52274
+ },
+ "ogen-hua-hin": {
+  "x": 0.34039,
+  "y": 0.52195
+ },
+ "ko-mark-huahin": {
+  "x": 0.33925,
+  "y": 0.51918
+ },
+ "chao-lay-seafood": {
+  "x": 0.34029,
+  "y": 0.52056
+ },
+ "cicada-market": {
+  "x": 0.34101,
+  "y": 0.52258
+ },
+ "tamarind-market": {
+  "x": 0.34091,
+  "y": 0.52242
+ },
+ "the-sky-huahin": {
+  "x": 0.34081,
+  "y": 0.52274
+ },
+ "nonze-hostel-pattaya": {
+  "x": 0.43546,
+  "y": 0.50174
+ },
+ "siam-at-siam-pattaya": {
+  "x": 0.43681,
+  "y": 0.50068
+ },
+ "centara-grand-mirage": {
+  "x": 0.4365,
+  "y": 0.49999
+ },
+ "pratumnak-big-buddha": {
+  "x": 0.43464,
+  "y": 0.50238
+ },
+ "wong-amat-beach": {
+  "x": 0.4365,
+  "y": 0.50009
+ },
+ "ramayana-water-park": {
+  "x": 0.44407,
+  "y": 0.51009
+ },
+ "alcazar-cabaret": {
+  "x": 0.43671,
+  "y": 0.50084
+ },
+ "birkat-eliyahu": {
+  "x": 0.4365,
+  "y": 0.50148
+ },
+ "shawarma-factory-pattaya": {
+  "x": 0.43609,
+  "y": 0.50158
+ },
+ "shambalooloo": {
+  "x": 0.43608,
+  "y": 0.50196
+ },
+ "walking-street-pattaya": {
+  "x": 0.43515,
+  "y": 0.5019
+ },
+ "lan-pho-market": {
+  "x": 0.43847,
+  "y": 0.4993
+ },
+ "prasat-muang-tam": {
+  "x": 0.6537,
+  "y": 0.418
+ },
+ "khao-kradong-forest-park": {
+  "x": 0.66656,
+  "y": 0.39451
+ },
+ "chang-international-circuit": {
+  "x": 0.66449,
+  "y": 0.39328
+ },
+ "buriram-walking-street": {
+  "x": 0.66615,
+  "y": 0.39129
+ },
+ "amari-buriram-united": {
+  "x": 0.66527,
+  "y": 0.39271
+ },
+ "klim-hotel-buriram": {
+  "x": 0.66625,
+  "y": 0.39135
+ },
+ "hop-inn-buriram": {
+  "x": 0.66635,
+  "y": 0.39172
+ },
+ "kai-yang-sida": {
+  "x": 0.66604,
+  "y": 0.39194
+ },
+ "tawandang-buriram": {
+  "x": 0.66594,
+  "y": 0.39129
+ },
+ "wat-phra-that-nong-bua": {
+  "x": 0.84841,
+  "y": 0.37733
+ },
+ "wat-thung-si-mueang": {
+  "x": 0.84789,
+  "y": 0.37867
+ },
+ "ubon-national-museum": {
+  "x": 0.84768,
+  "y": 0.37878
+ },
+ "thung-si-mueang-park": {
+  "x": 0.84768,
+  "y": 0.37872
+ },
+ "huk-mun-market": {
+  "x": 0.84758,
+  "y": 0.37915
+ },
+ "sunee-grand-ubon": {
+  "x": 0.84851,
+  "y": 0.3777
+ },
+ "the-bliss-ubon": {
+  "x": 0.84924,
+  "y": 0.37765
+ },
+ "laithong-hotel-ubon": {
+  "x": 0.84924,
+  "y": 0.37842
+ },
+ "indochine-ubon": {
+  "x": 0.84822,
+  "y": 0.37831
+ },
+ "peppers-ubon": {
+  "x": 0.85021,
+  "y": 0.37783
+ },
+ "pb-valley-khao-yai": {
+  "x": 0.47258,
+  "y": 0.41376
+ },
+ "khao-yai-art-museum": {
+  "x": 0.49315,
+  "y": 0.41493
+ },
+ "chocolate-factory-khao-yai": {
+  "x": 0.4899,
+  "y": 0.41532
+ },
+ "midwinter-khao-yai": {
+  "x": 0.48834,
+  "y": 0.41205
+ },
+ "ribs-mannn-khao-yai": {
+  "x": 0.49088,
+  "y": 0.41058
+ },
+ "thames-valley-khao-yai": {
+  "x": 0.4928,
+  "y": 0.41569
+ },
+ "hotel-labaris-khao-yai": {
+  "x": 0.49197,
+  "y": 0.41575
+ },
+ "khao-yai-garden-lodge": {
+  "x": 0.4901,
+  "y": 0.41307
+ },
+ "wat-si-chum": {
+  "x": 0.31271,
+  "y": 0.28167
+ },
+ "si-satchanalai-park": {
+  "x": 0.32277,
+  "y": 0.25968
+ },
+ "ramkhamhaeng-museum": {
+  "x": 0.31427,
+  "y": 0.28232
+ },
+ "wat-saphan-hin": {
+  "x": 0.31136,
+  "y": 0.28243
+ },
+ "sriwilai-sukhothai": {
+  "x": 0.31594,
+  "y": 0.28221
+ },
+ "sukhothai-treasure-resort": {
+  "x": 0.3181,
+  "y": 0.28253
+ },
+ "sila-resort-sukhothai": {
+  "x": 0.32575,
+  "y": 0.28208
+ },
+ "poo-restaurant-sukhothai": {
+  "x": 0.32538,
+  "y": 0.28263
+ },
+ "ban-na-ton-chan-homestay": {
+  "x": 0.32588,
+  "y": 0.25375
+ },
+ "the-sands-khao-lak": {
+  "x": 0.16305,
+  "y": 0.7276
+ },
+ "la-flora-khao-lak": {
+  "x": 0.16265,
+  "y": 0.72689
+ },
+ "theppahrak-hostel-khaolak": {
+  "x": 0.16331,
+  "y": 0.72642
+ },
+ "white-sand-beach-khao-lak": {
+  "x": 0.16207,
+  "y": 0.72364
+ },
+ "ton-chong-fa-waterfall": {
+  "x": 0.16696,
+  "y": 0.72724
+ },
+ "sai-rung-waterfall": {
+  "x": 0.16609,
+  "y": 0.7228
+ },
+ "police-boat-813": {
+  "x": 0.1636,
+  "y": 0.7267
+ },
+ "similan-islands": {
+  "x": 0.09994,
+  "y": 0.72744
+ },
+ "spinach-restaurant-khao-lak": {
+  "x": 0.16352,
+  "y": 0.72799
+ },
+ "cheow-lan-lake": {
+  "x": 0.22013,
+  "y": 0.7113
+ },
+ "panvaree-the-greenery": {
+  "x": 0.20147,
+  "y": 0.71288
+ },
+ "praiwan-raft-house": {
+  "x": 0.19732,
+  "y": 0.7134
+ },
+ "chillax-khaosok-hostel": {
+  "x": 0.19234,
+  "y": 0.71382
+ },
+ "rock-and-treehouse-resort": {
+  "x": 0.1911,
+  "y": 0.71419
+ },
+ "elephant-hills-khao-sok": {
+  "x": 0.19213,
+  "y": 0.71498
+ },
+ "pawns-restaurant-khao-sok": {
+  "x": 0.19213,
+  "y": 0.71377
+ },
+ "coco-khao-sok-restaurant": {
+  "x": 0.19203,
+  "y": 0.71372
+ },
+ "sok-river-canoe": {
+  "x": 0.19162,
+  "y": 0.71367
+ },
+ "ban-chiang-museum": {
+  "x": 0.68025,
+  "y": 0.26104
+ },
+ "phu-phra-bat": {
+  "x": 0.58932,
+  "y": 0.24303
+ },
+ "kham-chanot": {
+  "x": 0.68253,
+  "y": 0.24396
+ },
+ "nong-prajak-park": {
+  "x": 0.63349,
+  "y": 0.26039
+ },
+ "vt-nam-nueng-udon": {
+  "x": 0.63245,
+  "y": 0.26061
+ },
+ "precha-market-udon": {
+  "x": 0.63432,
+  "y": 0.26109
+ },
+ "prajaktra-design-hotel": {
+  "x": 0.63266,
+  "y": 0.26049
+ },
+ "brown-house-udon": {
+  "x": 0.63712,
+  "y": 0.2612
+ },
+ "hop-inn-udon": {
+  "x": 0.63297,
+  "y": 0.26164
+ },
+ "khon-kaen-national-museum": {
+  "x": 0.63836,
+  "y": 0.3128
+ },
+ "phu-wiang-dinosaur-museum": {
+  "x": 0.57947,
+  "y": 0.30047
+ },
+ "ubolratana-dam": {
+  "x": 0.61617,
+  "y": 0.29527
+ },
+ "columbo-craft-village": {
+  "x": 0.63712,
+  "y": 0.31167
+ },
+ "kaen-restaurant-khon-kaen": {
+  "x": 0.63857,
+  "y": 0.31378
+ },
+ "baan-heng-khon-kaen": {
+  "x": 0.63857,
+  "y": 0.31383
+ },
+ "ruen-rom-night-market": {
+  "x": 0.63846,
+  "y": 0.31421
+ },
+ "ad-lib-khon-kaen": {
+  "x": 0.63712,
+  "y": 0.31388
+ },
+ "hop-inn-khon-kaen": {
+  "x": 0.63639,
+  "y": 0.31378
+ },
+ "phaya-si-sattanakharat": {
+  "x": 0.84032,
+  "y": 0.26093
+ },
+ "ho-chi-minh-house-np": {
+  "x": 0.83576,
+  "y": 0.26104
+ },
+ "saint-anna-nong-saeng": {
+  "x": 0.84063,
+  "y": 0.26022
+ },
+ "governor-residence-museum-np": {
+  "x": 0.84043,
+  "y": 0.26055
+ },
+ "nakhon-phanom-walking-street": {
+  "x": 0.84022,
+  "y": 0.26082
+ },
+ "indochina-market-np": {
+  "x": 0.84012,
+  "y": 0.26098
+ },
+ "mae-numphorn-np": {
+  "x": 0.8396,
+  "y": 0.26158
+ },
+ "fortune-river-view-np": {
+  "x": 0.8397,
+  "y": 0.26153
+ },
+ "blu-hotel-np": {
+  "x": 0.84001,
+  "y": 0.26115
+ },
+ "the-river-hotel-np": {
+  "x": 0.84167,
+  "y": 0.25854
+ },
+ "chiang-khan-skywalk": {
+  "x": 0.50679,
+  "y": 0.23116
+ },
+ "kaeng-khut-khu": {
+  "x": 0.52038,
+  "y": 0.23394
+ },
+ "wat-si-khun-mueang": {
+  "x": 0.51664,
+  "y": 0.23448
+ },
+ "ban-na-pa-nat-tai-dam": {
+  "x": 0.52214,
+  "y": 0.23781
+ },
+ "chiang-khan-morning-alms": {
+  "x": 0.51685,
+  "y": 0.23448
+ },
+ "heuan-luang-prabang": {
+  "x": 0.51675,
+  "y": 0.23448
+ },
+ "luk-phochana-chiang-khan": {
+  "x": 0.51706,
+  "y": 0.23443
+ },
+ "with-a-view-chiang-khan": {
+  "x": 0.51654,
+  "y": 0.23448
+ },
+ "old-chiangkhan-boutique": {
+  "x": 0.51644,
+  "y": 0.23443
+ },
+ "chiangkhan-cozy-hotel": {
+  "x": 0.51695,
+  "y": 0.23454
+ },
+ "8adventures-chiang-mai": {
+  "x": 0.2254,
+  "y": 0.16205
+ },
+ "red-brick-jeep": {
+  "x": 0.24064,
+  "y": 0.18634
+ },
+ "atv-buggy-pattaya": {
+  "x": 0.4467,
+  "y": 0.50109
+ },
+ "x-centre-mae-rim": {
+  "x": 0.23317,
+  "y": 0.17843
+ },
+ "ssj-atv-pai": {
+  "x": 0.18319,
+  "y": 0.15567
+ },
+ "kanchanaburi-atv-erawan": {
+  "x": 0.25309,
+  "y": 0.42
+ },
+ "mr-ung-jeep-safari-samui": {
+  "x": 0.34607,
+  "y": 0.68209
+ },
+ "samui-quad-motor": {
+  "x": 0.34531,
+  "y": 0.67971
+ },
+ "phuket-paradise-atv": {
+  "x": 0.17133,
+  "y": 0.76956
+ },
+ "jungle-flight-atv-phangan": {
+  "x": 0.34884,
+  "y": 0.67079
+ },
+ "atv-nature-hill-aonang": {
+  "x": 0.22268,
+  "y": 0.75933
+ },
+ "tiger-atv-lanta": {
+  "x": 0.24681,
+  "y": 0.77839
+ },
+ "abba-shimon-samui": {
+  "x": 0.35065,
+  "y": 0.68148
+ },
+ "japanico-samui": {
+  "x": 0.3507,
+  "y": 0.68148
+ },
+ "mahane-yehuda-samui": {
+  "x": 0.35136,
+  "y": 0.68106
+ },
+ "mama-mazal-samui": {
+  "x": 0.35088,
+  "y": 0.68115
+ },
+ "j-cafe-phuket": {
+  "x": 0.16861,
+  "y": 0.76637
+ },
+ "japanico-phuket": {
+  "x": 0.16806,
+  "y": 0.76681
+ },
+ "pistuk-house-phuket": {
+  "x": 0.16858,
+  "y": 0.76635
+ },
+ "medijungle-krabi": {
+  "x": 0.22038,
+  "y": 0.75751
+ },
+ "shnitzel-chala-krabi": {
+  "x": 0.22151,
+  "y": 0.75911
+ },
+ "sababa-chiang-mai": {
+  "x": 0.2394,
+  "y": 0.18631
+ },
+ "taboon-phangan": {
+  "x": 0.34112,
+  "y": 0.66896
+ },
+ "burekas-ramla-samui": {
+  "x": 0.35106,
+  "y": 0.68112
+ },
+ "shipudei-babi-samui": {
+  "x": 0.35103,
+  "y": 0.68113
+ },
+ "hummus-shoshana-samui": {
+  "x": 0.35109,
+  "y": 0.6811
+ },
+ "zohara-samui": {
+  "x": 0.35128,
+  "y": 0.68104
+ },
+ "tom-yam-samui": {
+  "x": 0.35127,
+  "y": 0.68104
+ },
+ "arancini-samui": {
+  "x": 0.35128,
+  "y": 0.68104
+ },
+ "four-spices-samui": {
+  "x": 0.34973,
+  "y": 0.68021
+ },
+ "halati-samui": {
+  "x": 0.34775,
+  "y": 0.67958
+ },
+ "genesis-samui": {
+  "x": 0.35065,
+  "y": 0.68154
+ },
+ "oriya-falafel-samui": {
+  "x": 0.35064,
+  "y": 0.68152
+ },
+ "hallelujah-phuket": {
+  "x": 0.16811,
+  "y": 0.767
+ },
+ "shoshana-bangkok": {
+  "x": 0.39609,
+  "y": 0.45729
+ },
+ "kingkong-zipline-chiang-mai": {
+  "x": 0.27796,
+  "y": 0.17706
+ },
+ "hanuman-world-phuket": {
+  "x": 0.17438,
+  "y": 0.76801
+ },
+ "asia-scenic-cooking-chiang-mai": {
+  "x": 0.2403,
+  "y": 0.18577
+ },
+ "silom-cooking-bangkok": {
+  "x": 0.3991,
+  "y": 0.45909
+ },
+ "rajadamnern-stadium-bangkok": {
+  "x": 0.3974,
+  "y": 0.45724
+ },
+ "bangla-boxing-phuket": {
+  "x": 0.1688,
+  "y": 0.76711
+ },
+ "tiger-muay-thai-phuket": {
+  "x": 0.1735,
+  "y": 0.76911
+ },
+ "charn-chai-muay-thai-pai": {
+  "x": 0.18339,
+  "y": 0.15446
+ },
+ "diamond-muay-thai-phangan": {
+  "x": 0.3432,
+  "y": 0.67131
+ },
+ "monsoon-gym-koh-tao": {
+  "x": 0.32692,
+  "y": 0.65171
+ },
+ "john-gray-sea-canoe-phuket": {
+  "x": 0.17759,
+  "y": 0.76549
+ },
+ "seastar-phi-phi-phuket": {
+  "x": 0.18217,
+  "y": 0.76611
+ },
+ "aonang-four-islands-krabi": {
+  "x": 0.22016,
+  "y": 0.75889
+ },
+ "angthong-marine-park-samui": {
+  "x": 0.34777,
+  "y": 0.67957
+ },
+ "mexicano-samui": {
+  "x": 0.35114,
+  "y": 0.6811
+ },
+ "al-hanahar-samui": {
+  "x": 0.34798,
+  "y": 0.67968
+ },
+ "bakery-26-samui": {
+  "x": 0.35111,
+  "y": 0.68109
+ },
+ "fairtex-pattaya": {
+  "x": 0.4369,
+  "y": 0.50043
+ },
+ "mandarin-oriental-bangkok": {
+  "x": 0.39797,
+  "y": 0.45923
+ },
+ "novotel-bangkok-platinum-pratunam": {
+  "x": 0.40068,
+  "y": 0.45784
+ },
+ "ibis-bangkok-siam": {
+  "x": 0.39948,
+  "y": 0.45799
+ },
+ "hotel-indigo-bangkok-wireless-road": {
+  "x": 0.40139,
+  "y": 0.45836
+ },
+ "rambuttri-village-hotel-bangkok": {
+  "x": 0.39608,
+  "y": 0.45721
+ },
+ "grande-centre-point-terminal-21-bangkok": {
+  "x": 0.40277,
+  "y": 0.45846
+ },
+ "anantara-chiang-mai-resort": {
+  "x": 0.24141,
+  "y": 0.18612
+ },
+ "shangri-la-chiang-mai": {
+  "x": 0.24105,
+  "y": 0.1863
+ },
+ "u-chiang-mai": {
+  "x": 0.23969,
+  "y": 0.18575
+ },
+ "de-lanna-hotel-chiang-mai": {
+  "x": 0.23927,
+  "y": 0.18568
+ },
+ "art-mai-gallery-nimman-chiang-mai": {
+  "x": 0.23779,
+  "y": 0.18516
+ },
+ "amari-phuket": {
+  "x": 0.16699,
+  "y": 0.7673
+ },
+ "ibis-phuket-patong": {
+  "x": 0.16845,
+  "y": 0.76649
+ },
+ "katathani-phuket-beach-resort": {
+  "x": 0.1684,
+  "y": 0.77143
+ },
+ "centara-karon-resort-phuket": {
+  "x": 0.16806,
+  "y": 0.76926
+ },
+ "intercontinental-phuket-resort": {
+  "x": 0.16693,
+  "y": 0.76334
+ },
+ "dusit-thani-laguna-phuket": {
+  "x": 0.16786,
+  "y": 0.76128
+ },
+ "ozo-chaweng-samui": {
+  "x": 0.35082,
+  "y": 0.68142
+ },
+ "ibis-samui-bophut": {
+  "x": 0.34658,
+  "y": 0.67933
+ },
+ "anantara-bophut-koh-samui": {
+  "x": 0.34727,
+  "y": 0.67947
+ },
+ "pavilion-samui-villas-resort": {
+  "x": 0.34964,
+  "y": 0.68441
+ },
+ "amari-koh-samui": {
+  "x": 0.35184,
+  "y": 0.68078
+ },
+ "intercontinental-pattaya-resort": {
+  "x": 0.435,
+  "y": 0.50195
+ },
+ "movenpick-siam-na-jomtien-pattaya": {
+  "x": 0.43888,
+  "y": 0.50664
+ },
+ "long-beach-garden-hotel-pattaya": {
+  "x": 0.43651,
+  "y": 0.49968
+ },
+ "d-varee-jomtien-beach-pattaya": {
+  "x": 0.43631,
+  "y": 0.50413
+ },
+ "dusit-thani-krabi-beach-resort": {
+  "x": 0.21577,
+  "y": 0.75856
+ },
+ "holiday-inn-resort-krabi-ao-nang": {
+  "x": 0.22303,
+  "y": 0.75963
+ },
+ "pakasai-resort-krabi": {
+  "x": 0.22231,
+  "y": 0.75939
+ },
+ "hilton-hua-hin-resort-spa": {
+  "x": 0.34055,
+  "y": 0.52058
+ },
+ "the-standard-hua-hin": {
+  "x": 0.34052,
+  "y": 0.52084
+ },
+ "ibis-hua-hin": {
+  "x": 0.34103,
+  "y": 0.52228
+ },
+ "panviman-resort-koh-phangan": {
+  "x": 0.35048,
+  "y": 0.66818
+ },
+ "buri-rasa-village-phangan": {
+  "x": 0.35041,
+  "y": 0.66809
+ },
+ "koh-tao-montra-resort": {
+  "x": 0.32658,
+  "y": 0.65189
+ },
+ "sai-daeng-resort-koh-tao": {
+  "x": 0.32808,
+  "y": 0.65297
+ },
+ "phi-phi-holiday-resort": {
+  "x": 0.21651,
+  "y": 0.7731
+ },
+ "pp-charlie-beach-resort": {
+  "x": 0.21751,
+  "y": 0.77493
+ },
+ "royal-lanta-resort-spa": {
+  "x": 0.24427,
+  "y": 0.78029
+ },
+ "lanta-miami-resort": {
+  "x": 0.24622,
+  "y": 0.78573
+ },
+ "mora-boutique-hotel-chiang-rai": {
+  "x": 0.32775,
+  "y": 0.12411
+ },
+ "the-legend-chiang-rai": {
+  "x": 0.32813,
+  "y": 0.12373
+ },
+ "b2-pai-premier-resort": {
+  "x": 0.18259,
+  "y": 0.15437
+ },
+ "puripai-villa-pai": {
+  "x": 0.18232,
+  "y": 0.15286
+ },
+ "kantary-hotel-ayutthaya": {
+  "x": 0.40758,
+  "y": 0.426
+ },
+ "centara-ayutthaya": {
+  "x": 0.40789,
+  "y": 0.4267
+ },
+ "dheva-mantra-resort-kanchanaburi": {
+  "x": 0.29143,
+  "y": 0.44248
+ },
+ "mida-resort-kanchanaburi": {
+  "x": 0.26915,
+  "y": 0.43491
+ },
+ "intercontinental-khao-yai": {
+  "x": 0.50376,
+  "y": 0.41713
+ },
+ "u-khao-yai": {
+  "x": 0.49726,
+  "y": 0.41493
+ },
+ "legendha-sukhothai-resort": {
+  "x": 0.31565,
+  "y": 0.28212
+ },
+ "le-charme-sukhothai-resort": {
+  "x": 0.31511,
+  "y": 0.28251
+ },
+ "kacha-koh-chang": {
+  "x": 0.58025,
+  "y": 0.54529
+ },
+ "alina-grande-koh-chang": {
+  "x": 0.58034,
+  "y": 0.54539
+ },
+ "tinkerbell-koh-kood": {
+  "x": 0.60848,
+  "y": 0.57035
+ },
+ "medee-koh-kood": {
+  "x": 0.60742,
+  "y": 0.56935
+ },
+ "samed-villa-samet": {
+  "x": 0.49564,
+  "y": 0.52097
+ },
+ "samed-tamarind-samet": {
+  "x": 0.4956,
+  "y": 0.52105
+ },
+ "ananya-lipe": {
+  "x": 0.27261,
+  "y": 0.84044
+ },
+ "cabana-lipe": {
+  "x": 0.27318,
+  "y": 0.84044
+ },
+ "jw-marriott-khao-lak": {
+  "x": 0.16231,
+  "y": 0.72462
+ },
+ "kokotel-khao-lak": {
+  "x": 0.16304,
+  "y": 0.72775
+ },
+ "tree-house-khao-sok": {
+  "x": 0.19152,
+  "y": 0.71398
+ },
+ "riverside-cottages-khao-sok": {
+  "x": 0.19358,
+  "y": 0.71362
+ },
+ "modena-by-fraser-buriram": {
+  "x": 0.66527,
+  "y": 0.39293
+ },
+ "best-western-royal-buriram": {
+  "x": 0.6654,
+  "y": 0.39141
+ },
+ "centara-ubon": {
+  "x": 0.84452,
+  "y": 0.37794
+ },
+ "eco-inn-ubon-ratchathani": {
+  "x": 0.84859,
+  "y": 0.37867
+ },
+ "the-pannarai-hotel-udon": {
+  "x": 0.63508,
+  "y": 0.2611
+ },
+ "vela-dhi-udon-thani": {
+  "x": 0.63485,
+  "y": 0.26053
+ },
+ "avani-khon-kaen": {
+  "x": 0.63966,
+  "y": 0.31358
+ },
+ "b2-khon-kaen-premier": {
+  "x": 0.6379,
+  "y": 0.31406
+ },
+ "vela-dhi-nakhon-phanom": {
+  "x": 0.84151,
+  "y": 0.2626
+ },
+ "chewa-khong-nakhon-phanom": {
+  "x": 0.83815,
+  "y": 0.25962
+ },
+ "suneta-hostel-chiangkhan": {
+  "x": 0.51629,
+  "y": 0.23446
+ },
+ "chic-chiangkhan-hotel": {
+  "x": 0.5167,
+  "y": 0.2344
+ },
+ "wat-pho-bangkok": {
+  "x": 0.39573,
+  "y": 0.45779
+ },
+ "mahanakhon-skywalk-bangkok": {
+  "x": 0.39917,
+  "y": 0.459
+ },
+ "baba-shuk-bangkok": {
+  "x": 0.40469,
+  "y": 0.45877
+ },
+ "wat-phra-si-sanphet-ayutthaya": {
+  "x": 0.4027,
+  "y": 0.42541
+ },
+ "wat-ratchaburana-ayutthaya": {
+  "x": 0.40357,
+  "y": 0.42532
+ },
+ "chao-sam-phraya-museum-ayutthaya": {
+  "x": 0.40326,
+  "y": 0.42554
+ },
+ "kanchanaburi-war-cemetery": {
+  "x": 0.29542,
+  "y": 0.44275
+ },
+ "sai-yok-yai-waterfall-kanchanaburi": {
+  "x": 0.24113,
+  "y": 0.42629
+ },
+ "rajabhakti-park-hua-hin": {
+  "x": 0.34131,
+  "y": 0.52298
+ },
+ "hua-hin-railway-station": {
+  "x": 0.34039,
+  "y": 0.52083
+ },
+ "monsoon-valley-vineyard-hua-hin": {
+  "x": 0.34014,
+  "y": 0.52089
+ },
+ "shilat-avenue-pattaya": {
+  "x": 0.43647,
+  "y": 0.50149
+ },
+ "tiffanys-show-pattaya": {
+  "x": 0.43681,
+  "y": 0.50053
+ },
+ "pattaya-floating-market": {
+  "x": 0.43658,
+  "y": 0.50408
+ },
+ "basilicom-samui": {
+  "x": 0.35127,
+  "y": 0.68105
+ },
+ "big-buddha-samui": {
+  "x": 0.3488,
+  "y": 0.67992
+ },
+ "wat-plai-laem-samui": {
+  "x": 0.35047,
+  "y": 0.68057
+ },
+ "na-muang-waterfall-samui": {
+  "x": 0.34852,
+  "y": 0.68327
+ },
+ "shipudei-babi-phangan": {
+  "x": 0.34115,
+  "y": 0.66926
+ },
+ "jaffa-hummus-phangan": {
+  "x": 0.34099,
+  "y": 0.66906
+ },
+ "than-sadet-waterfall-phangan": {
+  "x": 0.35006,
+  "y": 0.66868
+ },
+ "mae-haad-koh-ma-phangan": {
+  "x": 0.34218,
+  "y": 0.66815
+ },
+ "aow-leuk-tao": {
+  "x": 0.32756,
+  "y": 0.65286
+ },
+ "mango-bay-tao": {
+  "x": 0.32676,
+  "y": 0.65105
+ },
+ "freedom-beach-tao": {
+  "x": 0.32709,
+  "y": 0.65315
+ },
+ "diamond-cave-khao-sok": {
+  "x": 0.20414,
+  "y": 0.71268
+ },
+ "500-rai-floating-resort-khao-sok": {
+  "x": 0.1958,
+  "y": 0.71331
+ },
+ "wat-phra-singh-chiang-mai": {
+  "x": 0.23938,
+  "y": 0.18572
+ },
+ "wat-chedi-luang-chiang-mai": {
+  "x": 0.23972,
+  "y": 0.18578
+ },
+ "sunday-walking-street-chiang-mai": {
+  "x": 0.24033,
+  "y": 0.1858
+ },
+ "bua-tong-sticky-waterfall": {
+  "x": 0.2336,
+  "y": 0.17619
+ },
+ "yun-lai-viewpoint-pai": {
+  "x": 0.1828,
+  "y": 0.15419
+ },
+ "mo-paeng-waterfall-pai": {
+  "x": 0.18279,
+  "y": 0.15416
+ },
+ "two-huts-pai": {
+  "x": 0.18382,
+  "y": 0.15597
+ },
+ "wat-phra-kaew-chiang-rai": {
+  "x": 0.32708,
+  "y": 0.12425
+ },
+ "tham-luang-cave-chiang-rai": {
+  "x": 0.32954,
+  "y": 0.10577
+ },
+ "wat-maha-that-chiang-khan": {
+  "x": 0.51648,
+  "y": 0.23446
+ },
+ "wat-tha-khok-chiang-khan": {
+  "x": 0.51668,
+  "y": 0.23444
+ },
+ "tree-top-adventure-koh-chang": {
+  "x": 0.58311,
+  "y": 0.55074
+ },
+ "klong-kloi-beach-koh-chang": {
+  "x": 0.58402,
+  "y": 0.55187
+ },
+ "salak-khok-gondola-koh-chang": {
+  "x": 0.58609,
+  "y": 0.54818
+ },
+ "ao-salad-village-koh-kood": {
+  "x": 0.60874,
+  "y": 0.56852
+ },
+ "winkks-beach-club-koh-samet": {
+  "x": 0.49659,
+  "y": 0.52072
+ },
+ "primo-piazza-khao-yai": {
+  "x": 0.48666,
+  "y": 0.41502
+ },
+ "pete-maze-khao-yai": {
+  "x": 0.493,
+  "y": 0.4142
+ },
+ "wat-mahathat-sukhothai": {
+  "x": 0.31397,
+  "y": 0.28224
+ },
+ "wat-sa-si-sukhothai": {
+  "x": 0.31397,
+  "y": 0.28221
+ },
+ "sangkhalok-museum-sukhothai": {
+  "x": 0.3261,
+  "y": 0.28259
+ },
+ "phu-pha-man-national-park": {
+  "x": 0.59818,
+  "y": 0.303
+ },
+ "udon-thani-city-museum": {
+  "x": 0.63308,
+  "y": 0.2606
+ },
+ "wat-phothisomphon-udon": {
+  "x": 0.63265,
+  "y": 0.26057
+ },
+ "kaeng-tana-national-park": {
+  "x": 0.91319,
+  "y": 0.37383
+ },
+ "thung-si-mueang-night-market-ubon": {
+  "x": 0.84804,
+  "y": 0.37869
+ },
+ "buriram-castle": {
+  "x": 0.6653,
+  "y": 0.39279
+ },
+ "big-buddha-phuket": {
+  "x": 0.16944,
+  "y": 0.77022
+ },
+ "wat-chalong-phuket": {
+  "x": 0.17186,
+  "y": 0.76941
+ },
+ "lard-yai-sunday-market-phuket": {
+  "x": 0.17678,
+  "y": 0.76757
+ },
+ "andamanda-phuket": {
+  "x": 0.17505,
+  "y": 0.76725
+ },
+ "dragon-crest-krabi": {
+  "x": 0.21975,
+  "y": 0.75838
+ },
+ "ao-thalane-kayaking-krabi": {
+  "x": 0.21732,
+  "y": 0.75825
+ },
+ "real-rocks-climbing-railay": {
+  "x": 0.22411,
+  "y": 0.76051
+ },
+ "blue-view-divers-phi-phi": {
+  "x": 0.21769,
+  "y": 0.77481
+ },
+ "carlitos-bar-phi-phi": {
+  "x": 0.21751,
+  "y": 0.77497
+ },
+ "lanta-animal-welfare": {
+  "x": 0.24476,
+  "y": 0.7826
+ },
+ "time-for-lime-lanta": {
+  "x": 0.24476,
+  "y": 0.78262
+ },
+ "koh-rok-koh-haa-lanta": {
+  "x": 0.24957,
+  "y": 0.78778
+ },
+ "khao-lak-lam-ru-national-park": {
+  "x": 0.16314,
+  "y": 0.72769
+ },
+ "surin-islands-khao-lak": {
+  "x": 0.16141,
+  "y": 0.72126
+ },
+ "memories-beach-bar-khao-lak": {
+  "x": 0.16228,
+  "y": 0.72392
+ },
+ "koh-hin-ngam-lipe": {
+  "x": 0.26822,
+  "y": 0.83897
+ },
+ "adang-sea-divers-lipe": {
+  "x": 0.27305,
+  "y": 0.84029
+ },
+ "on-the-rocks-lipe": {
+  "x": 0.27303,
+  "y": 0.84039
+ }
 }

@@ -5,6 +5,7 @@ import { PLACE_I18N_V4 } from "./place-i18n-v4.js";
 import { WAVE1_PLACES } from "./places-wave1.js";
 import { WAVE2_PLACES } from "./places-wave2.js";
 import { HOTELS_V56_PLACES } from "./places-hotels-v56.js";
+import { V58_PLACES } from "./places-v58.js";
 
 const PLACES_BASE = [
   {
@@ -404,9 +405,9 @@ const PLACES_BASE = [
     destination: "bangkok",
     photo: "/photos/err-bangkok.jpg",
     name: { en: "Err Restaurant", he: "מסעדת Err" },
-    area: { en: "Phra Nakhon, Bangkok", he: "פרה נקון, בנגקוק" },
+    area: { en: "Sukhumvit Soi 32, Bangkok", he: "סוקומוויט סוי 32, בנגקוק" },
     blurb: { en: "Thai cooking in an old house. Seasonal, and not cheap.", he: "בישול תאילנדי בבית ישן. עונתי, ולא זול." },
-    neighborhood: { en: "Old town, west of Khao San.", he: "העיר העתיקה, מערבית לקאו סן." },
+    neighborhood: { en: "2/4 Sukhumvit Soi 32, between Phrom Phong and Thong Lo BTS.", he: "2/4 סוקומוויט סוי 32, בין תחנות פרום פונג ותונג לו." },
     description: {
       en: "A small restaurant working with Thai recipes and local produce. The room is quiet. Book, and leave time for the meal.",
       he: "מסעדה קטנה שעובדת עם מתכונים תאילנדיים ותוצרת מקומית. החדר שקט. הזמינו, והשאירו זמן לארוחה.",
@@ -495,7 +496,7 @@ const PLACES_BASE = [
     photo: "/photos/lets-sea-hua-hin.jpg",
     name: { en: "Let's Sea", he: "Let's Sea" },
     area: { en: "Hua Hin beach", he: "חוף הואה הין" },
-    blurb: { en: "A beach restaurant north of town. Seafood, with the sand in front.", he: "מסעדת חוף צפונית לעיר. פירות ים, והחול ממול." },
+    blurb: { en: "Restaurant at the Let's Sea hotel, on the beach. Not kosher.", he: "מסעדה במלון Let's Sea, על החוף. לא כשר." },
     neighborhood: { en: "North Hua Hin beach.", he: "חוף צפון הואה הין." },
     description: {
       en: "Tables near the water, north of the centre. The menu is seafood and Thai plates. Sunset is the busy hour.",
@@ -1089,12 +1090,12 @@ const PLACES_BASE = [
   },
   {
     id: "pai-circus",
-    category: "clubs",
+    category: "bars",
     destination: "pai",
     photo: "/photos/pai-circus.jpg",
     name: { en: "Pai Circus", he: "Pai Circus" },
     area: { en: "Pai town", he: "עיירת פאי" },
-    blurb: { en: "A late bar with a floor. Pai does not have a club district.", he: "בר מאוחר עם רחבה. לפאי אין רובע מועדונים." },
+    blurb: { en: "Hostel bar with music — not a club.", he: "בר של הוסטל עם מוזיקה — לא מועדון." },
     neighborhood: { en: "Central Pai.", he: "מרכז פאי." },
     description: {
       en: "One of the later music rooms in Pai. Call it a club only loosely. The town is small, and the night ends earlier than Bangkok.",
@@ -1152,12 +1153,16 @@ const PLACES_BASE = [
   ...WAVE1_PLACES,
   ...WAVE2_PLACES,
   ...HOTELS_V56_PLACES,
+  ...V58_PLACES,
 ];
 
 const PLACE_FIELDS = ["name", "area", "blurb", "neighborhood", "description", "tips"];
 const ALL_I18N = { ...PLACE_I18N, ...PLACE_I18N_V4 };
 
-export const PLACES = PLACES_BASE.map((place) => {
+// V5.8: generic non-place entries removed (replaced by specific verified
+// places where researched; never keep a category dressed as a place).
+const REMOVED_V58 = new Set(["fishermans-samui", "phangan-beach-kitchen", "lets-relax-bar", "chang-club-krabi", "lotus-tao", "koh-chang-late", "samet-divers", "samed-pavilion", "kood-divers", "phi-phi-scuba", "lanta-diver", "khao-sok-village-kitchen", "lipe-diving", "krabi-diving", "samui-diving", "phangan-divers", "hua-hin-divers", "pattaya-diving", "khao-yai-kitchen", "udon-kitchen", "khon-kaen-kitchen", "ubon-kitchen", "chiang-khan-kitchen", "buriram-kitchen", "nakhon-phanom-kitchen"]);
+export const PLACES = PLACES_BASE.filter((place) => !REMOVED_V58.has(place.id)).map((place) => {
   const extra = ALL_I18N[place.id];
   if (!extra) return place;
   const next = { ...place };
