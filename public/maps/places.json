@@ -2178,5 +2178,309 @@
   "fairtex-pattaya": {
     "x": 0.4369,
     "y": 0.50043
+  },
+  "mandarin-oriental-bangkok": {
+    "x": 0.39797,
+    "y": 0.45923
+  },
+  "novotel-bangkok-platinum-pratunam": {
+    "x": 0.40068,
+    "y": 0.45784
+  },
+  "ibis-bangkok-siam": {
+    "x": 0.39948,
+    "y": 0.45799
+  },
+  "hotel-indigo-bangkok-wireless-road": {
+    "x": 0.40139,
+    "y": 0.45836
+  },
+  "rambuttri-village-hotel-bangkok": {
+    "x": 0.39608,
+    "y": 0.45721
+  },
+  "grande-centre-point-terminal-21-bangkok": {
+    "x": 0.40277,
+    "y": 0.45846
+  },
+  "anantara-chiang-mai-resort": {
+    "x": 0.24141,
+    "y": 0.18612
+  },
+  "shangri-la-chiang-mai": {
+    "x": 0.24105,
+    "y": 0.1863
+  },
+  "u-chiang-mai": {
+    "x": 0.23969,
+    "y": 0.18575
+  },
+  "de-lanna-hotel-chiang-mai": {
+    "x": 0.23927,
+    "y": 0.18568
+  },
+  "art-mai-gallery-nimman-chiang-mai": {
+    "x": 0.23779,
+    "y": 0.18516
+  },
+  "amari-phuket": {
+    "x": 0.16699,
+    "y": 0.7673
+  },
+  "ibis-phuket-patong": {
+    "x": 0.16845,
+    "y": 0.76649
+  },
+  "katathani-phuket-beach-resort": {
+    "x": 0.1684,
+    "y": 0.77143
+  },
+  "centara-karon-resort-phuket": {
+    "x": 0.16806,
+    "y": 0.76926
+  },
+  "intercontinental-phuket-resort": {
+    "x": 0.16693,
+    "y": 0.76334
+  },
+  "dusit-thani-laguna-phuket": {
+    "x": 0.16786,
+    "y": 0.76128
+  },
+  "ozo-chaweng-samui": {
+    "x": 0.35082,
+    "y": 0.68142
+  },
+  "ibis-samui-bophut": {
+    "x": 0.34658,
+    "y": 0.67933
+  },
+  "anantara-bophut-koh-samui": {
+    "x": 0.34727,
+    "y": 0.67947
+  },
+  "pavilion-samui-villas-resort": {
+    "x": 0.34964,
+    "y": 0.68441
+  },
+  "amari-koh-samui": {
+    "x": 0.35184,
+    "y": 0.68078
+  },
+  "intercontinental-pattaya-resort": {
+    "x": 0.435,
+    "y": 0.50195
+  },
+  "movenpick-siam-na-jomtien-pattaya": {
+    "x": 0.43888,
+    "y": 0.50664
+  },
+  "long-beach-garden-hotel-pattaya": {
+    "x": 0.43651,
+    "y": 0.49968
+  },
+  "d-varee-jomtien-beach-pattaya": {
+    "x": 0.43631,
+    "y": 0.50413
+  },
+  "dusit-thani-krabi-beach-resort": {
+    "x": 0.21577,
+    "y": 0.75856
+  },
+  "holiday-inn-resort-krabi-ao-nang": {
+    "x": 0.22303,
+    "y": 0.75963
+  },
+  "pakasai-resort-krabi": {
+    "x": 0.22231,
+    "y": 0.75939
+  },
+  "hilton-hua-hin-resort-spa": {
+    "x": 0.34055,
+    "y": 0.52058
+  },
+  "the-standard-hua-hin": {
+    "x": 0.34052,
+    "y": 0.52084
+  },
+  "ibis-hua-hin": {
+    "x": 0.34103,
+    "y": 0.52228
+  },
+  "panviman-resort-koh-phangan": {
+    "x": 0.35048,
+    "y": 0.66818
+  },
+  "buri-rasa-village-phangan": {
+    "x": 0.35041,
+    "y": 0.66809
+  },
+  "koh-tao-montra-resort": {
+    "x": 0.32658,
+    "y": 0.65189
+  },
+  "sai-daeng-resort-koh-tao": {
+    "x": 0.32808,
+    "y": 0.65297
+  },
+  "phi-phi-holiday-resort": {
+    "x": 0.21651,
+    "y": 0.7731
+  },
+  "pp-charlie-beach-resort": {
+    "x": 0.21751,
+    "y": 0.77493
+  },
+  "royal-lanta-resort-spa": {
+    "x": 0.24427,
+    "y": 0.78029
+  },
+  "lanta-miami-resort": {
+    "x": 0.24622,
+    "y": 0.78573
+  },
+  "mora-boutique-hotel-chiang-rai": {
+    "x": 0.32775,
+    "y": 0.12411
+  },
+  "the-legend-chiang-rai": {
+    "x": 0.32813,
+    "y": 0.12373
+  },
+  "b2-pai-premier-resort": {
+    "x": 0.18259,
+    "y": 0.15437
+  },
+  "puripai-villa-pai": {
+    "x": 0.18232,
+    "y": 0.15286
+  },
+  "kantary-hotel-ayutthaya": {
+    "x": 0.40758,
+    "y": 0.426
+  },
+  "centara-ayutthaya": {
+    "x": 0.40789,
+    "y": 0.4267
+  },
+  "dheva-mantra-resort-kanchanaburi": {
+    "x": 0.29143,
+    "y": 0.44248
+  },
+  "mida-resort-kanchanaburi": {
+    "x": 0.26915,
+    "y": 0.43491
+  },
+  "intercontinental-khao-yai": {
+    "x": 0.50376,
+    "y": 0.41713
+  },
+  "u-khao-yai": {
+    "x": 0.49726,
+    "y": 0.41493
+  },
+  "legendha-sukhothai-resort": {
+    "x": 0.31565,
+    "y": 0.28212
+  },
+  "le-charme-sukhothai-resort": {
+    "x": 0.31511,
+    "y": 0.28251
+  },
+  "kacha-koh-chang": {
+    "x": 0.58025,
+    "y": 0.54529
+  },
+  "alina-grande-koh-chang": {
+    "x": 0.58034,
+    "y": 0.54539
+  },
+  "tinkerbell-koh-kood": {
+    "x": 0.60848,
+    "y": 0.57035
+  },
+  "medee-koh-kood": {
+    "x": 0.60742,
+    "y": 0.56935
+  },
+  "samed-villa-samet": {
+    "x": 0.49564,
+    "y": 0.52097
+  },
+  "samed-tamarind-samet": {
+    "x": 0.4956,
+    "y": 0.52105
+  },
+  "ananya-lipe": {
+    "x": 0.27261,
+    "y": 0.84044
+  },
+  "cabana-lipe": {
+    "x": 0.27318,
+    "y": 0.84044
+  },
+  "jw-marriott-khao-lak": {
+    "x": 0.16231,
+    "y": 0.72462
+  },
+  "kokotel-khao-lak": {
+    "x": 0.16304,
+    "y": 0.72775
+  },
+  "tree-house-khao-sok": {
+    "x": 0.19152,
+    "y": 0.71398
+  },
+  "riverside-cottages-khao-sok": {
+    "x": 0.19358,
+    "y": 0.71362
+  },
+  "modena-by-fraser-buriram": {
+    "x": 0.66527,
+    "y": 0.39293
+  },
+  "best-western-royal-buriram": {
+    "x": 0.6654,
+    "y": 0.39141
+  },
+  "centara-ubon": {
+    "x": 0.84452,
+    "y": 0.37794
+  },
+  "eco-inn-ubon-ratchathani": {
+    "x": 0.84859,
+    "y": 0.37867
+  },
+  "the-pannarai-hotel-udon": {
+    "x": 0.63508,
+    "y": 0.2611
+  },
+  "vela-dhi-udon-thani": {
+    "x": 0.63485,
+    "y": 0.26053
+  },
+  "avani-khon-kaen": {
+    "x": 0.63966,
+    "y": 0.31358
+  },
+  "b2-khon-kaen-premier": {
+    "x": 0.6379,
+    "y": 0.31406
+  },
+  "vela-dhi-nakhon-phanom": {
+    "x": 0.84151,
+    "y": 0.2626
+  },
+  "chewa-khong-nakhon-phanom": {
+    "x": 0.83815,
+    "y": 0.25962
+  },
+  "suneta-hostel-chiangkhan": {
+    "x": 0.51629,
+    "y": 0.23446
+  },
+  "chic-chiangkhan-hotel": {
+    "x": 0.5167,
+    "y": 0.2344
   }
 }

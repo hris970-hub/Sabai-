@@ -4,6 +4,7 @@ import { V4_PLACES } from "./places-v4.js";
 import { PLACE_I18N_V4 } from "./place-i18n-v4.js";
 import { WAVE1_PLACES } from "./places-wave1.js";
 import { WAVE2_PLACES } from "./places-wave2.js";
+import { HOTELS_V56_PLACES } from "./places-hotels-v56.js";
 
 const PLACES_BASE = [
   {
@@ -1150,6 +1151,7 @@ const PLACES_BASE = [
   ...V4_PLACES,
   ...WAVE1_PLACES,
   ...WAVE2_PLACES,
+  ...HOTELS_V56_PLACES,
 ];
 
 const PLACE_FIELDS = ["name", "area", "blurb", "neighborhood", "description", "tips"];

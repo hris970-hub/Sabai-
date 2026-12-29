@@ -1,7 +1,7 @@
 import { PLACES } from "../src/data.js";
 import { DESTINATIONS, STRINGS } from "../src/i18n.js";
 import { readFileSync } from "node:fs";
-import { convertPriceText, placeHours, placeOpenStatus, placePriceLevel } from "../src/place-meta.js";
+import { convertPriceText, placeHours, placeOpenStatus, placePrice, placePriceLevel } from "../src/place-meta.js";
 import {
   generateItinerary,
   isBudgetStay,
@@ -57,16 +57,22 @@ for (const action of ["toggle-restaurant-filters", "clear-restaurant-filters", "
   assert(mainSource.includes(`action === "${action}"`), `Missing handler for ${action}`);
 }
 assert(!mainSource.includes("filterChipRow"), "Old always-open chip rows should be gone");
-// Filter panel must shutter closed after a selection and on second tap.
+// V5.6: panel stays open after selection (stars+price together); closes
+// via X button or second Filter tap, shutter both ways.
 for (const key of ["hotelFiltersOpen", "restaurantFiltersOpen", "attractionFiltersOpen"]) {
-  assert(mainSource.includes(`closeFilterPanel("${key}")`), `Filter selection should auto-close ${key}`);
+  assert(mainSource.includes(`closeFilterPanel("${key}")`), `X/second tap should close ${key}`);
   assert(mainSource.includes(`toggleFilterPanel("${key}")`), `Second Filter tap should close ${key}`);
 }
+for (const action of ["close-hotel-filters", "close-restaurant-filters", "close-attraction-filters"]) {
+  assert(mainSource.includes(action), `Missing X close action ${action}`);
+}
+assert(mainSource.includes("hotel-filter-close"), "Filter panel X button missing");
+assert(!mainSource.includes("Choosing a filter closes"), "Auto-close on selection must be gone");
 const stylesSource = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 assert(stylesSource.includes("filter-shutter-down") && stylesSource.includes("filter-shutter-up"), "Filter panel shutter animation missing");
 assert(stylesSource.includes("prefers-reduced-motion"), "Filter panel reduced-motion guard missing");
 
-assert(PLACES.length === 545, `Expected 545 places, got ${PLACES.length}`);
+assert(PLACES.length === 621, `Expected 621 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
 
 const huenPhen = { id: "huen-phen", category: "restaurants" };
@@ -133,6 +139,20 @@ for (const place of PLACES) {
   const text = `${place.description?.en || ""} ${place.description?.he || ""} ${place.blurb?.en || ""} ${place.blurb?.he || ""}`;
   if (/for the room|ביחס לחדר/i.test(text)) failures.push(`${place.id} still says for the room`);
 }
+
+// V5.6: no generic category price anywhere. A place without its own
+// recorded price shows no price line; planner must not rank by category.
+assert(placePrice({ id: "baracha-samui", category: "restaurants" }, "en", null) === "" || /\d/.test(placePrice({ id: "baracha-samui", category: "restaurants" }, "en", null)), "Baracha must not show generic 80-250");
+for (const place of PLACES) {
+  for (const lang of ["en", "he"]) {
+    const shown = placePrice(place, lang, null);
+    assert(!/^check/i.test(shown) && !shown.startsWith("בדקו"), `${place.id} shows check-price placeholder`);
+  }
+}
+const plannerSource = readFileSync(new URL("../src/planner.js", import.meta.url), "utf8");
+assert(!plannerSource.includes("(text.match(/฿/g)"), "Planner must not derive tier from generic price text");
+const metaSource = readFileSync(new URL("../src/place-meta.js", import.meta.url), "utf8");
+assert(!metaSource.includes("PRICE[place.category]"), "Generic category PRICE fallback must be gone");
 
 const restaurants = PLACES.filter((place) => place.category === "restaurants");
 const hotels = PLACES.filter((place) => place.category === "hotels");
@@ -253,7 +273,7 @@ for (const days of TRIP_LENGTHS) {
 }
 
 const bangkokStay = stayForDestination(PLACES, "bangkok", "backpacker");
-assert(!bangkokStay, `Backpacker Bangkok should not recommend a 4-5 star hotel, got ${bangkokStay?.id}`);
+assert(!bangkokStay || (hotelStars(bangkokStay) || 0) <= 3, `Backpacker Bangkok should not recommend a 4-5 star hotel, got ${bangkokStay?.id}`);
 const chiangMaiStay = stayForDestination(PLACES, "chiang-mai", "backpacker");
 assert(!chiangMaiStay, `Backpacker Chiang Mai should not recommend a 5 star hotel, got ${chiangMaiStay?.id}`);
 

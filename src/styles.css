@@ -1860,6 +1860,7 @@ button.stat-link:hover, button.stat-link:focus-visible {
   white-space: nowrap;
 }
 .hotel-filter-panel {
+  position: relative;
   margin-top: 10px;
   padding: 12px;
   border-radius: 16px;
@@ -1872,6 +1873,8 @@ button.stat-link:hover, button.stat-link:focus-visible {
 .hotel-filter-panel-wrap {
   display: grid;
   grid-template-rows: 1fr;
+}
+.hotel-filter-panel-wrap.opening {
   animation: filter-shutter-down 280ms ease;
 }
 .hotel-filter-panel-wrap.closing {
@@ -1892,6 +1895,20 @@ button.stat-link:hover, button.stat-link:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hotel-filter-panel-wrap,
   .hotel-filter-panel-wrap.closing { animation: none; }
+}
+.hotel-filter-close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
 }
 .hotel-filter-section + .hotel-filter-section { margin-top: 12px; }
 .hotel-filter-heading {

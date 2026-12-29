@@ -616,9 +616,9 @@ function hotelFilterChips(options, active, action) {
 // "Filter" toolbar row by default, with the options tucked into a panel
 // that opens on tap, so the list stays near the top on mobile. Counts in
 // each section reflect the other active filters (cross-filter counts).
-// Filter panel shutter: opens sliding down, closes sliding up (after a
-// selection, or on a second tap of the Filter button) so the list is
-// never hidden behind a stuck-open panel. The closing animation runs on
+// Filter panel shutter: opens sliding down, closes sliding up only via
+// the X button or a second tap of the Filter button. Selecting a filter
+// keeps the panel open (hotels need stars + price together). The closing animation runs on
 // the live DOM first, then state flips and the list re-renders.
 const FILTER_PANEL_ANIM_MS = 280;
 function closeFilterPanel(stateKey) {
@@ -635,14 +635,17 @@ function closeFilterPanel(stateKey) {
     render();
   }, FILTER_PANEL_ANIM_MS);
 }
+let filterPanelJustOpened = false;
 function toggleFilterPanel(stateKey) {
   if (state[stateKey]) closeFilterPanel(stateKey);
   else {
     state[stateKey] = true;
+    filterPanelJustOpened = true;
     render();
+    filterPanelJustOpened = false;
   }
 }
-function compactFiltersHtml({ open, activeCount, countLabel, toggleAction, clearAction, sections }) {
+function compactFiltersHtml({ open, activeCount, countLabel, toggleAction, clearAction, closeAction, sections }) {
   return `<div class="hotel-filters category-filters">
     <div class="hotel-filter-bar">
       <button type="button" class="hotel-filter-toggle ${activeCount ? "on" : ""} ${open ? "open" : ""}" data-action="${toggleAction}" aria-expanded="${open}">
@@ -653,7 +656,8 @@ function compactFiltersHtml({ open, activeCount, countLabel, toggleAction, clear
     </div>
     ${
       open
-        ? `<div class="hotel-filter-panel-wrap"><div class="hotel-filter-panel-clip"><div class="hotel-filter-panel">
+        ? `<div class="hotel-filter-panel-wrap ${filterPanelJustOpened ? "opening" : ""}"><div class="hotel-filter-panel-clip"><div class="hotel-filter-panel">
+            <button type="button" class="hotel-filter-close" data-action="${closeAction}" aria-label="${escapeAttr(t("close"))}">×</button>
             ${sections
               .map(
                 (section) => `<div class="hotel-filter-section">
@@ -697,6 +701,7 @@ function hotelFiltersHtml(base) {
     countLabel: hotelCountLabel(shown),
     toggleAction: "toggle-hotel-filters",
     clearAction: "clear-hotel-filters",
+    closeAction: "close-hotel-filters",
     sections: [
       { heading: t("starsHeading"), options: starOptions, active: state.hotelStarsFilter, action: "filter-hotel-stars" },
       { heading: t("priceLevel"), options: priceOptions, active: state.hotelPriceFilter, action: "filter-hotel-price" },
@@ -720,6 +725,7 @@ function restaurantFiltersHtml(base) {
     countLabel: shown === 1 ? t("restaurantCountOne") : tf("restaurantCountMany", { count: shown }),
     toggleAction: "toggle-restaurant-filters",
     clearAction: "clear-restaurant-filters",
+    closeAction: "close-restaurant-filters",
     sections: [
       { heading: t("priceLevel"), options, active: state.restaurantPriceFilter, action: "filter-restaurant-price" },
     ],
@@ -745,6 +751,7 @@ function attractionFiltersHtml(base) {
     countLabel: shown === 1 ? t("attractionCountOne") : tf("attractionCountMany", { count: shown }),
     toggleAction: "toggle-attraction-filters",
     clearAction: "clear-attraction-filters",
+    closeAction: "close-attraction-filters",
     sections: [
       { heading: t("typeHeading"), options, active: state.attractionSub, action: "filter-attraction-sub" },
     ],
@@ -3976,17 +3983,23 @@ function onClick(event) {
     render();
   } else if (action === "toggle-hotel-filters") {
     toggleFilterPanel("hotelFiltersOpen");
+  } else if (action === "close-hotel-filters") {
+    closeFilterPanel("hotelFiltersOpen");
   } else if (action === "clear-hotel-filters") {
     state.hotelStarsFilter = "all";
     state.hotelPriceFilter = "all";
     render();
   } else if (action === "toggle-restaurant-filters") {
     toggleFilterPanel("restaurantFiltersOpen");
+  } else if (action === "close-restaurant-filters") {
+    closeFilterPanel("restaurantFiltersOpen");
   } else if (action === "clear-restaurant-filters") {
     state.restaurantPriceFilter = "all";
     render();
   } else if (action === "toggle-attraction-filters") {
     toggleFilterPanel("attractionFiltersOpen");
+  } else if (action === "close-attraction-filters") {
+    closeFilterPanel("attractionFiltersOpen");
   } else if (action === "clear-attraction-filters") {
     state.attractionSub = "all";
     render();
@@ -3996,10 +4009,9 @@ function onClick(event) {
     else if (action === "filter-hotel-stars") state.hotelStarsFilter = value;
     else if (action === "filter-hotel-price") state.hotelPriceFilter = value;
     else if (action === "filter-restaurant-price") state.restaurantPriceFilter = value;
-    // Choosing a filter closes the panel (shutter up) so the results show.
-    if (action === "filter-attraction-sub") closeFilterPanel("attractionFiltersOpen");
-    else if (action === "filter-restaurant-price") closeFilterPanel("restaurantFiltersOpen");
-    else closeFilterPanel("hotelFiltersOpen");
+    // Panel stays open after selecting, so hotels can combine stars and
+    // price; it closes via the X button or a second Filter tap.
+    render();
   } else if (action === "clear-region") {
     clearDestinationSelection();
   } else if (action === "close") {
