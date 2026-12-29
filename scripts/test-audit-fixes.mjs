@@ -57,6 +57,14 @@ for (const action of ["toggle-restaurant-filters", "clear-restaurant-filters", "
   assert(mainSource.includes(`action === "${action}"`), `Missing handler for ${action}`);
 }
 assert(!mainSource.includes("filterChipRow"), "Old always-open chip rows should be gone");
+// Filter panel must shutter closed after a selection and on second tap.
+for (const key of ["hotelFiltersOpen", "restaurantFiltersOpen", "attractionFiltersOpen"]) {
+  assert(mainSource.includes(`closeFilterPanel("${key}")`), `Filter selection should auto-close ${key}`);
+  assert(mainSource.includes(`toggleFilterPanel("${key}")`), `Second Filter tap should close ${key}`);
+}
+const stylesSource = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+assert(stylesSource.includes("filter-shutter-down") && stylesSource.includes("filter-shutter-up"), "Filter panel shutter animation missing");
+assert(stylesSource.includes("prefers-reduced-motion"), "Filter panel reduced-motion guard missing");
 
 assert(PLACES.length === 545, `Expected 545 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
