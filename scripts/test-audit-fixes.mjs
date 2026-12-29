@@ -101,7 +101,7 @@ for (const place of PLACES) {
   const heTimes = [...he.matchAll(/\d{1,2}:\d{2}/g)].map((match) => match[0]).join(",");
   assert(enTimes === heTimes, `${place.id} EN/HE hours times differ: ${en} vs ${he}`);
   const status = placeOpenStatus(place, thaiAt("12:00"));
-  if (/\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}/.test(en) && !status) {
+  if (/\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}/.test(en) && !status && !/^Check-in\b/.test(en)) { // V5.7: check-in window alone = no chip
     failures.push(`${place.id} has a time range but no open status: ${en}`);
   }
   if (/ and \d{1,2}:\d{2}/.test(en) || / ו־\d{1,2}:\d{2}/.test(he)) {
@@ -312,3 +312,16 @@ console.log("hotel counts", {
   exp: hotels.filter((place) => placePriceLevel(place) === 3).length,
   none: hotels.filter((place) => placePriceLevel(place) == null).length,
 });
+
+// V5.7: no generic category hours anywhere. A place without its own
+// recorded hours shows no hours line and no open/closed chip.
+assert(placeHours({ id: "no-such-place", category: "hotels" }, "en") === "", "unknown hotel must not show generic reception hours");
+assert(placeOpenStatus({ id: "no-such-place", category: "hotels" }) === null, "unknown hotel must not show open chip");
+assert(placeHours({ id: "shantaa-koh-kood", category: "hotels" }, "en").includes("07:30–22:00"), "Shantaa reception 07:30-22:00");
+assert(placeHours({ id: "legendha-sukhothai-resort", category: "hotels" }, "en").includes("06:00–22:00"), "Legendha reception 06:00-22:00");
+assert(placeHours({ id: "suneta-hostel-chiangkhan", category: "hotels" }, "en").includes("06:00–21:00"), "Suneta reception 06:00-21:00");
+assert(placeHours({ id: "chic-chiangkhan-hotel", category: "hotels" }, "en").includes("06:00–01:00"), "Chic reception 06:00-01:00");
+for (const place of PLACES) {
+  const en = placeHours(place, "en");
+  assert(!/Typically|Boats usually|Open daylight|See local market|confirm before Shabbat/.test(en), `${place.id} generic hours left: ${en}`);
+}
