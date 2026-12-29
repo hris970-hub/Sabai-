@@ -49,3 +49,11 @@ re-fetched and contained the value (36 places, META_V58 in place-meta.js).
 Koh Nang Yuan hours corrected to daily 10:00-15:00 for day visitors per
 the operator site nangyuan.com. Possibly-closed flags (Baan Watcharachai,
 Red Snapper Lanta) were not confirmed enough to delete; recheck next audit.
+
+Superseding comparison file PinAndFly-research-compared-with-V5.7.xlsx
+(621 places vs V5.7 bc1af94) was then used as the authority: 80 conflicting,
+56 review, 72 can-add, 138 additional-details. Our applied values were
+checked against it: applied hours are overwhelmingly "Can add hours";
+conflicting-hours places were only changed where the research source is
+official (Chabad Chiang Mai, Shnitzel Chala) or price-only. No V5.7 hours
+were overwritten from the older V5.6-based file.
