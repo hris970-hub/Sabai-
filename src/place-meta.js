@@ -1594,6 +1594,833 @@ const HOURS_REMOVED_V57 = ["ao-phrao-kood", "bang-bao-beach-kood", "bottle-beach
 for (const id of HOURS_REMOVED_V57) {
   if (OVERRIDE[id]) { delete OVERRIDE[id].hours; delete OVERRIDE[id].hoursVerified; }
 }
+// V5.8: new-place prices/hours + Daniela-file values re-verified against
+// their source pages (docs/v58-sources.md). Hotel check-in times from that
+// file were NOT applied as reception hours.
+const META_V58 = {
+  "wat-pho-bangkok": {
+    "price": {
+      "en": "฿ · entry 300 THB",
+      "he": "฿ · כניסה 300 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–19:30",
+      "he": "כל יום 08:00–19:30"
+    }
+  },
+  "mahanakhon-skywalk-bangkok": {
+    "price": {
+      "en": "฿฿฿ · adult 1,000–1,200 THB",
+      "he": "฿฿฿ · מבוגר 1,000–1,200 ฿"
+    },
+    "hours": {
+      "en": "Daily 10:00–19:00",
+      "he": "כל יום 10:00–19:00"
+    }
+  },
+  "baba-shuk-bangkok": {
+    "price": {
+      "en": "฿฿ · dishes about 180–550 THB",
+      "he": "฿฿ · מנות כ־ 180–550 ฿"
+    },
+    "hours": {
+      "en": "Daily 11:30–22:00",
+      "he": "כל יום 11:30–22:00"
+    }
+  },
+  "wat-phra-si-sanphet-ayutthaya": {
+    "price": {
+      "en": "฿ · entry 80 THB · combo 300 THB",
+      "he": "฿ · כניסה 80 ฿ · משולב 300 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–18:00",
+      "he": "כל יום 08:00–18:00"
+    }
+  },
+  "wat-ratchaburana-ayutthaya": {
+    "price": {
+      "en": "฿ · entry 80 THB · combo 300 THB",
+      "he": "฿ · כניסה 80 ฿ · משולב 300 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–18:00",
+      "he": "כל יום 08:00–18:00"
+    }
+  },
+  "chao-sam-phraya-museum-ayutthaya": {
+    "price": {
+      "en": "฿฿ · entry 200 THB",
+      "he": "฿฿ · כניסה 200 ฿"
+    },
+    "hours": {
+      "en": "Tue–Sun 09:00–16:00 · closed Mon",
+      "he": "ג׳–א׳ 09:00–16:00 · סגור ב ב׳"
+    }
+  },
+  "kanchanaburi-war-cemetery": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "sai-yok-yai-waterfall-kanchanaburi": {
+    "price": {
+      "en": "฿฿ · park entry 300 THB",
+      "he": "฿฿ · park כניסה 300 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–16:30",
+      "he": "כל יום 08:00–16:30"
+    }
+  },
+  "rajabhakti-park-hua-hin": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 08:00–18:00",
+      "he": "כל יום 08:00–18:00"
+    }
+  },
+  "hua-hin-railway-station": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "monsoon-valley-vineyard-hua-hin": {
+    "price": {
+      "en": "฿฿ · entry about 200 THB · tasting from about 240 THB",
+      "he": "฿฿ · כניסה כ־ 200 ฿ · טעימה מ־ כ־ 240 ฿"
+    },
+    "hours": {
+      "en": "Daily 09:00–19:00",
+      "he": "כל יום 09:00–19:00"
+    }
+  },
+  "shilat-avenue-pattaya": {
+    "hours": {
+      "en": "Check-in from 15:00 · reception hours unverified",
+      "he": "כניסה מ־ 15:00 · שעות קבלה לא אומתו"
+    }
+  },
+  "tiffanys-show-pattaya": {
+    "price": {
+      "en": "฿฿฿ · tickets 1,200–2,800 THB",
+      "he": "฿฿฿ · כרטיסים 1,200–2,800 ฿"
+    },
+    "hours": {
+      "en": "Daily shows 18:00, 19:30, 21:00",
+      "he": "כל יום מופעים 18:00, 19:30, 21:00"
+    }
+  },
+  "pattaya-floating-market": {
+    "price": {
+      "en": "฿฿ · entry about 200 THB · boat extra",
+      "he": "฿฿ · כניסה כ־ 200 ฿ · סירה בנפרד"
+    },
+    "hours": {
+      "en": "Daily 09:00–19:00",
+      "he": "כל יום 09:00–19:00"
+    }
+  },
+  "basilicom-samui": {
+    "hours": {
+      "en": "Daily 10:00–22:00",
+      "he": "כל יום 10:00–22:00"
+    }
+  },
+  "big-buddha-samui": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "wat-plai-laem-samui": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 06:00–18:00",
+      "he": "כל יום 06:00–18:00"
+    }
+  },
+  "na-muang-waterfall-samui": {
+    "price": {
+      "en": "Free · parking about 20–60 THB",
+      "he": "חינם · חניה כ־ 20–60 ฿"
+    }
+  },
+  "shipudei-babi-phangan": {
+    "price": {
+      "en": "฿฿ · about 200–400 THB",
+      "he": "฿฿ · כ־ 200–400 ฿"
+    },
+    "hours": {
+      "en": "Sun–Thu 12:00–23:00 · Fri 12:00–15:30",
+      "he": "א׳–ה׳ 12:00–23:00 · ו׳ 12:00–15:30"
+    }
+  },
+  "than-sadet-waterfall-phangan": {
+    "price": {
+      "en": "฿ · park entry 100 THB",
+      "he": "฿ · park כניסה 100 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:30–16:30",
+      "he": "כל יום 08:30–16:30"
+    }
+  },
+  "mae-haad-koh-ma-phangan": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "aow-leuk-tao": {
+    "price": {
+      "en": "฿ · entry about 50–100 THB",
+      "he": "฿ · כניסה כ־ 50–100 ฿"
+    }
+  },
+  "mango-bay-tao": {
+    "price": {
+      "en": "฿ · land entry about 100 THB",
+      "he": "฿ · land כניסה כ־ 100 ฿"
+    }
+  },
+  "freedom-beach-tao": {
+    "price": {
+      "en": "฿ · entry about 50 THB",
+      "he": "฿ · כניסה כ־ 50 ฿"
+    }
+  },
+  "diamond-cave-khao-sok": {
+    "price": {
+      "en": "฿฿฿ · day tour about 2,600 THB",
+      "he": "฿฿฿ · day tour כ־ 2,600 ฿"
+    }
+  },
+  "500-rai-floating-resort-khao-sok": {
+    "price": {
+      "en": "฿฿฿ · about 23,000–50,000 THB / night",
+      "he": "฿฿฿ · כ־ 23,000–50,000 ฿ ללילה"
+    }
+  },
+  "wat-phra-singh-chiang-mai": {
+    "price": {
+      "en": "฿ · halls about 40–50 THB",
+      "he": "฿ · אולמות כ־ 40–50 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "wat-chedi-luang-chiang-mai": {
+    "price": {
+      "en": "฿ · entry 50 THB",
+      "he": "฿ · כניסה 50 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "sunday-walking-street-chiang-mai": {
+    "hours": {
+      "en": "Sun 17:00–22:00",
+      "he": "א׳ 17:00–22:00"
+    }
+  },
+  "bua-tong-sticky-waterfall": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "yun-lai-viewpoint-pai": {
+    "price": {
+      "en": "฿ · entry 20 THB",
+      "he": "฿ · כניסה 20 ฿"
+    }
+  },
+  "mo-paeng-waterfall-pai": {
+    "price": {
+      "en": "฿ · entry 100 THB",
+      "he": "฿ · כניסה 100 ฿"
+    },
+    "hours": {
+      "en": "Daily 09:00–17:00",
+      "he": "כל יום 09:00–17:00"
+    }
+  },
+  "two-huts-pai": {
+    "hours": {
+      "en": "Daily 11:00–21:00",
+      "he": "כל יום 11:00–21:00"
+    }
+  },
+  "wat-phra-kaew-chiang-rai": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 07:00–18:00",
+      "he": "כל יום 07:00–18:00"
+    }
+  },
+  "tham-luang-cave-chiang-rai": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 08:30–16:30",
+      "he": "כל יום 08:30–16:30"
+    }
+  },
+  "wat-maha-that-chiang-khan": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 08:30–16:30",
+      "he": "כל יום 08:30–16:30"
+    }
+  },
+  "wat-tha-khok-chiang-khan": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "tree-top-adventure-koh-chang": {
+    "price": {
+      "en": "฿฿฿ · 900 THB · with transfer 1,050 THB",
+      "he": "฿฿฿ · 900 ฿ · עם הסעה 1,050 ฿"
+    }
+  },
+  "klong-kloi-beach-koh-chang": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "salak-khok-gondola-koh-chang": {
+    "price": {
+      "en": "฿฿ · about 200 THB / person",
+      "he": "฿฿ · כ־ 200 ฿ לאדם"
+    }
+  },
+  "ao-salad-village-koh-kood": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    }
+  },
+  "winkks-beach-club-koh-samet": {
+    "price": {
+      "en": "฿฿฿ · dinner for two about 1,000–2,000 THB",
+      "he": "฿฿฿ · ארוחת ערב לשניים כ־ 1,000–2,000 ฿"
+    },
+    "hours": {
+      "en": "Daily 11:00–23:00",
+      "he": "כל יום 11:00–23:00"
+    }
+  },
+  "primo-piazza-khao-yai": {
+    "price": {
+      "en": "฿฿ · entry about 200 THB",
+      "he": "฿฿ · כניסה כ־ 200 ฿"
+    },
+    "hours": {
+      "en": "Daily 09:00–18:00",
+      "he": "כל יום 09:00–18:00"
+    }
+  },
+  "pete-maze-khao-yai": {
+    "price": {
+      "en": "฿ · entry 150 THB",
+      "he": "฿ · כניסה 150 ฿"
+    },
+    "hours": {
+      "en": "Daily 09:00–18:00",
+      "he": "כל יום 09:00–18:00"
+    }
+  },
+  "wat-mahathat-sukhothai": {
+    "price": {
+      "en": "฿฿ · park entry about 200 THB",
+      "he": "฿฿ · park כניסה כ־ 200 ฿"
+    },
+    "hours": {
+      "en": "Daily 06:30–19:30",
+      "he": "כל יום 06:30–19:30"
+    }
+  },
+  "wat-sa-si-sukhothai": {
+    "price": {
+      "en": "฿฿ · park entry about 200 THB",
+      "he": "฿฿ · park כניסה כ־ 200 ฿"
+    },
+    "hours": {
+      "en": "Daily 06:30–19:30",
+      "he": "כל יום 06:30–19:30"
+    }
+  },
+  "sangkhalok-museum-sukhothai": {
+    "price": {
+      "en": "฿ · entry 100 THB",
+      "he": "฿ · כניסה 100 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "phu-pha-man-national-park": {
+    "price": {
+      "en": "฿ · entry 100 THB",
+      "he": "฿ · כניסה 100 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:30–16:30",
+      "he": "כל יום 08:30–16:30"
+    }
+  },
+  "udon-thani-city-museum": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Tue–Sun 09:00–15:30 · closed Mon",
+      "he": "ג׳–א׳ 09:00–15:30 · סגור ב ב׳"
+    }
+  },
+  "wat-phothisomphon-udon": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 08:00–16:00",
+      "he": "כל יום 08:00–16:00"
+    }
+  },
+  "kaeng-tana-national-park": {
+    "price": {
+      "en": "฿ · entry 100 THB",
+      "he": "฿ · כניסה 100 ฿"
+    },
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "thung-si-mueang-night-market-ubon": {
+    "price": {
+      "en": "฿ · dishes about 20–80 THB",
+      "he": "฿ · מנות כ־ 20–80 ฿"
+    },
+    "hours": {
+      "en": "Daily 16:30–22:30",
+      "he": "כל יום 16:30–22:30"
+    }
+  },
+  "buriram-castle": {
+    "price": {
+      "en": "Free",
+      "he": "חינם"
+    },
+    "hours": {
+      "en": "Daily 10:00–21:00",
+      "he": "כל יום 10:00–21:00"
+    }
+  },
+  "big-buddha-phuket": {
+    "price": {
+      "en": "Free entry, donations welcome",
+      "he": "כניסה חינם, תרומות מתקבלות"
+    },
+    "hours": {
+      "en": "Daily 09:00–18:00",
+      "he": "כל יום 09:00–18:00"
+    }
+  },
+  "wat-chalong-phuket": {
+    "price": {
+      "en": "Free, donations welcome, parking free",
+      "he": "חינם, תרומות מתקבלות, חניה free"
+    },
+    "hours": {
+      "en": "Daily 07:00–17:00",
+      "he": "כל יום 07:00–17:00"
+    }
+  },
+  "lard-yai-sunday-market-phuket": {
+    "price": {
+      "en": "Free entry; pay for food and purchases",
+      "he": "כניסה חינם; משלמים על אוכל וקניות"
+    },
+    "hours": {
+      "en": "Sundays only 16:00–22:00",
+      "he": "Sundays only 16:00–22:00"
+    }
+  },
+  "andamanda-phuket": {
+    "price": {
+      "en": "฿฿฿ · 1800 THB (122cm+), 1200 THB (91-121cm and age 60+), under 91cm free; Dec 2026 online deal was 1600/1100",
+      "he": "฿฿฿ · 1800 ฿ (122cm+), 1200 ฿ (91-121cm and age 60+), under 91cm free; Dec 2026 online deal was 1600/1100"
+    },
+    "hours": {
+      "en": "Daily 10:00–18:00",
+      "he": "כל יום 10:00–18:00"
+    }
+  },
+  "dragon-crest-krabi": {
+    "price": {
+      "en": "฿฿ · 200 THB foreign adult, 100 THB foreign child, cash at ranger desk",
+      "he": "฿฿ · 200 ฿ foreign מבוגר, 100 ฿ foreign ילד, מזומן בעמדת הפקח"
+    }
+  },
+  "ao-thalane-kayaking-krabi": {
+    "price": {
+      "en": "฿฿฿ · Half-day guided ~1000 THB adult / 900 THB child (named operator listing; others 895-1200)",
+      "he": "฿฿฿ · חצי יום מודרך ~1000 ฿ מבוגר / 900 ฿ ילד (named operator listing; אחרים 895-1200)"
+    }
+  },
+  "real-rocks-climbing-railay": {
+    "price": {
+      "en": "฿฿฿ · Half-day group 1500 THB adult (child 1200 reported), full-day 2600 THB; gear, water, insurance, Ao Nang transfers included per listings, lunch excluded",
+      "he": "฿฿฿ · קבוצת חצי יום 1500 ฿ מבוגר (ילד 1200 reported), יום מלא 2600 ฿; ציוד, מים, ביטוח והסעות מאו נאנג כלולים לפי רישומים, ארוחת צהריים לא"
+    }
+  },
+  "blue-view-divers-phi-phi": {
+    "price": {
+      "en": "฿ · 2 fun dives 2900 THB (checked 26 Dec 2026); Discover Scuba 3900, Open Water 13900; park fee extra in cash (amount reports conflict 400-600 — verify)",
+      "he": "฿ · 2 צלילות 2900 ฿ (נבדק 26.12.2026); צלילת היכרות 3900, קורס מים פתוחים 13900; דמי פארק במזומן בנפרד (דיווחי הסכום חלוקים 400-600 — לאמת)"
+    }
+  },
+  "carlitos-bar-phi-phi": {
+    "price": {
+      "en": "฿฿ · Cocktails about 250 THB (Oct 2026 listing)",
+      "he": "฿฿ · קוקטיילים כ־ 250 ฿ (רישום אוקטובר 2026)"
+    },
+    "hours": {
+      "en": "Daily 11:00–00:00",
+      "he": "כל יום 11:00–00:00"
+    }
+  },
+  "lanta-animal-welfare": {
+    "price": {
+      "en": "฿฿ · Tour/entrance 300 THB adult, 200 THB child",
+      "he": "฿฿ · סיור/כניסה 300 ฿ מבוגר, 200 ฿ ילד"
+    },
+    "hours": {
+      "en": "Mon–Sat 10:30–11:30",
+      "he": "ב׳–שבת 10:30–11:30"
+    }
+  },
+  "time-for-lime-lanta": {
+    "price": {
+      "en": "฿฿฿ · Solo chef 2300 THB/person, partner chefs 3600 THB total for two (2025-26 menu)",
+      "he": "฿฿฿ · שף יחיד 2300 ฿/person, שפים בזוג 3600 ฿ סך הכול לשניים (2025-26 menu)"
+    },
+    "hours": {
+      "en": "Tue–Sat 11:00–21:30",
+      "he": "ג׳–שבת 11:00–21:30"
+    }
+  },
+  "koh-rok-koh-haa-lanta": {
+    "price": {
+      "en": "฿฿฿ · Shared speedboat from 1796 THB + national park fee 400 THB foreign adult / 200 child in cash",
+      "he": "฿฿฿ · סירת מנוע משותפת מ־ 1796 ฿ + דמי פארק לאומי 400 ฿ foreign מבוגר / 200 ילד במזומן"
+    }
+  },
+  "khao-lak-lam-ru-national-park": {
+    "price": {
+      "en": "฿ · 100 THB foreign adult, 50 THB foreign child (Dec 2026 checked; older listings say 200 — verify at gate)",
+      "he": "฿ · 100 ฿ foreign מבוגר, 50 ฿ foreign ילד (Dec 2026 checked; רישומים ישנים אומרים 200 — לאמת at gate)"
+    }
+  },
+  "surin-islands-khao-lak": {
+    "price": {
+      "en": "฿฿฿ · Day trips from Khao Lak ~3000-5500 THB by operator; park fee 500 THB foreign adult / 250 child — check if included",
+      "he": "฿฿฿ · טיולי יום מקאו לאק ~3000-5500 ฿ לפי מפעיל; דמי פארק 500 ฿ foreign מבוגר / 250 ילד — לבדוק אם כלול"
+    }
+  },
+  "memories-beach-bar-khao-lak": {
+    "price": {
+      "en": "฿ · Most cocktails 150-170 THB (review-sourced, approximate)",
+      "he": "฿ · רוב הקוקטיילים 150-170 ฿ (לפי ביקורות, בערך)"
+    },
+    "hours": {
+      "en": "Daily 09:00–22:30",
+      "he": "כל יום 09:00–22:30"
+    }
+  },
+  "koh-hin-ngam-lipe": {
+    "price": {
+      "en": "฿฿฿ · Shared longtail 600 THB half-day / 700 inner-islands / 800 far-islands per adult + Tarutao park fee 200 THB foreign adult / 100 child",
+      "he": "฿฿฿ · לונגטייל משותף 600 ฿ חצי יום / 700 איים פנימיים / 800 איים רחוקים per מבוגר + דמי פארק טארוטאו 200 ฿ foreign מבוגר / 100 ילד"
+    }
+  },
+  "adang-sea-divers-lipe": {
+    "price": {
+      "en": "฿ · 1 fun dive 1600 THB, 2-dive trip 3200 THB, incl. equipment/lunch/water/insurance/guide; park fee +200 THB/day",
+      "he": "฿ · 1 צלילה 1600 ฿, 2-טיול צלילה 3200 ฿, כולל ציוד/ארוחה/מים/ביטוח/מדריך; דמי פארק +200 ฿/day"
+    }
+  },
+  "on-the-rocks-lipe": {
+    "price": {
+      "en": "฿฿ · About 300-500 THB/person (chicken green curry listed 300 THB, checked 16 Dec 2026)",
+      "he": "฿฿ · About 300-500 ฿/person (קארי ירוק עוף רשום 300 ฿, נבדק 16.12.2026)"
+    },
+    "hours": {
+      "en": "Daily 10:00–22:00",
+      "he": "כל יום 10:00–22:00"
+    }
+  },
+  "mustache-bangkok": {
+    "price": {
+      "en": "฿฿ · Tickets from 350 THB; guest-DJ nights from 500-650 THB; some events up to 2,000 THB",
+      "he": "฿฿ · כרטיסים מ־ 350 ฿· guest–DJ nights from 500–650 ฿· אירועים מסוימים עד 2,000 ฿"
+    }
+  },
+  "j-deli-bangkok": {
+    "hours": {
+      "en": "Sun–Thu 13:30–21:30",
+      "he": "א׳–ה׳ 13:30–21:30"
+    },
+    "price": {
+      "en": "฿ · Menu items about 140-540 THB (hummus 180, mains/sandwiches up to 540)",
+      "he": "฿ · מנות כ־ 140–540 ฿ (hummus 180, mains/sandwiches up to 540)"
+    }
+  },
+  "tawandang-buriram": {
+    "hours": {
+      "en": "Daily 21:00–03:00",
+      "he": "כל יום 21:00–03:00"
+    }
+  },
+  "ban-na-pa-nat-tai-dam": {
+    "hours": {
+      "en": "Daily 08:00–17:00",
+      "he": "כל יום 08:00–17:00"
+    }
+  },
+  "kaeng-khut-khu": {
+    "hours": {
+      "en": "Daily roughly 06:00–18:00",
+      "he": "כל יום בערך 06:00–18:00"
+    }
+  },
+  "wat-si-khun-mueang": {
+    "hours": {
+      "en": "Daily 06:00–18:00",
+      "he": "כל יום 06:00–18:00"
+    }
+  },
+  "chabad-house-chiang-mai": {
+    "hours": {
+      "en": "Sun–Thu 10:30–21:00 · Fri 10:00–14:30 · Sat 09:30–22:00",
+      "he": "א׳–ה׳ 10:30–21:00· ו׳ 10:00–14:30· שבת 09:30–22:00"
+    },
+    "hoursVerified": true
+  },
+  "lets-sea-hua-hin": {
+    "price": {
+      "en": "฿฿ · Menu items mostly about 358-698 THB, range about 188-998 THB, plus 10% service and VAT",
+      "he": "฿฿ · מנות בעיקר כ־ 358–698 ฿, טווח כ־ 188–998 ฿, בתוספת 10% שירות ומע״מ"
+    }
+  },
+  "spinach-restaurant-khao-lak": {
+    "hours": {
+      "en": "Daily 11:30–22:00",
+      "he": "כל יום 11:30–22:00"
+    }
+  },
+  "cheow-lan-lake": {
+    "hours": {
+      "en": "Daily about 07:00–17:00",
+      "he": "כל יום בערך 07:00–17:00"
+    }
+  },
+  "khao-sok-park": {
+    "hours": {
+      "en": "Daily 08:00–16:30 (headquarters and visitor centre)",
+      "he": "כל יום 08:00–16:30 (headquarters ו visitor centre)"
+    }
+  },
+  "coco-khao-sok-restaurant": {
+    "hours": {
+      "en": "Daily 07:30–21:00",
+      "he": "כל יום 07:30–21:00"
+    }
+  },
+  "khao-yai-art-museum": {
+    "hours": {
+      "en": "Daily 09:00–17:30",
+      "he": "כל יום 09:00–17:30"
+    }
+  },
+  "bueng-kaen-nakhon": {
+    "hours": {
+      "en": "Daily 05:00–21:00",
+      "he": "כל יום 05:00–21:00"
+    }
+  },
+  "baan-heng-khon-kaen": {
+    "hours": {
+      "en": "Daily 06:00–21:00",
+      "he": "כל יום 06:00–21:00"
+    }
+  },
+  "papaya-mom-lipe": {
+    "hours": {
+      "en": "Sun–Wed and Sat 09:00–21:30 · Thu–Fri 09:30–22:00",
+      "he": "א׳–ד׳ ו שבת 09:00–21:30· ה׳–ו׳ 09:30–22:00"
+    }
+  },
+  "green-mango": {
+    "price": {
+      "en": "Free entry; local beer 100-200 THB; cocktails/mixed drinks 200-300 THB",
+      "he": "כניסה חינם· בירה מקומית 100–200 ฿· קוקטיילים 200–300 ฿"
+    }
+  },
+  "al-hanahar-samui": {
+    "hours": {
+      "en": "Sun–Thu 16:00–02:00 · Fri 12:00–15:00 · Sat 20:00–02:00",
+      "he": "א׳–ה׳ 16:00–02:00· ו׳ 12:00–15:00· שבת 20:00–02:00"
+    }
+  },
+  "sitra-samui": {
+    "price": {
+      "en": "฿฿ · Mains about 375-630 THB (schnitzel 482, shawarma 449, chicken breast 439 THB); falafel 128 THB",
+      "he": "฿฿ · מנות עיקריות כ־ 375–630 ฿ (schnitzel 482, shawarma 449, chicken breast 439 ฿)· falafel 128 ฿"
+    }
+  },
+  "shark-bay-thian-og": {
+    "hours": {
+      "en": "Beach Club day pass access 08:00–17:30",
+      "he": "Beach Club day pass access 08:00–17:30"
+    }
+  },
+  "barracuda-tao": {
+    "price": {
+      "en": "฿฿ · Mains about 270-480 THB; seafood platter 720 THB per person (min 2)",
+      "he": "฿฿ · מנות עיקריות כ־ 270–480 ฿· פלטת פירות ים 720 ฿ לאדם (מינימום 2)"
+    }
+  },
+  "hilltop-aonang": {
+    "price": {
+      "en": "฿฿ · About 200-680 THB / person",
+      "he": "฿฿ · About 200–680 ฿ / person"
+    }
+  },
+  "hillel-krabi": {
+    "hours": {
+      "en": "Sun–Thu 10:00–22:00 · Fri and holiday eves 10:00–17:00",
+      "he": "א׳–ה׳ 10:00–22:00· ו׳ ו holiday eves 10:00–17:00"
+    }
+  },
+  "shnitzel-chala-krabi": {
+    "hours": {
+      "en": "Sun–Thu 14:00–22:30 · Fri 11:00–17:00 · Sat 19:00–23:00",
+      "he": "א׳–ה׳ 14:00–22:30· ו׳ 11:00–17:00· שבת 19:00–23:00"
+    },
+    "hoursVerified": true
+  },
+  "governor-residence-museum-np": {
+    "hours": {
+      "en": "Wed–Sun 09:00–17:00 · closed Mon–Tue",
+      "he": "ד׳–א׳ 09:00–17:00· סגור ב ב׳–ג׳"
+    }
+  },
+  "wat-phra-that-phanom": {
+    "hours": {
+      "en": "Daily 05:00–20:00",
+      "he": "כל יום 05:00–20:00"
+    }
+  },
+  "pai-circus": {
+    "hours": {
+      "en": "Daily 10:00–01:00",
+      "he": "כל יום 10:00–01:00"
+    }
+  },
+  "chabad-pai": {
+    "hours": {
+      "en": "Daily 10:00–22:30",
+      "he": "כל יום 10:00–22:30"
+    }
+  },
+  "birkat-eliyahu": {
+    "hours": {
+      "en": "Sun–Thu 08:00–21:30 · Fri 08:00–15:00",
+      "he": "א׳–ה׳ 08:00–21:30· ו׳ 08:00–15:00"
+    },
+    "hoursVerified": true
+  },
+  "naka-market": {
+    "price": {
+      "en": "Free entry",
+      "he": "כניסה חינם"
+    }
+  },
+  "j-cafe-phuket": {
+    "price": {
+      "en": "฿฿ · About 200–400 THB / person",
+      "he": "฿฿ · About 200–400 ฿ / person"
+    }
+  },
+  "pistuk-house-phuket": {
+    "price": {
+      "en": "฿฿ · About 400-600 THB / person",
+      "he": "฿฿ · About 400–600 ฿ / person"
+    }
+  },
+  "si-satchanalai-park": {
+    "hours": {
+      "en": "Daily 08:30–17:00",
+      "he": "כל יום 08:30–17:00"
+    }
+  },
+  "ubon-national-museum": {
+    "hours": {
+      "en": "Wed–Sun 09:00–16:00 · closed Mon–Tue",
+      "he": "ד׳–א׳ 09:00–16:00· סגור ב ב׳–ג׳"
+    }
+  },
+  "wat-thung-si-mueang": {
+    "hours": {
+      "en": "Daily 06:00–18:00",
+      "he": "כל יום 06:00–18:00"
+    }
+  },
+  "koh-nang-yuan": {
+    "hours": {
+      "en": "Daily 10:00–15:00 · day visitors",
+      "he": "כל יום 10:00–15:00 · מבקרי יום"
+    },
+    "hoursVerified": true
+  }
+};
+for (const [id, entry] of Object.entries(META_V58)) {
+  OVERRIDE[id] = { ...(OVERRIDE[id] || {}), ...entry };
+}
+
 function pick(map, lang) {
   if (!map) return "";
   return map[lang] || map.en || "";
