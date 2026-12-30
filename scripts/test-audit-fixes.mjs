@@ -154,6 +154,35 @@ assert(!plannerSource.includes("(text.match(/฿/g)"), "Planner must not derive 
 const metaSource = readFileSync(new URL("../src/place-meta.js", import.meta.url), "utf8");
 assert(!metaSource.includes("PRICE[place.category]"), "Generic category PRICE fallback must be gone");
 
+// V5.9: an explicit ฿ tier with no numeric amount behind it is not a
+// known price. It must produce no price level (so the price filters and
+// the trip planner ignore it), the two V5.8 dive centres are level 3 by
+// their recorded prices, and no internal editing note may reach a
+// traveller's price line or description.
+for (const place of PLACES) {
+  for (const lang of ["en", "he"]) {
+    const shown = placePrice(place, lang, null);
+    assert(!/unverified|generic|replacement|no menu prices|status found/i.test(shown), `${place.id} shows an internal note as price (${lang})`);
+  }
+  if (placePriceLevel(place) != null) {
+    const shownEn = placePrice(place, "en", null);
+    const ownText = typeof place.price === "object" ? (place.price?.en || "") : (place.price || "");
+    assert(/\d/.test(shownEn) || /\d/.test(ownText), `${place.id} has a price level with no numeric price behind it`);
+  }
+}
+const byId = (id) => PLACES.find((place) => place.id === id);
+assert(placePriceLevel(byId("blue-view-divers-phi-phi")) === 3, "Blue View Divers must be price level 3");
+assert(placePriceLevel(byId("adang-sea-divers-lipe")) === 3, "Adang Sea Divers must be price level 3");
+assert(placePriceLevel(byId("schnitzel-challah-krabi")) == null, "Schnitzel Challah cash-only note must not create a price level");
+assert(placePrice(byId("klong-prao-beach"), "en", null) === "Free", "Klong Prao must show Free only");
+const v58Source = readFileSync(new URL("../src/places-v58.js", import.meta.url), "utf8");
+assert(!v58Source.includes("Specific replacement"), "Internal replacement note in V5.8 descriptions");
+assert(!v58Source.includes("do not mark kosher"), "Internal kashrut instruction in V5.8 descriptions");
+assert(!v58Source.includes("before publishing"), "Internal publishing note in V5.8 descriptions");
+assert(!metaSource.includes("drop unverified"), "Internal drop note in price table");
+assert(!metaSource.includes("no menu prices"), "Internal audit note in price table");
+assert(!metaSource.includes("specified; was"), "Internal edit-history note in price table");
+
 const restaurants = PLACES.filter((place) => place.category === "restaurants");
 const hotels = PLACES.filter((place) => place.category === "hotels");
 for (const [label, list] of [
