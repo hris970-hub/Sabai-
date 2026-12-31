@@ -777,7 +777,6 @@ const OVERRIDE = {
   "sp-chicken": { price: { en: "฿ · whole chicken about 140–190 THB", he: "฿ · עוף שלם כ־140–190 ฿", es: "฿ · whole chicken about 140–190 THB", ru: "฿ · whole chicken about 140–190 THB" } },
   "blue-rice-kanchanaburi": { price: { en: "฿ · dishes about 120–180 THB", he: "฿ · מנות כ־120–180 ฿", es: "฿ · dishes about 120–180 THB", ru: "฿ · dishes about 120–180 THB" } },
   "chow-lay-chang": { price: { en: "฿฿ · about 300–500 THB / person", he: "฿฿ · כ־300–500 ฿ לאדם", es: "฿฿ · about 300–500 THB / person", ru: "฿฿ · about 300–500 THB / person" } },
-  "red-snapper-lanta": { price: { en: "฿฿ · mains about 200–400 THB", he: "฿฿ · עיקריות כ־200–400 ฿", es: "฿฿ · mains about 200–400 THB", ru: "฿฿ · mains about 200–400 THB" } },
   "unni-phi-phi": { price: { en: "฿฿ · mains about 280–450 THB", he: "฿฿ · עיקריות כ־280–450 ฿", es: "฿฿ · mains about 280–450 THB", ru: "฿฿ · mains about 280–450 THB" } },
   "pomodoro-samui": { price: { en: "฿฿ · mains about 400–500 THB", he: "฿฿ · עיקריות כ־400–500 ฿", es: "฿฿ · mains about 400–500 THB", ru: "฿฿ · mains about 400–500 THB" } },
   "barracuda-tao": { price: { en: "฿฿฿ · set menus about 700–1,200 THB", he: "฿฿฿ · תפריטי סט כ־700–1,200 ฿", es: "฿฿฿ · set menus about 700–1,200 THB", ru: "฿฿฿ · set menus about 700–1,200 THB" } },

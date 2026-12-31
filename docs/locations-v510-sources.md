@@ -33,6 +33,14 @@ not changed.
   restaurant. The official site `redsnapper-lanta.com` was a domain-for-sale
   page. Left in the app for the owner to decide. Trip.com pages returned HTTP
   432 and could not be opened.
+- Removed from the app on 2026-12-31. The owner asked for removal because
+  the restaurant is very likely closed. Evidence opened that day:
+  https://wanderlog.com/place/details/14122486/red-snapper (Permanently
+  Closed); https://wanderlog.com/place/details/1978167/red-snapper
+  (Temporarily Closed); https://www.facebook.com/RedSnapperLantaThailand
+  (last status update shown: 2 April 2022);
+  http://www.redsnapper-lanta.com/ (domain for sale). No 2025–2026 evidence
+  that it is open was used to keep the place.
 
 ## tamarind-springs
 

@@ -1907,24 +1907,6 @@ export const PLACE_I18N = {
       "tips": "Хин Даенг — долгий день. Не бронируйте его в день приезда."
     }
   },
-  "red-snapper-lanta": {
-    "es": {
-      "name": "The Red Snapper",
-      "area": "Long Beach / Phra Ae, Koh Lanta",
-      "blurb": "Un restaurante de jardín junto a la carretera en Long Beach (Phra Ae).",
-      "neighborhood": "Long Beach (Phra Ae), costa oeste, Sala Dan.",
-      "description": "Un restaurante de jardín en la carretera de Long Beach (Phra Ae), en la costa oeste de Koh Lanta. Los listados lo sitúan en Sala Dan.",
-      "tips": "Long Beach (Phra Ae) está en la costa oeste. Comprueba que el restaurante esté abierto antes de ir."
-    },
-    "ru": {
-      "name": "The Red Snapper",
-      "area": "Лонг-Бич / Пхра Э, Ко Ланта",
-      "blurb": "Садовый ресторан у дороги на Лонг-Бич (Пхра Э).",
-      "neighborhood": "Лонг-Бич (Пхра Э), западный берег, Сала Дан.",
-      "description": "Садовый ресторан на дороге Лонг-Бич (Пхра Э), на западном берегу Ко Ланты. В справочниках он указан в Сала Дан.",
-      "tips": "Лонг-Бич (Пхра Э) находится на западном берегу. Перед поездкой проверьте, открыт ли ресторан."
-    }
-  },
   "lanta-old-town-market": {
     "es": {
       "name": "Casco antiguo de Lanta",

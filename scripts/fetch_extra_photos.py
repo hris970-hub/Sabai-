@@ -47,7 +47,6 @@ TITLES = {
     "pimalai-lanta": "Ko Lanta",
     "long-beach-lanta": "Ko Lanta",
     "lanta-diver": "Ko Lanta",
-    "red-snapper-lanta": "Ko Lanta",
     "lanta-old-town-market": "Ko Lanta",
     "sarojin-khao-lak": "Khao Lak",
     "nang-thong-beach": "Khao Lak",

@@ -49,6 +49,8 @@ re-fetched and contained the value (36 places, META_V58 in place-meta.js).
 Koh Nang Yuan hours corrected to daily 10:00-15:00 for day visitors per
 the operator site nangyuan.com. Possibly-closed flags (Baan Watcharachai,
 Red Snapper Lanta) were not confirmed enough to delete; recheck next audit.
+Red Snapper Lanta was later removed from the app on 2026-12-31; see
+`docs/locations-v510-sources.md`.
 
 Superseding comparison file PinAndFly-research-compared-with-V5.7.xlsx
 (621 places vs V5.7 bc1af94) was then used as the authority: 80 conflicting,
