@@ -1424,18 +1424,18 @@ export const PLACE_I18N = {
   "tharaburi-sukhothai": {
     "es": {
       "name": "Tharaburi Resort",
-      "area": "Pueblo nuevo de Sukhothai",
-      "blurb": "Un hotel con jardín en el pueblo nuevo, cerca del mercado nocturno.",
-      "neighborhood": "Sukhothai nuevo, al este del parque histórico.",
-      "description": "Edificios bajos alrededor de un jardín. La ciudad vieja queda a un trayecto corto hacia el oeste. Quédate aquí si quieres cenar en el pueblo cuando cierran las ruinas.",
+      "area": "Sukhothai antiguo (Mueang Kao)",
+      "blurb": "Un hotel con jardín en Sukhothai antiguo, cerca del parque histórico.",
+      "neighborhood": "321/3 Moo 3, carretera Muangkao-Napoh, Mueang Kao.",
+      "description": "Edificios bajos alrededor de un jardín. El resort está en Sukhothai antiguo (Mueang Kao), cerca del parque histórico y lejos del pueblo nuevo.",
       "tips": "Alquila una bicicleta para el parque histórico. El circuito es llano."
     },
     "ru": {
       "name": "Tharaburi Resort",
-      "area": "Новый город Сукхотай",
-      "blurb": "Отель с садом в новом городе, у ночного рынка.",
-      "neighborhood": "Новый Сукхотай, к востоку от исторического парка.",
-      "description": "Низкие корпуса вокруг сада. Старый город — короткая поездка на запад. Оставайтесь здесь, если хотите ужинать в городе после закрытия руин.",
+      "area": "Старый Сукхотай (Мыанг Као)",
+      "blurb": "Отель с садом в старом Сукхотае, у исторического парка.",
+      "neighborhood": "321/3 Moo 3, дорога Муангкао–Напхо, Мыанг Као.",
+      "description": "Низкие корпуса вокруг сада. Курорт находится в старом Сукхотае (Мыанг Као), рядом с историческим парком и в стороне от нового города.",
       "tips": "Для исторического парка возьмите велосипед. Круг ровный."
     }
   },
@@ -1460,18 +1460,18 @@ export const PLACE_I18N = {
   "sukhothai-night-market": {
     "es": {
       "name": "Mercado nocturno de Sukhothai",
-      "area": "Sukhothai antiguo",
-      "blurb": "Un mercado nocturno pequeño cerca de la ciudad vieja.",
-      "neighborhood": "Calle del casco antiguo, al este del parque.",
-      "description": "Comida a la parrilla, fruta y unos pocos puestos de recuerdo. Es local y corto. El mercado del pueblo nuevo es más grande si te alojas al este.",
+      "area": "Sukhothai nuevo (Thani)",
+      "blurb": "Un mercado nocturno en la calle Nikorn Kasem, en Sukhothai nuevo.",
+      "neighborhood": "42/44 calle Nikorn Kasem, Thani, Sukhothai nuevo.",
+      "description": "Comida callejera, ropa, artesanía y productos cotidianos en la calle Nikorn Kasem, en Sukhothai nuevo. El público es sobre todo local, lejos del parque histórico.",
       "tips": "Lleva efectivo. La mayoría de puestos no acepta tarjeta."
     },
     "ru": {
       "name": "Ночной рынок Сукхотая",
-      "area": "Старый Сукхотай",
-      "blurb": "Небольшой ночной рынок у старого города.",
-      "neighborhood": "Дорога старого города, к востоку от парка.",
-      "description": "Еда на гриле, фрукты и несколько сувенирных лотков. Местно и коротко. Рынок нового города больше, если вы живёте на востоке.",
+      "area": "Новый Сукхотай (Тхани)",
+      "blurb": "Ночной рынок на улице Никорн Касем в новом Сукхотае.",
+      "neighborhood": "42/44 улица Никорн Касем, Тхани, новый Сукхотай.",
+      "description": "Уличная еда, одежда, ремёсла и повседневные товары на улице Никорн Касем в новом Сукхотае. Публика в основном местная, в стороне от исторического парка.",
       "tips": "Возьмите наличные. Большинство лотков не принимают карты."
     }
   },
@@ -1910,19 +1910,19 @@ export const PLACE_I18N = {
   "red-snapper-lanta": {
     "es": {
       "name": "The Red Snapper",
-      "area": "Casco antiguo de Lanta",
-      "blurb": "Un restaurante en una casa de madera del casco antiguo.",
-      "neighborhood": "Casco antiguo de Lanta, costa este.",
-      "description": "Platos tailandeses y de marisco en el casco antiguo, lejos de los bares de playa. Bien si quieres cenar sin la franja de Long Beach.",
-      "tips": "El casco antiguo queda al otro lado de la isla desde Long Beach."
+      "area": "Long Beach / Phra Ae, Koh Lanta",
+      "blurb": "Un restaurante de jardín junto a la carretera en Long Beach (Phra Ae).",
+      "neighborhood": "Long Beach (Phra Ae), costa oeste, Sala Dan.",
+      "description": "Un restaurante de jardín en la carretera de Long Beach (Phra Ae), en la costa oeste de Koh Lanta. Los listados lo sitúan en Sala Dan.",
+      "tips": "Long Beach (Phra Ae) está en la costa oeste. Comprueba que el restaurante esté abierto antes de ir."
     },
     "ru": {
       "name": "The Red Snapper",
-      "area": "Старый город Ланты",
-      "blurb": "Ресторан в деревянном доме старого города.",
-      "neighborhood": "Старый город Ланты, восточный берег.",
-      "description": "Тайские блюда и морепродукты в старом городе, в стороне от пляжных баров. Хорошо, если нужен ужин без полосы Long Beach.",
-      "tips": "Старый город — на другой стороне острова от Long Beach."
+      "area": "Лонг-Бич / Пхра Э, Ко Ланта",
+      "blurb": "Садовый ресторан у дороги на Лонг-Бич (Пхра Э).",
+      "neighborhood": "Лонг-Бич (Пхра Э), западный берег, Сала Дан.",
+      "description": "Садовый ресторан на дороге Лонг-Бич (Пхра Э), на западном берегу Ко Ланты. В справочниках он указан в Сала Дан.",
+      "tips": "Лонг-Бич (Пхра Э) находится на западном берегу. Перед поездкой проверьте, открыт ли ресторан."
     }
   },
   "lanta-old-town-market": {
@@ -2450,19 +2450,19 @@ export const PLACE_I18N = {
   "tamarind-springs": {
     "es": {
       "name": "Tamarind Springs",
-      "area": "Costa sur, Koh Samui",
-      "blurb": "Un spa de bosque en el sur, lejos de Chaweng.",
-      "neighborhood": "Sur de Koh Samui, hacia dentro desde la carretera de la costa.",
-      "description": "Salas de masaje entre rocas y árboles. Reserva. Es una salida de medio día desde Chaweng o Bophut.",
-      "tips": "Deja tiempo para el trayecto. La carretera del sur es lenta."
+      "area": "Thong Takian, entre Lamai y Chaweng",
+      "blurb": "Un spa de bosque junto a la carretera de circunvalación, entre Lamai y Chaweng.",
+      "neighborhood": "265/1 Thong Takian, Moo 4, Tambon Maret, costa este.",
+      "description": "Salas de masaje entre rocas y árboles. Reserva. El spa está junto a la carretera de circunvalación de Koh Samui, entre Lamai y Chaweng.",
+      "tips": "El spa está junto a la carretera de circunvalación, entre Lamai y Chaweng."
     },
     "ru": {
       "name": "Tamarind Springs",
-      "area": "Южный берег, Ко Самуи",
-      "blurb": "Лесное спа на юге, в стороне от Чавенга.",
-      "neighborhood": "Юг Ко Самуи, вглубь от прибрежной дороги.",
-      "description": "Массажные комнаты среди камней и деревьев. Бронируйте заранее. Это полдня из Чавенга или Бопхута.",
-      "tips": "Оставьте время на дорогу. Южная дорога медленная."
+      "area": "Тхонг Такиан, между Ламаем и Чавенгом",
+      "blurb": "Лесное спа у кольцевой дороги, между Ламаем и Чавенгом.",
+      "neighborhood": "265/1 Тхонг Такиан, Moo 4, Тамбон Марет, восточный берег.",
+      "description": "Массажные комнаты среди камней и деревьев. Бронируйте заранее. Спа находится у главной кольцевой дороги Ко Самуи, между Ламаем и Чавенгом.",
+      "tips": "Спа находится у кольцевой дороги, между Ламаем и Чавенгом."
     }
   },
   "chaweng-beach": {
