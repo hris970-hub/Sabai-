@@ -514,23 +514,6 @@ export const EXTRA_PLACES = [
     tips: { en: "Hin Daeng is a long day. Do not book it on arrival day.", he: "הין דנג הוא יום ארוך. אל תזמינו אותו ביום ההגעה." },
   }),
   place({
-    id: "red-snapper-lanta",
-    category: "restaurants",
-    destination: "koh-lanta",
-    lat: 7.6014375,
-    lon: 99.0364375,
-    photo: "/photos/red-snapper-lanta.jpg",
-    name: { en: "The Red Snapper", he: "The Red Snapper" },
-    area: { en: "Long Beach / Phra Ae, Koh Lanta", he: "לונג ביץ' / פרה אה, קו לנטה" },
-    blurb: { en: "A roadside garden restaurant on Long Beach (Phra Ae).", he: "מסעדת גן לצד הכביש בלונג ביץ' (פרה אה)." },
-    neighborhood: { en: "Long Beach (Phra Ae), west coast, Sala Dan.", he: "לונג ביץ' (פרה אה), החוף המערבי, סאלאדן." },
-    description: {
-      en: "A garden restaurant on the Long Beach (Phra Ae) road, on the west coast of Koh Lanta. Listings place it in Sala Dan.",
-      he: "מסעדת גן על כביש לונג ביץ' (פרה אה), בחוף המערבי של קו לנטה. רישומים ממקמים אותה בסאלאדן.",
-    },
-    tips: { en: "Long Beach (Phra Ae) is on the west coast. Check that the restaurant is open before you go.", he: "לונג ביץ' (פרה אה) נמצא בחוף המערבי. בדקו שהמסעדה פתוחה לפני שיוצאים." },
-  }),
-  place({
     id: "lanta-old-town-market",
     category: "markets",
     destination: "koh-lanta",

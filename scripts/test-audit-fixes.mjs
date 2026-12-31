@@ -72,7 +72,7 @@ const stylesSource = readFileSync(new URL("../src/styles.css", import.meta.url),
 assert(stylesSource.includes("filter-shutter-down") && stylesSource.includes("filter-shutter-up"), "Filter panel shutter animation missing");
 assert(stylesSource.includes("prefers-reduced-motion"), "Filter panel reduced-motion guard missing");
 
-assert(PLACES.length === 668, `Expected 668 places, got ${PLACES.length}`);
+assert(PLACES.length === 667, `Expected 667 places, got ${PLACES.length}`);
 assert(DESTINATIONS.length === 29, `Expected 29 destinations, got ${DESTINATIONS.length}`);
 
 const huenPhen = { id: "huen-phen", category: "restaurants" };
