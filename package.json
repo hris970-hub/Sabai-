@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "node scripts/decode-icons.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "test": "node scripts/test-audit-fixes.mjs"
+    "test": "node scripts/test-audit-fixes.mjs && node scripts/test-he-price-hours.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"
