@@ -1,7 +1,7 @@
 // Big parties and festivals Israelis plan Thailand trips around.
 //
 // Dates are only listed when an official/organiser source published them
-// (checked 2026-12-25, see docs/events-sources.md). Events whose next date
+// (checked 2027-01-01, see docs/events-sources.md). Events whose next date
 // is not announced carry `typical` timing text instead of a date — the app
 // never invents a date. `expected: true` marks a date derived from the
 // lunar calendar / organiser listing that authorities have not confirmed.
@@ -35,7 +35,7 @@ export const EVENTS = [
     destination: "koh-phangan",
     name: { en: "Half Moon Festival", he: "פסטיבל חצי הירח" },
     venue: { en: "Harmony Beach Club + Magic Forest, Ban Tai, Koh Phangan", he: "הרמוני ביץ׳ קלאב + יער הקסמים, באן טאי, קופנגן" },
-    priceThb: "2,500 THB",
+    priceThb: "4,000–4,500 THB",
     link: "https://www.halfmoonfestival.com",
     occurrences: [
       ["2027-01-03", "2027-01-04"], ["2027-01-15", "2027-01-16"],
@@ -44,7 +44,8 @@ export const EVENTS = [
       ["2027-03-29", "2027-03-30"], ["2027-04-11", "2027-04-12"],
       ["2027-04-28", "2027-04-29"], ["2027-07-11", "2027-07-12"],
       ["2027-07-25", "2027-07-26"], ["2027-08-09", "2027-08-10"],
-      ["2027-08-24", "2027-08-25"], ["2027-10-05", "2027-10-06"],
+      ["2027-08-24", "2027-08-25"], ["2027-09-08", "2027-09-09"],
+      ["2027-09-22", "2027-09-23"], ["2027-10-05", "2027-10-06"],
       ["2027-12-05", "2027-12-06"], ["2027-12-20", "2027-12-21"],
     ].map(([start, end]) => ({ start, end })),
     description: {
