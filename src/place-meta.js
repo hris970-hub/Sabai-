@@ -851,196 +851,196 @@ const OVERRIDE = {
 // Places with no verified price show no price line at all.
 const PRICE_AUDIT_V56 = {
   "---": { en: "---", he: "---", es: "---", ru: "---" },
-  "amari-buriram-united": { en: "฿฿ · from about 1,800 THB / night, more on event days", he: "฿฿ · מ־בערך 1,800 ฿ ללילה, more on event days", es: "฿฿ · from about 1,800 THB / night, more on event days", ru: "฿฿ · from about 1,800 THB / night, more on event days" },
-  "anantara-hua-hin": { en: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB", he: "฿฿฿ · מ־בערך 4,200 ฿ ללילה, typically 5,500–10,000 ฿", es: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB", ru: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB" },
+  "amari-buriram-united": { en: "฿฿ · from about 1,800 THB / night, more on event days", he: "฿฿ · מ־בערך 1,800 ฿ ללילה, יקר יותר בימי אירועים", es: "฿฿ · from about 1,800 THB / night, more on event days", ru: "฿฿ · from about 1,800 THB / night, more on event days" },
+  "anantara-hua-hin": { en: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB", he: "฿฿฿ · מ־בערך 4,200 ฿ ללילה, בדרך כלל 5,500–10,000 ฿", es: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB", ru: "฿฿฿ · from about 4,200 THB / night, typically 5,500–10,000 THB" },
   "ao-tapao-kood": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "ark-bar": { en: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)", he: "฿฿ · 200–1,200 ฿ (Google price band, checked 28 Dec 2026)", es: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)", ru: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)" },
+  "ark-bar": { en: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)", he: "฿฿ · 200–1,200 ฿ (טווח מחירים של Google, נבדק 28 בדצמבר 2026)", es: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)", ru: "฿฿ · 200–1,200 THB (Google price band, checked 28 Dec 2026)" },
   "ayutthaya-night-market": { en: "฿ · Free entry · dishes about 30–60 THB", he: "฿ · כניסה חינם · מנות בערך 30–60 ฿", es: "฿ · Free entry · dishes about 30–60 THB", ru: "฿ · Free entry · dishes about 30–60 THB" },
   "ayutthaya-park": { en: "฿ · 80 THB per temple · 300 THB combined ticket", he: "฿ · 80 ฿ למקדש · 300 ฿ כרטיס משולב", es: "฿ · 80 THB per temple · 300 THB combined ticket", ru: "฿ · 80 THB per temple · 300 THB combined ticket" },
-  "baba-nest": { en: "฿฿฿ · minimum spend 3,000 THB / person for outside guests", he: "฿฿฿ · minimum spend 3,000 ฿ לאדם for outside guests", es: "฿฿฿ · minimum spend 3,000 THB / person for outside guests", ru: "฿฿฿ · minimum spend 3,000 THB / person for outside guests" },
-  "bamboo-bar": { en: "฿฿฿ · cocktails 540–700 THB + service/VAT", he: "฿฿฿ · קוקטיילים 540–700 ฿ + service/VAT", es: "฿฿฿ · cocktails 540–700 THB + service/VAT", ru: "฿฿฿ · cocktails 540–700 THB + service/VAT" },
+  "baba-nest": { en: "฿฿฿ · minimum spend 3,000 THB / person for outside guests", he: "฿฿฿ · הוצאה מינימלית 3,000 ฿ לאדם לאורחים מבחוץ", es: "฿฿฿ · minimum spend 3,000 THB / person for outside guests", ru: "฿฿฿ · minimum spend 3,000 THB / person for outside guests" },
+  "bamboo-bar": { en: "฿฿฿ · cocktails 540–700 THB + service/VAT", he: "฿฿฿ · קוקטיילים 540–700 ฿ + שירות/מע״מ", es: "฿฿฿ · cocktails 540–700 THB + service/VAT", ru: "฿฿฿ · cocktails 540–700 THB + service/VAT" },
   "bang-niang-market": { en: "฿ · dishes about 60–150 THB", he: "฿ · מנות בערך 60–150 ฿", es: "฿ · dishes about 60–150 THB", ru: "฿ · dishes about 60–150 THB" },
-  "bb-divers-chang": { en: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB", he: "฿฿฿ · 2 fun dives 3,500 ฿ · Open Water 15,500 ฿", es: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB", ru: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB" },
+  "bb-divers-chang": { en: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB", he: "฿฿฿ · 2 צלילות כיף 3,500 ฿ · Open Water 15,500 ฿", es: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB", ru: "฿฿฿ · 2 fun dives 3,500 THB · Open Water 15,500 THB" },
   "bloom-hostel-lipe": { en: "฿ · dorms about 320–450 THB / night", he: "฿ · דורמס בערך 320–450 ฿ ללילה", es: "฿ · dorms about 320–450 THB / night", ru: "฿ · dorms about 320–450 THB / night" },
-  "bottle-beach": { en: "Free · boat about 150–200 THB each way", he: "חינם · boat בערך 150–200 ฿ לכל כיוון", es: "Free · boat about 150–200 THB each way", ru: "Free · boat about 150–200 THB each way" },
-  "bubbas-coffee-phangan": { en: "฿ · brunch 240–390 THB · coffee 80–100 THB", he: "฿ · brunch 240–390 ฿ · coffee 80–100 ฿", es: "฿ · brunch 240–390 THB · coffee 80–100 THB", ru: "฿ · brunch 240–390 THB · coffee 80–100 THB" },
+  "bottle-beach": { en: "Free · boat about 150–200 THB each way", he: "חינם · סירה בערך 150–200 ฿ לכל כיוון", es: "Free · boat about 150–200 THB each way", ru: "Free · boat about 150–200 THB each way" },
+  "bubbas-coffee-phangan": { en: "฿ · brunch 240–390 THB · coffee 80–100 THB", he: "฿ · בראנץ׳ 240–390 ฿ · קפה 80–100 ฿", es: "฿ · brunch 240–390 THB · coffee 80–100 THB", ru: "฿ · brunch 240–390 THB · coffee 80–100 THB" },
   "bueng-kaen-nakhon": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "bundhaya-lipe": { en: "฿฿ · from about 1,600 THB / night, peak much higher", he: "฿฿ · מ־בערך 1,600 ฿ ללילה, peak much higher", es: "฿฿ · from about 1,600 THB / night, peak much higher", ru: "฿฿ · from about 1,600 THB / night, peak much higher" },
-  "buriram-kitchen": { en: "฿ · night-market dishes about 40–100 THB", he: "฿ · night-market מנות בערך 40–100 ฿", es: "฿ · night-market dishes about 40–100 THB", ru: "฿ · night-market dishes about 40–100 THB" },
+  "bundhaya-lipe": { en: "฿฿ · from about 1,600 THB / night, peak much higher", he: "฿฿ · מ־בערך 1,600 ฿ ללילה, בשיא גבוה בהרבה", es: "฿฿ · from about 1,600 THB / night, peak much higher", ru: "฿฿ · from about 1,600 THB / night, peak much higher" },
+  "buriram-kitchen": { en: "฿ · night-market dishes about 40–100 THB", he: "฿ · מנות שוק לילה בערך 40–100 ฿", es: "฿ · night-market dishes about 40–100 THB", ru: "฿ · night-market dishes about 40–100 THB" },
   "buriram-stay": { en: "฿ · town hotels about 650–1,800 THB / night", he: "฿ · מלונות בעיר בערך 650–1,800 ฿ ללילה", es: "฿ · town hotels about 650–1,800 THB / night", ru: "฿ · town hotels about 650–1,800 THB / night" },
   "capella-bangkok": { en: "฿฿฿ · from about 29,000 THB / night, seasonal", he: "฿฿฿ · מ־בערך 29,000 ฿ ללילה, לפי עונה", es: "฿฿฿ · from about 29,000 THB / night, seasonal", ru: "฿฿฿ · from about 29,000 THB / night, seasonal" },
-  "castaway-lipe": { en: "฿฿ · bungalows from about 3,500 THB / night in high season", he: "฿฿ · bungalows מ־בערך 3,500 ฿ ללילה in high season", es: "฿฿ · bungalows from about 3,500 THB / night in high season", ru: "฿฿ · bungalows from about 3,500 THB / night in high season" },
-  "catch-beach": { en: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit", he: "฿฿฿ · day pass / minimum spend מ־בערך 3,500–4,000 ฿ per sunbed, לפי עונה, mostly as אוכל & drink credit", es: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit", ru: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit" },
-  "chabad-house-phuket": { en: "— Shabbat meals by registration, no fixed published price", he: "— Shabbat meals by registration, no fixed published price", es: "— Shabbat meals by registration, no fixed published price", ru: "— Shabbat meals by registration, no fixed published price" },
-  "chabad-house-samui": { en: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation", he: "฿฿ · restaurant meals בערך 200–400 ฿ לאדם · Shabbat meals by booking, donation", es: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation", ru: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation" },
-  "chang-arena": { en: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB", he: "฿ · stadium tour בערך 100–150 ฿ · match כרטיסים low hundreds ฿", es: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB", ru: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB" },
-  "chang-club-krabi": { en: "฿ · beers about 120–180 THB, cocktails about 180–280 THB", he: "฿ · בירהs בערך 120–180 ฿, קוקטיילים בערך 180–280 ฿", es: "฿ · beers about 120–180 THB, cocktails about 180–280 THB", ru: "฿ · beers about 120–180 THB, cocktails about 180–280 THB" },
+  "castaway-lipe": { en: "฿฿ · bungalows from about 3,500 THB / night in high season", he: "฿฿ · בקתות מ־בערך 3,500 ฿ ללילה בעונה הגבוהה", es: "฿฿ · bungalows from about 3,500 THB / night in high season", ru: "฿฿ · bungalows from about 3,500 THB / night in high season" },
+  "catch-beach": { en: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit", he: "฿฿฿ · כרטיס יום / הוצאה מינימלית מ־בערך 3,500–4,000 ฿ למיטת שיזוף, לפי עונה, בעיקר כזיכוי לאוכל ושתייה", es: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit", ru: "฿฿฿ · day pass / minimum spend from about 3,500–4,000 THB per sunbed, seasonal, mostly as food & drink credit" },
+  "chabad-house-phuket": { en: "— Shabbat meals by registration, no fixed published price", he: "— ארוחות שבת בהרשמה, אין מחיר קבוע שפורסם", es: "— Shabbat meals by registration, no fixed published price", ru: "— Shabbat meals by registration, no fixed published price" },
+  "chabad-house-samui": { en: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation", he: "฿฿ · ארוחות במסעדה בערך 200–400 ฿ לאדם · ארוחות שבת בהזמנה, תרומה", es: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation", ru: "฿฿ · restaurant meals about 200–400 THB / person · Shabbat meals by booking, donation" },
+  "chang-arena": { en: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB", he: "฿ · סיור באצטדיון בערך 100–150 ฿ · כרטיסי משחק במאות נמוכות של ฿", es: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB", ru: "฿ · stadium tour about 100–150 THB · match tickets low hundreds THB" },
+  "chang-club-krabi": { en: "฿ · beers about 120–180 THB, cocktails about 180–280 THB", he: "฿ · בירות בערך 120–180 ฿, קוקטיילים בערך 180–280 ฿", es: "฿ · beers about 120–180 THB, cocktails about 180–280 THB", ru: "฿ · beers about 120–180 THB, cocktails about 180–280 THB" },
   "chatuchak-market": { en: "Free entry · food about 60–150 THB", he: "כניסה חינם · אוכל בערך 60–150 ฿", es: "Free entry · food about 60–150 THB", ru: "Free entry · food about 60–150 THB" },
-  "chaweng-beach": { en: "Free · public beach", he: "חינם · public beach", es: "Free · public beach", ru: "Free · public beach" },
-  "chiang-khan-riverside": { en: "฿ · riverside guesthouses about 400–1,200 THB / night", he: "฿ · riverside guesthouses בערך 400–1,200 ฿ ללילה", es: "฿ · riverside guesthouses about 400–1,200 THB / night", ru: "฿ · riverside guesthouses about 400–1,200 THB / night" },
-  "chiang-khan-skywalk": { en: "฿ · 60 THB incl. shuttle and shoe covers", he: "฿ · 60 ฿ כולל shuttle and shoe covers", es: "฿ · 60 THB incl. shuttle and shoe covers", ru: "฿ · 60 THB incl. shuttle and shoe covers" },
+  "chaweng-beach": { en: "Free · public beach", he: "חינם · חוף ציבורי", es: "Free · public beach", ru: "Free · public beach" },
+  "chiang-khan-riverside": { en: "฿ · riverside guesthouses about 400–1,200 THB / night", he: "฿ · בתי הארחה על הנהר בערך 400–1,200 ฿ ללילה", es: "฿ · riverside guesthouses about 400–1,200 THB / night", ru: "฿ · riverside guesthouses about 400–1,200 THB / night" },
+  "chiang-khan-skywalk": { en: "฿ · 60 THB incl. shuttle and shoe covers", he: "฿ · 60 ฿ כולל שאטל וכיסויי נעליים", es: "฿ · 60 THB incl. shuttle and shoe covers", ru: "฿ · 60 THB incl. shuttle and shoe covers" },
   "chiang-khan-walking": { en: "Free entry · snacks about 20–60 THB", he: "כניסה חינם · חטיפים בערך 20–60 ฿", es: "Free entry · snacks about 20–60 THB", ru: "Free entry · snacks about 20–60 THB" },
   "chiang-rai-night-bazaar": { en: "฿ · dishes about 50–150 THB", he: "฿ · מנות בערך 50–150 ฿", es: "฿ · dishes about 50–150 THB", ru: "฿ · dishes about 50–150 THB" },
-  "chivasom-hua-hin": { en: "฿฿฿ · retreats from about 24,000++ THB / person / night", he: "฿฿฿ · retreats מ־בערך 24,000++ ฿ לאדם ללילה", es: "฿฿฿ · retreats from about 24,000++ THB / person / night", ru: "฿฿฿ · retreats from about 24,000++ THB / person / night" },
+  "chivasom-hua-hin": { en: "฿฿฿ · retreats from about 24,000++ THB / person / night", he: "฿฿฿ · ריטריטים מ־בערך 24,000++ ฿ לאדם ללילה", es: "฿฿฿ · retreats from about 24,000++ THB / person / night", ru: "฿฿฿ · retreats from about 24,000++ THB / person / night" },
   "chow-lay-chang": { en: "฿฿ · about 300–700 THB / person", he: "฿฿ · בערך 300–700 ฿ לאדם", es: "฿฿ · about 300–700 THB / person", ru: "฿฿ · about 300–700 THB / person" },
-  "coco-khao-sok-restaurant": { en: "฿ · mains about 100–250 THB · coffee from 40 THB", he: "฿ · עיקריות בערך 100–250 ฿ · coffee מ־40 ฿", es: "฿ · mains about 100–250 THB · coffee from 40 THB", ru: "฿ · mains about 100–250 THB · coffee from 40 THB" },
+  "coco-khao-sok-restaurant": { en: "฿ · mains about 100–250 THB · coffee from 40 THB", he: "฿ · עיקריות בערך 100–250 ฿ · קפה מ־40 ฿", es: "฿ · mains about 100–250 THB · coffee from 40 THB", ru: "฿ · mains about 100–250 THB · coffee from 40 THB" },
   "coco-tams": { en: "฿฿ · cocktails about 250–400 THB", he: "฿฿ · קוקטיילים בערך 250–400 ฿", es: "฿฿ · cocktails about 250–400 THB", ru: "฿฿ · cocktails about 250–400 THB" },
-  "crystal-dive-tao": { en: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB", he: "฿฿฿ · Open Water 12,500 ฿ · try dive 3,500 ฿", es: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB", ru: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB" },
+  "crystal-dive-tao": { en: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB", he: "฿฿฿ · Open Water 12,500 ฿ · צלילת ניסיון 3,500 ฿", es: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB", ru: "฿฿฿ · Open Water 12,500 THB · try dive 3,500 THB" },
   "deck-bar-kood": { en: "฿฿ · about 200–400 THB / person", he: "฿฿ · בערך 200–400 ฿ לאדם", es: "฿฿ · about 200–400 THB / person", ru: "฿฿ · about 200–400 THB / person" },
   "dewa-koh-chang": { en: "฿฿฿ · rooms about 3,000–9,600 THB / night by season", he: "฿฿฿ · חדרים בערך 3,000–9,600 ฿ ללילה לפי עונה", es: "฿฿฿ · rooms about 3,000–9,600 THB / night by season", ru: "฿฿฿ · rooms about 3,000–9,600 THB / night by season" },
-  "dining-on-the-rocks": { en: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT", he: "฿฿฿ · tasting menus 3,200–3,900 ฿ + service/VAT", es: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT", ru: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT" },
-  "dinso-koh-chang": { en: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)", he: "฿฿฿ · בערך 6,400–9,900+ ฿ ללילה (lower in low season)", es: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)", ru: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)" },
+  "dining-on-the-rocks": { en: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT", he: "฿฿฿ · תפריטי טעימות 3,200–3,900 ฿ + שירות/מע״מ", es: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT", ru: "฿฿฿ · tasting menus 3,200–3,900 THB + service/VAT" },
+  "dinso-koh-chang": { en: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)", he: "฿฿฿ · בערך 6,400–9,900+ ฿ ללילה (זול יותר בעונה הנמוכה)", es: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)", ru: "฿฿฿ · about 6,400–9,900+ THB / night (lower in low season)" },
   "divana-bangkok": { en: "฿฿฿ · treatments about 2,150–9,900 THB", he: "฿฿฿ · טיפולים בערך 2,150–9,900 ฿", es: "฿฿฿ · treatments about 2,150–9,900 THB", ru: "฿฿฿ · treatments about 2,150–9,900 THB" },
-  "doi-suthep": { en: "฿ · 30 THB entry for foreign visitors · tram extra", he: "฿ · 30 ฿ כניסה for foreign visitors · tram בתוספת", es: "฿ · 30 THB entry for foreign visitors · tram extra", ru: "฿ · 30 THB entry for foreign visitors · tram extra" },
-  "elephant-hills-khao-sok": { en: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights", he: "฿฿฿ · packages מ־בערך 22,410 ฿ per adult · 3 days / 2 nights", es: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights", ru: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights" },
-  "elephant-nature-park": { en: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day", he: "฿฿฿ · 2,500 ฿ half-day · 3,500 ฿ full-day", es: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day", ru: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day" },
-  "erawan-falls": { en: "฿ · park entry 300 THB", he: "฿ · park כניסה 300 ฿", es: "฿ · park entry 300 THB", ru: "฿ · park entry 300 THB" },
-  "fah-lanna-spa": { en: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB", he: "฿฿ · Thai massage 800 ฿ לשעה · packages מ־1,600 ฿", es: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB", ru: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB" },
-  "fisherman-walking-street": { en: "Free entry · food and stalls extra", he: "כניסה חינם · אוכל and stalls בתוספת", es: "Free entry · food and stalls extra", ru: "Free entry · food and stalls extra" },
-  "fishermans-samui": { en: "฿฿ · many mains 200–400 THB, upscale places more", he: "฿฿ · many עיקריות 200–400 ฿, upscale places more", es: "฿฿ · many mains 200–400 THB, upscale places more", ru: "฿฿ · many mains 200–400 THB, upscale places more" },
+  "doi-suthep": { en: "฿ · 30 THB entry for foreign visitors · tram extra", he: "฿ · 30 ฿ כניסה לתיירים זרים · חשמלית בתוספת", es: "฿ · 30 THB entry for foreign visitors · tram extra", ru: "฿ · 30 THB entry for foreign visitors · tram extra" },
+  "elephant-hills-khao-sok": { en: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights", he: "฿฿฿ · חבילות מ־בערך 22,410 ฿ למבוגר · 3 ימים / 2 לילות", es: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights", ru: "฿฿฿ · packages from about 22,410 THB per adult · 3 days / 2 nights" },
+  "elephant-nature-park": { en: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day", he: "฿฿฿ · 2,500 ฿ חצי יום · 3,500 ฿ יום מלא", es: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day", ru: "฿฿฿ · 2,500 THB half-day · 3,500 THB full-day" },
+  "erawan-falls": { en: "฿ · park entry 300 THB", he: "฿ · כניסה לפארק 300 ฿", es: "฿ · park entry 300 THB", ru: "฿ · park entry 300 THB" },
+  "fah-lanna-spa": { en: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB", he: "฿฿ · עיסוי תאילנדי 800 ฿ לשעה · חבילות מ־1,600 ฿", es: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB", ru: "฿฿ · Thai massage 800 THB / hour · packages from 1,600 THB" },
+  "fisherman-walking-street": { en: "Free entry · food and stalls extra", he: "כניסה חינם · אוכל ודוכנים בתוספת", es: "Free entry · food and stalls extra", ru: "Free entry · food and stalls extra" },
+  "fishermans-samui": { en: "฿฿ · many mains 200–400 THB, upscale places more", he: "฿฿ · עיקריות רבות 200–400 ฿, מקומות יוקרתיים יקרים יותר", es: "฿฿ · many mains 200–400 THB, upscale places more", ru: "฿฿ · many mains 200–400 THB, upscale places more" },
   "garlic-1992-phi-phi": { en: "฿ · mains about 120–250 THB", he: "฿ · עיקריות בערך 120–250 ฿", es: "฿ · mains about 120–250 THB", ru: "฿ · mains about 120–250 THB" },
   "giant-rain-tree-kanchanaburi": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "granmonte": { en: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20", he: "฿฿ · vineyard tour + tasting 690 ฿ adult · 590 ฿ under 20", es: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20", ru: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20" },
-  "haad-yao-beach": { en: "Free · public beach", he: "חינם · public beach", es: "Free · public beach", ru: "Free · public beach" },
-  "haew-suwat": { en: "฿฿ · 400 THB Khao Yai park entry (foreign adult)", he: "฿฿ · 400 ฿ Khao Yai park כניסה (foreign adult)", es: "฿฿ · 400 THB Khao Yai park entry (foreign adult)", ru: "฿฿ · 400 THB Khao Yai park entry (foreign adult)" },
-  "half-moon-festival": { en: "฿฿฿ · tickets 1,500–4,500 THB by edition/day", he: "฿฿฿ · כרטיסים 1,500–4,500 ฿ by edition/day", es: "฿฿฿ · tickets 1,500–4,500 THB by edition/day", ru: "฿฿฿ · tickets 1,500–4,500 THB by edition/day" },
+  "granmonte": { en: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20", he: "฿฿ · סיור בכרם + טעימה 690 ฿ למבוגר · 590 ฿ מתחת לגיל 20", es: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20", ru: "฿฿ · vineyard tour + tasting 690 THB adult · 590 THB under 20" },
+  "haad-yao-beach": { en: "Free · public beach", he: "חינם · חוף ציבורי", es: "Free · public beach", ru: "Free · public beach" },
+  "haew-suwat": { en: "฿฿ · 400 THB Khao Yai park entry (foreign adult)", he: "฿฿ · 400 ฿ כניסה לפארק קאו יאי (מבוגר זר)", es: "฿฿ · 400 THB Khao Yai park entry (foreign adult)", ru: "฿฿ · 400 THB Khao Yai park entry (foreign adult)" },
+  "half-moon-festival": { en: "฿฿฿ · tickets 1,500–4,500 THB by edition/day", he: "฿฿฿ · כרטיסים 1,500–4,500 ฿ לפי מהדורה/יום", es: "฿฿฿ · tickets 1,500–4,500 THB by edition/day", ru: "฿฿฿ · tickets 1,500–4,500 THB by edition/day" },
   "hilton-pattaya": { en: "฿฿฿ · about 6,200+ THB / night", he: "฿฿฿ · בערך 6,200+ ฿ ללילה", es: "฿฿฿ · about 6,200+ THB / night", ru: "฿฿฿ · about 6,200+ THB / night" },
-  "hintok-river-camp": { en: "฿฿ · about 2,520–5,300 THB / night by season/board", he: "฿฿ · בערך 2,520–5,300 ฿ ללילה לפי עונה/board", es: "฿฿ · about 2,520–5,300 THB / night by season/board", ru: "฿฿ · about 2,520–5,300 THB / night by season/board" },
+  "hintok-river-camp": { en: "฿฿ · about 2,520–5,300 THB / night by season/board", he: "฿฿ · בערך 2,520–5,300 ฿ ללילה לפי עונה/פנסיון", es: "฿฿ · about 2,520–5,300 THB / night by season/board", ru: "฿฿ · about 2,520–5,300 THB / night by season/board" },
   "horizon-pattaya": { en: "฿฿฿ · cocktails about 410–520 THB", he: "฿฿฿ · קוקטיילים בערך 410–520 ฿", es: "฿฿฿ · cocktails about 410–520 THB", ru: "฿฿฿ · cocktails about 410–520 THB" },
   "hua-hin-beach": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "hua-hin-divers": { en: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB", he: "฿฿฿ · day diving 4,800 ฿ (2 dives) · snorkelling 2,700 ฿", es: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB", ru: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB" },
-  "hua-hin-night-market": { en: "฿ · free entry · most dishes 40–100 THB, seafood more", he: "฿ · כניסה חינם · most מנות 40–100 ฿, seaאוכל more", es: "฿ · free entry · most dishes 40–100 THB, seafood more", ru: "฿ · free entry · most dishes 40–100 THB, seafood more" },
-  "idyllic-lipe": { en: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)", he: "฿฿฿ · בערך 8,000–18,000 ฿ ללילה, לפי עונה (promos lower)", es: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)", ru: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)" },
-  "illuzion-phuket": { en: "฿฿ · entry free–2,000 THB by event · beer about 200 THB", he: "฿฿ · כניסה free–2,000 ฿ by event · בירה בערך 200 ฿", es: "฿฿ · entry free–2,000 THB by event · beer about 200 THB", ru: "฿฿ · entry free–2,000 THB by event · beer about 200 THB" },
-  "inchantree-spa": { en: "฿฿ · massage 1,000–2,600 THB", he: "฿฿ · massage 1,000–2,600 ฿", es: "฿฿ · massage 1,000–2,600 THB", ru: "฿฿ · massage 1,000–2,600 THB" },
+  "hua-hin-divers": { en: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB", he: "฿฿฿ · צלילת יום 4,800 ฿ (2 צלילות) · שנורקלינג 2,700 ฿", es: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB", ru: "฿฿฿ · day diving 4,800 THB (2 dives) · snorkelling 2,700 THB" },
+  "hua-hin-night-market": { en: "฿ · free entry · most dishes 40–100 THB, seafood more", he: "฿ · כניסה חינם · רוב המנות 40–100 ฿, פירות ים יקרים יותר", es: "฿ · free entry · most dishes 40–100 THB, seafood more", ru: "฿ · free entry · most dishes 40–100 THB, seafood more" },
+  "idyllic-lipe": { en: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)", he: "฿฿฿ · בערך 8,000–18,000 ฿ ללילה, לפי עונה (מבצעים זולים יותר)", es: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)", ru: "฿฿฿ · about 8,000–18,000 THB / night, seasonal (promos lower)" },
+  "illuzion-phuket": { en: "฿฿ · entry free–2,000 THB by event · beer about 200 THB", he: "฿฿ · כניסה חינם–2,000 ฿ לפי אירוע · בירה בערך 200 ฿", es: "฿฿ · entry free–2,000 THB by event · beer about 200 THB", ru: "฿฿ · entry free–2,000 THB by event · beer about 200 THB" },
+  "inchantree-spa": { en: "฿฿ · massage 1,000–2,600 THB", he: "฿฿ · עיסוי 1,000–2,600 ฿", es: "฿฿ · massage 1,000–2,600 THB", ru: "฿฿ · massage 1,000–2,600 THB" },
   "japanico-phuket": { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" },
   "jeps-restaurant-samet": { en: "฿฿ · dishes about 150–350 THB", he: "฿฿ · מנות בערך 150–350 ฿", es: "฿฿ · dishes about 150–350 THB", ru: "฿฿ · dishes about 150–350 THB" },
   "john-suwan-viewpoint": { en: "฿ · entry about 50–100 THB", he: "฿ · כניסה בערך 50–100 ฿", es: "฿ · entry about 50–100 THB", ru: "฿ · entry about 50–100 THB" },
   "jomtien-beach": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
   "kaen-restaurant-khon-kaen": { en: "฿฿ · about 400–1,000 THB / person", he: "฿฿ · בערך 400–1,000 ฿ לאדם", es: "฿฿ · about 400–1,000 THB / person", ru: "฿฿ · about 400–1,000 THB / person" },
-  "kanchanaburi-atv-erawan": { en: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)", he: "฿฿ · בערך 1,700 ฿ / adult for the 2-hour ride (listed at US$51)", es: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)", ru: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)" },
+  "kanchanaburi-atv-erawan": { en: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)", he: "฿฿ · בערך 1,700 ฿ למבוגר לרכיבה של 2 שעות (רשום ב־51$)", es: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)", ru: "฿฿ · about 1,700 THB / adult for the 2-hour ride (listed at US$51)" },
   "kanchanaburi-night-market": { en: "฿ · dishes about 40–60 THB", he: "฿ · מנות בערך 40–60 ฿", es: "฿ · dishes about 40–60 THB", ru: "฿ · dishes about 40–60 THB" },
-  "kata-beach": { en: "Free (public beach)", he: "חינם (public beach)", es: "Free (public beach)", ru: "Free (public beach)" },
+  "kata-beach": { en: "Free (public beach)", he: "חינם (חוף ציבורי)", es: "Free (public beach)", ru: "Free (public beach)" },
   "kc-grande-koh-chang": { en: "฿฿฿ · entry rooms about 2,900–8,800 THB / night by season", he: "฿฿฿ · כניסה חדרים בערך 2,900–8,800 ฿ ללילה לפי עונה", es: "฿฿฿ · entry rooms about 2,900–8,800 THB / night by season", ru: "฿฿฿ · entry rooms about 2,900–8,800 THB / night by season" },
   "khao-soi-khun-yai": { en: "฿ · 60–70 THB", he: "฿ · 60–70 ฿", es: "฿ · 60–70 THB", ru: "฿ · 60–70 THB" },
-  "khao-sok-park": { en: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults", he: "฿ · 200 ฿ park HQ / 300 ฿ lake zone, foreign adults", es: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults", ru: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults" },
-  "khao-sok-spa": { en: "฿ · village massage about 200–400 THB / hour", he: "฿ · village massage בערך 200–400 ฿ לשעה", es: "฿ · village massage about 200–400 THB / hour", ru: "฿ · village massage about 200–400 THB / hour" },
+  "khao-sok-park": { en: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults", he: "฿ · 200 ฿ מטה הפארק / 300 ฿ אזור האגם, מבוגרים זרים", es: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults", ru: "฿ · 200 THB park HQ / 300 THB lake zone, foreign adults" },
+  "khao-sok-spa": { en: "฿ · village massage about 200–400 THB / hour", he: "฿ · עיסוי בכפר בערך 200–400 ฿ לשעה", es: "฿ · village massage about 200–400 THB / hour", ru: "฿ · village massage about 200–400 THB / hour" },
   "khao-sok-village-kitchen": { en: "฿ · dishes about 80–200 THB", he: "฿ · מנות בערך 80–200 ฿", es: "฿ · dishes about 80–200 THB", ru: "฿ · dishes about 80–200 THB" },
   "khao-yai-garden-lodge": { en: "฿฿ · about 1,000–3,000 THB / night", he: "฿฿ · בערך 1,000–3,000 ฿ ללילה", es: "฿฿ · about 1,000–3,000 THB / night", ru: "฿฿ · about 1,000–3,000 THB / night" },
   "khao-yai-kitchen": { en: "฿ · dishes about 40–100 THB", he: "฿ · מנות בערך 40–100 ฿", es: "฿ · dishes about 40–100 THB", ru: "฿ · dishes about 40–100 THB" },
-  "khao-yai-park": { en: "฿ · entry 400 THB (foreign adult)", he: "฿ · כניסה 400 ฿ (foreign adult)", es: "฿ · entry 400 THB (foreign adult)", ru: "฿ · entry 400 THB (foreign adult)" },
+  "khao-yai-park": { en: "฿ · entry 400 THB (foreign adult)", he: "฿ · כניסה 400 ฿ (מבוגר זר)", es: "฿ · entry 400 THB (foreign adult)", ru: "฿ · entry 400 THB (foreign adult)" },
   "klim-hotel-buriram": { en: "฿ · 850+ THB / night", he: "฿ · 850+ ฿ ללילה", es: "฿ · 850+ THB / night", ru: "฿ · 850+ THB / night" },
-  "klong-chao-beach": { en: "Free public beach", he: "חינם public beach", es: "Free public beach", ru: "Free public beach" },
-  "klong-chao-waterfall": { en: "Free · small donation/upkeep fee reported (about 5–20 THB)", he: "חינם · small donation/upkeep fee reported (בערך 5–20 ฿)", es: "Free · small donation/upkeep fee reported (about 5–20 THB)", ru: "Free · small donation/upkeep fee reported (about 5–20 THB)" },
-  "klong-plu-waterfall": { en: "฿ · park entry 200 THB", he: "฿ · park כניסה 200 ฿", es: "฿ · park entry 200 THB", ru: "฿ · park entry 200 THB" },
+  "klong-chao-beach": { en: "Free public beach", he: "חינם חוף ציבורי", es: "Free public beach", ru: "Free public beach" },
+  "klong-chao-waterfall": { en: "Free · small donation/upkeep fee reported (about 5–20 THB)", he: "חינם · דווח על דמי תרומה/תחזוקה קטנים (בערך 5–20 ฿)", es: "Free · small donation/upkeep fee reported (about 5–20 THB)", ru: "Free · small donation/upkeep fee reported (about 5–20 THB)" },
+  "klong-plu-waterfall": { en: "฿ · park entry 200 THB", he: "฿ · כניסה לפארק 200 ฿", es: "฿ · park entry 200 THB", ru: "฿ · park entry 200 THB" },
   "klong-prao-beach": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
   "kodam-kitchen-aonang": { en: "฿ · mains about 80–220 THB", he: "฿ · עיקריות בערך 80–220 ฿", es: "฿ · mains about 80–220 THB", ru: "฿ · mains about 80–220 THB" },
-  "koh-adang": { en: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB", he: "฿ · taxi-boat בערך 100 ฿ לכל כיוון · park כרטיס 200 ฿", es: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB", ru: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB" },
-  "koh-larn": { en: "฿ · Free entry · public ferry about 40 THB each way", he: "฿ · כניסה חינם · public ferry בערך 40 ฿ לכל כיוון", es: "฿ · Free entry · public ferry about 40 THB each way", ru: "฿ · Free entry · public ferry about 40 THB each way" },
-  "kood-divers": { en: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)", he: "฿฿฿ · 2 fun dives 3,500 ฿ (+400 ฿ Koh Rang park fee)", es: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)", ru: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)" },
+  "koh-adang": { en: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB", he: "฿ · סירת מונית בערך 100 ฿ לכל כיוון · כרטיס פארק 200 ฿", es: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB", ru: "฿ · taxi-boat about 100 THB each way · park ticket 200 THB" },
+  "koh-larn": { en: "฿ · Free entry · public ferry about 40 THB each way", he: "฿ · כניסה חינם · מעבורת ציבורית בערך 40 ฿ לכל כיוון", es: "฿ · Free entry · public ferry about 40 THB each way", ru: "฿ · Free entry · public ferry about 40 THB each way" },
+  "kood-divers": { en: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)", he: "฿฿฿ · 2 צלילות כיף 3,500 ฿ (+400 ฿ דמי פארק קו ראנג)", es: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)", ru: "฿฿฿ · 2 fun dives 3,500 THB (+400 THB Koh Rang park fee)" },
   "kood-seafood": { en: "฿฿ · about 200–400 THB / person", he: "฿฿ · בערך 200–400 ฿ לאדם", es: "฿฿ · about 200–400 THB / person", ru: "฿฿ · about 200–400 THB / person" },
   "krabi-town-market": { en: "฿ · dishes about 50–80 THB", he: "฿ · מנות בערך 50–80 ฿", es: "฿ · dishes about 50–80 THB", ru: "฿ · dishes about 50–80 THB" },
-  "lan-pho-market": { en: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg", he: "฿฿ · shrimp בערך 200–650 ฿ / kg · cooking 20–50 ฿ / kg", es: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg", ru: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg" },
-  "lanta-diver": { en: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee", he: "฿฿฿ · 2 dives 3,500–4,700 ฿ + 600 ฿ marine park fee", es: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee", ru: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee" },
-  "layana-lanta": { en: "฿฿฿ · about 11,000+ THB / night in high season, less in low season", he: "฿฿฿ · בערך 11,000+ ฿ ללילה in high season, less in low season", es: "฿฿฿ · about 11,000+ THB / night in high season, less in low season", ru: "฿฿฿ · about 11,000+ THB / night in high season, less in low season" },
+  "lan-pho-market": { en: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg", he: "฿฿ · שרימפס בערך 200–650 ฿ לק״ג · בישול 20–50 ฿ לק״ג", es: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg", ru: "฿฿ · shrimp about 200–650 THB / kg · cooking 20–50 THB / kg" },
+  "lanta-diver": { en: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee", he: "฿฿฿ · 2 צלילות 3,500–4,700 ฿ + 600 ฿ דמי פארק ימי", es: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee", ru: "฿฿฿ · 2 dives 3,500–4,700 THB + 600 THB marine park fee" },
+  "layana-lanta": { en: "฿฿฿ · about 11,000+ THB / night in high season, less in low season", he: "฿฿฿ · בערך 11,000+ ฿ ללילה בעונה הגבוהה, פחות בעונה הנמוכה", es: "฿฿฿ · about 11,000+ THB / night in high season, less in low season", ru: "฿฿฿ · about 11,000+ THB / night in high season, less in low season" },
   "le-meridien-chiang-rai": { en: "฿฿฿ · about 3,500–7,500 THB / night", he: "฿฿฿ · בערך 3,500–7,500 ฿ ללילה", es: "฿฿฿ · about 3,500–7,500 THB / night", ru: "฿฿฿ · about 3,500–7,500 THB / night" },
   "le-vimarn-samet": { en: "฿฿฿ · from about 8,900–13,600 THB / night", he: "฿฿฿ · מ־בערך 8,900–13,600 ฿ ללילה", es: "฿฿฿ · from about 8,900–13,600 THB / night", ru: "฿฿฿ · from about 8,900–13,600 THB / night" },
   "lets-relax-phuket": { en: "฿฿ · treatments about 650–1,600 THB", he: "฿฿ · טיפולים בערך 650–1,600 ฿", es: "฿฿ · treatments about 650–1,600 THB", ru: "฿฿ · treatments about 650–1,600 THB" },
-  "lipe-diving": { en: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB", he: "฿฿฿ · Open Water בערך 14,500–16,000 ฿ · 2 fun dives בערך 3,000–3,500 ฿", es: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB", ru: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB" },
-  "lipe-walking-street": { en: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more", he: "฿ · חטיפים מ־40 ฿ · plates 80–100 ฿, seaאוכל more", es: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more", ru: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more" },
+  "lipe-diving": { en: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB", he: "฿฿฿ · Open Water בערך 14,500–16,000 ฿ · 2 צלילות כיף בערך 3,000–3,500 ฿", es: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB", ru: "฿฿฿ · Open Water about 14,500–16,000 THB · 2 fun dives about 3,000–3,500 THB" },
+  "lipe-walking-street": { en: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more", he: "฿ · חטיפים מ־40 ฿ · מנות 80–100 ฿, פירות ים יקרים יותר", es: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more", ru: "฿ · snacks from 40 THB · plates 80–100 THB, seafood more" },
   "lonely-beach-chang": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "long-beach-lanta": { en: "Free public beach", he: "חינם public beach", es: "Free public beach", ru: "Free public beach" },
+  "long-beach-lanta": { en: "Free public beach", he: "חינם חוף ציבורי", es: "Free public beach", ru: "Free public beach" },
   "mae-haad-market": { en: "฿ · dishes about 40–100 THB", he: "฿ · מנות בערך 40–100 ฿", es: "฿ · dishes about 40–100 THB", ru: "฿ · dishes about 40–100 THB" },
-  "mama-mazal-samui": { en: "฿฿ · mains around 325 THB", he: "฿฿ · עיקריות around 325 ฿", es: "฿฿ · mains around 325 THB", ru: "฿฿ · mains around 325 THB" },
+  "mama-mazal-samui": { en: "฿฿ · mains around 325 THB", he: "฿฿ · עיקריות בסביבות 325 ฿", es: "฿฿ · mains around 325 THB", ru: "฿฿ · mains around 325 THB" },
   "maya-bar-lipe": { en: "฿฿ · cocktails 200–280 THB", he: "฿฿ · קוקטיילים 200–280 ฿", es: "฿฿ · cocktails 200–280 THB", ru: "฿฿ · cocktails 200–280 THB" },
-  "maya-bay": { en: "฿ · park entry 400 THB (tour extra)", he: "฿ · park כניסה 400 ฿ (tour בתוספת)", es: "฿ · park entry 400 THB (tour extra)", ru: "฿ · park entry 400 THB (tour extra)" },
+  "maya-bay": { en: "฿ · park entry 400 THB (tour extra)", he: "฿ · כניסה לפארק 400 ฿ (הסיור בתוספת)", es: "฿ · park entry 400 THB (tour extra)", ru: "฿ · park entry 400 THB (tour extra)" },
   "melt-in-your-mouth-chiang-rai": { en: "฿฿ · about 200–400 THB / person", he: "฿฿ · בערך 200–400 ฿ לאדם", es: "฿฿ · about 200–400 THB / person", ru: "฿฿ · about 200–400 THB / person" },
   "mercy-hostel-chiang-rai": { en: "฿ · dorms from about 250 THB / night", he: "฿ · דורמס מ־בערך 250 ฿ ללילה", es: "฿ · dorms from about 250 THB / night", ru: "฿ · dorms from about 250 THB / night" },
-  "midwinter-khao-yai": { en: "฿฿ · mains about 300–600 THB, steaks higher", he: "฿฿ · עיקריות בערך 300–600 ฿, steaks higher", es: "฿฿ · mains about 300–600 THB, steaks higher", ru: "฿฿ · mains about 300–600 THB, steaks higher" },
-  "mr-ung-jeep-safari-samui": { en: "฿฿ · shared tour about 1,700 THB / person", he: "฿฿ · shared tour בערך 1,700 ฿ לאדם", es: "฿฿ · shared tour about 1,700 THB / person", ru: "฿฿ · shared tour about 1,700 THB / person" },
-  "nakhon-phanom-stay": { en: "฿฿ · riverfront hotels about 800–1,500 THB / night", he: "฿฿ · riverfront hotels בערך 800–1,500 ฿ ללילה", es: "฿฿ · riverfront hotels about 800–1,500 THB / night", ru: "฿฿ · riverfront hotels about 800–1,500 THB / night" },
-  "nang-thong-beach": { en: "Free (public beach)", he: "חינם (public beach)", es: "Free (public beach)", ru: "Free (public beach)" },
-  "nong-nooch": { en: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)", he: "฿฿ · כניסה 600 ฿ · 800 ฿ with shows (foreign adult)", es: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)", ru: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)" },
+  "midwinter-khao-yai": { en: "฿฿ · mains about 300–600 THB, steaks higher", he: "฿฿ · עיקריות בערך 300–600 ฿, סטייקים יקרים יותר", es: "฿฿ · mains about 300–600 THB, steaks higher", ru: "฿฿ · mains about 300–600 THB, steaks higher" },
+  "mr-ung-jeep-safari-samui": { en: "฿฿ · shared tour about 1,700 THB / person", he: "฿฿ · סיור משותף בערך 1,700 ฿ לאדם", es: "฿฿ · shared tour about 1,700 THB / person", ru: "฿฿ · shared tour about 1,700 THB / person" },
+  "nakhon-phanom-stay": { en: "฿฿ · riverfront hotels about 800–1,500 THB / night", he: "฿฿ · מלונות על גדת הנהר בערך 800–1,500 ฿ ללילה", es: "฿฿ · riverfront hotels about 800–1,500 THB / night", ru: "฿฿ · riverfront hotels about 800–1,500 THB / night" },
+  "nang-thong-beach": { en: "Free (public beach)", he: "חינם (חוף ציבורי)", es: "Free (public beach)", ru: "Free (public beach)" },
+  "nong-nooch": { en: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)", he: "฿฿ · כניסה 600 ฿ · 800 ฿ עם מופעים (מבוגר זר)", es: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)", ru: "฿฿ · entry 600 THB · 800 THB with shows (foreign adult)" },
   "north-gate-jazz": { en: "฿ · Free entry · beer about 80–120 THB", he: "฿ · כניסה חינם · בירה בערך 80–120 ฿", es: "฿ · Free entry · beer about 80–120 THB", ru: "฿ · Free entry · beer about 80–120 THB" },
-  "ogen-hua-hin": { en: "฿฿ · mains about 190–600 THB + 7% tax", he: "฿฿ · עיקריות בערך 190–600 ฿ + 7% tax", es: "฿฿ · mains about 190–600 THB + 7% tax", ru: "฿฿ · mains about 190–600 THB + 7% tax" },
-  "ohr-menachem": { en: "Free Shabbat meals by booking · donations welcome", he: "חינם Shabbat meals by booking · תרומות מתקבלות", es: "Free Shabbat meals by booking · donations welcome", ru: "Free Shabbat meals by booking · donations welcome" },
+  "ogen-hua-hin": { en: "฿฿ · mains about 190–600 THB + 7% tax", he: "฿฿ · עיקריות בערך 190–600 ฿ + 7% מס", es: "฿฿ · mains about 190–600 THB + 7% tax", ru: "฿฿ · mains about 190–600 THB + 7% tax" },
+  "ohr-menachem": { en: "Free Shabbat meals by booking · donations welcome", he: "חינם ארוחות שבת בהזמנה · תרומות מתקבלות", es: "Free Shabbat meals by booking · donations welcome", ru: "Free Shabbat meals by booking · donations welcome" },
   "om-garden-pai": { en: "฿ · dishes about 60–150 THB", he: "฿ · מנות בערך 60–150 ฿", es: "฿ · dishes about 60–150 THB", ru: "฿ · dishes about 60–150 THB" },
-  "onyx-bangkok": { en: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB", he: "฿฿ · כניסה בערך 500 ฿ כולל a drink · event nights 650–1,000 ฿", es: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB", ru: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB" },
+  "onyx-bangkok": { en: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB", he: "฿฿ · כניסה בערך 500 ฿ כולל משקה · ערבי אירועים 650–1,000 ฿", es: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB", ru: "฿฿ · entry about 500 THB incl. a drink · event nights 650–1,000 THB" },
   "oriya-falafel-samui": { en: "Check menu prices", he: "בדקו מחירי תפריט", es: "Check menu prices", ru: "Check menu prices" },
-  "pai-hotspring-spa": { en: "฿ · entry 300 THB (foreign adult)", he: "฿ · כניסה 300 ฿ (foreign adult)", es: "฿ · entry 300 THB (foreign adult)", ru: "฿ · entry 300 THB (foreign adult)" },
+  "pai-hotspring-spa": { en: "฿ · entry 300 THB (foreign adult)", he: "฿ · כניסה 300 ฿ (מבוגר זר)", es: "฿ · entry 300 THB (foreign adult)", ru: "฿ · entry 300 THB (foreign adult)" },
   "pai-village": { en: "฿฿ · about 3,200–4,500 THB / night by season", he: "฿฿ · בערך 3,200–4,500 ฿ ללילה לפי עונה", es: "฿฿ · about 3,200–4,500 THB / night by season", ru: "฿฿ · about 3,200–4,500 THB / night by season" },
-  "pai-walking-street": { en: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person", he: "฿ · מנות בערך 20–80 ฿ · grazing dinner בערך 100–300 ฿ לאדם", es: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person", ru: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person" },
-  "panvaree-the-greenery": { en: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)", he: "฿฿฿ · package 4,750–6,250 ฿ לאדם + VAT (2D1N, by day type)", es: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)", ru: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)" },
+  "pai-walking-street": { en: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person", he: "฿ · מנות בערך 20–80 ฿ · ארוחת ערב בנשנושים בערך 100–300 ฿ לאדם", es: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person", ru: "฿ · dishes about 20–80 THB · grazing dinner about 100–300 THB / person" },
+  "panvaree-the-greenery": { en: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)", he: "฿฿฿ · חבילה 4,750–6,250 ฿ לאדם + מע״מ (2 ימים ולילה 1, לפי סוג היום)", es: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)", ru: "฿฿฿ · package 4,750–6,250 THB / person + VAT (2D1N, by day type)" },
   "papaya-mom-lipe": { en: "฿ · mains about 100–250 THB", he: "฿ · עיקריות בערך 100–250 ฿", es: "฿ · mains about 100–250 THB", ru: "฿ · mains about 100–250 THB" },
-  "pattaya-beach-lipe": { en: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival", he: "฿ · חינם beach · Tarutao park fee 200 ฿ foreign adult on arrival", es: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival", ru: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival" },
-  "pattaya-diving": { en: "฿฿ · 2 dives about 2,600–3,500 THB", he: "฿฿ · 2 dives בערך 2,600–3,500 ฿", es: "฿฿ · 2 dives about 2,600–3,500 THB", ru: "฿฿ · 2 dives about 2,600–3,500 THB" },
+  "pattaya-beach-lipe": { en: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival", he: "฿ · החוף חינם · דמי פארק טארוטאו 200 ฿ למבוגר זר בהגעה", es: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival", ru: "฿ · Free beach · Tarutao park fee 200 THB foreign adult on arrival" },
+  "pattaya-diving": { en: "฿฿ · 2 dives about 2,600–3,500 THB", he: "฿฿ · 2 צלילות בערך 2,600–3,500 ฿", es: "฿฿ · 2 dives about 2,600–3,500 THB", ru: "฿฿ · 2 dives about 2,600–3,500 THB" },
   "peppers-ubon": { en: "฿฿ · about 200–400 THB", he: "฿฿ · בערך 200–400 ฿", es: "฿฿ · about 200–400 THB", ru: "฿฿ · about 200–400 THB" },
-  "pha-taem": { en: "฿ · entry 200 THB (foreign adult)", he: "฿ · כניסה 200 ฿ (foreign adult)", es: "฿ · entry 200 THB (foreign adult)", ru: "฿ · entry 200 THB (foreign adult)" },
-  "phanom-rung": { en: "฿ · entry 200 THB (250 THB combined with Muang Tam)", he: "฿ · כניסה 200 ฿ (250 ฿ combined with Muang Tam)", es: "฿ · entry 200 THB (250 THB combined with Muang Tam)", ru: "฿ · entry 200 THB (250 THB combined with Muang Tam)" },
-  "phi-phi-scuba": { en: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day", he: "฿฿฿ · 2 fun dives בערך 2,700–2,900 ฿ + 600 ฿ park fee first day", es: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day", ru: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day" },
-  "phu-thok-chiang-khan": { en: "฿ · no entry fee · songthaew about 25–40 THB return", he: "฿ · no כניסה fee · songthaew בערך 25–40 ฿ הלוך־חזור", es: "฿ · no entry fee · songthaew about 25–40 THB return", ru: "฿ · no entry fee · songthaew about 25–40 THB return" },
+  "pha-taem": { en: "฿ · entry 200 THB (foreign adult)", he: "฿ · כניסה 200 ฿ (מבוגר זר)", es: "฿ · entry 200 THB (foreign adult)", ru: "฿ · entry 200 THB (foreign adult)" },
+  "phanom-rung": { en: "฿ · entry 200 THB (250 THB combined with Muang Tam)", he: "฿ · כניסה 200 ฿ (250 ฿ משולב עם מואנג טאם)", es: "฿ · entry 200 THB (250 THB combined with Muang Tam)", ru: "฿ · entry 200 THB (250 THB combined with Muang Tam)" },
+  "phi-phi-scuba": { en: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day", he: "฿฿฿ · 2 צלילות כיף בערך 2,700–2,900 ฿ + 600 ฿ דמי פארק ביום הראשון", es: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day", ru: "฿฿฿ · 2 fun dives about 2,700–2,900 THB + 600 THB park fee first day" },
+  "phu-thok-chiang-khan": { en: "฿ · no entry fee · songthaew about 25–40 THB return", he: "฿ · אין דמי כניסה · סונגתאו בערך 25–40 ฿ הלוך־חזור", es: "฿ · no entry fee · songthaew about 25–40 THB return", ru: "฿ · no entry fee · songthaew about 25–40 THB return" },
   "phulay-bay": { en: "฿฿฿ · about 25,700–38,000+ THB / night", he: "฿฿฿ · בערך 25,700–38,000+ ฿ ללילה", es: "฿฿฿ · about 25,700–38,000+ THB / night", ru: "฿฿฿ · about 25,700–38,000+ THB / night" },
   "pp-princess-resort": { en: "฿฿฿ · about 4,500–10,800 THB / night", he: "฿฿฿ · בערך 4,500–10,800 ฿ ללילה", es: "฿฿฿ · about 4,500–10,800 THB / night", ru: "฿฿฿ · about 4,500–10,800 THB / night" },
-  "praiwan-raft-house": { en: "฿฿ · 2D/1N package from about 5,500 THB / person", he: "฿฿ · 2D/1N package מ־בערך 5,500 ฿ לאדם", es: "฿฿ · 2D/1N package from about 5,500 THB / person", ru: "฿฿ · 2D/1N package from about 5,500 THB / person" },
-  "railay-west": { en: "Free · longtail from Ao Nang about 100–150 THB each way", he: "חינם · longtail מ־Ao Nang בערך 100–150 ฿ לכל כיוון", es: "Free · longtail from Ao Nang about 100–150 THB each way", ru: "Free · longtail from Ao Nang about 100–150 THB each way" },
+  "praiwan-raft-house": { en: "฿฿ · 2D/1N package from about 5,500 THB / person", he: "฿฿ · חבילת 2 ימים / לילה 1 מ־בערך 5,500 ฿ לאדם", es: "฿฿ · 2D/1N package from about 5,500 THB / person", ru: "฿฿ · 2D/1N package from about 5,500 THB / person" },
+  "railay-west": { en: "Free · longtail from Ao Nang about 100–150 THB each way", he: "חינם · לונגטייל מאו נאנג בערך 100–150 ฿ לכל כיוון", es: "Free · longtail from Ao Nang about 100–150 THB each way", ru: "Free · longtail from Ao Nang about 100–150 THB each way" },
   "ramkhamhaeng-museum": { en: "฿ · entry 200 THB", he: "฿ · כניסה 200 ฿", es: "฿ · entry 200 THB", ru: "฿ · entry 200 THB" },
-  "rayavadee": { en: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season", he: "฿฿฿ · pavilions בערך 22,600–40,000 ฿ ללילה לפי עונה", es: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season", ru: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season" },
-  "red-lotus-sea": { en: "฿฿ · boat 400 THB small / 600 THB large, per boat", he: "฿฿ · boat 400 ฿ small / 600 ฿ large, per boat", es: "฿฿ · boat 400 THB small / 600 THB large, per boat", ru: "฿฿ · boat 400 THB small / 600 THB large, per boat" },
+  "rayavadee": { en: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season", he: "฿฿฿ · ביתנים בערך 22,600–40,000 ฿ ללילה לפי עונה", es: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season", ru: "฿฿฿ · pavilions about 22,600–40,000 THB / night by season" },
+  "red-lotus-sea": { en: "฿฿ · boat 400 THB small / 600 THB large, per boat", he: "฿฿ · סירה 400 ฿ קטנה / 600 ฿ גדולה, לסירה", es: "฿฿ · boat 400 THB small / 600 THB large, per boat", ru: "฿฿ · boat 400 THB small / 600 THB large, per boat" },
   "riverie-spa": { en: "", he: "", es: "", ru: "" },
-  "rock-and-treehouse-resort": { en: "฿฿ · from about 1,500 THB / night, dry season higher", he: "฿฿ · מ־בערך 1,500 ฿ ללילה, dry season higher", es: "฿฿ · from about 1,500 THB / night, dry season higher", ru: "฿฿ · from about 1,500 THB / night, dry season higher" },
-  "roti-sai-mai-mae-pom": { en: "฿ · small set 40–50 THB · large set about 99 THB", he: "฿ · small set 40–50 ฿ · large set בערך 99 ฿", es: "฿ · small set 40–50 THB · large set about 99 THB", ru: "฿ · small set 40–50 THB · large set about 99 THB" },
-  "route-66": { en: "฿฿ · entry about 400 THB incl. 200 THB drink coupon", he: "฿฿ · כניסה בערך 400 ฿ כולל 200 ฿ drink coupon", es: "฿฿ · entry about 400 THB incl. 200 THB drink coupon", ru: "฿฿ · entry about 400 THB incl. 200 THB drink coupon" },
+  "rock-and-treehouse-resort": { en: "฿฿ · from about 1,500 THB / night, dry season higher", he: "฿฿ · מ־בערך 1,500 ฿ ללילה, בעונה היבשה יקר יותר", es: "฿฿ · from about 1,500 THB / night, dry season higher", ru: "฿฿ · from about 1,500 THB / night, dry season higher" },
+  "roti-sai-mai-mae-pom": { en: "฿ · small set 40–50 THB · large set about 99 THB", he: "฿ · סט קטן 40–50 ฿ · סט גדול בערך 99 ฿", es: "฿ · small set 40–50 THB · large set about 99 THB", ru: "฿ · small set 40–50 THB · large set about 99 THB" },
+  "route-66": { en: "฿฿ · entry about 400 THB incl. 200 THB drink coupon", he: "฿฿ · כניסה בערך 400 ฿ כולל קופון שתייה של 200 ฿", es: "฿฿ · entry about 400 THB incl. 200 THB drink coupon", ru: "฿฿ · entry about 400 THB incl. 200 THB drink coupon" },
   "ruen-mai-krabi": { en: "฿฿ · about 200–450 THB / person", he: "฿฿ · בערך 200–450 ฿ לאדם", es: "฿฿ · about 200–450 THB / person", ru: "฿฿ · about 200–450 THB / person" },
   "ruen-rom-night-market": { en: "฿ · dishes from about 40–50 THB", he: "฿ · מנות מ־בערך 40–50 ฿", es: "฿ · dishes from about 40–50 THB", ru: "฿ · dishes from about 40–50 THB" },
-  "sai-kaew-beach": { en: "฿ · beach free · 200 THB national park fee on island arrival", he: "฿ · beach free · 200 ฿ national park fee on island arrival", es: "฿ · beach free · 200 THB national park fee on island arrival", ru: "฿ · beach free · 200 THB national park fee on island arrival" },
+  "sai-kaew-beach": { en: "฿ · beach free · 200 THB national park fee on island arrival", he: "฿ · החוף חינם · 200 ฿ דמי פארק לאומי בהגעה לאי", es: "฿ · beach free · 200 THB national park fee on island arrival", ru: "฿ · beach free · 200 THB national park fee on island arrival" },
   "sairee-beach": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
   "sala-spa-ayutthaya": { en: "", he: "", es: "", ru: "" },
-  "sam-phan-bok": { en: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB", he: "כניסה חינם · local shuttle בערך 200 ฿ / vehicle; boats בערך 500–1,000 ฿", es: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB", ru: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB" },
-  "samed-pavilion": { en: "฿฿ · dishes about 120–400 THB (seafood by weight extra)", he: "฿฿ · מנות בערך 120–400 ฿ (seaאוכל by weight בתוספת)", es: "฿฿ · dishes about 120–400 THB (seafood by weight extra)", ru: "฿฿ · dishes about 120–400 THB (seafood by weight extra)" },
-  "samet-divers": { en: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used", he: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used", es: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used", ru: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used" },
-  "samui-diving": { en: "฿฿ · 2 dives about 4,500–5,500 THB", he: "฿฿ · 2 dives בערך 4,500–5,500 ฿", es: "฿฿ · 2 dives about 4,500–5,500 THB", ru: "฿฿ · 2 dives about 4,500–5,500 THB" },
-  "sanctuary-of-truth": { en: "฿฿ · 500 THB day / 700 THB night, adults", he: "฿฿ · 500 ฿ day / 700 ฿ night, adults", es: "฿฿ · 500 THB day / 700 THB night, adults", ru: "฿฿ · 500 THB day / 700 THB night, adults" },
+  "sam-phan-bok": { en: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB", he: "כניסה חינם · שאטל מקומי בערך 200 ฿ לרכב; סירות בערך 500–1,000 ฿", es: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB", ru: "Free entry · local shuttle about 200 THB / vehicle; boats about 500–1,000 THB" },
+  "samed-pavilion": { en: "฿฿ · dishes about 120–400 THB (seafood by weight extra)", he: "฿฿ · מנות בערך 120–400 ฿ (פירות ים לפי משקל בתוספת)", es: "฿฿ · dishes about 120–400 THB (seafood by weight extra)", ru: "฿฿ · dishes about 120–400 THB (seafood by weight extra)" },
+  "samet-divers": { en: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used", he: "— לא נמצא מחיר מפעיל ייעודי לקו סאמט; מחירי פטאיה/סאמאסאן הסמוכים לא שימשו", es: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used", ru: "— no Koh Samet-specific operator price found; nearby Pattaya/Samaesan prices not used" },
+  "samui-diving": { en: "฿฿ · 2 dives about 4,500–5,500 THB", he: "฿฿ · 2 צלילות בערך 4,500–5,500 ฿", es: "฿฿ · 2 dives about 4,500–5,500 THB", ru: "฿฿ · 2 dives about 4,500–5,500 THB" },
+  "sanctuary-of-truth": { en: "฿฿ · 500 THB day / 700 THB night, adults", he: "฿฿ · 500 ฿ ביום / 700 ฿ בלילה, מבוגרים", es: "฿฿ · 500 THB day / 700 THB night, adults", ru: "฿฿ · 500 THB day / 700 THB night, adults" },
   "santhiya-chang": { en: "฿฿฿ · about 5,100–13,200 THB / night by season", he: "฿฿฿ · בערך 5,100–13,200 ฿ ללילה לפי עונה", es: "฿฿฿ · about 5,100–13,200 THB / night by season", ru: "฿฿฿ · about 5,100–13,200 THB / night by season" },
-  "sea-dragon-khao-lak": { en: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)", he: "฿฿฿ · 2 dives 5,300 ฿ + 700 ฿ park fee (gear +500)", es: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)", ru: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)" },
+  "sea-dragon-khao-lak": { en: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)", he: "฿฿฿ · 2 צלילות 5,300 ฿ + 700 ฿ דמי פארק (ציוד +500)", es: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)", ru: "฿฿฿ · 2 dives 5,300 THB + 700 THB park fee (gear +500)" },
   "shantaa-koh-kood": { en: "฿฿ · about 4,500–6,500 THB / night", he: "฿฿ · בערך 4,500–6,500 ฿ ללילה", es: "฿฿ · about 4,500–6,500 THB / night", ru: "฿฿ · about 4,500–6,500 THB / night" },
-  "shiralea-phangan": { en: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night", he: "฿ · דורמס מ־בערך 200 ฿ · bungalows בערך 720+ ฿ ללילה", es: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night", ru: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night" },
-  "si-satchanalai-park": { en: "฿ · 200 THB main zone for foreign visitors · 400 THB combined", he: "฿ · 200 ฿ main zone for foreign visitors · 400 ฿ combined", es: "฿ · 200 THB main zone for foreign visitors · 400 THB combined", ru: "฿ · 200 THB main zone for foreign visitors · 400 THB combined" },
-  "siam-at-siam-pattaya": { en: "฿฿ · about 2,800–8,100 THB / night by season and room", he: "฿฿ · בערך 2,800–8,100 ฿ ללילה לפי עונה and room", es: "฿฿ · about 2,800–8,100 THB / night by season and room", ru: "฿฿ · about 2,800–8,100 THB / night by season and room" },
-  "similan-islands": { en: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours", he: "฿฿฿ · day trip בערך 2,200–4,500 ฿, park fee כוללuded on most tours", es: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours", ru: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours" },
+  "shiralea-phangan": { en: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night", he: "฿ · מעונות מ־בערך 200 ฿ · בקתות בערך 720+ ฿ ללילה", es: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night", ru: "฿ · dorms from about 200 THB · bungalows about 720+ THB / night" },
+  "si-satchanalai-park": { en: "฿ · 200 THB main zone for foreign visitors · 400 THB combined", he: "฿ · 200 ฿ האזור הראשי לתיירים זרים · 400 ฿ משולב", es: "฿ · 200 THB main zone for foreign visitors · 400 THB combined", ru: "฿ · 200 THB main zone for foreign visitors · 400 THB combined" },
+  "siam-at-siam-pattaya": { en: "฿฿ · about 2,800–8,100 THB / night by season and room", he: "฿฿ · בערך 2,800–8,100 ฿ ללילה לפי עונה וחדר", es: "฿฿ · about 2,800–8,100 THB / night by season and room", ru: "฿฿ · about 2,800–8,100 THB / night by season and room" },
+  "similan-islands": { en: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours", he: "฿฿฿ · טיול יומי בערך 2,200–4,500 ฿, דמי הפארק כלולים ברוב הסיורים", es: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours", ru: "฿฿฿ · day trip about 2,200–4,500 THB, park fee included on most tours" },
   "sitra-samui": { en: "", he: "", es: "", ru: "" },
-  "ssj-atv-pai": { en: "฿฿ · tours from 800 THB", he: "฿฿ · tours מ־800 ฿", es: "฿฿ · tours from 800 THB", ru: "฿฿ · tours from 800 THB" },
-  "stockhome-hostel-ayutthaya": { en: "฿ · from about 230 THB / night, rooms under 600 THB", he: "฿ · מ־בערך 230 ฿ ללילה, חדרים under 600 ฿", es: "฿ · from about 230 THB / night, rooms under 600 THB", ru: "฿ · from about 230 THB / night, rooms under 600 THB" },
+  "ssj-atv-pai": { en: "฿฿ · tours from 800 THB", he: "฿฿ · סיורים מ־800 ฿", es: "฿฿ · tours from 800 THB", ru: "฿฿ · tours from 800 THB" },
+  "stockhome-hostel-ayutthaya": { en: "฿ · from about 230 THB / night, rooms under 600 THB", he: "฿ · מ־בערך 230 ฿ ללילה, חדרים מתחת ל־600 ฿", es: "฿ · from about 230 THB / night, rooms under 600 THB", ru: "฿ · from about 230 THB / night, rooms under 600 THB" },
   "sukhothai-night-market": { en: "Free entry · dishes about 40–60 THB", he: "כניסה חינם · מנות בערך 40–60 ฿", es: "Free entry · dishes about 40–60 THB", ru: "Free entry · dishes about 40–60 THB" },
-  "sukhothai-park": { en: "฿ · central zone 200 THB · combined ticket 400 THB", he: "฿ · central zone 200 ฿ · כרטיס משולב 400 ฿", es: "฿ · central zone 200 THB · combined ticket 400 THB", ru: "฿ · central zone 200 THB · combined ticket 400 THB" },
-  "sunrise-divers-phuket": { en: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)", he: "฿฿฿ · day boat בערך 3,000–4,200 ฿ (2 dives) / 3,700–4,700 ฿ (3 dives)", es: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)", ru: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)" },
-  "tamarind-springs": { en: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB", he: "฿฿฿ · steam caves 1,500++ ฿; טיפולים מ־1,800++ ฿", es: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB", ru: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB" },
-  "the-sands-khao-lak": { en: "฿฿฿ · from about 2,800 THB / night, much higher in peak season", he: "฿฿฿ · מ־בערך 2,800 ฿ ללילה, much higher in peak season", es: "฿฿฿ · from about 2,800 THB / night, much higher in peak season", ru: "฿฿฿ · from about 2,800 THB / night, much higher in peak season" },
+  "sukhothai-park": { en: "฿ · central zone 200 THB · combined ticket 400 THB", he: "฿ · האזור המרכזי 200 ฿ · כרטיס משולב 400 ฿", es: "฿ · central zone 200 THB · combined ticket 400 THB", ru: "฿ · central zone 200 THB · combined ticket 400 THB" },
+  "sunrise-divers-phuket": { en: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)", he: "฿฿฿ · סירת יום בערך 3,000–4,200 ฿ (2 צלילות) / 3,700–4,700 ฿ (3 צלילות)", es: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)", ru: "฿฿฿ · day boat about 3,000–4,200 THB (2 dives) / 3,700–4,700 THB (3 dives)" },
+  "tamarind-springs": { en: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB", he: "฿฿฿ · מערות קיטור 1,500++ ฿; טיפולים מ־1,800++ ฿", es: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB", ru: "฿฿฿ · steam caves 1,500++ THB; treatments from 1,800++ THB" },
+  "the-sands-khao-lak": { en: "฿฿฿ · from about 2,800 THB / night, much higher in peak season", he: "฿฿฿ · מ־בערך 2,800 ฿ ללילה, גבוה בהרבה בעונת השיא", es: "฿฿฿ · from about 2,800 THB / night, much higher in peak season", ru: "฿฿฿ · from about 2,800 THB / night, much higher in peak season" },
   "the-siam": { en: "฿฿฿ · from about 21,000 THB / night", he: "฿฿฿ · מ־בערך 21,000 ฿ ללילה", es: "฿฿฿ · from about 21,000 THB / night", ru: "฿฿฿ · from about 21,000 THB / night" },
-  "the-sky-huahin": { en: "฿฿ · signature cocktails about 350–360 THB++", he: "฿฿ · signature קוקטיילים בערך 350–360 ฿++", es: "฿฿ · signature cocktails about 350–360 THB++", ru: "฿฿ · signature cocktails about 350–360 THB++" },
+  "the-sky-huahin": { en: "฿฿ · signature cocktails about 350–360 THB++", he: "฿฿ · קוקטיילי חתימה בערך 350–360 ฿++", es: "฿฿ · signature cocktails about 350–360 THB++", ru: "฿฿ · signature cocktails about 350–360 THB++" },
   "thepprasit-market": { en: "Free entry · dishes about 50–100 THB", he: "כניסה חינם · מנות בערך 50–100 ฿", es: "Free entry · dishes about 50–100 THB", ru: "Free entry · dishes about 50–100 THB" },
-  "thipsamai": { en: "฿ · pad thai 90–150 THB · special 500 THB", he: "฿ · pad thai 90–150 ฿ · special 500 ฿", es: "฿ · pad thai 90–150 THB · special 500 THB", ru: "฿ · pad thai 90–150 THB · special 500 THB" },
+  "thipsamai": { en: "฿ · pad thai 90–150 THB · special 500 THB", he: "฿ · פאד תאי 90–150 ฿ · מיוחד 500 ฿", es: "฿ · pad thai 90–150 THB · special 500 THB", ru: "฿ · pad thai 90–150 THB · special 500 THB" },
   "thong-nai-pan": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "thong-sala-market": { en: "฿ · meals about 60–150 THB", he: "฿ · meals בערך 60–150 ฿", es: "฿ · meals about 60–150 THB", ru: "฿ · meals about 60–150 THB" },
+  "thong-sala-market": { en: "฿ · meals about 60–150 THB", he: "฿ · ארוחות בערך 60–150 ฿", es: "฿ · meals about 60–150 THB", ru: "฿ · meals about 60–150 THB" },
   "tiger-atv-lanta": { en: "฿฿฿ · from about 1,400 THB", he: "฿฿฿ · מ־בערך 1,400 ฿", es: "฿฿฿ · from about 1,400 THB", ru: "฿฿฿ · from about 1,400 THB" },
-  "ting-tong": { en: "฿ · buckets about 150–280 THB", he: "฿ · buckets בערך 150–280 ฿", es: "฿ · buckets about 150–280 THB", ru: "฿ · buckets about 150–280 THB" },
+  "ting-tong": { en: "฿ · buckets about 150–280 THB", he: "฿ · דליים בערך 150–280 ฿", es: "฿ · buckets about 150–280 THB", ru: "฿ · buckets about 150–280 THB" },
   "tolani-koh-kood": { en: "฿฿฿ · about 7,000–11,300+ THB / night", he: "฿฿฿ · בערך 7,000–11,300+ ฿ ללילה", es: "฿฿฿ · about 7,000–11,300+ THB / night", ru: "฿฿฿ · about 7,000–11,300+ THB / night" },
-  "ton-tann-market": { en: "Free entry · street food about 20–150 THB", he: "כניסה חינם · street אוכל בערך 20–150 ฿", es: "Free entry · street food about 20–150 THB", ru: "Free entry · street food about 20–150 THB" },
+  "ton-tann-market": { en: "Free entry · street food about 20–150 THB", he: "כניסה חינם · אוכל רחוב בערך 20–150 ฿", es: "Free entry · street food about 20–150 THB", ru: "Free entry · street food about 20–150 THB" },
   "twin-lotus-lanta": { en: "฿฿฿ · about 1,800–7,200+ THB / night by season", he: "฿฿฿ · בערך 1,800–7,200+ ฿ ללילה לפי עונה", es: "฿฿฿ · about 1,800–7,200+ THB / night by season", ru: "฿฿฿ · about 1,800–7,200+ THB / night by season" },
-  "u-inchantree": { en: "฿฿ · from about 2,200 THB / night, peak higher", he: "฿฿ · מ־בערך 2,200 ฿ ללילה, peak higher", es: "฿฿ · from about 2,200 THB / night, peak higher", ru: "฿฿ · from about 2,200 THB / night, peak higher" },
-  "ubon-national-museum": { en: "฿ · 120 THB entry for foreign adults", he: "฿ · 120 ฿ כניסה for foreign adults", es: "฿ · 120 THB entry for foreign adults", ru: "฿ · 120 THB entry for foreign adults" },
-  "udon-kitchen": { en: "฿ · dishes about 40–150 THB · larb 60–100 THB", he: "฿ · מנות בערך 40–150 ฿ · larb 60–100 ฿", es: "฿ · dishes about 40–150 THB · larb 60–100 THB", ru: "฿ · dishes about 40–150 THB · larb 60–100 THB" },
-  "warorot-market": { en: "Free entry · snacks & dishes about 20–60 THB", he: "כניסה חינם · חטיפים & מנות בערך 20–60 ฿", es: "Free entry · snacks & dishes about 20–60 THB", ru: "Free entry · snacks & dishes about 20–60 THB" },
-  "wat-arun": { en: "฿ · entry 200 THB (foreign visitors)", he: "฿ · כניסה 200 ฿ (foreign visitors)", es: "฿ · entry 200 THB (foreign visitors)", ru: "฿ · entry 200 THB (foreign visitors)" },
-  "wat-huay-pla-kang": { en: "Free grounds · lift 40 THB", he: "חינם grounds · lift 40 ฿", es: "Free grounds · lift 40 THB", ru: "Free grounds · lift 40 THB" },
+  "u-inchantree": { en: "฿฿ · from about 2,200 THB / night, peak higher", he: "฿฿ · מ־בערך 2,200 ฿ ללילה, בשיא יקר יותר", es: "฿฿ · from about 2,200 THB / night, peak higher", ru: "฿฿ · from about 2,200 THB / night, peak higher" },
+  "ubon-national-museum": { en: "฿ · 120 THB entry for foreign adults", he: "฿ · 120 ฿ כניסה למבוגרים זרים", es: "฿ · 120 THB entry for foreign adults", ru: "฿ · 120 THB entry for foreign adults" },
+  "udon-kitchen": { en: "฿ · dishes about 40–150 THB · larb 60–100 THB", he: "฿ · מנות בערך 40–150 ฿ · לארב 60–100 ฿", es: "฿ · dishes about 40–150 THB · larb 60–100 THB", ru: "฿ · dishes about 40–150 THB · larb 60–100 THB" },
+  "warorot-market": { en: "Free entry · snacks & dishes about 20–60 THB", he: "כניסה חינם · חטיפים ומנות בערך 20–60 ฿", es: "Free entry · snacks & dishes about 20–60 THB", ru: "Free entry · snacks & dishes about 20–60 THB" },
+  "wat-arun": { en: "฿ · entry 200 THB (foreign visitors)", he: "฿ · כניסה 200 ฿ (לתיירים זרים)", es: "฿ · entry 200 THB (foreign visitors)", ru: "฿ · entry 200 THB (foreign visitors)" },
+  "wat-huay-pla-kang": { en: "Free grounds · lift 40 THB", he: "חינם השטח · מעלית 40 ฿", es: "Free grounds · lift 40 THB", ru: "Free grounds · lift 40 THB" },
   "wat-nong-wang": { en: "Free entry", he: "כניסה חינם", es: "Free entry", ru: "Free entry" },
   "wat-pa-phu-kon": { en: "Free · donations welcome", he: "חינם · תרומות מתקבלות", es: "Free · donations welcome", ru: "Free · donations welcome" },
-  "wat-phra-kaew": { en: "฿฿ · entry 500 THB for foreign visitors", he: "฿฿ · כניסה 500 ฿ for foreign visitors", es: "฿฿ · entry 500 THB for foreign visitors", ru: "฿฿ · entry 500 THB for foreign visitors" },
+  "wat-phra-kaew": { en: "฿฿ · entry 500 THB for foreign visitors", he: "฿฿ · כניסה 500 ฿ לתיירים זרים", es: "฿฿ · entry 500 THB for foreign visitors", ru: "฿฿ · entry 500 THB for foreign visitors" },
   "wat-phra-that-phanom": { en: "Free (donations welcome)", he: "חינם (תרומות מתקבלות)", es: "Free (donations welcome)", ru: "Free (donations welcome)" },
-  "wat-rong-khun": { en: "฿ · 200 THB entry for foreign visitors", he: "฿ · 200 ฿ כניסה for foreign visitors", es: "฿ · 200 THB entry for foreign visitors", ru: "฿ · 200 THB entry for foreign visitors" },
+  "wat-rong-khun": { en: "฿ · 200 THB entry for foreign visitors", he: "฿ · 200 ฿ כניסה לתיירים זרים", es: "฿ · 200 THB entry for foreign visitors", ru: "฿ · 200 THB entry for foreign visitors" },
   "wat-sirindhorn": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "white-sand-chang": { en: "Free · public beach", he: "חינם · public beach", es: "Free · public beach", ru: "Free · public beach" },
+  "white-sand-chang": { en: "Free · public beach", he: "חינם · חוף ציבורי", es: "Free · public beach", ru: "Free · public beach" },
   "zen-beach": { en: "Free", he: "חינם", es: "Free", ru: "Free" },
-  "zoe-in-yellow": { en: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB", he: "฿ · כניסה חינם · בירהs בערך 100–120 ฿, קוקטיילים בערך 200 ฿", es: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB", ru: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB" },
+  "zoe-in-yellow": { en: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB", he: "฿ · כניסה חינם · בירות בערך 100–120 ฿, קוקטיילים בערך 200 ฿", es: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB", ru: "฿ · free entry · beers about 100–120 THB, cocktails about 200 THB" },
 };
 for (const [id, price] of Object.entries(PRICE_AUDIT_V56)) {
   OVERRIDE[id] = { ...(OVERRIDE[id] || {}), price };
@@ -1645,7 +1645,7 @@ const META_V58 = {
     },
     "hours": {
       "en": "Tue–Sun 09:00–16:00 · closed Mon",
-      "he": "ג׳–א׳ 09:00–16:00 · סגור ב ב׳"
+      "he": "ג׳–א׳ 09:00–16:00 · סגור ביום ב׳"
     }
   },
   "kanchanaburi-war-cemetery": {
@@ -1657,7 +1657,7 @@ const META_V58 = {
   "sai-yok-yai-waterfall-kanchanaburi": {
     "price": {
       "en": "฿฿ · park entry 300 THB",
-      "he": "฿฿ · park כניסה 300 ฿"
+      "he": "฿฿ · כניסה לפארק 300 ฿"
     },
     "hours": {
       "en": "Daily 08:00–16:30",
@@ -1757,7 +1757,7 @@ const META_V58 = {
   "than-sadet-waterfall-phangan": {
     "price": {
       "en": "฿ · park entry 100 THB",
-      "he": "฿ · park כניסה 100 ฿"
+      "he": "฿ · כניסה לפארק 100 ฿"
     },
     "hours": {
       "en": "Daily 08:30–16:30",
@@ -1779,7 +1779,7 @@ const META_V58 = {
   "mango-bay-tao": {
     "price": {
       "en": "฿ · land entry about 100 THB",
-      "he": "฿ · land כניסה כ־ 100 ฿"
+      "he": "฿ · כניסה ביבשה כ־100 ฿"
     }
   },
   "freedom-beach-tao": {
@@ -1791,7 +1791,7 @@ const META_V58 = {
   "diamond-cave-khao-sok": {
     "price": {
       "en": "฿฿฿ · day tour about 2,600 THB",
-      "he": "฿฿฿ · day tour כ־ 2,600 ฿"
+      "he": "฿฿฿ · סיור יום כ־2,600 ฿"
     }
   },
   "500-rai-floating-resort-khao-sok": {
@@ -1951,7 +1951,7 @@ const META_V58 = {
   "wat-mahathat-sukhothai": {
     "price": {
       "en": "฿฿ · park entry about 200 THB",
-      "he": "฿฿ · park כניסה כ־ 200 ฿"
+      "he": "฿฿ · כניסה לפארק כ־200 ฿"
     },
     "hours": {
       "en": "Daily 06:30–19:30",
@@ -1961,7 +1961,7 @@ const META_V58 = {
   "wat-sa-si-sukhothai": {
     "price": {
       "en": "฿฿ · park entry about 200 THB",
-      "he": "฿฿ · park כניסה כ־ 200 ฿"
+      "he": "฿฿ · כניסה לפארק כ־200 ฿"
     },
     "hours": {
       "en": "Daily 06:30–19:30",
@@ -1995,7 +1995,7 @@ const META_V58 = {
     },
     "hours": {
       "en": "Tue–Sun 09:00–15:30 · closed Mon",
-      "he": "ג׳–א׳ 09:00–15:30 · סגור ב ב׳"
+      "he": "ג׳–א׳ 09:00–15:30 · סגור ביום ב׳"
     }
   },
   "wat-phothisomphon-udon": {
@@ -2051,7 +2051,7 @@ const META_V58 = {
   "wat-chalong-phuket": {
     "price": {
       "en": "Free, donations welcome, parking free",
-      "he": "חינם, תרומות מתקבלות, חניה free"
+      "he": "חינם, תרומות מתקבלות, חניה חינם"
     },
     "hours": {
       "en": "Daily 07:00–17:00",
@@ -2065,13 +2065,13 @@ const META_V58 = {
     },
     "hours": {
       "en": "Sundays only 16:00–22:00",
-      "he": "Sundays only 16:00–22:00"
+      "he": "רק בימי ראשון 16:00–22:00"
     }
   },
   "andamanda-phuket": {
     "price": {
       "en": "฿฿฿ · 1800 THB (122cm+), 1200 THB (91-121cm and age 60+), under 91cm free; Dec 2026 online deal was 1600/1100",
-      "he": "฿฿฿ · 1800 ฿ (122cm+), 1200 ฿ (91-121cm and age 60+), under 91cm free; Dec 2026 online deal was 1600/1100"
+      "he": "฿฿฿ · 1800 ฿ (122 ס״מ+), 1200 ฿ (91–121 ס״מ וגיל 60+), מתחת ל־91 ס״מ חינם; מבצע ברשת בדצמבר 2026 היה 1600/1100"
     },
     "hours": {
       "en": "Daily 10:00–18:00",
@@ -2081,19 +2081,19 @@ const META_V58 = {
   "dragon-crest-krabi": {
     "price": {
       "en": "฿฿ · 200 THB foreign adult, 100 THB foreign child, cash at ranger desk",
-      "he": "฿฿ · 200 ฿ foreign מבוגר, 100 ฿ foreign ילד, מזומן בעמדת הפקח"
+      "he": "฿฿ · 200 ฿ למבוגר זר, 100 ฿ לילד זר, מזומן בעמדת הפקח"
     }
   },
   "ao-thalane-kayaking-krabi": {
     "price": {
       "en": "฿฿฿ · Half-day guided ~1000 THB adult / 900 THB child (named operator listing; others 895-1200)",
-      "he": "฿฿฿ · חצי יום מודרך ~1000 ฿ מבוגר / 900 ฿ ילד (named operator listing; אחרים 895-1200)"
+      "he": "฿฿฿ · חצי יום מודרך ~1000 ฿ למבוגר / 900 ฿ לילד (רישום של מפעיל בשם; אחרים 895-1200)"
     }
   },
   "real-rocks-climbing-railay": {
     "price": {
       "en": "฿฿฿ · Half-day group 1500 THB adult (child 1200 reported), full-day 2600 THB; gear, water, insurance, Ao Nang transfers included per listings, lunch excluded",
-      "he": "฿฿฿ · קבוצת חצי יום 1500 ฿ מבוגר (ילד 1200 reported), יום מלא 2600 ฿; ציוד, מים, ביטוח והסעות מאו נאנג כלולים לפי רישומים, ארוחת צהריים לא"
+      "he": "฿฿฿ · קבוצת חצי יום 1500 ฿ למבוגר (ילד 1200 לפי דיווח), יום מלא 2600 ฿; ציוד, מים, ביטוח והסעות מאו נאנג כלולים לפי רישומים, ארוחת צהריים לא כלולה"
     }
   },
   "blue-view-divers-phi-phi": {
@@ -2125,7 +2125,7 @@ const META_V58 = {
   "time-for-lime-lanta": {
     "price": {
       "en": "฿฿฿ · Solo chef 2300 THB/person, partner chefs 3600 THB total for two (2025-26 menu)",
-      "he": "฿฿฿ · שף יחיד 2300 ฿/person, שפים בזוג 3600 ฿ סך הכול לשניים (2025-26 menu)"
+      "he": "฿฿฿ · שף יחיד 2300 ฿ לאדם, שפים בזוג 3600 ฿ סך הכול לשניים (תפריט 2025-26)"
     },
     "hours": {
       "en": "Tue–Sat 11:00–21:30",
@@ -2135,19 +2135,19 @@ const META_V58 = {
   "koh-rok-koh-haa-lanta": {
     "price": {
       "en": "฿฿฿ · Shared speedboat from 1796 THB + national park fee 400 THB foreign adult / 200 child in cash",
-      "he": "฿฿฿ · סירת מנוע משותפת מ־ 1796 ฿ + דמי פארק לאומי 400 ฿ foreign מבוגר / 200 ילד במזומן"
+      "he": "฿฿฿ · סירת מנוע משותפת מ־1796 ฿ + דמי פארק לאומי 400 ฿ למבוגר זר / 200 לילד במזומן"
     }
   },
   "khao-lak-lam-ru-national-park": {
     "price": {
       "en": "฿ · 100 THB foreign adult, 50 THB foreign child (Dec 2026 checked; older listings say 200 — verify at gate)",
-      "he": "฿ · 100 ฿ foreign מבוגר, 50 ฿ foreign ילד (Dec 2026 checked; רישומים ישנים אומרים 200 — לאמת at gate)"
+      "he": "฿ · 100 ฿ למבוגר זר, 50 ฿ לילד זר (נבדק בדצמבר 2026; רישומים ישנים אומרים 200 — לאמת בשער)"
     }
   },
   "surin-islands-khao-lak": {
     "price": {
       "en": "฿฿฿ · Day trips from Khao Lak ~3000-5500 THB by operator; park fee 500 THB foreign adult / 250 child — check if included",
-      "he": "฿฿฿ · טיולי יום מקאו לאק ~3000-5500 ฿ לפי מפעיל; דמי פארק 500 ฿ foreign מבוגר / 250 ילד — לבדוק אם כלול"
+      "he": "฿฿฿ · טיולי יום מקאו לאק ~3000-5500 ฿ לפי מפעיל; דמי פארק 500 ฿ למבוגר זר / 250 לילד — לבדוק אם כלול"
     }
   },
   "memories-beach-bar-khao-lak": {
@@ -2163,19 +2163,19 @@ const META_V58 = {
   "koh-hin-ngam-lipe": {
     "price": {
       "en": "฿฿฿ · Shared longtail 600 THB half-day / 700 inner-islands / 800 far-islands per adult + Tarutao park fee 200 THB foreign adult / 100 child",
-      "he": "฿฿฿ · לונגטייל משותף 600 ฿ חצי יום / 700 איים פנימיים / 800 איים רחוקים per מבוגר + דמי פארק טארוטאו 200 ฿ foreign מבוגר / 100 ילד"
+      "he": "฿฿฿ · לונגטייל משותף 600 ฿ לחצי יום / 700 לאיים הפנימיים / 800 לאיים הרחוקים למבוגר + דמי פארק טארוטאו 200 ฿ למבוגר זר / 100 לילד"
     }
   },
   "adang-sea-divers-lipe": {
     "price": {
       "en": "฿฿฿ · 1 fun dive 1600 THB, 2-dive trip 3200 THB, incl. equipment/lunch/water/insurance/guide; park fee +200 THB/day",
-      "he": "฿฿฿ · 1 צלילה 1600 ฿, 2-טיול צלילה 3200 ฿, כולל ציוד/ארוחה/מים/ביטוח/מדריך; דמי פארק +200 ฿/day"
+      "he": "฿฿฿ · 1 צלילת כיף 1600 ฿, טיול 2 צלילות 3200 ฿, כולל ציוד/ארוחה/מים/ביטוח/מדריך; דמי פארק +200 ฿ ליום"
     }
   },
   "on-the-rocks-lipe": {
     "price": {
       "en": "฿฿ · About 300-500 THB/person (chicken green curry listed 300 THB, checked 16 Dec 2026)",
-      "he": "฿฿ · About 300-500 ฿/person (קארי ירוק עוף רשום 300 ฿, נבדק 16.12.2026)"
+      "he": "฿฿ · בערך 300-500 ฿ לאדם (קארי ירוק עוף רשום 300 ฿, נבדק 16.12.2026)"
     },
     "hours": {
       "en": "Daily 10:00–22:00",
@@ -2185,7 +2185,7 @@ const META_V58 = {
   "mustache-bangkok": {
     "price": {
       "en": "฿฿ · Tickets from 350 THB; guest-DJ nights from 500-650 THB; some events up to 2,000 THB",
-      "he": "฿฿ · כרטיסים מ־ 350 ฿· guest–DJ nights from 500–650 ฿· אירועים מסוימים עד 2,000 ฿"
+      "he": "฿฿ · כרטיסים מ־350 ฿ · ערבי די־ג׳יי אורח מ־500–650 ฿ · אירועים מסוימים עד 2,000 ฿"
     }
   },
   "j-deli-bangkok": {
@@ -2195,7 +2195,7 @@ const META_V58 = {
     },
     "price": {
       "en": "฿ · Menu items about 140-540 THB (hummus 180, mains/sandwiches up to 540)",
-      "he": "฿ · מנות כ־ 140–540 ฿ (hummus 180, mains/sandwiches up to 540)"
+      "he": "฿ · מנות כ־140–540 ฿ (חומוס 180, עיקריות/כריכים עד 540)"
     }
   },
   "tawandang-buriram": {
@@ -2225,7 +2225,7 @@ const META_V58 = {
   "chabad-house-chiang-mai": {
     "hours": {
       "en": "Sun–Thu 10:30–21:00 · Fri 10:00–14:30 · Sat 09:30–22:00",
-      "he": "א׳–ה׳ 10:30–21:00· ו׳ 10:00–14:30· שבת 09:30–22:00"
+      "he": "א׳–ה׳ 10:30–21:00 · ו׳ 10:00–14:30 · שבת 09:30–22:00"
     },
     "hoursVerified": true
   },
@@ -2250,7 +2250,7 @@ const META_V58 = {
   "khao-sok-park": {
     "hours": {
       "en": "Daily 08:00–16:30 (headquarters and visitor centre)",
-      "he": "כל יום 08:00–16:30 (headquarters ו visitor centre)"
+      "he": "כל יום 08:00–16:30 (מטה הפארק ומרכז המבקרים)"
     }
   },
   "coco-khao-sok-restaurant": {
@@ -2280,7 +2280,7 @@ const META_V58 = {
   "papaya-mom-lipe": {
     "hours": {
       "en": "Sun–Wed and Sat 09:00–21:30 · Thu–Fri 09:30–22:00",
-      "he": "א׳–ד׳ ו שבת 09:00–21:30· ה׳–ו׳ 09:30–22:00"
+      "he": "א׳–ד׳ ושבת 09:00–21:30 · ה׳–ו׳ 09:30–22:00"
     }
   },
   "green-mango": {
@@ -2292,19 +2292,19 @@ const META_V58 = {
   "al-hanahar-samui": {
     "hours": {
       "en": "Sun–Thu 16:00–02:00 · Fri 12:00–15:00 · Sat 20:00–02:00",
-      "he": "א׳–ה׳ 16:00–02:00· ו׳ 12:00–15:00· שבת 20:00–02:00"
+      "he": "א׳–ה׳ 16:00–02:00 · ו׳ 12:00–15:00 · שבת 20:00–02:00"
     }
   },
   "sitra-samui": {
     "price": {
       "en": "฿฿ · Mains about 375-630 THB (schnitzel 482, shawarma 449, chicken breast 439 THB); falafel 128 THB",
-      "he": "฿฿ · מנות עיקריות כ־ 375–630 ฿ (schnitzel 482, shawarma 449, chicken breast 439 ฿)· falafel 128 ฿"
+      "he": "฿฿ · מנות עיקריות כ־375–630 ฿ (שניצל 482, שווארמה 449, חזה עוף 439 ฿) · פלאפל 128 ฿"
     }
   },
   "shark-bay-thian-og": {
     "hours": {
       "en": "Beach Club day pass access 08:00–17:30",
-      "he": "Beach Club day pass access 08:00–17:30"
+      "he": "גישה בכרטיס יום של Beach Club 08:00–17:30"
     }
   },
   "barracuda-tao": {
@@ -2316,26 +2316,26 @@ const META_V58 = {
   "hilltop-aonang": {
     "price": {
       "en": "฿฿ · About 200-680 THB / person",
-      "he": "฿฿ · About 200–680 ฿ / person"
+      "he": "฿฿ · בערך 200–680 ฿ לאדם"
     }
   },
   "hillel-krabi": {
     "hours": {
       "en": "Sun–Thu 10:00–22:00 · Fri and holiday eves 10:00–17:00",
-      "he": "א׳–ה׳ 10:00–22:00· ו׳ ו holiday eves 10:00–17:00"
+      "he": "א׳–ה׳ 10:00–22:00 · ו׳ וערבי חג 10:00–17:00"
     }
   },
   "shnitzel-chala-krabi": {
     "hours": {
       "en": "Sun–Thu 14:00–22:30 · Fri 11:00–17:00 · Sat 19:00–23:00",
-      "he": "א׳–ה׳ 14:00–22:30· ו׳ 11:00–17:00· שבת 19:00–23:00"
+      "he": "א׳–ה׳ 14:00–22:30 · ו׳ 11:00–17:00 · שבת 19:00–23:00"
     },
     "hoursVerified": true
   },
   "governor-residence-museum-np": {
     "hours": {
       "en": "Wed–Sun 09:00–17:00 · closed Mon–Tue",
-      "he": "ד׳–א׳ 09:00–17:00· סגור ב ב׳–ג׳"
+      "he": "ד׳–א׳ 09:00–17:00 · סגור בימים ב׳–ג׳"
     }
   },
   "wat-phra-that-phanom": {
@@ -2359,7 +2359,7 @@ const META_V58 = {
   "birkat-eliyahu": {
     "hours": {
       "en": "Sun–Thu 08:00–21:30 · Fri 08:00–15:00",
-      "he": "א׳–ה׳ 08:00–21:30· ו׳ 08:00–15:00"
+      "he": "א׳–ה׳ 08:00–21:30 · ו׳ 08:00–15:00"
     },
     "hoursVerified": true
   },
@@ -2372,13 +2372,13 @@ const META_V58 = {
   "j-cafe-phuket": {
     "price": {
       "en": "฿฿ · About 200–400 THB / person",
-      "he": "฿฿ · About 200–400 ฿ / person"
+      "he": "฿฿ · בערך 200–400 ฿ לאדם"
     }
   },
   "pistuk-house-phuket": {
     "price": {
       "en": "฿฿ · About 400-600 THB / person",
-      "he": "฿฿ · About 400–600 ฿ / person"
+      "he": "฿฿ · בערך 400–600 ฿ לאדם"
     }
   },
   "si-satchanalai-park": {
@@ -2390,7 +2390,7 @@ const META_V58 = {
   "ubon-national-museum": {
     "hours": {
       "en": "Wed–Sun 09:00–16:00 · closed Mon–Tue",
-      "he": "ד׳–א׳ 09:00–16:00· סגור ב ב׳–ג׳"
+      "he": "ד׳–א׳ 09:00–16:00 · סגור בימים ב׳–ג׳"
     }
   },
   "wat-thung-si-mueang": {
